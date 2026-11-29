@@ -153,16 +153,21 @@ Langue : français.
 
 ## Glossaire
 
+- [AEO / Answer Engine Optimization](https://albexia.com/glossaire/aeo-answer-engine-optimization/): L’AEO, ou Answer Engine Optimization, consiste à structurer un contenu pour répondre directement et clairement à une question posée par un utilisateur. L’objectif est d’aider les moteurs de recherche et les assistants IA à identifier la réponse la plus pertinente.
 - [Agent IA](https://albexia.com/glossaire/agent-ia/): Système d'intelligence artificielle capable d'exécuter des tâches de manière autonome, de prendre des décisions et d'interagir avec son environnement sans intervention humaine constante.
 - [API](https://albexia.com/glossaire/api/): Interface de Programmation d'Application. Protocole permettant à deux logiciels de communiquer entre eux. Les APIs IA permettent d'intégrer des capacités d'intelligence artificielle dans n'importe quelle application.
 - [Apprentissage automatique](https://albexia.com/glossaire/apprentissage-automatique/): Sous-domaine de l'IA où les systèmes apprennent à partir de données sans être explicitement programmés. Plus le modèle voit de données, plus il devient précis.
 - [Apprentissage profond](https://albexia.com/glossaire/apprentissage-profond/): Technique d'apprentissage automatique utilisant des réseaux de neurones artificiels à plusieurs couches pour analyser des données complexes comme les images, le son ou le texte.
 - [Chatbot](https://albexia.com/glossaire/chatbot/): Programme informatique simulant une conversation humaine. Les chatbots modernes utilisent l'IA pour comprendre le langage naturel et répondre de manière contextuelle.
+- [Contenu généré par IA](https://albexia.com/glossaire/contenu-genere-par-ia/): Le contenu généré par IA est un texte, une image, un audio, une vidéo ou un code créé en tout ou partie par un modèle d’intelligence artificielle. Il doit être relu, vérifié et adapté avant publication.
 - [Fine-tuning](https://albexia.com/glossaire/fine-tuning/): Processus d'entraînement supplémentaire d'un modèle IA pré-existant sur des données spécifiques pour le spécialiser dans un domaine précis.
+- [GEO / Generative Engine](https://albexia.com/glossaire/geo-generative-engine/): Le GEO, ou Generative Engine Optimization, est l’optimisation d’un contenu pour apparaître, être compris ou être cité dans les réponses générées par des moteurs IA. Il vise les assistants et moteurs génératifs, en complément du référencement classique.
 - [GPT](https://albexia.com/glossaire/gpt/): Generative Pre-trained Transformer. Architecture de modèle de langage développée par OpenAI, entraînée sur d'immenses quantités de texte pour générer du langage naturel.
 - [Hallucination](https://albexia.com/glossaire/hallucination/): Phénomène où un modèle IA génère des informations fausses, inventées ou incorrectes avec une apparente confiance. Un des défis majeurs des LLMs actuels.
 - [IA générative](https://albexia.com/glossaire/ia-generative/): Branche de l'intelligence artificielle capable de créer du nouveau contenu — texte, images, musique, vidéo, code — à partir d'une requête en langage naturel.
 - [Prompt engineering](https://albexia.com/glossaire/prompt-engineering/)
 - [RAG](https://albexia.com/glossaire/rag-retrieval/): Retrieval-Augmented Generation. Technique couplant un LLM à une base de connaissances externe pour produire des réponses plus précises et factuelles.
+- [Recherche vectorielle](https://albexia.com/glossaire/recherche-vectorielle/): La recherche vectorielle est une méthode qui retrouve des informations similaires en comparant des représentations numériques de contenus, appelées embeddings. Elle permet de chercher par sens, et pas seulement par mots-clés exacts.
 - [Text-to-speech](https://albexia.com/glossaire/text-to-speech/): Technologie convertissant du texte écrit en parole synthétisée par IA. Les voix modernes sont quasi indiscernables de voix humaines réelles.
+- [Zero-shot prompting](https://albexia.com/glossaire/zero-shot-prompting/): Le zero-shot prompting consiste à demander une tâche à un modèle IA sans lui fournir d’exemples préalables. Le modèle s’appuie sur ses connaissances générales et sur la clarté de l’instruction.
 

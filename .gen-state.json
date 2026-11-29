@@ -1623,8 +1623,8 @@
   },
   "glossaire": {
     "aeo-answer-engine-optimization": {
-      "hash": "d336ff27e35b3b657657b1bbc40f66a2d16b23876cdbe84beca6ffea68e83ebf",
-      "updatedAtMs": 1795803267508
+      "hash": "09043c55ac2aedc1ec27a513805c2010d2e30a8164bef7dd2e3c882e7d9c343a",
+      "updatedAtMs": 1795923929164
     },
     "agent-ia": {
       "hash": "3058ce9c0f446a8aef20ea433c36e8f61ef8f38846b8237d37102daa3c614056",
@@ -1647,8 +1647,8 @@
       "updatedAtMs": 1793241066605
     },
     "contenu-genere-par-ia": {
-      "hash": "23ff1f207bbb70c49b313e4bbd345446d1f9dca9bf88a56410d7733cdbe6b481",
-      "updatedAtMs": 1795803592825
+      "hash": "fceb85df9f8822fbadffdf2237a207a44240e474637d1930b75416a5c8db3909",
+      "updatedAtMs": 1795923951350
     },
     "context-window": {
       "hash": "24899d8a36c22b232efc16b3b9fe2a2d3ecc5e3bc39d0097b347eb0b47718704",
@@ -1671,16 +1671,16 @@
       "updatedAtMs": 1790479488819
     },
     "few-shot-prompting": {
-      "hash": "4de14f01208a13af1e4a7abbe4a7107f43c51dabc8e59ff62105e657ac829d4d",
-      "updatedAtMs": 1795804646956
+      "hash": "49eb5deddfb77ec351611f7f613ebf1bb941165ad8c48af1c7b3f80b74593ce4",
+      "updatedAtMs": 1795923972918
     },
     "fine-tuning": {
       "hash": "f35a4796c477cbd1af69300c64e4be4183cb72b56226a1dd852c4f5aa6c79c59",
       "updatedAtMs": 1795235732931
     },
     "geo-generative-engine": {
-      "hash": "3278038447a64bed195a5109956e1ad22ca9dac345bd91cc15beb589e9b9fb4f",
-      "updatedAtMs": 1795802922602
+      "hash": "a4eb9165fe7ecde3949ec61007f94e07222aeac00a9d2db3758bc1b7a629c863",
+      "updatedAtMs": 1795923995163
     },
     "gpt": {
       "hash": "d60545da59a93fcf5c21ca28e911bcdf3d1cac7aaf9806550d64333cfed33b11",
@@ -1755,8 +1755,8 @@
       "updatedAtMs": 1795235788422
     },
     "recherche-vectorielle": {
-      "hash": "fa69ff41f05c34be96af44bb07ed8d119d836a301c72bd4a7959cf28af64ae4d",
-      "updatedAtMs": 1795804084819
+      "hash": "00be131bdb8def90350c32fb0012ae165c516ee6ea646ab2375302a98cfe05ca",
+      "updatedAtMs": 1795924016516
     },
     "reseau-de-neurones": {
       "hash": "2777aef16489b413f8bd34d5a07e135c6bfc1f8bd5c3e7f754c2b9c84b5dfd73",
@@ -1807,8 +1807,8 @@
       "updatedAtMs": 1790462872431
     },
     "zero-shot-prompting": {
-      "hash": "003ea42ac4a3ac9de2034b4f9bbeefc2eba2a34d1c4d532caba7662c88bc25d0",
-      "updatedAtMs": 1795804438380
+      "hash": "778c0431d820bd67a4695634381196b48f1e359031740c7372a47eff173db734",
+      "updatedAtMs": 1795924036584
     }
   },
   "faq": {

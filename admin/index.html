@@ -324,6 +324,7 @@
               <option value="featured">Featured</option>
             </select>
           </div>
+          <input type="url" id="oq-url" placeholder="URL officielle de l'outil (fortement recommandée : aide l'IA à identifier le bon service)" style="margin-top:8px;">
           <select id="oq-cat" style="margin-top:8px;width:100%;">
             <option value="">Catégorie : laisser l'IA choisir</option>
           </select>
@@ -3540,9 +3541,11 @@ Support français|oui|non|bool"></textarea>
   document.getElementById('oq-submit-btn').addEventListener('click', async () => {
     const btn = document.getElementById('oq-submit-btn');
     const name = document.getElementById('oq-name').value.trim();
+    const url = document.getElementById('oq-url').value.trim();
     const plan = document.getElementById('oq-plan').value;
     const categorieChoisie = document.getElementById('oq-cat').value;
     if (!name) { showMsg('warn-outils-quick','ok-outils-quick','warn','Le nom est obligatoire.'); return; }
+    if (url && !url.startsWith('http')) { showMsg('warn-outils-quick','ok-outils-quick','warn','URL invalide : elle doit commencer par http:// ou https://.'); return; }
     btn.disabled = true;
     try {
       const existing = await fetchAllTools();
@@ -3556,16 +3559,18 @@ Support français|oui|non|bool"></textarea>
       await setDoc(doc(db, 'outils', String(mainId)), {
         id: mainId,
         name,
+        url,
         plan,
         langue: 'fr',
         status: 'a_enrichir',
         generer_fiche: false,
-        url: '', category: categorieChoisie, price: '', description: '', tags: [],
+        category: categorieChoisie, price: '', description: '', tags: [],
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
 
       document.getElementById('oq-name').value = '';
+      document.getElementById('oq-url').value = '';
       document.getElementById('oq-cat').value = '';
       invalidateToolsCache();
       showMsg('ok-outils-quick','warn-outils-quick','ok',`"${name}" créé — sera enrichi au prochain passage d'enrichir-outils.js.`);

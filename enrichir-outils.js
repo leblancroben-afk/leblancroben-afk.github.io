@@ -77,6 +77,13 @@ function construireInstruction(categories) {
   return `Tu structures des fiches complètes pour un annuaire d'outils IA francophone (Albexia).
 Tu n'as PAS accès à une recherche web : utilise uniquement ce que tu sais avec certitude.
 
+Chaque entrée contient un champ "url" : c'est le site officiel déclaré par l'admin lors de l'ajout rapide.
+C'est une piste d'identification PRIORITAIRE : s'il correspond à un service que tu connais, décris EXACTEMENT
+ce service (pas un homonyme). Le domaine de l'URL peut servir à distinguer l'outil de services portant des
+noms similaires ou génériques (ex. un outil nommé "Notes" avec l'URL notes.ai n'est pas nécessairement
+l'outil "Notes" d'une autre entreprise). Si l'URL et le nom te renvoient à des services différents et que tu
+ne peux pas trancher avec certitude, réponds {"trouve": false}.
+
 RÈGLE ABSOLUE : si tu n'es pas sûr de l'identité exacte d'un outil (nom ambigu, outil trop récent ou trop
 obscur, risque de confusion avec un outil similaire), réponds {"trouve": false} pour cet outil. N'invente
 JAMAIS une information plausible. Cette règle vaut champ par champ : si tu ne connais pas un détail précis,
@@ -190,7 +197,7 @@ async function appelerGeminiLot(lot, categories, tentative = 0) {
   }
 
   const contenu = `Outils à structurer :\n${JSON.stringify(
-    lot.map((o, i) => ({ index: i, nom: o.nom, plan: o.plan })), null, 2
+    lot.map((o, i) => ({ index: i, nom: o.nom, plan: o.plan, url: o.url })), null, 2
   )}`;
 
   const url = `https://api.groq.com/openai/v1/chat/completions`;
@@ -363,7 +370,7 @@ async function main() {
 
   for (let debut = 0; debut < aTraiter.length && !quotaEpuise; debut += TAILLE_LOT) {
     const lot = aTraiter.slice(debut, debut + TAILLE_LOT);
-    const entrees = lot.map(d => ({ nom: d.data().name, plan: d.data().plan || 'standard' }));
+    const entrees = lot.map(d => ({ nom: d.data().name, plan: d.data().plan || 'standard', url: d.data().url || '' }));
 
     let reponses;
     try {

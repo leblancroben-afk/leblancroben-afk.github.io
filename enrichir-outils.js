@@ -38,17 +38,20 @@ const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
 initializeApp({ credential: cert(serviceAccount) });
 const db = getFirestore();
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_MODEL = 'gemini-3.5-flash';
+// Ancien code :
+// const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+// const GEMINI_MODEL = 'gemini-3.5-flash';
+
+// Nouveau code :
+const GROQ_API_KEY = process.env.GROQ_API_KEY;
+const GROQ_MODEL = 'llama-3.3-70b-versatile';
 const TAILLE_LOT = 1;
-// Pas de limite : le run s'arrête seulement sur quota épuisé (429), erreur 400, ou 503 persistant.
 const MAX_REQUETES_PAR_RUN = Infinity;
-// Limite élevée : le modèle partage ce budget avec son raisonnement interne.
-const MAX_TOKENS_SORTIE = 32768;
-// Catégorie générique : jamais proposée à Gemini (elle sert de choix par défaut).
-// Elle reste utilisable si l'admin la choisit explicitement.
+
+// IMPORTANT : Groq s'arrête à 8192 tokens max pour la version gratuite.
+const MAX_TOKENS_SORTIE = 8000; 
+
 const CATEGORIES_EXCLUES_IA = ['Outils IA'];
-// Hébergeurs de code : leur icône est celle de la plateforme, pas celle de l'outil.
 const HEBERGEURS_CODE = ['github.com', 'gitlab.com', 'huggingface.co', 'replit.com', 'kaggle.com'];
 
 const ICON_KEYS = require('./js/fiche-icons.js').FEATURE_KEYS;
@@ -180,9 +183,12 @@ const SCHEMA_LOT = {
 
 // Un appel = un lot. Renvoie une Map index-local -> infos.
 // Lève une erreur avec err.quota = true si le quota est épuisé (arrêt du run).
+// Ajoutez cette ligne juste au-dessus de la fonction pour convertir le schéma en texte
+const SCHEMA_TEXTE = JSON.stringify(SCHEMA_LOT, null, 2);
+
 async function appelerGeminiLot(lot, categories, tentative = 0) {
   if (requetesUtilisees >= MAX_REQUETES_PAR_RUN) {
-    const err = new Error('Budget de requêtes Gemini du run atteint.');
+    const err = new Error('Budget de requêtes du run atteint.');
     err.quota = true;
     throw err;
   }
@@ -191,54 +197,65 @@ async function appelerGeminiLot(lot, categories, tentative = 0) {
     lot.map((o, i) => ({ index: i, nom: o.nom, plan: o.plan })), null, 2
   )}`;
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+  const url = `https://api.groq.com/openai/v1/chat/completions`;
   requetesUtilisees++;
+  
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${GROQ_API_KEY}`
+    },
     body: JSON.stringify({
-      systemInstruction: { parts: [{ text: construireInstruction(categories) }] },
-      contents: [{ role: 'user', parts: [{ text: contenu }] }],
-      generationConfig: {
-        responseMimeType: 'application/json',
-        responseSchema: SCHEMA_LOT,
-        maxOutputTokens: MAX_TOKENS_SORTIE,
-        temperature: 0.2,
-      },
+      model: GROQ_MODEL,
+      messages: [
+        { 
+          role: 'system', 
+          // On ajoute le schéma à la fin des instructions
+          content: construireInstruction(categories) + 
+            `\n\nTu DOIS répondre UNIQUEMENT avec un objet JSON valide contenant une clé "outils" (qui est un tableau).\nVoici le schéma exact à respecter pour chaque élément du tableau :\n${SCHEMA_TEXTE}\nAucune prose, aucun markdown, pas de balises \`\`\`.`
+        },
+        { role: 'user', content: contenu }
+      ],
+      response_format: { type: 'json_object' }, 
+      max_tokens: MAX_TOKENS_SORTIE,
+      temperature: 0.2,
     }),
   });
 
   const data = await res.json();
+  
   if (!res.ok) {
-    // 503 = surcharge temporaire : une seule nouvelle tentative, qui compte dans le budget.
-    // Surcharge temporaire : attente croissante (30 s, 60 s, 120 s). Ces essais ne comptent pas dans le budget.
     if (res.status === 503 && tentative < 3) {
       requetesUtilisees--;
       await new Promise(r => setTimeout(r, 30000 * 2 ** tentative));
       return appelerGeminiLot(lot, categories, tentative + 1);
     }
-    const err = new Error(`Gemini API ${res.status}: ${data?.error?.message || 'erreur inconnue'}`);
-    err.quota = res.status === 429 || data?.error?.status === 'RESOURCE_EXHAUSTED';
-    // 400 = requête mal formée : inutile de réessayer chaque lot, on arrête le run.
-    // 503 après relance : service saturé, inutile de consommer davantage le budget.
+    
+    const err = new Error(`Groq API ${res.status}: ${data?.error?.message || 'erreur inconnue'}`);
+    err.quota = res.status === 429 || data?.error?.type === 'tokens';
     err.arret = res.status === 400 || res.status === 503;
     throw err;
   }
 
-  const candidat = data?.candidates?.[0];
-  if (candidat?.finishReason === 'MAX_TOKENS') {
-    throw new Error('Réponse Gemini tronquée (MAX_TOKENS) : lot ignoré, outils restent en file.');
+  const candidat = data?.choices?.[0];
+  
+  if (candidat?.finish_reason === 'length') {
+    throw new Error('Réponse Groq tronquée (finish_reason: length) : lot ignoré, outils restent en file.');
   }
-  const texte = candidat?.content?.parts?.[0]?.text;
-  if (!texte) throw new Error('Réponse Gemini vide ou inattendue.');
+  
+  const texte = candidat?.message?.content;
+  if (!texte) throw new Error('Réponse Groq vide ou inattendue.');
 
-  let tableau;
+  let parsed;
   try {
-    tableau = JSON.parse(texte);
+    parsed = JSON.parse(texte);
   } catch {
-    throw new Error('JSON Gemini invalide : lot ignoré, outils restent en file.');
+    throw new Error('JSON Groq invalide : lot ignoré, outils restent en file.');
   }
-  if (!Array.isArray(tableau)) throw new Error('Réponse Gemini non conforme (tableau attendu).');
+  
+  const tableau = parsed.outils || parsed; 
+  if (!Array.isArray(tableau)) throw new Error('Réponse Groq non conforme (tableau attendu).');
 
   const parIndex = new Map();
   for (const item of tableau) {

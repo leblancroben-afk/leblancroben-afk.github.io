@@ -342,6 +342,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/developpement/"/>
   </url>
   <url>
+    <loc>https://albexia.com/categorie/en/ecriture-creative/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/ecriture-creative/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/ecriture-creative/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/ecriture-creative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/ecriture-creative/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/categorie/en/images-et-design/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/images-et-design/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/images-et-design/"/>
@@ -443,6 +450,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/developpement/"/>
   </url>
   <url>
+    <loc>https://albexia.com/categorie/es/ecriture-creative/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/ecriture-creative/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/ecriture-creative/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/ecriture-creative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/ecriture-creative/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/categorie/es/images-et-design/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/images-et-design/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/images-et-design/"/>
@@ -540,6 +554,13 @@
     <loc>https://albexia.com/categorie/fr/developpement/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/developpement/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/developpement/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/categorie/fr/ecriture-creative/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/ecriture-creative/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/ecriture-creative/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/ecriture-creative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/ecriture-creative/"/>
   </url>
   <url>
     <loc>https://albexia.com/categorie/fr/images-et-design/</loc>

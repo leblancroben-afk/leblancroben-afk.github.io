@@ -38,13 +38,9 @@ const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
 initializeApp({ credential: cert(serviceAccount) });
 const db = getFirestore();
 
-// Ancien code :
-// const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-// const GEMINI_MODEL = 'gemini-3.5-flash';
 
-// Nouveau code :
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
-const GROQ_MODEL = 'llama-3.3-70b-versatile';
+const GROQ_MODEL = 'openai/gpt-oss-120b';
 const TAILLE_LOT = 1;
 const MAX_REQUETES_PAR_RUN = Infinity;
 

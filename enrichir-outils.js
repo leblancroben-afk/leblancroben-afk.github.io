@@ -343,8 +343,8 @@ function construireMiseAJour(outil, infos, categorie) {
 }
 
 async function main() {
-  if (!GEMINI_API_KEY) {
-    console.error('✗ GEMINI_API_KEY manquant dans les secrets.');
+  if (!GROQ_API_KEY) {
+    console.error('✗ GROQ_API_KEY manquant dans les secrets.');
     process.exit(1);
   }
 
@@ -355,9 +355,6 @@ async function main() {
   }
 
   const snap = await db.collection('outils').where('langue', '==', 'fr').where('status', '==', 'a_enrichir').get();
-  // Les outils déjà marqués en échec sortent de la file : ils ne consomment plus de requête.
-  // Les outils sans catégorie ont un horodatage « dernier_essai_le » : ils passent
-  // après les autres, pour ne pas bloquer la file à chaque run.
   const file = snap.docs
     .filter(d => d.data().enrichissement_echec !== true)
     .sort((a, b) => (a.data().dernier_essai_le?.toMillis?.() || 0) - (b.data().dernier_essai_le?.toMillis?.() || 0));
@@ -380,10 +377,10 @@ async function main() {
       echecs += lot.length;
       if (err.quota || err.arret) {
         quotaEpuise = true;
-        console.log('::warning::Arrêt du run : quota Gemini épuisé, requête refusée (400), service saturé (503) ou budget du run atteint. Les outils restants restent en file.');
+        console.log('::warning::Arrêt du run : quota Groq épuisé, requête refusée (400), service saturé (503) ou budget du run atteint. Les outils restants restent en file.');
         break;
       }
-      continue; // lot non traité : les outils restent en file, sans marquage
+      continue;
     }
 
     for (let k = 0; k < lot.length; k++) {
@@ -406,7 +403,6 @@ async function main() {
 
       const categorie = categorieFinale(outil.category, infos.category, categories);
       if (!categorie) {
-        // Reste en file, sans marquage définitif : motif consigné, traité après les autres.
         await docSnap.ref.update({
           categorie_absente_le: FieldValue.serverTimestamp(),
           dernier_essai_le: FieldValue.serverTimestamp(),
@@ -417,7 +413,6 @@ async function main() {
       }
 
       if (faqInvalide(infos.faq)) {
-        // Reste en file, sans publication : la FAQ sera regénérée au prochain passage.
         await docSnap.ref.update({
           faq_invalide_le: FieldValue.serverTimestamp(),
           dernier_essai_le: FieldValue.serverTimestamp(),
@@ -442,11 +437,10 @@ async function main() {
 
   console.log(`\nTerminé — ${succes} publié(s), ${nonTrouves} introuvable(s), ${incomplets} incomplet(s), `
     + `${categorieAbsente} sans catégorie (restent en file), ${faqInvalides} FAQ invalide(s) (restent en file), ${nonRepondus} sans réponse (restent en file), ${echecs} en erreur de lot. `
-    + `Requêtes Gemini utilisées : ${requetesUtilisees}.`
+    + `Requêtes Groq utilisées : ${requetesUtilisees}.`
     + (quotaEpuise ? ' (arrêt : quota ou budget)' : ''));
   if (succes > 0) console.log('⚠️  gen-fiches.js doit tourner pour publier les nouvelles fiches HTML.');
 
-  // Échec visible : des outils étaient en file mais rien n'a été publié.
   if (succes === 0 && aTraiter.length > 0) {
     console.error('✗ Aucun outil publié alors que la file n\'est pas vide. Job en échec.');
     process.exit(1);

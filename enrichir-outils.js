@@ -43,8 +43,11 @@ const MAX_RECHERCHES_PAR_OUTIL = 3;
 const TAVILY_MAX_RESULTATS = 5;
 const TAVILY_MAX_EXTRACTIONS = 5;
 
-// IMPORTANT : Groq s'arrête à 8192 tokens max pour la version gratuite.
-const MAX_TOKENS_SORTIE = 8000; 
+// Groq limite ici le total des tokens traités par minute (entrée + sortie).
+// La sortie est plafonnée pour garder une marge sous la limite de 8 000 TPM.
+const MAX_TOKENS_SORTIE = 3500;
+const GROQ_MAX_RESULTATS_ENVOYES = 3;
+const GROQ_MAX_CHARS_PAR_EXTRAIT = 2200;
 
 const CATEGORIES_EXCLUES_IA = ['Outils IA'];
 const HEBERGEURS_CODE = ['github.com', 'gitlab.com', 'huggingface.co', 'replit.com', 'kaggle.com'];
@@ -194,10 +197,37 @@ const SCHEMA_LOT = {
 const SCHEMA_TEXTE = JSON.stringify(SCHEMA_LOT, null, 2);
 
 async function appelerGroqLot(lot, categories, tentative = 0) {
-  const contenu = `Outils à structurer avec leur recherche web :\n${JSON.stringify(lot.map((o, i) => ({
-    index: i, nom: o.nom, plan: o.plan, url_admin: o.url || null,
-    dossier_recherche: o.dossier_recherche,
-  })), null, 2)}`;
+  // Le dossier intégral reste conservé pour Firestore. Pour Groq, on envoie
+  // une version compacte afin d'éviter de transmettre deux fois les mêmes
+  // extraits (dans « resultats » et « sources »).
+  const contenuCompact = lot.map((o, i) => {
+    const dossier = o.dossier_recherche || {};
+    return {
+      index: i,
+      nom: o.nom,
+      plan: o.plan,
+      url_admin: o.url || null,
+      dossier_recherche: {
+        url_admin: dossier.url_admin || null,
+        domaine_admin: dossier.domaine_admin || null,
+        domaine_candidat: dossier.domaine_candidat || null,
+        recherches_effectuees: dossier.recherches_effectuees || 0,
+        resultats: (dossier.resultats || [])
+          .slice(0, GROQ_MAX_RESULTATS_ENVOYES)
+          .map(r => ({
+            url: r.url,
+            contenu: nettoyerTexteRecherche(r.contenu, GROQ_MAX_CHARS_PAR_EXTRAIT),
+          })),
+        // Les sources sont transmises comme références, sans répéter leurs extraits.
+        sources: (dossier.sources || []).slice(0, 6).map(source => ({
+          url: source.url,
+          titre: source.titre,
+          source_officielle_confirmee: source.source_officielle_confirmee,
+        })),
+      },
+    };
+  });
+  const contenu = `Outils à structurer avec leur recherche web :\n${JSON.stringify(contenuCompact)}`;
 
   const url = `https://api.groq.com/openai/v1/chat/completions`;
   requetesGroqUtilisees++;
@@ -234,8 +264,8 @@ async function appelerGroqLot(lot, categories, tentative = 0) {
     }
     
     const err = new Error(`Groq API ${res.status}: ${data?.error?.message || 'erreur inconnue'}`);
-    err.quota = res.status === 429 || data?.error?.type === 'tokens';
-    err.arret = res.status === 400 || res.status === 503;
+    err.quota = res.status === 429 || res.status === 413 || data?.error?.type === 'tokens';
+    err.arret = res.status === 400 || res.status === 413 || res.status === 503;
     throw err;
   }
 

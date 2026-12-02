@@ -132,7 +132,42 @@
   <div class="fo-prompt-list"><div class="fo-prompt"><pre>Créer une présentation de 10 slides sur les tendances du marketing digital 2024 avec des visuels générés par IA.</pre><button type="button" class="fo-copy" data-copy="Créer une présentation de 10 slides sur les tendances du marketing digital 2024 avec des visuels générés par IA." data-label="Copier" data-done="Copié">Copier</button></div><div class="fo-prompt"><pre>Rédiger un rapport de 5 pages sur l’impact du télétravail, incluant des graphiques générés à partir des données fournies.</pre><button type="button" class="fo-copy" data-copy="Rédiger un rapport de 5 pages sur l’impact du télétravail, incluant des graphiques générés à partir des données fournies." data-label="Copier" data-done="Copié">Copier</button></div><div class="fo-prompt"><pre>Générer une vidéo de 30 secondes illustrant le concept de produit X en utilisant les modèles vidéo les plus récents.</pre><button type="button" class="fo-copy" data-copy="Générer une vidéo de 30 secondes illustrant le concept de produit X en utilisant les modèles vidéo les plus récents." data-label="Copier" data-done="Copié">Copier</button></div></div>
 </section><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fo-copy');if(!b)return;var t=b.getAttribute('data-copy')||'';var label=b.getAttribute('data-label')||'';var done=b.getAttribute('data-done')||'';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent=done;setTimeout(function(){b.textContent=label;},1500);});}});</script>
       
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Tutoriels vidéo</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/xJ7rh5YJmew/mqdefault.jpg" alt="Genspark AI Tutorial (Full Guide for Beginners)" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>Genspark AI Tutorial (Full Guide for Beginners)</div><div class="tutorial-duration" data-vid-dur>14:33</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/xJ7rh5YJmew" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"xJ7rh5YJmew","titre":"Genspark AI Tutorial (Full Guide for Beginners)","duree":"14:33"},{"id":"-rfff3wst-E","titre":"Genspark 2026 : tous les outils qui changent la donne","duree":"23:36"},{"id":"Gqbm0HtATKQ","titre":"Genspark AI Tutorial – Meet the AI Super Agent","duree":"14:25"},{"id":"jzqFU_fgkxU","titre":"Genspark AI Complete Tutorial (2026)","duree":"16:12"},{"id":"BWUk8IygRHs","titre":"7 utilisations INCROYABLES de Genspark ! (La meilleure IA de 2025 ?)","duree":"21:14"},{"id":"QmE1YuNPbiM","titre":"How to Create PowerPoint Presentations with AI (Genspark Tutorial)","duree":"9:38"},{"id":"QIyaiuOarbE","titre":"The Only AI Agent You Need in 2026 | Full Genspark Tutorial","duree":"30:25"},{"id":"uvKTePWf3wM","titre":"Tutorial Completo de Genspark AI | Guía para Principiantes (2025)","duree":"13:48"},{"id":"_Oe6frvXk7g","titre":"Complete Genspark AI Tutorial | Beginners Guide (2025)","duree":"1:06:54"},{"id":"eSU2b_Rj7eQ","titre":"L'AGENT IA de Genspark qui travaille pour vous en automatique - DEBUTANT","duree":"14:47"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>Questions fréquentes</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">Quel est le niveau d’accès au modèle en version gratuite ?</button><div class="faq-a">Le plan Free offre 100 crédits par jour et un accès limité à une sélection de modèles IA ainsi qu’à la saisie vocale Speakly (4 000 mots/semaine).</div></div><div class="faq-item"><button class="faq-q">Comment sont facturés les plans Team et Enterprise ?</button><div class="faq-a">Team propose $35‑40 USD par siège et par mois, facturation mensuelle ou annuelle via carte bancaire. Enterprise est sur devis avec options de pool de crédits et support dédié.</div></div><div class="faq-item"><button class="faq-q">Puis‑je utiliser les créations à des fins commerciales ?</button><div class="faq-a">Oui, les plans Plus, Pro, Team et Enterprise autorisent l’usage commercial de tout le contenu généré. Le plan Free ne le permet pas.</div></div><div class="faq-item"><button class="faq-q">Quelles intégrations sont disponibles ?</button><div class="faq-a">Genspark intègre plus de 70 modèles via des connecteurs natifs, propose un CLI, et supporte les API tierces pour automatiser les flux de travail.</div></div><div class="faq-item"><button class="faq-q">Existe‑t‑il une période d’essai pour les plans payants ?</button><div class="faq-a">Un essai gratuit du plan Free est disponible sans limite de durée. Les plans payants sont accessibles immédiatement après souscription, sans période d’essai distincte.</div></div></div></section>
       
       

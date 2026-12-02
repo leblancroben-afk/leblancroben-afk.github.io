@@ -1,5 +1,5 @@
 
-#!/usr/bin/env node
+
 /* ═══════════════════════════════════════════════════════
    enrichir-outils.js — Complète les outils créés en « ajout rapide »
    dans l'admin (nom + plan seulement).

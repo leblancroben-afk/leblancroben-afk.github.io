@@ -128,7 +128,42 @@
 </section>
       
       
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Tutoriels vidéo</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/RB3tcW5Lgtw/mqdefault.jpg" alt="Decktopus Review &amp; Tutorial: The Ultimate Beginner's Guide to AI-Powered Presentations" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>Decktopus Review &amp; Tutorial: The Ultimate Beginner's Guide to AI-Powered Presentations</div><div class="tutorial-duration" data-vid-dur>8:21</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/RB3tcW5Lgtw" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"RB3tcW5Lgtw","titre":"Decktopus Review & Tutorial: The Ultimate Beginner's Guide to AI-Powered Presentations","duree":"8:21"},{"id":"NAzRxmCCbQg","titre":"How to Use Decktopus | Decktopus Tutorial for Beginners 2025","duree":"8:10"},{"id":"Sjsf-TmXHyE","titre":"Decktopus AI Tutorial & Review - Step By Step Guide For Beginner's (2026)","duree":"19:38"},{"id":"IdYXwVydmTg","titre":"Decktopus AI Tutorial: The New Way to Build Presentations","duree":"4:40"},{"id":"ZMZ36uToYEU","titre":"Decktopus AI | How to Use Decktopus: An AI-Powered Presentation Creator | Step-by-Step Guide","duree":"8:57"},{"id":"B31-35SbB3Y","titre":"COMMENT FAIRE UNE PRÉSENTATION PROFESSIONNELLE AVEC DECKTOPUS AI","duree":"1:40"},{"id":"ha6upsAsYNI","titre":"Decktopus AI Tutorial | Rocket Guide","duree":"2:38"},{"id":"1pWJ8Qfzsek","titre":"How to Make Presentations with Decktopus | Best PowerPoint Alternative? 2026","duree":"1:37"},{"id":"yK9ydnAGY6M","titre":"Make Presentations in Seconds With Decktopus AI Walkthrough Demonstration","duree":"19:13"},{"id":"aioFtacY_rw","titre":"Generate Professional Presentations with Decktopus | Decktopus Demo","duree":"2:04"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>Questions fréquentes</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">Combien coûte le plan Standard ?</button><div class="faq-a">Le plan Standard est proposé sous forme d’abonnement mensuel ou annuel. Le tarif exact dépend de la facturation choisie et peut être consulté sur la page tarifaire. Il inclut toutes les fonctionnalités premium, sans limite de création de présentations. Un essai gratuit est disponible avec le plan Free.</div></div><div class="faq-item"><button class="faq-q">Puis‑je utiliser Decktopus hors ligne ?</button><div class="faq-a">Decktopus fonctionne principalement en ligne via un navigateur. Les présentations peuvent être exportées en PDF ou HTML pour une utilisation hors connexion, mais l’édition nécessite une connexion internet. Il n’existe pas d’application desktop native.</div></div><div class="faq-item"><button class="faq-q">Quels formats d’export sont disponibles ?</button><div class="faq-a">Le service permet d’exporter les présentations en PDF, en HTML interactif et en lien partageable. Il est également possible d’intégrer les slides dans des sites web via un code d’intégration. Les exports conservent le design et les animations générées.</div></div><div class="faq-item"><button class="faq-q">Decktopus propose‑t‑il une API ?</button><div class="faq-a">À ce jour, Decktopus ne propose pas d’API publique pour automatiser la création de présentations. Toutes les fonctionnalités sont accessibles via l’interface web. Les utilisateurs peuvent toutefois exporter les résultats pour les réutiliser ailleurs.</div></div><div class="faq-item"><button class="faq-q">Le service respecte‑t‑il la confidentialité des données ?</button><div class="faq-a">Decktopus indique que les présentations sont stockées de façon sécurisée sur leurs serveurs et ne sont pas partagées sans consentement. Les données sont chiffrées en transit et conformes aux standards GDPR pour les utilisateurs européens.</div></div></div></section>
       
       

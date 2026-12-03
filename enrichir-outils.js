@@ -67,6 +67,25 @@ let recherchesTavilyUtilisees = 0;
 let extractionsTavilyUtilisees = 0;
 let requetesGroqUtilisees = 0;
 
+// Diagnostic détaillé de la découverte (compteurs limités au run courant).
+const bilanDecouverte = {
+  pistesBrutes: 0,
+  doublonsEntreSources: 0,
+  candidatsUniques: 0,
+  candidatsEnvoyesGroq: 0,
+  reponsesGroq: 0,
+  erreursGroqDecouverte: 0,
+  rejetesNonIA: 0,
+  reponsesManquantes: 0,
+  identitesOuUrlsInvalides: 0,
+  categoriesInvalides: 0,
+  doublonsAlbexia: 0,
+  sitesNonCorrobores: 0,
+  erreursVerificationTavily: 0,
+  acceptes: 0,
+  quotaDejaConsommeAvantRun: 0,
+};
+
 // Catégories d'OUTILS : collection Firestore « categories » (celle de l'admin).
 // Ne pas confondre avec js/categories-articles.js, qui ne sert qu'aux articles.
 async function fetchCategoriesOutils() {
@@ -751,12 +770,19 @@ async function collecterCandidatsDecouverte() {
     }
   }
 
+  bilanDecouverte.pistesBrutes = candidats.length;
   const uniques = new Map();
   for (const c of candidats) {
     const url = normaliserUrlDedup(c.url);
-    if (!url || uniques.has(url)) continue;
+    if (!url) continue;
+    if (uniques.has(url)) {
+      bilanDecouverte.doublonsEntreSources++;
+      continue;
+    }
     uniques.set(url, { ...c, url });
   }
+  bilanDecouverte.candidatsUniques = uniques.size;
+  console.log(`Découverte : ${candidats.length} piste(s) collectée(s), ${uniques.size} URL uniques, ${bilanDecouverte.doublonsEntreSources} doublon(s) entre sources.`);
   return [...uniques.values()];
 }
 
@@ -883,10 +909,15 @@ async function decouvrirNouveauxOutils(categories) {
 
   const candidats = await collecterCandidatsDecouverte();
   const { data: compteurs } = await obtenirCompteurs();
-  const restant = Math.max(0, MAX_CANDIDATS_PAR_JOUR - Number(compteurs.candidats_examines || 0));
+  const dejaExamines = Number(compteurs.candidats_examines || 0);
+  bilanDecouverte.quotaDejaConsommeAvantRun = dejaExamines;
+  const restant = Math.max(0, MAX_CANDIDATS_PAR_JOUR - dejaExamines);
   const aExaminer = candidats.slice(0, restant);
+  console.log(`Quota candidats : ${dejaExamines}/${MAX_CANDIDATS_PAR_JOUR} déjà consommés avant cette découverte ; ${aExaminer.length} candidat(s) maximum à examiner dans ce run.`);
   if (!aExaminer.length) {
-    console.log('Quota quotidien de candidats atteint ou aucune piste trouvée.');
+    console.log(restant === 0
+      ? 'Aucun candidat envoyé à Groq : le quota quotidien était déjà épuisé avant cette tentative.'
+      : 'Aucune piste exploitable collectée.');
     return [];
   }
 
@@ -903,24 +934,72 @@ async function decouvrirNouveauxOutils(categories) {
     }
     if (!reserves.length) break;
 
-    const analyses = await analyserCandidatsDecouverte(reserves, categories);
+    bilanDecouverte.candidatsEnvoyesGroq += reserves.length;
+    
+    let analyses;
+    try {
+      analyses = await analyserCandidatsDecouverte(reserves, categories);
+    } catch (err) {
+      bilanDecouverte.erreursGroqDecouverte++;
+      console.error(`  ! Analyse Groq interrompue pour ce lot : ${err.message}`);
+      throw err;
+    }
+    const analysesParIndex = new Map();
     for (const analyse of analyses) {
-      if (!analyse || analyse.is_ai_tool !== true) continue;
-      const index = Number(analyse.index);
-      if (!Number.isInteger(index) || index < 0 || index >= reserves.length) continue;
+      if (analyse && analyse.index !== undefined && analyse.index !== null && Number.isInteger(Number(analyse.index))) {
+        analysesParIndex.set(Number(analyse.index), analyse);
+      }
+    }
+
+    // On examine chaque candidat réservé, même si Groq omet son index dans sa réponse.
+    for (let index = 0; index < reserves.length; index++) {
+      const analyse = analysesParIndex.get(index);
+      if (!analyse) {
+        bilanDecouverte.reponsesManquantes++;
+        console.log(`  – ${reserves[index].titre || reserves[index].url} : réponse Groq manquante pour ce candidat.`);
+        continue;
+      }
+      bilanDecouverte.reponsesGroq++;
+      if (analyse.is_ai_tool !== true) {
+        bilanDecouverte.rejetesNonIA++;
+        console.log(`  – ${reserves[index].titre || reserves[index].url} : Groq ne l'a pas identifié comme outil IA.`);
+        continue;
+      }
+
       const candidatSource = reserves[index];
       const nom = String(analyse.name || '').trim();
       const url = normaliserUrlDedup(analyse.official_url);
       const categorie = String(analyse.category || '').trim();
-      if (!nom || !url || !categories.includes(categorie)) continue;
+      if (!nom || !url) {
+        bilanDecouverte.identitesOuUrlsInvalides++;
+        console.log(`  – ${candidatSource.titre || candidatSource.url} : nom ou URL officielle absent/invalide.`);
+        continue;
+      }
+      if (!categories.includes(categorie)) {
+        bilanDecouverte.categoriesInvalides++;
+        console.log(`  – ${nom} : catégorie absente ou non reconnue (${categorie || 'vide'}).`);
+        continue;
+      }
 
       const nomNormalise = normaliserNomDedup(nom);
-      if (existants.noms.has(nomNormalise) || existants.urls.has(url)) continue;
+      if (existants.noms.has(nomNormalise) || existants.urls.has(url)) {
+        bilanDecouverte.doublonsAlbexia++;
+        console.log(`  – ${nom} : doublon déjà présent dans Albexia.`);
+        continue;
+      }
 
       // Le site officiel est vérifié par une recherche Tavily distincte.
-      const verification = await verifierSiteOfficielTavily(nom, url);
+      let verification;
+      try {
+        verification = await verifierSiteOfficielTavily(nom, url);
+      } catch (err) {
+        bilanDecouverte.erreursVerificationTavily++;
+        console.error(`  ! ${nom} : erreur technique pendant la vérification Tavily : ${err.message}`);
+        throw err;
+      }
       if (!verification.confirme) {
-        console.log(`  – Candidat rejeté : ${nom} (site officiel non corroboré par Tavily).`);
+        bilanDecouverte.sitesNonCorrobores++;
+        console.log(`  – ${nom} : site officiel non corroboré par Tavily.`);
         continue;
       }
 
@@ -952,6 +1031,7 @@ async function decouvrirNouveauxOutils(categories) {
       existants.noms.add(nomNormalise);
       existants.urls.add(url);
       ajoutes.push({ id: ref.id, name: nom, url, category: categorie });
+      bilanDecouverte.acceptes++;
       console.log(`  + Découvert et vérifié : ${nom} (${candidatSource.source})`);
     }
   }
@@ -1190,6 +1270,22 @@ async function main() {
     console.log(`File restante : ${fileFin}/${MAX_FILE_AVANT_PAUSE_DECOUVERTE}`);
     console.log(`Découverte suspendue aujourd’hui : ${compteursFin.decouverte_suspendue === true ? 'oui' : 'non'}`);
     console.log(`Tavily : ${recherchesTavilyUtilisees} recherches, ${extractionsTavilyUtilisees} extractions ; Groq : ${requetesGroqUtilisees} requêtes.`);
+    console.log('\n──────── Diagnostic de découverte ────────');
+    console.log(`Pistes collectées : ${bilanDecouverte.pistesBrutes}`);
+    console.log(`Candidats avec URL unique : ${bilanDecouverte.candidatsUniques}`);
+    console.log(`Doublons entre sources : ${bilanDecouverte.doublonsEntreSources}`);
+    console.log(`Quota déjà consommé avant ce run : ${bilanDecouverte.quotaDejaConsommeAvantRun}/${MAX_CANDIDATS_PAR_JOUR}`);
+    console.log(`Candidats envoyés à Groq pendant ce run : ${bilanDecouverte.candidatsEnvoyesGroq}`);
+    console.log(`Réponses Groq reçues : ${bilanDecouverte.reponsesGroq}`);
+    console.log(`Lots interrompus par une erreur Groq : ${bilanDecouverte.erreursGroqDecouverte}`);
+    console.log(`Rejetés car non identifiés comme outils IA : ${bilanDecouverte.rejetesNonIA}`);
+    console.log(`Réponses Groq manquantes : ${bilanDecouverte.reponsesManquantes}`);
+    console.log(`Nom ou URL officielle invalide : ${bilanDecouverte.identitesOuUrlsInvalides}`);
+    console.log(`Catégorie invalide : ${bilanDecouverte.categoriesInvalides}`);
+    console.log(`Doublons déjà présents dans Albexia : ${bilanDecouverte.doublonsAlbexia}`);
+    console.log(`Sites officiels non corroborés par Tavily : ${bilanDecouverte.sitesNonCorrobores}`);
+    console.log(`Erreurs techniques de vérification Tavily : ${bilanDecouverte.erreursVerificationTavily}`);
+    console.log(`Candidats acceptés et insérés : ${bilanDecouverte.acceptes}`);
     if (quotaEpuise) console.log('Arrêt anticipé : quota ou refus Groq.');
     if (succes > 0) console.log('⚠️ gen-fiches.js doit tourner pour générer les fiches HTML.');
   } finally {

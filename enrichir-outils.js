@@ -628,6 +628,27 @@ async function reserverQuota(champ, maximum) {
   });
 }
 
+// Restitue les places réservées si Groq n'a finalement fourni aucune réponse
+// exploitable : un candidat refusé par une erreur technique n'a pas été examiné.
+async function libererQuota(champ, nombre = 1) {
+  const ref = compteurRef();
+  const aRestituer = Math.max(0, Math.floor(Number(nombre) || 0));
+  if (!aRestituer) return 0;
+  return db.runTransaction(async tx => {
+    const snap = await tx.get(ref);
+    if (!snap.exists) return 0;
+    const data = snap.data();
+    const actuel = Math.max(0, Number(data[champ] || 0));
+    const restitution = Math.min(actuel, aRestituer);
+    if (!restitution) return 0;
+    tx.set(ref, {
+      [champ]: actuel - restitution,
+      updatedAt: FieldValue.serverTimestamp()
+    }, { merge: true });
+    return restitution;
+  });
+}
+
 async function marquerDecouverteSuspendue() {
   const ref = compteurRef();
   await ref.set({
@@ -907,6 +928,16 @@ async function decouvrirNouveauxOutils(categories) {
     return [];
   }
 
+  // Vérifier le quota AVANT les recherches Tavily et Hacker News :
+  // ne pas consommer d'appels de découverte si aucun candidat ne peut être traité.
+  const { data: compteursAvantCollecte } = await obtenirCompteurs();
+  const dejaExaminesAvantCollecte = Number(compteursAvantCollecte.candidats_examines || 0);
+  bilanDecouverte.quotaDejaConsommeAvantRun = dejaExaminesAvantCollecte;
+  if (dejaExaminesAvantCollecte >= MAX_CANDIDATS_PAR_JOUR) {
+    console.log(`Quota candidats déjà épuisé (${dejaExaminesAvantCollecte}/${MAX_CANDIDATS_PAR_JOUR}) : recherches Tavily et Hacker News ignorées jusqu'au prochain jour local.`);
+    return [];
+  }
+
   const candidats = await collecterCandidatsDecouverte();
   const { data: compteurs } = await obtenirCompteurs();
   const dejaExamines = Number(compteurs.candidats_examines || 0);
@@ -941,7 +972,9 @@ async function decouvrirNouveauxOutils(categories) {
       analyses = await analyserCandidatsDecouverte(reserves, categories);
     } catch (err) {
       bilanDecouverte.erreursGroqDecouverte++;
+      const restitues = await libererQuota('candidats_examines', reserves.length);
       console.error(`  ! Analyse Groq interrompue pour ce lot : ${err.message}`);
+      console.warn(`  ! ${restitues}/${reserves.length} place(s) du quota candidat restituée(s) : aucun résultat Groq exploitable n'a été obtenu pour ce lot.`);
       throw err;
     }
     const analysesParIndex = new Map();

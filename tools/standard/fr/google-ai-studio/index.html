@@ -132,7 +132,42 @@
   <div class="fo-prompt-list"><div class="fo-prompt"><pre>Contexte : Vous êtes un développeur front‑end. Tâche : Générer le code HTML/CSS d’une landing page responsive à partir du texte suivant. Format : fichier .html complet. Contraintes : respecter les bonnes pratiques d’accessibilité.</pre><button type="button" class="fo-copy" data-copy="Contexte : Vous êtes un développeur front‑end. Tâche : Générer le code HTML/CSS d’une landing page responsive à partir du texte suivant. Format : fichier .html complet. Contraintes : respecter les bonnes pratiques d’accessibilité." data-label="Copier" data-done="Copié">Copier</button></div><div class="fo-prompt"><pre>Contexte : Vous êtes un graphiste. Tâche : Créer une illustration vectorielle d’un produit high‑tech à partir de la description « smartwatch minimaliste, couleur argent, affichage OLED ». Format : image PNG 1024×1024. Contraintes : fond transparent, style plat.</pre><button type="button" class="fo-copy" data-copy="Contexte : Vous êtes un graphiste. Tâche : Créer une illustration vectorielle d’un produit high‑tech à partir de la description « smartwatch minimaliste, couleur argent, affichage OLED ». Format : image PNG 1024×1024. Contraintes : fond transparent, style plat." data-label="Copier" data-done="Copié">Copier</button></div><div class="fo-prompt"><pre>Contexte : Vous êtes un analyste marketing. Tâche : Résumer les points clés d’un rapport PDF de 30 pages sur les tendances IA 2024. Format : texte de 300 mots. Contraintes : mettre en avant les chiffres clés et les recommandations.</pre><button type="button" class="fo-copy" data-copy="Contexte : Vous êtes un analyste marketing. Tâche : Résumer les points clés d’un rapport PDF de 30 pages sur les tendances IA 2024. Format : texte de 300 mots. Contraintes : mettre en avant les chiffres clés et les recommandations." data-label="Copier" data-done="Copié">Copier</button></div></div>
 </section><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fo-copy');if(!b)return;var t=b.getAttribute('data-copy')||'';var label=b.getAttribute('data-label')||'';var done=b.getAttribute('data-done')||'';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent=done;setTimeout(function(){b.textContent=label;},1500);});}});</script>
       
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Tutoriels vidéo</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/IHOJUJjZbzc/mqdefault.jpg" alt="Google AI Studio for Beginners" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>Google AI Studio for Beginners</div><div class="tutorial-duration" data-vid-dur>2:34</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/IHOJUJjZbzc" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"IHOJUJjZbzc","titre":"Google AI Studio for Beginners","duree":"2:34"},{"id":"13EPujO40iE","titre":"Google AI Studio In 26 Minutes","duree":"26:29"},{"id":"-aT3Uh1hyis","titre":"Master Google Ai Studio in 15 Minutes","duree":"17:12"},{"id":"7cQzTj2Waig","titre":"Google AI Studio en 16 Minutos: De Cero a Pro","duree":"17:35"},{"id":"Z8myUXypozU","titre":"Comprendre le NOUVEAU Google AI Studio en 20 Minutes","duree":"21:26"},{"id":"QDLAhBVF_6g","titre":"Google AI Studio is Way Underrated (Free Course)","duree":"26:11"},{"id":"Dem3ZSQ6RVM","titre":"Google AI Studio - Full Tutorial 2026: How To Build an App","duree":"16:30"},{"id":"E1y7fLWLI0s","titre":"Google AI Studio 2.0 Tutorial: How to Use All Google AI Tools for FREE","duree":"17:36"},{"id":"qILbkkGhzWE","titre":"The New Google AI Studio Can Build Anything 🤯 (Full Tutorial)","duree":"13:26"},{"id":"a8NtWQbQI4E","titre":"Google AI Studio Tutorial - Beginner to Expert in 10 Prompts","duree":"18:15"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>Questions fréquentes</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">Quel est le coût d’utilisation de Google AI Studio ?</button><div class="faq-a">Google AI Studio propose un niveau gratuit qui donne accès à certains modèles et limites de requêtes. Au‑delà, les tarifs sont basés sur des paliers de dépenses (Tier 1, Tier 2, Tier 3) définis dans la page Billing. Chaque palier augmente le plafond de dépenses mensuel et les quotas d’appels. Vous pouvez consulter les détails sur la page Billing du site.</div></div><div class="faq-item"><button class="faq-q">Comment accéder à l’API Gemini depuis AI Studio ?</button><div class="faq-a">Après avoir créé un projet et récupéré une clé API dans la section « Get API key », vous pouvez appeler l’API via les bibliothèques client (Python, JavaScript, etc.) ou en ligne de commande avec le CLI fourni. Les requêtes spécifient le modèle souhaité (ex. gemini‑4‑neon) et le texte ou les médias à traiter. La documentation d’exemple est disponible dans la section « API reference ». </div></div><div class="faq-item"><button class="faq-q">Quelles sont les limites du niveau gratuit ?</button><div class="faq-a">Le niveau gratuit autorise l’accès à une sélection de modèles et impose des limites de taux (rate limits) ainsi qu’un plafond de dépenses nul. Les quotas sont suffisants pour du prototypage et des tests légers, mais les projets à fort volume doivent passer à un tier payant pour augmenter les limites et accéder aux modèles les plus avancés. </div></div><div class="faq-item"><button class="faq-q">AI Studio propose‑t‑il une interface en français ?</button><div class="faq-a">Oui, l’interface web d’AI Studio propose une version française ainsi que la documentation traduite. Vous pouvez changer la langue dans les paramètres d’affichage. Les réponses du modèle restent en anglais par défaut, mais vous pouvez demander une sortie en français dans votre prompt. </div></div><div class="faq-item"><button class="faq-q">Existe‑t‑il un essai gratuit pour les tiers payants ?</button><div class="faq-a">Les nouveaux comptes commencent automatiquement au niveau gratuit. Vous pouvez activer un compte de facturation pour passer aux tiers payants sans période d’essai distincte, mais le passage se fait dès que le seuil de dépenses du niveau gratuit est atteint ou que vous choisissez d’ajouter un moyen de paiement. </div></div></div></section>
       
       

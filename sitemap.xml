@@ -4424,6 +4424,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/starter/fr/opinly/tutoriels/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/starter/en/reelforge-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/reelforge-ai/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/starter/fr/reelforge-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/starter/fr/reelforge-ai/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/starter/en/se-ranking/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/se-ranking/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/starter/fr/se-ranking/"/>
@@ -4551,6 +4557,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/opinly/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/starter/es/opinly/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/starter/fr/opinly/tutoriels/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/starter/es/reelforge-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/starter/es/reelforge-ai/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/starter/fr/reelforge-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/starter/fr/reelforge-ai/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/starter/es/se-ranking/</loc>
@@ -4690,6 +4702,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/opinly/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/starter/es/opinly/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/starter/fr/opinly/tutoriels/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/starter/fr/reelforge-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/starter/fr/reelforge-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/reelforge-ai/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/starter/es/reelforge-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/starter/fr/reelforge-ai/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/starter/fr/se-ranking/</loc>

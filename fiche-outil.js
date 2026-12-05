@@ -215,6 +215,13 @@ function normaliserSousCategorie(valeur) {
   return SOUS_CATEGORIE_ALIAS[cle] || '';
 }
 
+/** Compteurs outil (vue à l'ouverture, clic sur « Visiter le site »). Aucune donnée personnelle. */
+function statsJS(toolId) {
+  const id = String(toolId || '').replace(/[^0-9]/g, '');
+  if (!id) return '';
+  return `<script>(function(){var W='https://albexia-paiement.leblancroben.workers.dev/stats',ID='${id}';function s(b){try{fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){});}catch(e){}}s({outil_id:ID,type:'vue'});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.fo-hero-btns a[target="_blank"]');if(a)s({outil_id:ID,type:'clic',source:'autre'});});})();</script>`;
+}
+
 function generateFiche(tool, allTools = [], deps) {
   const { esc, slugify, seoHeadTags, toolLangueUrls, toolFicheUrl, navHTML, footerHTML, faqJS, tutorialJS, sharedJS, R } = deps;
   const langue = ['fr', 'en', 'es'].includes(tool.langue) ? tool.langue : 'fr';
@@ -748,6 +755,7 @@ ${articlesScript}
 <script type="module" src="${R}js/fiche-utile.js"></script>
 <script src="${R}js/i18n.js"></script>
 <script>${INLINE_JS}</script>
+${statsJS(tool.id)}
 </body>
 </html>`;
 }

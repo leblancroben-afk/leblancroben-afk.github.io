@@ -130,7 +130,42 @@
   <div class="fo-prompt-list"><div class="fo-prompt"><pre>Write an 800-word blog post on digital marketing trends in 2024, including three recent statistics.</pre><button type="button" class="fo-copy" data-copy="Write an 800-word blog post on digital marketing trends in 2024, including three recent statistics." data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Writes a prospecting email for a SaaS startup targeting SMEs, in French, with a professional tone.</pre><button type="button" class="fo-copy" data-copy="Writes a prospecting email for a SaaS startup targeting SMEs, in French, with a professional tone." data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Generates a 150-word product description for a new audio headphone, in English, highlighting its technical features.</pre><button type="button" class="fo-copy" data-copy="Generates a 150-word product description for a new audio headphone, in English, highlighting its technical features." data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Creates a detailed plan of 5 sections for an ebook on personal productivity, with titles and subtitles.</pre><button type="button" class="fo-copy" data-copy="Creates a detailed plan of 5 sections for an ebook on personal productivity, with titles and subtitles." data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Develops a 300-character LinkedIn post announcing the launch of a new feature of our application.</pre><button type="button" class="fo-copy" data-copy="Develops a 300-character LinkedIn post announcing the launch of a new feature of our application." data-label="Copy" data-done="Copied">Copy</button></div></div>
 </section><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fo-copy');if(!b)return;var t=b.getAttribute('data-copy')||'';var label=b.getAttribute('data-label')||'';var done=b.getAttribute('data-done')||'';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent=done;setTimeout(function(){b.textContent=label;},1500);});}});</script>
       
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Video tutorials</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/cYnTlrlvOfo/mqdefault.jpg" alt="🆕Rytr Review And Tutorial - 🔥 Full Demo and Honest Review" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>🆕Rytr Review And Tutorial - 🔥 Full Demo and Honest Review</div><div class="tutorial-duration" data-vid-dur>21:37</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/cYnTlrlvOfo" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"cYnTlrlvOfo","titre":"🆕Rytr Review And Tutorial - 🔥 Full Demo and Honest Review","duree":"21:37"},{"id":"BclM_FehhvA","titre":"Rytr Tutorial (Rytr.me Tutorial & How To Use This AI Writing Tool)","duree":"4:07"},{"id":"BxKfNpnZWlA","titre":"Rytr Review - Demo - Walkthrough - Tutorial - AI Writing Software","duree":"27:59"},{"id":"uA-OplcyOEk","titre":"Rytr Tutorial - Rytr.me Demo and Tutorial Walkthrough (The Best AI Writing Tool Just Got Better!)","duree":"4:33"},{"id":"ryNwragNQe8","titre":"Escribir con IA Gratis: Guía para Principiantes {Rytr}","duree":"5:30"},{"id":"WNdT-t2X9AU","titre":"IA Rytr : la nouvelle ère de la rédaction automatisée","duree":"9:35"},{"id":"Wi2QP76l8xY","titre":"Votre Contenu écrit Facilement Grâce à l'IA ! (Rytr)","duree":"19:37"},{"id":"JOxey8RYLlk","titre":"Génération de contenu AI (Jarvis & Rytr) avec Christophe Lecroard (Oyonyx)","duree":"5:56"},{"id":"wP__L_kHebo","titre":"Rytr AI Full Tutorial | AI Writing Assistant | Blog & Business Pitch | Productivity Tools | Nov 2025","duree":"20:24"},{"id":"FNXmgLUPr0o","titre":"\"Découvrez RYTR : Votre Assistant IA pour des Contenus Textuels Impressionnants !\"","duree":"2:17"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>FAQ</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">Is the Free Plan really free?</button><div class="faq-a">Yes, the Free plan offers 10,000 characters per month, one connected source, 25 active relationships, 25 Engaging actions and three people searches, free of charge.</div></div><div class="faq-item"><button class="faq-q">What are the limits of the Free Plan?</button><div class="faq-a">The Free plan is limited to 10,000 monthly characters and a limited number of Engage sources and actions. Beyond that, you have to move on to a paid plan.</div></div><div class="faq-item"><button class="faq-q">How does the annual billing work?</button><div class="faq-a">By choosing annual billing, Rytr applies a 20% discount on the monthly price. Payment is made once a year.</div></div><div class="faq-item"><button class="faq-q">Is there a browser extension?</button><div class="faq-a">Yes, Rytr offers an extension that works on the web (email, social networks, docs, WordPress) but it is reserved for the Enterprise plan.</div></div><div class="faq-item"><button class="faq-q">Can I cancel my subscription at any time?</button><div class="faq-a">Yes, you can terminate at any time. Access remains valid until the end of the period invoiced.</div></div></div></section>
       
       
@@ -271,5 +306,6 @@
   setTimeout(function(){ d.querySelectorAll('.fo-articles').forEach(function(c){ var b=c.querySelector('[id^="articles-sidebar"]'); if(b && !b.children.length) c.style.display='none'; }); }, 2500);
 
 })();</script>
+<script>(function(){var W='https://albexia-paiement.leblancroben.workers.dev/stats',ID='120-en';function s(b){try{fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){});}catch(e){}}s({outil_id:ID,type:'vue'});var actif=0,depuis=document.visibilityState==='visible'?Date.now():null,envoye=false;function fige(){if(depuis!==null){actif+=Date.now()-depuis;depuis=null;}}function reprend(){if(document.visibilityState==='visible'&&depuis===null){depuis=Date.now();}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){fige();}else{reprend();}});function bilan(){if(envoye)return;envoye=true;fige();if(actif>0)s({outil_id:ID,type:'temps',ms:Math.min(actif,1800000)});}window.addEventListener('pagehide',bilan);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.fo-hero-btns a[target="_blank"]');if(a)s({outil_id:ID,type:'clic',source:'autre'});});})();</script>
 </body>
 </html>

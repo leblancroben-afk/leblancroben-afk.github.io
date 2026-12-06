@@ -133,7 +133,42 @@
   <div class="fo-prompt-list"><div class="fo-prompt"><pre>Create an HTML presentation page for &quot;[project]&quot; and prepare it for a Droply publication.</pre><button type="button" class="fo-copy" data-copy="Create an HTML presentation page for &quot;[project]&quot; and prepare it for a Droply publication." data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Generates a commercial proposal page for &quot;[client]&quot;, with sections, tariffs and call for action.</pre><button type="button" class="fo-copy" data-copy="Generates a commercial proposal page for &quot;[client]&quot;, with sections, tariffs and call for action." data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Create a modern HTML CV from this information: [paste CV].</pre><button type="button" class="fo-copy" data-copy="Create a modern HTML CV from this information: [paste CV]." data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Turns this content into responsive one-page page, with a sleek and mobile-first design.</pre><button type="button" class="fo-copy" data-copy="Turns this content into responsive one-page page, with a sleek and mobile-first design." data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Creates a menu page for &quot;[restaurant]&quot;, with sections, dishes, prices and contact information.</pre><button type="button" class="fo-copy" data-copy="Creates a menu page for &quot;[restaurant]&quot;, with sections, dishes, prices and contact information." data-label="Copy" data-done="Copied">Copy</button></div></div>
 </section><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fo-copy');if(!b)return;var t=b.getAttribute('data-copy')||'';var label=b.getAttribute('data-label')||'';var done=b.getAttribute('data-done')||'';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent=done;setTimeout(function(){b.textContent=label;},1500);});}});</script>
       
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Video tutorials</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/i_kyIyZoGf8/mqdefault.jpg" alt="How to Create Custom AI Prompts in Droply" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>How to Create Custom AI Prompts in Droply</div><div class="tutorial-duration" data-vid-dur>2:22</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/i_kyIyZoGf8" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"i_kyIyZoGf8","titre":"How to Create Custom AI Prompts in Droply","duree":"2:22"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>FAQ</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">What is Droply?</button><div class="faq-a">Droply is an instant hosting platform that turns static files and web pages into shared links.</div></div><div class="faq-item"><button class="faq-q">Is Droply free?</button><div class="faq-a">Yes. The free plan keeps 1 project online without expiration, with 10 MB of storage and 5,000 visits per month.</div></div><div class="faq-item"><button class="faq-q">Does Droply offer a free trial?</button><div class="faq-a">Yes. Each offer includes a 7-day trial; A card is requested, but no payment is made if the subscription is cancelled before the end of the trial.</div></div><div class="faq-item"><button class="faq-q">What types of files can be hosted?</button><div class="faq-a">HTML pages, ZIP files of static sites, PDF, images and videos.</div></div><div class="faq-item"><button class="faq-q">Does Droply offer an API?</button><div class="faq-a">Yes. The API allows you to create, update and track projects, as well as connect custom domains. It is included in Plus, Pro, Max and Agency offers.</div></div><div class="faq-item"><button class="faq-q">Can we use Droply with Claude or ChatGPT?</button><div class="faq-a">Yes. Droply offers an MCP connector compatible with Claude, ChatGPT, Cursor and other AI tools.</div></div></div></section>
       
 <section class="fo-card" id="fo-api"><h2>API</h2>
@@ -301,5 +336,6 @@
   setTimeout(function(){ d.querySelectorAll('.fo-articles').forEach(function(c){ var b=c.querySelector('[id^="articles-sidebar"]'); if(b && !b.children.length) c.style.display='none'; }); }, 2500);
 
 })();</script>
+<script>(function(){var W='https://albexia-paiement.leblancroben.workers.dev/stats',ID='116-en';function s(b){try{fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){});}catch(e){}}s({outil_id:ID,type:'vue'});var actif=0,depuis=document.visibilityState==='visible'?Date.now():null,envoye=false;function fige(){if(depuis!==null){actif+=Date.now()-depuis;depuis=null;}}function reprend(){if(document.visibilityState==='visible'&&depuis===null){depuis=Date.now();}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){fige();}else{reprend();}});function bilan(){if(envoye)return;envoye=true;fige();if(actif>0)s({outil_id:ID,type:'temps',ms:Math.min(actif,1800000)});}window.addEventListener('pagehide',bilan);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.fo-hero-btns a[target="_blank"]');if(a)s({outil_id:ID,type:'clic',source:'autre'});});})();</script>
 </body>
 </html>

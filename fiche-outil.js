@@ -217,9 +217,10 @@ function normaliserSousCategorie(valeur) {
 
 /** Compteurs outil (vue à l'ouverture, clic sur « Visiter le site »). Aucune donnée personnelle. */
 function statsJS(toolId) {
-  const id = String(toolId || '').replace(/[^0-9]/g, '');
+  const id = String(toolId || '').replace(/[^A-Za-z0-9_-]/g, '');
   if (!id) return '';
-  return `<script>(function(){var W='https://albexia-paiement.leblancroben.workers.dev/stats',ID='${id}';function s(b){try{fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){});}catch(e){}}s({outil_id:ID,type:'vue'});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.fo-hero-btns a[target="_blank"]');if(a)s({outil_id:ID,type:'clic',source:'autre'});});})();</script>`;
+  // Temps actif : compté seulement quand l'onglet est visible ; envoyé une fois, à la fermeture.
+  return `<script>(function(){var W='https://albexia-paiement.leblancroben.workers.dev/stats',ID='${id}';function s(b){try{fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){});}catch(e){}}s({outil_id:ID,type:'vue'});var actif=0,depuis=document.visibilityState==='visible'?Date.now():null,envoye=false;function fige(){if(depuis!==null){actif+=Date.now()-depuis;depuis=null;}}function reprend(){if(document.visibilityState==='visible'&&depuis===null){depuis=Date.now();}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){fige();}else{reprend();}});function bilan(){if(envoye)return;envoye=true;fige();if(actif>0)s({outil_id:ID,type:'temps',ms:Math.min(actif,1800000)});}window.addEventListener('pagehide',bilan);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.fo-hero-btns a[target="_blank"]');if(a)s({outil_id:ID,type:'clic',source:'autre'});});})();</script>`;
 }
 
 function generateFiche(tool, allTools = [], deps) {

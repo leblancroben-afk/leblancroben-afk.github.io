@@ -92,7 +92,62 @@
           <a href="/comparateur/index.html" class="fo-btn fo-btn-ghost"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7zM8 21h8"/></svg><span>Comparar</span></a>
         </div>
       </div>
-      <div class="fo-hero-right"></div>
+      <div class="fo-hero-right"><div class="fo-sponsor" hidden></div>
+<script type="module">
+import { db, collection, getDocs, query, where } from '/js/firebase-config.js';
+const ID = "21-es";
+const zone = document.querySelector('.fo-sponsor');
+const DUREE = 15000;
+function carte(o) {
+  const c = document.createElement('div');
+  c.style.cssText = 'border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;background:linear-gradient(135deg,#0b1020,#1b1b3a);color:#fff;display:flex;flex-direction:column;gap:10px';
+  const haut = document.createElement('div');
+  haut.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';
+  const logo = document.createElement(o.favicon ? 'img' : 'div');
+  logo.style.cssText = 'width:44px;height:44px;border-radius:10px;background:#fff1;display:flex;align-items:center;justify-content:center;font-weight:700';
+  if (o.favicon) { logo.src = o.favicon; logo.alt = ''; } else { logo.textContent = (o.name || '?').charAt(0).toUpperCase(); }
+  const nom = document.createElement('b');
+  nom.style.cssText = 'font-size:1.1rem';
+  nom.textContent = o.name || '';
+  const badge = document.createElement('span');
+  badge.style.cssText = 'background:#f59e0b33;color:#fbbf24;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:600';
+  badge.textContent = 'Sponsorisé';
+  haut.append(logo, nom, badge);
+  const desc = document.createElement('p');
+  desc.style.cssText = 'margin:0;opacity:.85;font-size:.9rem';
+  desc.textContent = o.description || '';
+  const admin = document.createElement('img');
+  admin.src = '/medias/badge-favorise-admin.png';
+  admin.alt = "Favorisé par l'admin";
+  admin.style.cssText = 'height:56px;width:auto;align-self:flex-start';
+  c.append(haut, desc, admin);
+  if (o.page) {
+    const lien = document.createElement('a');
+    lien.href = '/' + String(o.page).replace(/^\/+/, '');
+    lien.textContent = 'Voir la fiche';
+    lien.style.cssText = 'align-self:flex-start;color:#fbbf24;font-weight:600;text-decoration:none';
+    c.append(lien);
+  }
+  return c;
+}
+let liste = [], index = 0;
+function afficher() {
+  if (!liste.length) return;
+  zone.replaceChildren(carte(liste[index]));
+  index = (index + 1) % liste.length;
+}
+(async () => {
+  try {
+    const snap = await getDocs(query(collection(db, 'outils'), where('boost_jusquau', '>', new Date())));
+    liste = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .filter(o => o.fiche_generee === true && o.name && o.id !== ID);
+    if (!liste.length) return;
+    zone.hidden = false;
+    afficher();
+    if (liste.length > 1) setInterval(afficher, DUREE);
+  } catch (e) { console.error('[sponsor hero]', e); }
+})();
+</script></div>
     </div>
   </div>
 </header>
@@ -168,35 +223,35 @@
         <b>Fathom</b>
         <span class="fo-alt-desc">Fathom es un asistente de reuniones de IA que registra, transscribe y resume sus llamadas, y genera automáticamente acciones para seguir y puntos clave.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/es/grok/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=grok.com https://www.google.com/s2/favicons?sz=128&amp;domain=grok.com https://icons.duckduckgo.com/ip3/grok.com.ico"><span class="fo-letter" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=grok.com" alt="Grok" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>Grok</b>
-        <span class="fo-alt-desc">Grok es un asistente de IA desarrollado por xAI, capaz de responder preguntas complejas, analizar datos en tiempo real a través de X y generar código con un…</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
       </span></a><a class="fo-alt-card" href="/tools/standard/es/poe/">
       <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=poe.com https://www.google.com/s2/favicons?sz=128&amp;domain=poe.com https://icons.duckduckgo.com/ip3/poe.com.ico"><span class="fo-letter" aria-hidden="true">P</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=poe.com" alt="Poe" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
         <b>Poe</b>
         <span class="fo-alt-desc">Poe es una plataforma desarrollada por Quora para acceder e interactuar con varios modelos AI como ChatGPT, Claude y Gemini a través de una interfaz única.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/featured/es/kimi/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=kimi.moonshot.cn https://www.google.com/s2/favicons?sz=128&amp;domain=kimi.moonshot.cn https://icons.duckduckgo.com/ip3/kimi.moonshot.cn.ico"><span class="fo-letter" aria-hidden="true">K</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=kimi.moonshot.cn" alt="Kimi" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/standard/es/ayigora/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=ayigora.com https://www.google.com/s2/favicons?sz=128&amp;domain=ayigora.com https://icons.duckduckgo.com/ip3/ayigora.com.ico"><span class="fo-letter" aria-hidden="true">A</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=ayigora.com" alt="Ayigora" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Kimi</b>
-        <span class="fo-alt-desc">Asistente de conversación IA desarrollado por Moonshot AI, conocido por su capacidad de manejar volúmenes de texto muy largos (hasta 2 millones de caracteres).</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Gratis</span></span>
+        <b>Ayigora</b>
+        <span class="fo-alt-desc">Ayigora es un chatbot de IA que ofrece caracteres filosóficos, un cuaderno sellado y una prueba gratuita de 7 días, luego una suscripción de €7.99/mes.</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
       </span></a><a class="fo-alt-card" href="/tools/standard/es/genspark/">
       <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=genspark.ai https://www.google.com/s2/favicons?sz=128&amp;domain=genspark.ai https://icons.duckduckgo.com/ip3/genspark.ai.ico"><span class="fo-letter" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=genspark.ai" alt="Genspark" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
         <b>Genspark</b>
         <span class="fo-alt-desc">Genspark ofrece un espacio de trabajo IA completo con agentes, hojas, presentaciones y navegadores de agentes, alimentados por más de 70 modelos. Un plan…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/es/meta-ai/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=meta.ai https://www.google.com/s2/favicons?sz=128&amp;domain=meta.ai https://icons.duckduckgo.com/ip3/meta.ai.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=meta.ai" alt="Meta AI" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/standard/es/grok/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=grok.com https://www.google.com/s2/favicons?sz=128&amp;domain=grok.com https://icons.duckduckgo.com/ip3/grok.com.ico"><span class="fo-letter" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=grok.com" alt="Grok" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Meta AI</b>
-        <span class="fo-alt-desc">Meta AI es el asistente gratuito de Meta, accesible en meta.ai, como aplicación móvil y directamente en WhatsApp, Instagram, Messenger y Facebook. Desarrollado…</span>
+        <b>Grok</b>
+        <span class="fo-alt-desc">Grok es un asistente de IA desarrollado por xAI, capaz de responder preguntas complejas, analizar datos en tiempo real a través de X y generar código con un…</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/standard/es/elyro-simulated-company-platform/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=elyro.ai https://www.google.com/s2/favicons?sz=128&amp;domain=elyro.ai https://icons.duckduckgo.com/ip3/elyro.ai.ico"><span class="fo-letter" aria-hidden="true">E</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=elyro.ai" alt="Elyro Simulated Company Platform" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Elyro Simulated Company Platform</b>
+        <span class="fo-alt-desc">Plataforma SaaS que simula una empresa real para probar y validar agentes de IA en escenarios de ventas, soporte y gestión, sin riesgo de datos reales.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
       </span></a></div><a class="fo-btn fo-btn-block" href="/comparateur/index.html">Comparar alternativas</a></section>
     </aside>
@@ -303,6 +358,6 @@
   setTimeout(function(){ d.querySelectorAll('.fo-articles').forEach(function(c){ var b=c.querySelector('[id^="articles-sidebar"]'); if(b && !b.children.length) c.style.display='none'; }); }, 2500);
 
 })();</script>
-<script>(function(){var W='https://albexia-paiement.leblancroben.workers.dev/stats',ID='21-es';function s(b){try{fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){});}catch(e){}}s({outil_id:ID,type:'vue'});var actif=0,depuis=document.visibilityState==='visible'?Date.now():null,envoye=false;function fige(){if(depuis!==null){actif+=Date.now()-depuis;depuis=null;}}function reprend(){if(document.visibilityState==='visible'&&depuis===null){depuis=Date.now();}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){fige();}else{reprend();}});function bilan(){if(envoye)return;envoye=true;fige();if(actif>0)s({outil_id:ID,type:'temps',ms:Math.min(actif,1800000)});}window.addEventListener('pagehide',bilan);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.fo-hero-btns a[target="_blank"]');if(a)s({outil_id:ID,type:'clic',source:'autre'});});})();</script>
+<script>(function(){var W='https://albexia-paiement.leblancroben.workers.dev/stats',ID='21-es';function s(b){try{fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){});}catch(e){}}s({outil_id:ID,type:'vue'});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.fo-hero-btns a[target="_blank"]');if(a)s({outil_id:ID,type:'clic',source:'autre'});});})();</script>
 </body>
 </html>

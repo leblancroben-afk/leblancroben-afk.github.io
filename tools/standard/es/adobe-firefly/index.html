@@ -92,7 +92,62 @@
           <a href="/comparateur/index.html" class="fo-btn fo-btn-ghost"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7zM8 21h8"/></svg><span>Comparar</span></a>
         </div>
       </div>
-      <div class="fo-hero-right"></div>
+      <div class="fo-hero-right"><div class="fo-sponsor" hidden></div>
+<script type="module">
+import { db, collection, getDocs, query, where } from '/js/firebase-config.js';
+const ID = "42-es";
+const zone = document.querySelector('.fo-sponsor');
+const DUREE = 15000;
+function carte(o) {
+  const c = document.createElement('div');
+  c.style.cssText = 'border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;background:linear-gradient(135deg,#0b1020,#1b1b3a);color:#fff;display:flex;flex-direction:column;gap:10px';
+  const haut = document.createElement('div');
+  haut.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';
+  const logo = document.createElement(o.favicon ? 'img' : 'div');
+  logo.style.cssText = 'width:44px;height:44px;border-radius:10px;background:#fff1;display:flex;align-items:center;justify-content:center;font-weight:700';
+  if (o.favicon) { logo.src = o.favicon; logo.alt = ''; } else { logo.textContent = (o.name || '?').charAt(0).toUpperCase(); }
+  const nom = document.createElement('b');
+  nom.style.cssText = 'font-size:1.1rem';
+  nom.textContent = o.name || '';
+  const badge = document.createElement('span');
+  badge.style.cssText = 'background:#f59e0b33;color:#fbbf24;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:600';
+  badge.textContent = 'Sponsorisé';
+  haut.append(logo, nom, badge);
+  const desc = document.createElement('p');
+  desc.style.cssText = 'margin:0;opacity:.85;font-size:.9rem';
+  desc.textContent = o.description || '';
+  const admin = document.createElement('img');
+  admin.src = '/medias/badge-favorise-admin.png';
+  admin.alt = "Favorisé par l'admin";
+  admin.style.cssText = 'height:56px;width:auto;align-self:flex-start';
+  c.append(haut, desc, admin);
+  if (o.page) {
+    const lien = document.createElement('a');
+    lien.href = '/' + String(o.page).replace(/^\/+/, '');
+    lien.textContent = 'Voir la fiche';
+    lien.style.cssText = 'align-self:flex-start;color:#fbbf24;font-weight:600;text-decoration:none';
+    c.append(lien);
+  }
+  return c;
+}
+let liste = [], index = 0;
+function afficher() {
+  if (!liste.length) return;
+  zone.replaceChildren(carte(liste[index]));
+  index = (index + 1) % liste.length;
+}
+(async () => {
+  try {
+    const snap = await getDocs(query(collection(db, 'outils'), where('boost_jusquau', '>', new Date())));
+    liste = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .filter(o => o.fiche_generee === true && o.name && o.id !== ID);
+    if (!liste.length) return;
+    zone.hidden = false;
+    afficher();
+    if (liste.length > 1) setInterval(afficher, DUREE);
+  } catch (e) { console.error('[sponsor hero]', e); }
+})();
+</script></div>
     </div>
   </div>
 </header>
@@ -168,12 +223,6 @@
         <b>Canva</b>
         <span class="fo-alt-desc">Canva es una plataforma de diseño gráfico en línea intuitiva para crear visuales, presentaciones, videos y documentos con miles de plantillas personalizables.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating"><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg> 3.8 <small>(6 opiniones)</small></span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/es/meta-ai-apps-pocket-vibes-storykit/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=ai.meta.com https://www.google.com/s2/favicons?sz=128&amp;domain=ai.meta.com https://icons.duckduckgo.com/ip3/ai.meta.com.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=ai.meta.com" alt="Meta AI Apps (Pocket, Vibes, StoryKit)" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>Meta AI Apps (Pocket, Vibes, StoryKit)</b>
-        <span class="fo-alt-desc">Meta AI Las aplicaciones reúnen Vibes, Pocket y StoryKit, herramientas que utilizan Meta's AI para crear, editar y compartir vídeos, resúmenes y contenidos…</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
       </span></a><a class="fo-alt-card" href="/tools/featured/es/chatgpt/">
       <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=chatgpt.com https://www.google.com/s2/favicons?sz=128&amp;domain=chatgpt.com https://icons.duckduckgo.com/ip3/chatgpt.com.ico"><span class="fo-letter" aria-hidden="true">C</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=chatgpt.com" alt="ChatGPT" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
@@ -197,6 +246,12 @@
       <span class="fo-alt-body">
         <b>Leonardo AI</b>
         <span class="fo-alt-desc">Leonardo AI es una plataforma para la generación de imágenes y activos visuales a través de inteligencia artificial, ofreciendo modelos personalizables y…</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/standard/es/recraft/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=www.recraft.ai https://www.google.com/s2/favicons?sz=128&amp;domain=recraft.ai https://icons.duckduckgo.com/ip3/recraft.ai.ico"><span class="fo-letter" aria-hidden="true">R</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.recraft.ai" alt="Recraft" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Recraft</b>
+        <span class="fo-alt-desc">Recraft es una herramienta para generar imágenes e ilustraciones vectoriales por IA. Le permite crear y modificar imágenes 3D, logos y elementos sobre un…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
       </span></a></div><a class="fo-btn fo-btn-block" href="/comparateur/index.html">Comparar alternativas</a></section>
     </aside>
@@ -303,6 +358,6 @@
   setTimeout(function(){ d.querySelectorAll('.fo-articles').forEach(function(c){ var b=c.querySelector('[id^="articles-sidebar"]'); if(b && !b.children.length) c.style.display='none'; }); }, 2500);
 
 })();</script>
-<script>(function(){var W='https://albexia-paiement.leblancroben.workers.dev/stats',ID='42-es';function s(b){try{fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){});}catch(e){}}s({outil_id:ID,type:'vue'});var actif=0,depuis=document.visibilityState==='visible'?Date.now():null,envoye=false;function fige(){if(depuis!==null){actif+=Date.now()-depuis;depuis=null;}}function reprend(){if(document.visibilityState==='visible'&&depuis===null){depuis=Date.now();}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){fige();}else{reprend();}});function bilan(){if(envoye)return;envoye=true;fige();if(actif>0)s({outil_id:ID,type:'temps',ms:Math.min(actif,1800000)});}window.addEventListener('pagehide',bilan);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.fo-hero-btns a[target="_blank"]');if(a)s({outil_id:ID,type:'clic',source:'autre'});});})();</script>
+<script>(function(){var W='https://albexia-paiement.leblancroben.workers.dev/stats',ID='42-es';function s(b){try{fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){});}catch(e){}}s({outil_id:ID,type:'vue'});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.fo-hero-btns a[target="_blank"]');if(a)s({outil_id:ID,type:'clic',source:'autre'});});})();</script>
 </body>
 </html>

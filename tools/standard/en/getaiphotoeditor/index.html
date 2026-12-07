@@ -97,9 +97,27 @@
       <div class="fo-hero-right"><div class="fo-preview has-img"><div class="fo-preview-bar"><span class="fo-preview-mono" id="fo-preview-cap">GetAIPhotoEditor</span></div>
         <img id="fo-preview-img" src="https://i.ibb.co/PsxdfJXJ/Screenshot-20261115-103745-Chrome.jpg" alt="GetAIPhotoEditor — interface" fetchpriority="high"></div><div class="fo-thumbs"><button type="button" class="fo-thumb active" data-fo-thumb data-src="https://i.ibb.co/PsxdfJXJ/Screenshot-20261115-103745-Chrome.jpg" data-cap="GetAIPhotoEditor" aria-label="Screenshot 1"><img src="https://i.ibb.co/PsxdfJXJ/Screenshot-20261115-103745-Chrome.jpg" alt="" loading="lazy"></button><button type="button" class="fo-thumb" data-fo-thumb data-src="https://i.ibb.co/YTR0269D/Screenshot-20261115-090712-Chrome.jpg" data-cap="GetAIPhotoEditor" aria-label="Screenshot 2"><img src="https://i.ibb.co/YTR0269D/Screenshot-20261115-090712-Chrome.jpg" alt="" loading="lazy"></button><button type="button" class="fo-thumb" data-fo-thumb data-src="https://i.ibb.co/67LjpNM4/Screenshot-20261115-103626-Chrome.jpg" data-cap="GetAIPhotoEditor" aria-label="Screenshot 3"><img src="https://i.ibb.co/67LjpNM4/Screenshot-20261115-103626-Chrome.jpg" alt="" loading="lazy"></button><button type="button" class="fo-thumb" data-fo-thumb data-src="https://i.ibb.co/FqbJFYX8/Screenshot-20261115-090722-Chrome.jpg" data-cap="GetAIPhotoEditor" aria-label="Screenshot 4"><img src="https://i.ibb.co/FqbJFYX8/Screenshot-20261115-090722-Chrome.jpg" alt="" loading="lazy"></button><button type="button" class="fo-thumb" data-fo-thumb data-src="https://i.ibb.co/S4XxQLzm/Screenshot-20261115-090717-Chrome.jpg" data-cap="GetAIPhotoEditor" aria-label="Screenshot 5"><img src="https://i.ibb.co/S4XxQLzm/Screenshot-20261115-090717-Chrome.jpg" alt="" loading="lazy"></button></div><div class="fo-sponsor" hidden></div>
 <script type="module">
-import { db, collection, getDocs, query, where } from '/js/firebase-config.js';
+import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "106-en";
 const zone = document.querySelector('.fo-sponsor');
+// Plan en direct : la fiche se met à jour dès qu'un outil passe à Featured, sans régénération
+(async () => {
+  try {
+    const snap = await getDoc(doc(db, 'outils', ID));
+    if (!snap.exists() || snap.data().plan !== 'featured') return;
+    const rating = document.querySelector('.fo-rating');
+    if (!rating) return;
+    const lang = (document.documentElement.lang || 'fr').slice(0, 2);
+    const libelle = lang === 'en' ? 'Recommended' : lang === 'es' ? 'Recomendado' : 'Recommandé';
+    // Le badge généré (ex. « Partenaire » pour Starter) est remplacé par le badge Featured
+    let b = rating.querySelector('.fo-badge-plan');
+    if (b && b.dataset.foPlanLive === 'featured' && b.textContent === libelle) return;
+    if (!b) { b = document.createElement('span'); rating.append(b); }
+    b.className = 'fo-badge fo-badge-plan';
+    b.dataset.foPlanLive = 'featured';
+    b.textContent = libelle;
+  } catch (e) { console.error('[plan en direct]', e); }
+})();
 const DUREE = 15000;
 function carte(o) {
   const c = document.createElement('div');
@@ -124,9 +142,11 @@ function carte(o) {
   admin.alt = "Favorisé par l'admin";
   admin.style.cssText = 'height:56px;width:auto;align-self:flex-start';
   c.append(haut, desc, admin);
-  if (o.page) {
+  // Même règle que gen-fiches.js : les outils boostés sont Featured
+  const slugF = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  if (o.name) {
     const lien = document.createElement('a');
-    lien.href = '/' + String(o.page).replace(/^\/+/, '');
+    lien.href = '/tools/featured/' + (o.langue || 'fr') + '/' + slugF(o.name) + '/';
     lien.textContent = 'Voir la fiche';
     lien.style.cssText = 'align-self:flex-start;color:#fbbf24;font-weight:600;text-decoration:none';
     c.append(lien);

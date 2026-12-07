@@ -137,11 +137,7 @@ function carte(o) {
   const desc = document.createElement('p');
   desc.style.cssText = 'margin:0;opacity:.85;font-size:.9rem';
   desc.textContent = o.description || '';
-  const admin = document.createElement('img');
-  admin.src = '/medias/badge-favorise-admin.png';
-  admin.alt = "Favorisé par l'admin";
-  admin.style.cssText = 'height:56px;width:auto;align-self:flex-start';
-  c.append(haut, desc, admin);
+  c.append(haut, desc);
   // Même règle que gen-fiches.js : les outils boostés sont Featured
   const slugF = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
   if (o.name) {

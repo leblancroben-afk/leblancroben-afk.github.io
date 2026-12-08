@@ -664,7 +664,9 @@ function generateFiche(tool, allTools = [], deps) {
 </div>`;
 
   // ── SEO ──
-  const titre = `${name} — ${T.title} | Albexia`;
+  // Titre SEO personnalisé (saisi dans l'admin, par langue). Repli sur le gabarit générique.
+  const titreSeo = String(tool.meta_title || '').trim();
+  const titre = titreSeo || `${name} — ${T.title} | Albexia`;
   const metaDesc = E(((tool.meta_description || description) || '').slice(0, 155));
   const { canonicalUrl, hreflangTags, ogLocale, ogLocaleAlternates } = seoHeadTags(langue, toolLangueUrls(tool, allTools));
 

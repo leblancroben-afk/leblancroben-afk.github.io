@@ -95,6 +95,10 @@
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "29-es";
+// Identifiant de l'outil de base : la version FR (les versions EN/ES sont « ID-en » et « ID-es »)
+const BASE = ID.replace(/-(en|es)$/, '');
+const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
+const TXT = { fr: { sp: 'Sponsorisé', voir: 'Voir la fiche' }, en: { sp: 'Sponsored', voir: 'View listing' }, es: { sp: 'Patrocinado', voir: 'Ver la ficha' } }[LANG] || { sp: 'Sponsorisé', voir: 'Voir la fiche' };
 const zone = document.querySelector('.fo-sponsor');
 // Plan en direct : la fiche se met à jour dès qu'un outil passe à Featured, sans régénération
 (async () => {
@@ -128,20 +132,29 @@ function carte(o) {
   nom.textContent = o.name || '';
   const badge = document.createElement('span');
   badge.style.cssText = 'background:#f59e0b33;color:#fbbf24;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:600';
-  badge.textContent = 'Sponsorisé';
+  badge.textContent = TXT.sp;
   haut.append(logo, nom, badge);
   const desc = document.createElement('p');
   desc.style.cssText = 'margin:0;opacity:.85;font-size:.9rem';
   desc.textContent = o.description || '';
   c.append(haut, desc);
-  // Même règle que gen-fiches.js : les outils boostés sont Featured
+  // Lien vers la fiche : première page réellement publiée (featured, puis starter, puis standard)
   const slugF = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
   if (o.name) {
     const lien = document.createElement('a');
-    lien.href = '/tools/featured/' + (o.langue || 'fr') + '/' + slugF(o.name) + '/';
-    lien.textContent = 'Voir la fiche';
-    lien.style.cssText = 'align-self:flex-start;color:#fbbf24;font-weight:600;text-decoration:none';
+    lien.textContent = TXT.voir;
+    lien.style.cssText = 'align-self:flex-start;color:#fbbf24;font-weight:600;text-decoration:none;display:none';
     c.append(lien);
+    (async () => {
+      for (const plan of ['featured', 'starter', 'standard']) {
+        const url = '/tools/' + plan + '/' + LANG + '/' + slugF(o.name) + '/';
+        try {
+          const r = await fetch(url, { method: 'HEAD' });
+          if (r.ok) { lien.href = url; lien.style.display = ''; return; }
+        } catch (e) { /* hors ligne */ }
+      }
+      lien.remove();
+    })();
   }
   return c;
 }
@@ -154,8 +167,20 @@ function afficher() {
 (async () => {
   try {
     const snap = await getDocs(query(collection(db, 'outils'), where('boost_jusquau', '>', new Date())));
-    liste = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-      .filter(o => o.fiche_generee === true && o.name && o.id !== ID);
+    const bases = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .filter(o => !/-(en|es)$/.test(o.id) && o.fiche_generee === true && o.name && o.id !== BASE);
+    // Uniquement les outils qui ont une version dans la langue de la page (« ID-en » ou « ID-es ») : pas de repli
+    const traduits = await Promise.all(bases.map(async o => {
+      if (LANG === 'fr') return o;
+      try {
+        const t = await getDoc(doc(db, 'outils', o.id + '-' + LANG));
+        if (t.exists() && t.data().name) {
+          return { ...o, name: t.data().name, description: t.data().description || '' };
+        }
+      } catch (e) { console.error('[sponsor traduction]', e); }
+      return null;
+    }));
+    liste = traduits.filter(Boolean);
     if (!liste.length) return;
     zone.hidden = false;
     afficher();

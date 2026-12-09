@@ -1189,39 +1189,39 @@
       "updatedAtMs": 1796717515176
     },
     "PeM8LfUoYfEuVEjBzNho": {
-      "hash": "a2d83a63971f43e962140a1c0d43b2e3c3f96e748cb8c2e2bace7c2790ee53e4",
+      "hash": "e336ac532d37dec9289d566f2d87f18880d0a59e7a43dec20e9b226fc80b4c85",
       "updatedAtMs": 1796802777057
     },
     "PeM8LfUoYfEuVEjBzNho-en": {
-      "hash": "a3067c1be20409986579db9cd2beb66b90a853ce8e408dc6b15e6d6df99d317e",
+      "hash": "f3a94bd5ffeef228186cdf8d30d6a4691475027fae2cd58c38388d9ac6d6c5f2",
       "updatedAtMs": 1796802735822
     },
     "PeM8LfUoYfEuVEjBzNho-es": {
-      "hash": "f38a6605fc57af1b8aabe92d319586e59d5d33fe7e290ba717fe421b2ccaef63",
+      "hash": "df3433caa6b9c2c7b58d02c30afaceb98f7380493580282970d530613f6fd78d",
       "updatedAtMs": 1796802776504
     },
     "duCbZiTlncAlVBLeFeVs": {
-      "hash": "7ff67e7859e3b8c03873c12538cc007f9d401784e9d598646d5760016faff7f0",
+      "hash": "7877ca89f840b9e2b58e595e0fd411d5166f460f4a80321f98f0c71e13fd6e3a",
       "updatedAtMs": 1796802840430
     },
     "duCbZiTlncAlVBLeFeVs-en": {
-      "hash": "3956cb31edf18b4531589f2b0119b0ba0278019bd3602c5b7d0749a40793e47f",
+      "hash": "80cb461a6c59122b98c525b2097084ce2645dcafa740fcfff32cfa2617b303b5",
       "updatedAtMs": 1796802803605
     },
     "duCbZiTlncAlVBLeFeVs-es": {
-      "hash": "e4b1e5c51f3647f694babf669e66ee29ecfdcef6914da74a6bea5e294c8d6743",
+      "hash": "13a658c0ed4b48aba6c0a57cffe46fd65662da1c67d8e283d3aab2f7afd5088f",
       "updatedAtMs": 1796802840077
     },
     "kxWdw8fgs3EdN4HBfU6l": {
-      "hash": "39c344bdebda44d48a8e8f5c2a8b719febd2837f07db565700eb5a32512fafab",
+      "hash": "c5ab87e4196b83987173a15d3ad383560300352237c18882fa8978d0911ba4c6",
       "updatedAtMs": 1796802904126
     },
     "kxWdw8fgs3EdN4HBfU6l-en": {
-      "hash": "0541b4b8407ec0a87a8c1fbf014803168275f0a2f2081058211574faf4419869",
+      "hash": "7432911fb65fb072ded626112ebb95734d3dba5d18ea9371b27d124fbd05aa2d",
       "updatedAtMs": 1796802867079
     },
     "kxWdw8fgs3EdN4HBfU6l-es": {
-      "hash": "6d1d272fbd99b6706117a6e959fef9443d399384998b89a8fc3c2bd626ea7e18",
+      "hash": "771042d0e7aa14489810d6c5f9a6ea049c1e4f417f88e8b6d14352cdd82a204f",
       "updatedAtMs": 1796802903894
     },
     "l60vsmFhJP9HLtQRHNWc": {
@@ -1480,6 +1480,10 @@
     }
   },
   "comparaisons": {
+    "chatgpt-vs-claude": {
+      "hash": "7dc66b310bb3b4f3e75fb7ca228d5bed999eb905696597b0458aab76dbfc9937",
+      "updatedAtMs": 1796816211906
+    },
     "chatgpt-vs-gemini-ai": {
       "hash": "c8d1dcba41eb823ebbe7b3db76f4154507d6fe8ca08a3e97757d7fc7d44208eb",
       "updatedAtMs": 1790638198544

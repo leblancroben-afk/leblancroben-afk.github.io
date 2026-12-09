@@ -1480,17 +1480,29 @@
     }
   },
   "comparaisons": {
+    "chatgpt-gpt-6-2-vs-gemini-4-quelle-ia-merite-vraiment-votre-abonnement-en-2026": {
+      "hash": "d61e71097928fbc8c1fde52862616e83be157ec2b9681cd66dff0d708087bea6",
+      "updatedAtMs": 1796858212666
+    },
+    "chatgpt-gpt-6-2-vs-gemini-4-quelle-ia-merite-vraiment-votre-abonnement-en-2026-en": {
+      "hash": "d0bf4b0f0b4c044f42bda8f85668e17e45933c3fabeabf02ae9e494765c654a5",
+      "updatedAtMs": 1796858212981
+    },
+    "chatgpt-gpt-6-2-vs-gemini-4-quelle-ia-merite-vraiment-votre-abonnement-en-2026-es": {
+      "hash": "a82744d8e33109e6a3b7bcf0edc1979aade4d7b9fa78f4304179483d54583033",
+      "updatedAtMs": 1796858213305
+    },
     "chatgpt-vs-claude": {
-      "hash": "6de412a61bdd500dd0116ea11adbfd8ddf170131ae2bb75c039f48c442db8e2c",
-      "updatedAtMs": 1796826348610
+      "hash": "0a1c3d2849a27ba88aee76fc0175ff18b3f2fe7841a46c4818a7a6ac92b6f759",
+      "updatedAtMs": 1796858373323
     },
     "chatgpt-vs-claude-en": {
-      "hash": "8f3ada8de0553cb5469a92dfdce013ac4bc66111dec705f858a5d8f667165069",
-      "updatedAtMs": 1796826348940
+      "hash": "657ccdbebe1d204e1f7417474c7db2285d5acc8c0c2814900c3434b8eb09b6b2",
+      "updatedAtMs": 1796858373628
     },
     "chatgpt-vs-claude-es": {
-      "hash": "8bad1fceef4691a22cdc53185925858517c36d07a06a1677cd7765c25daee244",
-      "updatedAtMs": 1796826349284
+      "hash": "e8cd273bacf1464ecea0167f7d3329ea635c4964b35d3487122b7e672faf75d0",
+      "updatedAtMs": 1796858373924
     },
     "chatgpt-vs-gemini-ai": {
       "hash": "c8d1dcba41eb823ebbe7b3db76f4154507d6fe8ca08a3e97757d7fc7d44208eb",

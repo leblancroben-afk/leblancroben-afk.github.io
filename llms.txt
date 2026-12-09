@@ -45,6 +45,10 @@ Langue : français.
 
 - [XCrawl](https://albexia.com/tools/standard/fr/xcrawl/): XCrawl est une API de web scraping prête pour l’IA : elle extrait les données de pages et de recherches web en Markdown, JSON, HTML ou captures d’écran, pour les agents IA, RAG et automatisations.
 
+## Email
+
+- [Minimail](https://albexia.com/tools/standard/fr/minimail/): Minimail est un client mail minimaliste pour macOS qui regroupe plusieurs comptes Gmail dans une interface clavier‑driven. Il intègre Claude pour résumer, rédiger des réponses et taguer les messages, sans serveur ni analytics.
+
 ## Images et design
 
 - [DeepSwapAI](https://albexia.com/tools/standard/fr/deepswapai/): DeepSwapAI échange les visages sur photos, vidéos et GIF en ligne, avec traitement par lots, qualité HD, sans filigrane et sans abonnement.
@@ -89,9 +93,11 @@ Langue : français.
 
 - [Bubble](https://albexia.com/tools/standard/fr/bubble/): Bubble est une plateforme no-code complète permettant d'imager, concevoir et déployer des applications web complexes et réactives sans écrire de code.
 - [Claude](https://albexia.com/tools/featured/fr/claude/)
+- [CoMemor](https://albexia.com/tools/standard/fr/comemor/): CoMemor est un serveur local qui mémorise les résolutions d’incidents d’IA dans votre dépôt. Chaque agent réutilise les corrections précédentes, réduisant les appels et les tokens consommés. Fonctionne via Node.js, sans télémetrie ni compte.
 - [Cursor](https://albexia.com/tools/standard/fr/cursor/): Éditeur de code intelligent basé sur VS Code. Cursor intègre l'intelligence artificielle pour générer, refactoriser et analyser votre codebase avec précision.
 - [FlutterFlow AI](https://albexia.com/tools/standard/fr/flutterflow-ai/): Créateur d’applications mobiles et web low-code avec IA pour générer des écrans, prototyper rapidement et déployer des agents.
 - [Google AI Studio](https://albexia.com/tools/standard/fr/google-ai-studio/): Google AI Studio est une plateforme cloud qui permet de créer, tester et déployer des applications IA avec les modèles Gemini. Elle propose des agents de code, génération d’images, vidéo et audio, ainsi que des API REST et CLI. Un niveau gratuit est disponible, avec des options payantes selon la…
+- [Hemmingway Cloud](https://albexia.com/tools/standard/fr/hemmingway-cloud/): Hemmingway Cloud propose une IA ultra‑rapide avec 1500 tokens/s, réponses en 0,1 s et un contexte de 250 k tokens, accessible via API et intégrations comme LangChain.
 - [Lovable](https://albexia.com/tools/standard/fr/lovable/): Lovable est un assistant IA de développement web qui génère et déploie des applications web complètes à partir de descriptions en langage naturel.
 - [Sourcegraph Cody](https://albexia.com/tools/standard/fr/sourcegraph-cody/): Assistant de code qui exploite le contexte de votre codebase pour expliquer, écrire, corriger et compléter du code dans vos IDE.
 - [Supabase AI](https://albexia.com/tools/standard/fr/supabase-ai/): Assistant et intégrations IA pour connecter des agents de code à une base Supabase, avec MCP, instructions réutilisables et plugins.

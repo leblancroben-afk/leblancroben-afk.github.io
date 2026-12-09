@@ -236,7 +236,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/articles/fr/avis-customgpt-ai-agent-entreprise/index.html"/>
   </url>
   <url>
-    <loc>https://albexia.com/articles/fr/comment-j-utilise-notion-ai-pour-organiser-mes-projets-clients-arWRPX/index.html</loc>
+    <loc>https://albexia.com/articles/fr/comment-j-utilise-notion-ai-pour-organiser-mes-projets-clients-arWRPX/</loc>
   </url>
   <url>
     <loc>https://albexia.com/articles/fr/comment-proteger-vos-donnees-face-aux-services-ia/index.html</loc>
@@ -650,6 +650,9 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/video-et-animation/"/>
   </url>
   <url>
+    <loc>https://albexia.com/comparateur/</loc>
+  </url>
+  <url>
     <loc>https://albexia.com/comparateur/chatgpt-vs-gemini-ai/index.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/comparateur/chatgpt-vs-gemini-ai/index.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/comparateur/en/chatgpt-vs-gemini-ai-en/index.html"/>
@@ -679,9 +682,6 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/comparateur/es/zapier-vs-make-es/index.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/comparateur/zapier-vs-make/index.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/comparateur/zapier-vs-make/index.html"/>
-  </url>
-  <url>
-    <loc>https://albexia.com/comparateur/index.html</loc>
   </url>
   <url>
     <loc>https://albexia.com/comparateur/zapier-vs-make/index.html</loc>
@@ -4820,6 +4820,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/starter/fr/se-ranking/tutoriels/"/>
   </url>
   <url>
-    <loc>https://albexia.com/tutoriels/index.html</loc>
+    <loc>https://albexia.com/tutoriels/</loc>
   </url>
 </urlset>

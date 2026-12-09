@@ -45,7 +45,7 @@ const STATE_PATH = '.gen-state.json';
 
 // Change cette valeur quand le gabarit des pages change (header, footer, nav…)
 // pour forcer la régénération de toutes les pages.
-const TEMPLATE_VERSION = 'layout-v4'; // v19 : vidéo du jour depuis la vidéothèque, tous les plans (fiche-outil.js)
+const TEMPLATE_VERSION = 'layout-v3'; // v19 : vidéo du jour depuis la vidéothèque, tous les plans (fiche-outil.js)
 
 function loadState() {
   try {
@@ -1988,7 +1988,15 @@ ${sharedJS()}
 </html>`;
 }
 
+// Comparateur X vs Y : gabarit du comparateur (pas celui des articles), contenu HTML saisi dans l'admin,
+// balise title et meta description saisies (aucune génération), et mêmes blocs que les articles
+// Aucun article n'est affiché sur les comparatifs. Incomplet = non publié.
 function generateComparaison(comp, tools, allComparaisons) {
+  if (!comp.slug || !comp.meta_title || !comp.meta_description || !(comp.corps_html || '').trim()) return null;
+  // Contenu HTML saisi dans l'admin (comme les articles). Vide = mise en page automatique.
+  const corpsPage = (comp.corps_html || '').trim()
+    ? `<main class="cp-html-body"><div class="cp-html-inner">${comp.corps_html}</div></main>`
+    : null;
   const langue = comp.langue || 'fr';
   const slug   = comp.slug;
   if (!slug) return null;
@@ -2008,8 +2016,8 @@ function generateComparaison(comp, tools, allComparaisons) {
   // suffit à distinguer les langues.
   const langPrefix = (l) => (l === 'fr' || !l) ? '' : `${l}/`;
   const canonicalUrl = `${SITE_ORIGIN}/comparateur/${langPrefix(langue)}${slug}/`;
-  const titleTag = comp.meta_title || `${a.nom} vs ${b.nom} — Comparaison complète | Albexia`;
-  const metaDesc = comp.meta_description || comp.resume?.slice(0, 155) || `${a.nom} ou ${b.nom} ? Comparaison détaillée. Notre verdict Albexia.`;
+  const titleTag = comp.meta_title;
+  const metaDesc = comp.meta_description;
 
   // Hreflang : uniquement les langues où une traduction existe réellement
   const langueUrls = { [langue]: canonicalUrl };
@@ -2224,40 +2232,7 @@ ${faqJsonLd}
 
 ${navHTML(langue)}
 
-${heroHTML}
-
-${toolsHeaderHTML}
-
-<div class="cp-section">
-  <div class="cp-section-title">${{fr:'Comparaison détaillée',en:'Detailed comparison',es:'Comparación detallada'}[langue]||'Comparaison détaillée'}</div>
-  ${tableauHTML}
-</div>
-
-<div class="cp-section">
-  <div class="cp-section-title">${{fr:'Points forts & limites',en:'Strengths & limitations',es:'Puntos fuertes y límites'}[langue]||'Points forts & limites'}</div>
-  ${avantagesHTML}
-</div>
-
-${casUsageHTML ? `<div class="cp-section">
-  <div class="cp-section-title">${{fr:'Qui devrait choisir quoi ?',en:'Who should choose what?',es:'¿Quién debería elegir qué?'}[langue]||'Qui devrait choisir quoi ?'}</div>
-  ${casUsageHTML}
-</div>` : ''}
-
-${verdictHTML ? `<div class="cp-section">
-  <div class="cp-section-title">${{fr:'Verdict Albexia',en:'Albexia verdict',es:'Veredicto Albexia'}[langue]||'Verdict Albexia'}</div>
-  ${verdictHTML}
-</div>` : ''}
-
-${faqHTML ? `<div class="cp-section">
-  <div class="cp-section-title">${{fr:'Questions fréquentes',en:'FAQ',es:'Preguntas frecuentes'}[langue]||'Questions fréquentes'}</div>
-  ${faqHTML}
-</div>` : ''}
-
-<div class="cp-section">
-  ${ctaHTML}
-</div>
-
-<a href="${R}comparateur/" class="cp-back">← ${{fr:'Retour au comparateur',en:'Back to comparator',es:'Volver al comparador'}[langue]||'Retour au comparateur'}</a>
+${corpsPage}
 
 ${footerHTML(langue)}
 ${faqHTML ? '<script>function toggleFAQ(i){document.getElementById("faq-"+i).classList.toggle("open");}</script>' : ''}
@@ -3249,7 +3224,6 @@ function tutoNavHTML(outilId, outilNom) {
     <a href="${R}#blog" class="nav-link" style="text-decoration:none;">Blog</a>
     <a href="${R}#gallery" class="nav-link" style="text-decoration:none;">Galerie</a>
     <a href="${R}tutoriels/" class="nav-link active" style="text-decoration:none;">Tutoriels</a>
-    <a href="${R}comparateur/" class="nav-link" style="text-decoration:none;">Comparateur</a>
     <a href="${R}ressources.html" class="nav-link" style="text-decoration:none;">Ressources</a>
   </div>
   <button class="nav-cta" onclick="${onclickSoumettre}">↑ Soumettre un tutoriel</button>
@@ -4793,6 +4767,23 @@ async function main() {
   }
 
   let removedComparaisons = 0;
+  // Ancien slug EN/ES d'une comparaison (= slug FR) remplacé par un slug saisi : redirection noindex.
+  for (const comp of comparaisons) {
+    const lang = comp.langue || 'fr';
+    if (lang === 'fr' || !comp.traductions || !comp.traductions.fr || !comp.slug) continue;
+    const frDoc = comparaisons.find(c => String(c.id) === String(comp.traductions.fr));
+    if (!frDoc || !frDoc.slug || frDoc.slug === comp.slug) continue;
+    if (comparaisons.some(c => (c.langue || 'fr') === lang && c.slug === frDoc.slug)) continue;
+    const url = `${SITE_ORIGIN}/comparateur/${lang}/${comp.slug}/`;
+    const dir = path.join('comparateur', lang, frDoc.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'),
+      `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><title>Albexia</title>
+<link rel="canonical" href="${url}"><meta http-equiv="refresh" content="0;url=${url}"><meta name="robots" content="noindex,follow">
+<script>location.replace(${JSON.stringify(url)})</script></head><body><a href="${url}">${url}</a></body></html>`, 'utf8');
+    validComparaisonPaths.add(path.join('comparateur', lang, frDoc.slug));
+  }
+
   if (fs.existsSync('comparateur')) {
     // Racine : comparaisons FR (dossiers slug directs). 'page', 'en' et 'es'
     // sont des dossiers réservés (pagination / langues), jamais une comparaison.
@@ -4844,21 +4835,15 @@ async function main() {
   // par une comparaison) ? Si l'une de ces conditions est vraie, la page
   // doit être reconstruite.
   const listeAChange = compGenerated > 0 || removedComparaisons > 0 || changedToolIds.size > 0;
-  const indexExists = fs.existsSync(path.join('comparateur', 'index.html'));
-
-  let listPagesGenerated = 0;
-  if (listeAChange || !indexExists) {
-    for (let p = 1; p <= totalPages; p++) {
-      const html = generateComparateurIndexPage(comparaisonsTriees, tools, p, totalPages);
-      const folder = p === 1 ? 'comparateur' : path.join('comparateur', 'page', String(p));
-      fs.mkdirSync(folder, { recursive: true });
-      fs.writeFileSync(path.join(folder, 'index.html'), html, 'utf8');
-      listPagesGenerated++;
-    }
-    console.log(`\n✅ Page listing comparateur — ${listPagesGenerated} page(s) générée(s) (${comparaisonsTriees.length} comparaisons, ${totalPages} page(s) au total).`);
-  } else {
-    console.log(`\n✅ Page listing comparateur — inchangée, régénération non nécessaire.`);
-  }
+  // Listing /comparateur/ supprimé : on retire les anciennes pages et on laisse une
+  // redirection noindex vers l'accueil à l'adresse /comparateur/ (évite un 404 sur les anciens liens).
+  fs.rmSync(path.join('comparateur', 'page'), { recursive: true, force: true });
+  fs.mkdirSync('comparateur', { recursive: true });
+  fs.writeFileSync(path.join('comparateur', 'index.html'),
+    `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Albexia</title>
+<link rel="canonical" href="${SITE_ORIGIN}/"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=${SITE_ORIGIN}/">
+<script>location.replace('${SITE_ORIGIN}/')</script></head><body><a href="${SITE_ORIGIN}/">Albexia</a></body></html>`, 'utf8');
+  console.log(`\n✅ Listing comparateur supprimé — /comparateur/ redirige vers l'accueil.`);
 
   // ─── NETTOYAGE DES PAGES DE PAGINATION EXCÉDENTAIRES ───
   // Si le nombre de comparaisons diminue, il faut supprimer les anciennes
@@ -4893,14 +4878,14 @@ async function main() {
   <script src="${R}js/theme.js"></script>
   <title>Redirection — Comparateur | Albexia</title>
   <meta name="robots" content="noindex, follow" />
-  <link rel="canonical" href="${SITE_ORIGIN}/comparateur/" />
-  <meta http-equiv="refresh" content="0; url=${R}comparateur/" />
-  <script>window.location.replace('${R}comparateur/');</script>
+  <link rel="canonical" href="${SITE_ORIGIN}/" />
+  <meta http-equiv="refresh" content="0; url=${R}" />
+  <script>window.location.replace('${R}');</script>
   <link rel="stylesheet" href="${R}css/themes.css">
 </head>
 <body>
   <p>Cette page a été déplacée. Si vous n'êtes pas redirigé automatiquement,
-  <a href="${R}comparateur/">cliquez ici</a>.</p>
+  <a href="${R}">cliquez ici</a>.</p>
 </body>
 </html>`, 'utf8');
   console.log(`\n↪️  Redirection tools/comparateur.html → comparateur/ écrite.`);
@@ -5283,14 +5268,16 @@ async function main() {
     const c = d.data();
     if (!c.nom) continue;
     libellesCategories[slugify(c.nom)] = {
-      fr: { name: c.nom, desc: c.description_fr || '' },
-      en: { name: c.nom_en || '', desc: c.description_en || '' },
-      es: { name: c.nom_es || '', desc: c.description_es || '' },
+      fr: { name: c.nom, desc: c.description_fr || '', metaTitle: c.meta_title_fr || '', metaDesc: c.meta_desc_fr || '' },
+      en: { name: c.nom_en || '', desc: c.description_en || '', metaTitle: c.meta_title_en || '', metaDesc: c.meta_desc_en || '', slug: c.slug_en || '' },
+      es: { name: c.nom_es || '', desc: c.description_es || '', metaTitle: c.meta_title_es || '', metaDesc: c.meta_desc_es || '', slug: c.slug_es || '' },
     };
   }
+  const hubSnap = await db.collection('config').doc('categories_hub').get();
+  const hubSeo = hubSnap.exists ? hubSnap.data() : {};
   const catResult = genererPagesCategories(tools, {
     navHTML, footerHTML, seoHeadTags, sharedJS, R, SITE_ORIGIN, slugify, escHtml,
-    libellesFirestore: libellesCategories,
+    libellesFirestore: libellesCategories, hubSeo,
   });
   console.log(`✅ Catégories — ${catResult.genere} page(s) générée(s) sur ${catResult.langues} langue(s)${catResult.redirections ? `, ${catResult.redirections} redirection(s) d'anciennes URLs` : ''}.`);
   console.log(`  categorie/{langue}/{slug}/`);

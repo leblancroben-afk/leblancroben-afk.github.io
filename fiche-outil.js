@@ -444,7 +444,6 @@ function generateFiche(tool, allTools = [], deps) {
         ${tags.length ? `<div class="fo-tags">${tags.map((t) => `<span class="fo-tag">${E(t)}</span>`).join('')}</div>` : ''}
         <div class="fo-hero-btns">
           <a href="${E(url)}" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>${E(T.visit)}</span>${ic('ext')}</a>
-          <a href="${R}comparateur/" class="fo-btn fo-btn-ghost">${ic('scale')}<span>${E(T.compare)}</span></a>
         </div>
       </div>
       <div class="fo-hero-right">${previewBlock}${thumbsBlock}${sponsorBlockHTML(R, tool.id)}</div>
@@ -623,7 +622,7 @@ function generateFiche(tool, allTools = [], deps) {
   }).join('');
   const altsCard = altItems ? `
 <section class="fo-card" id="fo-alternatives"><div class="fo-card-head"><h3 class="fo-h3">${E(T.alts)}</h3><a class="fo-link" href="${R}#tools">${E(T.seeMore)}</a></div>
-  <div class="fo-alt-grid">${altItems}</div><a class="fo-btn fo-btn-block" href="${R}comparateur/">${E(T.altsMore)}</a></section>` : '';
+  <div class="fo-alt-grid">${altItems}</div><a class="fo-btn fo-btn-block" href="${R}#tools">${E(T.altsMore)}</a></section>` : '';
 
   // ── Sidebar : articles liés — pour TOUS les plans (FR : articles.json est en français).
   // Le nombre affiché dépend uniquement des articles disponibles pour l'outil ; js/articles-loader.js

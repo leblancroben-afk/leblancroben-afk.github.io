@@ -232,12 +232,12 @@ function categoryName(cat, langue) {
 function libelleCategorie(nom, langue) {
   const cle = slugifyFallback(nom);
   const saisi = LIBELLES_FIRESTORE[cle] && LIBELLES_FIRESTORE[cle][langue];
-  if (saisi && saisi.name) return { name: saisi.name, desc: saisi.desc || '' };
+  if (saisi && saisi.name) return { name: saisi.name, desc: saisi.desc || '', metaTitle: saisi.metaTitle || '', metaDesc: saisi.metaDesc || '' };
   if (langue === 'fr') {
     const fr = LIBELLES_FIRESTORE[cle] && LIBELLES_FIRESTORE[cle].fr;
-    return { name: (fr && fr.name) || nom, desc: (fr && fr.desc) || '' };
+    return { name: (fr && fr.name) || nom, desc: (fr && fr.desc) || '', metaTitle: (fr && fr.metaTitle) || '', metaDesc: (fr && fr.metaDesc) || '' };
   }
-  return { name: '', desc: '' };
+  return { name: '', desc: '', metaTitle: '', metaDesc: '' };
 }
 
 // Une catégorie n'a une page dans une langue que si son nom y est saisi dans Firestore.
@@ -293,6 +293,12 @@ function genererPagesCategories(tousLesOutils, helpers) {
   // section "Catégories populaires" (exclut la catégorie courante) et pour
   // la page hub /categorie/{langue}/.
   const slugParCat = new Map([...parCategorie.keys()].map(cat => [cat, slugify(cat)]));
+  const slugL = (cat, langue) => {
+    if (langue === 'fr') return slugify(cat);
+    const s = LIBELLES_FIRESTORE[slugifyFallback(cat)] && LIBELLES_FIRESTORE[slugifyFallback(cat)][langue];
+    if (!s || !s.name) return slugify(cat);
+    return s.slug ? slugify(s.slug) : slugify(s.name);
+  };
   const parLangueGlobal = new Map(); // langue -> [{ name, slug, count }]
   for (const [cat, parLangue] of parCategorie) {
     for (const [langue, outils] of parLangue) {
@@ -300,7 +306,7 @@ function genererPagesCategories(tousLesOutils, helpers) {
       if (!parLangueGlobal.has(langue)) parLangueGlobal.set(langue, []);
       const notesCat = outils.map(t => (typeof t.note === 'number' ? t.note : (typeof t.rating === 'number' ? t.rating : null))).filter(n => n !== null);
       const noteMoyenneCat = notesCat.length ? notesCat.reduce((a, b) => a + b, 0) / notesCat.length : null;
-      parLangueGlobal.get(langue).push({ name: cat, slug: slugParCat.get(cat), count: outils.length, noteMoyenne: noteMoyenneCat });
+      parLangueGlobal.get(langue).push({ name: cat, slug: slugL(cat, langue), count: outils.length, noteMoyenne: noteMoyenneCat });
     }
   }
 
@@ -308,24 +314,23 @@ function genererPagesCategories(tousLesOutils, helpers) {
   const languesGenerees = new Set();
 
   for (const [cat, parLangue] of parCategorie) {
-    const slug = slugParCat.get(cat);
     const languesDisponibles = [...parLangue.keys()].filter(l => categorieTraduite(cat, l));
     if (!languesDisponibles.length) continue;
 
     const langueUrls = {};
     for (const langue of languesDisponibles) {
-      langueUrls[langue] = `${helpers.SITE_ORIGIN}/categorie/${langue}/${slug}/`;
+      langueUrls[langue] = `${helpers.SITE_ORIGIN}/categorie/${langue}/${slugL(cat, langue)}/`;
     }
 
     for (const langue of languesDisponibles) {
       const autresCategories = (parLangueGlobal.get(langue) || []).filter(c => c.name !== cat);
       const hubUrl = `/categorie/${langue}/`;
       const html = genererPageCategorie(
-        { name: cat, slug },
+        { name: cat, slug: slugL(cat, langue) },
         parLangue.get(langue),
         { langue, langueUrls, autresCategories, hubUrl, helpers }
       );
-      const dir = path.join('categorie', langue, slug);
+      const dir = path.join('categorie', langue, slugL(cat, langue));
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
       genere++;
@@ -341,6 +346,29 @@ function genererPagesCategories(tousLesOutils, helpers) {
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
     hubsGeneres++;
+  }
+
+  // Redirections : ancien slug EN/ES (slugify du nom FR) remplacé par un slug saisi, sans page vivante à cette adresse.
+  let redirectionsLangue = 0;
+  const vivantsParLangue = new Map();
+  for (const [cat, parLangue] of parCategorie) {
+    for (const langue of [...parLangue.keys()].filter(l => categorieTraduite(cat, l))) {
+      if (!vivantsParLangue.has(langue)) vivantsParLangue.set(langue, new Set());
+      vivantsParLangue.get(langue).add(slugL(cat, langue));
+    }
+  }
+  for (const [cat, parLangue] of parCategorie) {
+    for (const langue of [...parLangue.keys()].filter(l => l !== 'fr' && categorieTraduite(cat, l))) {
+      const ancien = slugify(cat);
+      const nouveau = slugL(cat, langue);
+      if (ancien === nouveau || vivantsParLangue.get(langue).has(ancien)) continue;
+      const url = `${helpers.SITE_ORIGIN}/categorie/${langue}/${nouveau}/`;
+      const html = `<!DOCTYPE html>\n<html lang="${langue}"><head><meta charset="UTF-8"><title>${helpers.escHtml(categoryName(cat, langue))}</title>\n<link rel="canonical" href="${url}"><meta http-equiv="refresh" content="0;url=${url}"><meta name="robots" content="noindex,follow">\n<script>location.replace(${JSON.stringify(url)})</script></head>\n<body><a href="${url}">${helpers.escHtml(url)}</a></body></html>`;
+      const dir = path.join('categorie', langue, ancien);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
+      redirectionsLangue++;
+    }
   }
 
   // Redirections : anciennes URLs de catégories fusionnées (/categorie/{langue}/audio/ → /audio-musique/)
@@ -367,7 +395,7 @@ function genererPagesCategories(tousLesOutils, helpers) {
     }
   }
 
-  return { genere, langues: languesGenerees.size, hubs: hubsGeneres, redirections };
+  return { genere, langues: languesGenerees.size, hubs: hubsGeneres, redirections: redirections + redirectionsLangue };
 }
 
 function genererPageCategorie(cat, tools, opts = {}) {
@@ -395,8 +423,9 @@ function genererPageCategorie(cat, tools, opts = {}) {
   const cartesInitiales = tools.slice(0, APERCU_SSR).map(t => buildToolCardSSR(t, langue)).join('\n');
   const toolsJson = JSON.stringify(tools).replace(/</g, '\\u003c');
 
-  const title = `${name} — ${count} ${u('tools', langue)} IA | Albexia`;
-  const metaDesc = description.length > 155 ? description.slice(0, 152) + '…' : description;
+  // Titre et meta description saisis dans l'admin (section Catégories). Repli sur le gabarit si vides.
+  const title = i18n.metaTitle || `${name} — ${count} ${u('tools', langue)} IA | Albexia`;
+  const metaDesc = i18n.metaDesc || (description.length > 155 ? description.slice(0, 152) + '…' : description);
 
   const { canonicalUrl, hreflangTags, ogLocale, ogLocaleAlternates } = seoHeadTags(langue, langueUrls);
 
@@ -431,7 +460,7 @@ ${ogLocaleAlternates}
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": ${JSON.stringify(u('breadHome', langue).replace('⌂ ', ''))}, "item": "${SITE_ORIGIN}/" },
-      { "@type": "ListItem", "position": 2, "name": ${JSON.stringify(u('breadCats', langue))}, "item": "${SITE_ORIGIN}/${R === '/' ? '' : R}index.html#tools" },
+      { "@type": "ListItem", "position": 2, "name": ${JSON.stringify(u('breadCats', langue))}, "item": "${SITE_ORIGIN}/#tools" },
       { "@type": "ListItem", "position": 3, "name": ${JSON.stringify(name)} }
     ]
   }
@@ -543,6 +572,9 @@ function genererPageHub(langue, categories, helpers) {
     : null;
 
   const titre = { fr: 'Toutes les catégories', en: 'All categories', es: 'Todas las categorías' }[langue] || 'Toutes les catégories';
+  const hubSeo = helpers.hubSeo || {};
+  const titreTag = hubSeo['meta_title_' + langue] || `${titre} — Albexia (${total} outils IA)`;
+
   const sousTitre = {
     fr: "Explorez toutes nos catégories d'outils IA",
     en: 'Browse all our AI tool categories',
@@ -556,6 +588,8 @@ function genererPageHub(langue, categories, helpers) {
   const statRatingLabel = { fr: 'Note moyenne', en: 'Average rating', es: 'Valoración media' }[langue] || 'Note moyenne';
   const popularLabel = { fr: 'Catégories populaires', en: 'Popular categories', es: 'Categorías populares' }[langue] || 'Catégories populaires';
 
+  const descTagDefaut = `${sousTitre} — ${total} outils IA classés dans ${tri.length} catégories.`;
+  const descTag = hubSeo['meta_desc_' + langue] || descTagDefaut;
   const langueUrls = {};
   // Le hub existe pour chaque langue ayant ≥1 catégorie — on ne peut pas
   // savoir ici lesquelles sans info supplémentaire, donc pas de hreflang
@@ -578,8 +612,8 @@ function genererPageHub(langue, categories, helpers) {
 <meta charset="UTF-8">
   <script src="${R}js/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escHtml(titre)} — Albexia (${total} outils IA)</title>
-<meta name="description" content="${escHtml(sousTitre)} — ${total} outils IA classés dans ${tri.length} catégories.">
+<title>${escHtml(titreTag)}</title>
+<meta name="description" content="${escHtml(descTag)}">
 <link rel="canonical" href="${canonicalUrl}">
 <link rel="stylesheet" href="${R}css/style.css">
 <link rel="stylesheet" href="${R}css/categorie.css">

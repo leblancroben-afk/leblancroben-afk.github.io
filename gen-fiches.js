@@ -1992,209 +1992,43 @@ ${sharedJS()}
 // balise title et meta description saisies (aucune génération), et mêmes blocs que les articles
 // Aucun article n'est affiché sur les comparatifs. Incomplet = non publié.
 function generateComparaison(comp, tools, allComparaisons) {
-  if (!comp.slug || !comp.meta_title || !comp.meta_description || !(comp.corps_html || '').trim()) return null;
-  // Contenu HTML saisi dans l'admin (comme les articles). Vide = mise en page automatique.
-  const corpsPage = (comp.corps_html || '').trim()
-    ? `<main class="cp-html-body"><div class="cp-html-inner">${comp.corps_html}</div></main>`
-    : null;
+  // Nettoie le HTML collé dans l'admin : si c'est une page complète (html/head/nav/footer),
+// on ne garde que le contenu de <main>. Ajoute le H1 (= titre saisi) s'il manque.
+function nettoyerCorpsComparatif(html, titre) {
+  let c = String(html || '');
+  const m = c.match(/<main[^>]*>([\s\S]*)<\/main>/i);
+  if (m) c = m[1];
+  c = c.replace(/<\/?(html|head|body)\b[^>]*>/gi, '')
+       .replace(/<\/?main\b[^>]*>/gi, '')
+       .replace(/<nav\b[\s\S]*?<\/nav>/gi, '')
+       .replace(/<footer\b[\s\S]*?<\/footer>/gi, '')
+       .replace(/<link\b[^>]*>/gi, '')
+       .replace(/<script\b[^>]*\bsrc=[^>]*><\/script>/gi, '')
+       .trim();
+  if (!/<h1[\s>]/i.test(c) && titre) c = `<h1>${escHtml(titre)}</h1>\n${c}`;
+  return c;
+}
+
+// Comparatif X vs Y : uniquement le contenu saisi dans l'admin (HTML, balise title, meta description).
+  // Aucun outil sélectionné, aucun gabarit automatique. Incomplet = non publié.
   const langue = comp.langue || 'fr';
-  const slug   = comp.slug;
-  if (!slug) return null;
+  const slug = comp.slug;
+  if (!slug || !comp.meta_title || !comp.meta_description || !(comp.corps_html || '').trim()) return null;
 
-  const L = {
-    fr: { pros: 'Points forts', cons: 'Limites', choose: 'Choisissez', verdictLabel: 'Notre verdict Albexia', recommended: 'recommandé', try: 'Essayer' },
-    en: { pros: 'Strengths',    cons: 'Limitations', choose: 'Choose', verdictLabel: 'Our Albexia verdict', recommended: 'recommended', try: 'Try' },
-    es: { pros: 'Puntos fuertes', cons: 'Límites', choose: 'Elige', verdictLabel: 'Nuestro veredicto Albexia', recommended: 'recomendado', try: 'Probar' },
-  }[langue] || { pros: 'Points forts', cons: 'Limites', choose: 'Choisissez', verdictLabel: 'Notre verdict Albexia', recommended: 'recommandé', try: 'Essayer' };
-
-  const a = resoudreOutilComparaison('a', comp, tools, langue);
-  const b = resoudreOutilComparaison('b', comp, tools, langue);
-
-  // FR reste à la racine (URLs historiques, pas de rupture SEO) ; EN/ES
-  // passent en sous-dossier de langue, comme pour les fiches outils —
-  // plus besoin de suffixer le slug (chatgpt-vs-gemini-es), le dossier
-  // suffit à distinguer les langues.
   const langPrefix = (l) => (l === 'fr' || !l) ? '' : `${l}/`;
   const canonicalUrl = `${SITE_ORIGIN}/comparateur/${langPrefix(langue)}${slug}/`;
-  const titleTag = comp.meta_title;
-  const metaDesc = comp.meta_description;
 
-  // Hreflang : uniquement les langues où une traduction existe réellement
   const langueUrls = { [langue]: canonicalUrl };
-  for (const [langCode, relRef] of Object.entries(comp.traductions || {})) {
-    const rel = allComparaisons.find(c => String(c.id) === String(relRef) || c.slug === relRef);
-    if (rel && rel.slug) {
+  for (const [langCode, relId] of Object.entries(comp.traductions || {})) {
+    const rel = allComparaisons.find(c => String(c.id) === String(relId));
+    if (rel && rel.slug && rel.meta_title && rel.meta_description && (rel.corps_html || '').trim()) {
       langueUrls[langCode] = `${SITE_ORIGIN}/comparateur/${langPrefix(langCode)}${rel.slug}/`;
     }
   }
-  const xDefaultUrl = langueUrls.fr || canonicalUrl;
   const hreflangTags = Object.entries(langueUrls)
     .map(([langCode, u]) => `  <link rel="alternate" hreflang="${langCode}" href="${u}" />`)
-    .join('\n') + `\n  <link rel="alternate" hreflang="x-default" href="${xDefaultUrl}" />`;
-
+    .join('\n') + `\n  <link rel="alternate" hreflang="x-default" href="${langueUrls.fr || canonicalUrl}" />`;
   const ogLocales = { fr: 'fr_FR', en: 'en_US', es: 'es_ES' };
-  const ogLocale = ogLocales[langue] || 'fr_FR';
-  const ogLocaleAlternates = Object.keys(langueUrls)
-    .filter(l => l !== langue)
-    .map(l => `  <meta property="og:locale:alternate" content="${ogLocales[l] || l}" />`)
-    .join('\n');
-
-  // ── Hero ──
-  const heroHTML = `<section class="cp-hero">
-  <div class="cp-vs-badge">${{fr:'Comparaison',en:'Comparison',es:'Comparación'}[langue]||'Comparaison'}</div>
-  <h1>${a.nom} <span class="vs-sep">vs</span> ${b.nom}</h1>
-  <p class="cp-resume">${comp.resume || ''}</p>
-</section>`;
-
-
-  // ── Header outils ──
-  const toolsHeaderHTML = `<div class="cp-tools-header">
-  <div class="cp-tool-card${a.winner ? ' winner' : ''}">
-    ${logoHTMLComp(a, 'cp-tool-logo', 'cp-tool-logo-fallback')}
-    <div class="cp-tool-name">${a.nom}</div>
-    <div class="cp-tool-cat">${a.categorie}</div>
-    <span class="cp-tool-note ${noteClasseComp(a.note)}">${a.note} / 5</span>
-  </div>
-  <div class="cp-vs-divider">VS</div>
-  <div class="cp-tool-card${b.winner ? ' winner' : ''}">
-    ${logoHTMLComp(b, 'cp-tool-logo', 'cp-tool-logo-fallback')}
-    <div class="cp-tool-name">${b.nom}</div>
-    <div class="cp-tool-cat">${b.categorie}</div>
-    <span class="cp-tool-note ${noteClasseComp(b.note)}">${b.note} / 5</span>
-  </div>
-</div>`;
-
-  // ── Tableau critères ──
-  const criteres = comp.criteres || [];
-  let lignes = '';
-  criteres.forEach(c => {
-    const cellA = c.bool
-      ? (c.a === true  ? '<span class="check-yes">✓</span>'
-       : c.a === false ? '<span class="check-no">✗</span>'
-       : '<span class="check-na">—</span>')
-      : `<span style="color:var(--text);font-size:13px">${c.a}</span>`;
-    const cellB = c.bool
-      ? (c.b === true  ? '<span class="check-yes">✓</span>'
-       : c.b === false ? '<span class="check-no">✗</span>'
-       : '<span class="check-na">—</span>')
-      : `<span style="color:var(--text);font-size:13px">${c.b}</span>`;
-    lignes += `<tr>
-      <td class="td-label">${c.label}</td>
-      <td>${cellA}</td>
-      <td>${cellB}</td>
-    </tr>`;
-  });
-  const tableauHTML = `<table class="cp-table">
-  <thead>
-    <tr>
-      <th>${{fr:'Critère',en:'Criteria',es:'Criterio'}[langue]||'Critère'}</th>
-      <th class="th-tool">${logoInlineComp(a)} ${a.nom}</th>
-      <th class="th-tool">${logoInlineComp(b)} ${b.nom}</th>
-    </tr>
-  </thead>
-  <tbody>${lignes}</tbody>
-</table>`;
-
-  // ── Avantages / inconvénients ──
-  const avA  = comp.avantages?.a || [];
-  const avB  = comp.avantages?.b || [];
-  const incA = comp.inconvenients?.a || [];
-  const incB = comp.inconvenients?.b || [];
-  const listeHTML = (items, estPros) =>
-    `<ul class="cp-pros-list${estPros ? '' : ' cp-cons-list'}">${(items||[]).map(i => `<li>${i}</li>`).join('')}</ul>`;
-
-  const avantagesHTML = `<div class="cp-pros-cons">
-  <div class="cp-pros-card">
-    <div class="cp-pros-card-title">${logoInlineComp(a)} ${a.nom} — ${L.pros}</div>
-    ${listeHTML(avA, true)}
-  </div>
-  <div class="cp-pros-card">
-    <div class="cp-pros-card-title">${logoInlineComp(b)} ${b.nom} — ${L.pros}</div>
-    ${listeHTML(avB, true)}
-  </div>
-  <div class="cp-pros-card">
-    <div class="cp-pros-card-title" style="color:var(--text-muted)">${a.nom} — ${L.cons}</div>
-    ${listeHTML(incA, false)}
-  </div>
-  <div class="cp-pros-card">
-    <div class="cp-pros-card-title" style="color:var(--text-muted)">${b.nom} — ${L.cons}</div>
-    ${listeHTML(incB, false)}
-  </div>
-</div>`;
-
-  // ── Cas d'usage ──
-  const casUsageHTML = comp.cas_usage ? `<div class="cp-cas-grid">
-  <div class="cp-cas-card card-a">
-    <div class="cp-cas-label">${L.choose}</div>
-    <div class="cp-cas-title">${logoInlineComp(a)} ${a.nom}</div>
-    <p class="cp-cas-text">${comp.cas_usage.choisir_a || ''}</p>
-  </div>
-  <div class="cp-cas-card card-b">
-    <div class="cp-cas-label">${L.choose}</div>
-    <div class="cp-cas-title">${logoInlineComp(b)} ${b.nom}</div>
-    <p class="cp-cas-text">${comp.cas_usage.choisir_b || ''}</p>
-  </div>
-</div>` : '';
-
-  // ── Verdict ──
-  const gagnantNom = comp.verdict?.gagnant || a.nom;
-  const gagnantObj = gagnantNom === b.nom ? b : a;
-  const verdictHTML = comp.verdict ? `<div class="cp-verdict-card">
-  <div class="cp-verdict-label">${L.verdictLabel}</div>
-  <div class="cp-verdict-title">${logoInlineComp(gagnantObj)} 🏆 ${gagnantNom} ${L.recommended}</div>
-  <p class="cp-verdict-text">${comp.verdict.texte || ''}</p>
-</div>` : '';
-
-  // ── FAQ ──
-  const faqItems = comp.faq || [];
-  const faqHTML = faqItems.length ? `<div class="cp-faq">
-  ${faqItems.map((f, i) => `<div class="cp-faq-item" id="faq-${i}">
-    <button class="cp-faq-question" onclick="toggleFAQ(${i})">
-      <span>${f.question}</span>
-      <span class="cp-faq-arrow">▼</span>
-    </button>
-    <div class="cp-faq-answer">${f.reponse}</div>
-  </div>`).join('')}
-</div>` : '';
-
-  const faqJsonLd = faqItems.length ? `
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-${faqItems.map(f => `      {
-        "@type": "Question",
-        "name": ${JSON.stringify(f.question)},
-        "acceptedAnswer": { "@type": "Answer", "text": ${JSON.stringify(f.reponse.replace(/<[^>]+>/g,''))} }
-      }`).join(',\n')}
-    ]
-  }
-  </script>` : '';
-
-  // ── CTA ──
-  const ctaHTML = `<div class="cp-cta-wrap">
-  <a href="${a.lien}" target="_blank" rel="noopener" class="cp-cta-btn cp-cta-a">
-    ${a.favicon ? `<img src="${a.favicon}" alt="${a.nom}" onerror="this.style.display='none'">` : ''}<span>${L.try} ${a.nom}</span><span>→</span>
-  </a>
-  <a href="${b.lien}" target="_blank" rel="noopener" class="cp-cta-btn cp-cta-b">
-    ${b.favicon ? `<img src="${b.favicon}" alt="${b.nom}" onerror="this.style.display='none'">` : ''}<span>${L.try} ${b.nom}</span><span>→</span>
-  </a>
-</div>`;
-
-  const comparisonJsonLd = `
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": ${JSON.stringify(`${a.nom} vs ${b.nom}`)},
-    "description": ${JSON.stringify(metaDesc)},
-    "inLanguage": "${langue}",
-    "author": { "@type": "Organization", "name": "Albexia" },
-    "publisher": { "@type": "Organization", "name": "Albexia", "url": "${SITE_ORIGIN}" },
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "${canonicalUrl}" }
-  }
-  </script>`;
 
   return `<!DOCTYPE html>
 <html lang="${langue}">
@@ -2202,40 +2036,29 @@ ${faqItems.map(f => `      {
   <meta charset="UTF-8" />
   <script src="${R}js/theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${titleTag}</title>
-  <meta name="description" content="${metaDesc}" />
+  <title>${escHtml(comp.meta_title)}</title>
+  <meta name="description" content="${escHtml(comp.meta_description)}" />
   <meta name="robots" content="index, follow" />
-
   <link rel="canonical" href="${canonicalUrl}" />
-
 ${hreflangTags}
-
-  <meta property="og:title"       content="${titleTag}" />
-  <meta property="og:description" content="${metaDesc}" />
-  <meta property="og:type"        content="website" />
-  <meta property="og:url"         content="${canonicalUrl}" />
-  <meta property="og:locale"      content="${ogLocale}" />
-${ogLocaleAlternates}
-  <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="${titleTag}" />
-  <meta name="twitter:description" content="${metaDesc}" />
-${comparisonJsonLd}
-${faqJsonLd}
+  <meta property="og:title" content="${escHtml(comp.meta_title)}" />
+  <meta property="og:description" content="${escHtml(comp.meta_description)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="${canonicalUrl}" />
+  <meta property="og:locale" content="${ogLocales[langue] || 'fr_FR'}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escHtml(comp.meta_title)}" />
+  <meta name="twitter:description" content="${escHtml(comp.meta_description)}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${R}css/style.css" />
-  <link rel="stylesheet" href="${R}css/comparer.css" />
-  <link rel="stylesheet" href="${R}css/themes.css">
+  <link rel="stylesheet" href="${R}css/themes.css" />
 </head>
 <body>
-
 ${navHTML(langue)}
-
-${corpsPage}
-
+<main class="cp-html-body"><div class="cp-html-inner">${nettoyerCorpsComparatif(comp.corps_html, comp.titre)}</div></main>
 ${footerHTML(langue)}
-${faqHTML ? '<script>function toggleFAQ(i){document.getElementById("faq-"+i).classList.toggle("open");}</script>' : ''}
 ${sharedJS()}
 </body>
 </html>`;
@@ -4743,7 +4566,16 @@ async function main() {
     if (!hasChanged && fs.existsSync(filePath)) { compUnchanged++; continue; }
 
     const html = generateComparaison(comp, tools, comparaisons);
-    if (!html) { compSkippedNoSlug++; continue; }
+    if (!html) {
+      // Comparatif incomplet : on indique précisément ce qui manque (ex. versions EN/ES sans meta ou HTML).
+      const manque = [];
+      if (!comp.slug) manque.push('slug');
+      if (!comp.meta_title) manque.push('balise title');
+      if (!comp.meta_description) manque.push('meta description');
+      if (!(comp.corps_html || '').trim()) manque.push('contenu HTML');
+      console.log(`  ⚠️  Comparatif ${compLangue}/${comp.slug || comp.id} non publié — manque : ${manque.join(', ')}`);
+      compSkippedNoSlug++; continue;
+    }
 
     fs.mkdirSync(folder, { recursive: true });
     fs.writeFileSync(filePath, html, 'utf8');

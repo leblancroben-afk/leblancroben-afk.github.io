@@ -350,7 +350,7 @@ function generateFiche(tool, allTools = [], deps) {
   const BC = { fr: { home: 'Accueil', label: 'Fil d’Ariane' }, en: { home: 'Home', label: 'Breadcrumb' }, es: { home: 'Inicio', label: 'Migas de pan' } }[langue];
   const catSlug = tool.category ? slugify(tool.category) : '';
   const crumbHTML = `<nav class="fo-crumbs" aria-label="${E(BC.label)}"><ol>` +
-    `<li><a href="/index.html">${E(BC.home)}</a></li>` +
+    `<li><a href="/">${E(BC.home)}</a></li>` +
     (catSlug ? `<li><a href="/categorie/${langue}/${catSlug}/">${E(category)}</a></li>` : '') +
     `<li aria-current="page">${E(name)}</li></ol></nav>`;
   const slug = tool.slug_articles || slugify(name);
@@ -444,7 +444,7 @@ function generateFiche(tool, allTools = [], deps) {
         ${tags.length ? `<div class="fo-tags">${tags.map((t) => `<span class="fo-tag">${E(t)}</span>`).join('')}</div>` : ''}
         <div class="fo-hero-btns">
           <a href="${E(url)}" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>${E(T.visit)}</span>${ic('ext')}</a>
-          <a href="${R}comparateur/index.html" class="fo-btn fo-btn-ghost">${ic('scale')}<span>${E(T.compare)}</span></a>
+          <a href="${R}comparateur/" class="fo-btn fo-btn-ghost">${ic('scale')}<span>${E(T.compare)}</span></a>
         </div>
       </div>
       <div class="fo-hero-right">${previewBlock}${thumbsBlock}${sponsorBlockHTML(R, tool.id)}</div>
@@ -622,8 +622,8 @@ function generateFiche(tool, allTools = [], deps) {
       </span></a>`;
   }).join('');
   const altsCard = altItems ? `
-<section class="fo-card" id="fo-alternatives"><div class="fo-card-head"><h3 class="fo-h3">${E(T.alts)}</h3><a class="fo-link" href="${R}index.html#tools">${E(T.seeMore)}</a></div>
-  <div class="fo-alt-grid">${altItems}</div><a class="fo-btn fo-btn-block" href="${R}comparateur/index.html">${E(T.altsMore)}</a></section>` : '';
+<section class="fo-card" id="fo-alternatives"><div class="fo-card-head"><h3 class="fo-h3">${E(T.alts)}</h3><a class="fo-link" href="${R}#tools">${E(T.seeMore)}</a></div>
+  <div class="fo-alt-grid">${altItems}</div><a class="fo-btn fo-btn-block" href="${R}comparateur/">${E(T.altsMore)}</a></section>` : '';
 
   // ── Sidebar : articles liés — pour TOUS les plans (FR : articles.json est en français).
   // Le nombre affiché dépend uniquement des articles disponibles pour l'outil ; js/articles-loader.js
@@ -700,7 +700,7 @@ function generateFiche(tool, allTools = [], deps) {
   if (g('verifie_le')) ldSoft.dateModified = String(g('verifie_le'));
   ldItems.push(ldSoft);
   const crumbOrigin = new URL(canonicalUrl).origin;
-  const ldCrumbs = [{ name: BC.home, item: `${crumbOrigin}/index.html` }];
+  const ldCrumbs = [{ name: BC.home, item: `${crumbOrigin}/` }];
   if (catSlug) ldCrumbs.push({ name: category, item: `${crumbOrigin}/categorie/${langue}/${catSlug}/` });
   ldCrumbs.push({ name: name, item: canonicalUrl });
   ldItems.push({

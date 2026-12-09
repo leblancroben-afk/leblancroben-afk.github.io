@@ -2,9 +2,9 @@
 /* ═══════════════════════════════════════════════════════
    gen-fiches.js — Générateur de fiches outils Albexia
    Source : Firestore collections "outils", "articles", "comparaisons"
-   Sortie : tools/{plan}/{langue}/{slug}/index.html
-            articles/{langue}/{slug}/index.html
-            comparateur/{slug}/index.html
+   Sortie : tools/{plan}/{langue}/{slug}/
+            articles/{langue}/{slug}/
+            comparateur/{slug}/
    Usage  : node gen-fiches.js
 
    ── Génération incrémentale ──
@@ -315,8 +315,8 @@ ${ogLocaleAlternates}
 ${navHTML(langue)}
 <main><div class="container">
   <div class="tool-breadcrumb"><div class="container">
-    <a href="${R}index.html#tools">${{fr:'Outils',en:'Tools',es:'Herramientas'}[langue]||'Outils'}</a> ›
-    <a href="${R}index.html#tools">${categoryName(category, langue)}</a> › <span>${name}</span>
+    <a href="${R}#tools">${{fr:'Outils',en:'Tools',es:'Herramientas'}[langue]||'Outils'}</a> ›
+    <a href="${R}#tools">${categoryName(category, langue)}</a> › <span>${name}</span>
   </div></div>
 
   <div class="offline-page"><div class="offline-container">
@@ -348,11 +348,11 @@ ${sharedJS()}
 // ════════════════════════════════════════════════════════════
 // GÉNÉRATEUR ARTICLES (blog)
 // Source : Firestore collection "articles"
-// Sortie : articles/{langue}/{slug}/index.html
+// Sortie : articles/{langue}/{slug}/
 // ════════════════════════════════════════════════════════════
 function articleNavHTML(langue) {
   // Nav identique à navHTML() mais depuis un fichier à 3 niveaux de profondeur
-  // (articles/{langue}/{slug}/index.html) — on réutilise navHTML() telle quelle
+  // (articles/{langue}/{slug}/) — on réutilise navHTML() telle quelle
   // car R est un chemin absolu ('/'), donc la profondeur du fichier n'a aucune
   // incidence sur les liens : c'est tout l'intérêt des chemins absolus.
   return navHTML(langue);
@@ -515,14 +515,14 @@ async function generateArticleCreateur(article, outilsMap, allArticlesCreateurs 
   } = article;
   // outil_slug est choisi par le créateur parmi ses outils revendiqués
   // (voir profil.html), et confirmé/corrigé par l'admin à la
-  // pré-validation (voir admin/index.html) — jamais figé unilatéralement
+  // pré-validation (voir admin/) — jamais figé unilatéralement
   // par l'un des deux. cta_text suit la même logique : proposé par le
   // créateur, éditable par l'admin avant publication.
   if (!titre) return null;
 
   const slug = articleCreateurSlug(article);
   const langue = 'fr'; // les articles créateurs sont FR uniquement pour l'instant
-  const canonicalUrl = `${SITE_ORIGIN}/articles/${langue}/${slug}/index.html`;
+  const canonicalUrl = `${SITE_ORIGIN}/articles/${langue}/${slug}/`;
 
   const dateAffichage = created_at?.toDate
     ? created_at.toDate().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -572,7 +572,7 @@ async function generateArticleCreateur(article, outilsMap, allArticlesCreateurs 
 
   const articleCardHTML = (a) => {
     const aSlug = articleCreateurSlug(a);
-    return `<a href="${R}articles/fr/${aSlug}/" class="pvac-related-card">
+    return `<a href="${R}articles/${a.langue || 'fr'}/${aSlug}/" class="pvac-related-card">
       ${a.banniere_url ? `<img src="${escHtml(a.banniere_url)}" alt="" loading="lazy">` : '<div class="pvac-related-noimg">✍️</div>'}
       <div class="pvac-related-body">
         <span class="pvac-related-cat">${escHtml(a.categorie || '')}</span>
@@ -598,7 +598,7 @@ async function generateArticleCreateur(article, outilsMap, allArticlesCreateurs 
         <div class="pvac-cta-label">Outil présenté</div>
         <div class="pvac-cta-titre">Découvrez ${escHtml(outil.nom)}</div>
         ${outil.description ? `<p class="pvac-cta-desc">${escHtml(outil.description).slice(0, 140)}</p>` : ''}
-        <a href="${R}tools/${outil.dossierPlan}/${langue}/${outil_slug}/index.html" class="pvac-cta-btn">${escHtml(cta_text) || `Voir la fiche ${escHtml(outil.nom)} →`}</a>
+        <a href="${R}tools/${outil.dossierPlan}/${langue}/${outil_slug}/" class="pvac-cta-btn">${escHtml(cta_text) || `Voir la fiche ${escHtml(outil.nom)} →`}</a>
       </div>`
     : '';
 
@@ -753,8 +753,8 @@ ${bannerTag}
 ${navHTML('fr')}
 
 <div class="pvac-breadcrumb">
-  <a href="${R}index.html">Accueil</a><span class="sep">›</span>
-  <a href="${R}index.html#blog">Articles</a><span class="sep">›</span>
+  <a href="${R}">Accueil</a><span class="sep">›</span>
+  <a href="${R}#blog">Articles</a><span class="sep">›</span>
   <span>${escHtml(titre)}</span>
 </div>
 
@@ -1085,7 +1085,7 @@ function recoItem(a, langue) {
   return {
     title: a.title || '',
     desc: a.excerpt || '',
-    url: `${R}articles/${langue}/${a.slug}/index.html`,
+    url: `${R}articles/${langue}/${a.slug}/`,
     img: a.og_image || a.image || '',
     date: a.date || '',
     min: a.readTime || ''
@@ -1128,7 +1128,7 @@ function buildRecoBlocks(article, allArticles, langue) {
       <button class="reco-arrow reco-prev" type="button" data-dir="-1" aria-label="${L.prevAria}">‹</button>
       <div class="reco-track" id="reco-track">
         ${first.map(i => recoCardServerHTML(i, L)).join('')}
-        <a class="reco-card reco-more" href="${R}index.html#blog"><span>${L.more}</span></a>
+        <a class="reco-card reco-more" href="${R}#blog"><span>${L.more}</span></a>
       </div>
       <button class="reco-arrow reco-next-arrow" type="button" data-dir="1" aria-label="${L.nextArrowAria}">›</button>
     </div>
@@ -1152,7 +1152,7 @@ function buildRecoBlocks(article, allArticles, langue) {
     </div>
   </section>` : '';
 
-  const data = { labels: L, blogUrl: `${R}index.html#blog`, decouvrir, monde };
+  const data = { labels: L, blogUrl: `${R}#blog`, decouvrir, monde };
   const dataHTML = (decouvrir.length || monde.length)
     ? `<script type="application/json" id="reco-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
     : '';
@@ -1170,7 +1170,7 @@ function generateArticle(article, allArticles) {
 
   if (!slug) return null; // sécurité : jamais générer sans slug (URL invalide)
 
-  const canonicalUrl = `${SITE_ORIGIN}/articles/${langue}/${slug}/index.html`;
+  const canonicalUrl = `${SITE_ORIGIN}/articles/${langue}/${slug}/`;
 
   // Construit dynamiquement le bloc hreflang : uniquement pour les langues qui
   // existent RÉELLEMENT (article FR lui-même + traductions renseignées dans
@@ -1180,7 +1180,7 @@ function generateArticle(article, allArticles) {
   for (const [langCode, relId] of Object.entries(traductions || {})) {
     const rel = allArticles.find(a => String(a.id) === String(relId));
     if (rel && rel.slug) {
-      langueUrls[langCode] = `${SITE_ORIGIN}/articles/${langCode}/${rel.slug}/index.html`;
+      langueUrls[langCode] = `${SITE_ORIGIN}/articles/${langCode}/${rel.slug}/`;
     }
   }
   // Le x-default pointe toujours vers la version FR si elle existe, sinon
@@ -1316,7 +1316,7 @@ ${sharedJS()}
 // ════════════════════════════════════════════════════════════
 // GÉNÉRATEUR COMPARATEUR (X vs Y)
 // Source : Firestore collection "comparaisons"
-// Sortie : comparateur/{slug}/index.html
+// Sortie : comparateur/{slug}/
 //
 // Chaque doc comparaison référence deux outils par slug
 // (outil_a_slug / outil_b_slug). Au build, on va chercher
@@ -1413,7 +1413,7 @@ function logoInlineComp(outil) {
     : outil.emoji;
 }
 
-// ── Page listing paginée : comparateur/index.html, comparateur/page/2/index.html, ... ──
+// ── Page listing paginée : comparateur/, comparateur/page/2/, ... ──
 const COMPARATEUR_PAR_PAGE = 12;
 
 // Réutilise les classes .paire-link/.paire-logos/.paire-vs déjà stylées dans
@@ -1422,7 +1422,7 @@ const COMPARATEUR_PAR_PAGE = 12;
 // n'est disponible (ex: comparaison créée via secours sans lien renseigné).
 function comparateurDuelUrl(comp) {
   const lang = comp.langue || 'fr';
-  return lang === 'fr' ? `${R}comparateur/${comp.slug}/index.html` : `${R}comparateur/${lang}/${comp.slug}/index.html`;
+  return lang === 'fr' ? `${R}comparateur/${comp.slug}/` : `${R}comparateur/${lang}/${comp.slug}/`;
 }
 
 function comparateurItemHTML(comp, tools) {
@@ -1512,7 +1512,7 @@ function buildToolsDataJSON(tools, langue = 'fr') {
 
 function paginationHTML(currentPage, totalPages) {
   if (totalPages <= 1) return '';
-  const pageUrl = (n) => n === 1 ? `${R}comparateur/index.html` : `${R}comparateur/page/${n}/index.html`;
+  const pageUrl = (n) => n === 1 ? `${R}comparateur/` : `${R}comparateur/page/${n}/`;
   let links = '';
 
   links += currentPage > 1
@@ -1538,8 +1538,8 @@ function generateComparateurIndexPage(comparaisonsTriees, tools, pageNum, totalP
   const pageItems = comparaisonsTriees.slice(start, start + COMPARATEUR_PAR_PAGE);
 
   const canonicalUrl = pageNum === 1
-    ? `${SITE_ORIGIN}/comparateur/index.html`
-    : `${SITE_ORIGIN}/comparateur/page/${pageNum}/index.html`;
+    ? `${SITE_ORIGIN}/comparateur/`
+    : `${SITE_ORIGIN}/comparateur/page/${pageNum}/`;
 
   const titleTag = pageNum === 1
     ? `Comparateur d'outils IA — Comparaisons détaillées | Albexia`
@@ -1600,8 +1600,8 @@ ${buildListForLang(lang)}
   for (const lang of LANGS) comparisonCounts[lang] = comparaisonsTriees.filter(c => (c.langue || 'fr') === lang).length;
 
   const robotsTag = pageNum === 1 ? 'index, follow' : 'noindex, follow';
-  const prevUrl = pageNum === 2 ? `${SITE_ORIGIN}/comparateur/index.html` : `${SITE_ORIGIN}/comparateur/page/${pageNum-1}/index.html`;
-  const nextUrl = `${SITE_ORIGIN}/comparateur/page/${pageNum+1}/index.html`;
+  const prevUrl = pageNum === 2 ? `${SITE_ORIGIN}/comparateur/` : `${SITE_ORIGIN}/comparateur/page/${pageNum-1}/`;
+  const nextUrl = `${SITE_ORIGIN}/comparateur/page/${pageNum+1}/`;
 
   return `<!DOCTYPE html>
 <html lang="${langue}">
@@ -2007,7 +2007,7 @@ function generateComparaison(comp, tools, allComparaisons) {
   // plus besoin de suffixer le slug (chatgpt-vs-gemini-es), le dossier
   // suffit à distinguer les langues.
   const langPrefix = (l) => (l === 'fr' || !l) ? '' : `${l}/`;
-  const canonicalUrl = `${SITE_ORIGIN}/comparateur/${langPrefix(langue)}${slug}/index.html`;
+  const canonicalUrl = `${SITE_ORIGIN}/comparateur/${langPrefix(langue)}${slug}/`;
   const titleTag = comp.meta_title || `${a.nom} vs ${b.nom} — Comparaison complète | Albexia`;
   const metaDesc = comp.meta_description || comp.resume?.slice(0, 155) || `${a.nom} ou ${b.nom} ? Comparaison détaillée. Notre verdict Albexia.`;
 
@@ -2016,7 +2016,7 @@ function generateComparaison(comp, tools, allComparaisons) {
   for (const [langCode, relRef] of Object.entries(comp.traductions || {})) {
     const rel = allComparaisons.find(c => String(c.id) === String(relRef) || c.slug === relRef);
     if (rel && rel.slug) {
-      langueUrls[langCode] = `${SITE_ORIGIN}/comparateur/${langPrefix(langCode)}${rel.slug}/index.html`;
+      langueUrls[langCode] = `${SITE_ORIGIN}/comparateur/${langPrefix(langCode)}${rel.slug}/`;
     }
   }
   const xDefaultUrl = langueUrls.fr || canonicalUrl;
@@ -2269,7 +2269,7 @@ ${sharedJS()}
 // ════════════════════════════════════════════════════════════
 // GÉNÉRATEUR NICHES (micro-niches SEO par métier)
 // Source : Firestore collection "niches"
-// Sortie : niches/{slug}/index.html
+// Sortie : niches/{slug}/
 //
 // Seules les niches status==='publie' sont générées — un brouillon
 // reste en Firestore mais n'a jamais de page HTML publique tant que
@@ -2337,7 +2337,7 @@ function nicheDir(langue, slug) {
   return langue === 'fr' ? path.join('niches', slug) : path.join('niches', langue, slug);
 }
 function nicheUrl(langue, slug) {
-  return `${SITE_ORIGIN}/niches/${langue === 'fr' ? '' : langue + '/'}${slug}/index.html`;
+  return `${SITE_ORIGIN}/niches/${langue === 'fr' ? '' : langue + '/'}${slug}/`;
 }
 
 // Doc FR de référence d'une niche (elle-même si FR, sinon via traductions.fr)
@@ -2476,7 +2476,7 @@ ${faqItems.map(f => `      {
   const relatedHTML = nichesLiees.length ? `<div class="niche-section">
   <div class="niche-section-title">${L.autres(categorie)}</div>
   <div class="niche-related">
-    ${nichesLiees.map(n => `<a href="${R}niches/${langue === 'fr' ? '' : langue + '/'}${n.slug}/index.html" class="niche-related-link">${n.metier}</a>`).join('')}
+    ${nichesLiees.map(n => `<a href="${R}niches/${langue === 'fr' ? '' : langue + '/'}${n.slug}/" class="niche-related-link">${n.metier}</a>`).join('')}
   </div>
 </div>` : '';
 
@@ -2547,7 +2547,7 @@ ${faqHTML}
 ${relatedHTML}
 
 <div class="niche-cta-wrap">
-  <a href="${R}index.html#tools" class="niche-cta-btn">${L.explorer}</a>
+  <a href="${R}#tools" class="niche-cta-btn">${L.explorer}</a>
 </div>
 
 
@@ -3236,7 +3236,7 @@ function toolVideothequeFolder(tool) {
 function tutoNavHTML(outilId, outilNom) {
   const onclickSoumettre = `ouvrirModalSoumission('${outilId||''}','${(outilNom||'').replace(/'/g,"&#39;")}')`;
   return `<nav>
-  <a href="${R}index.html" class="logo" style="text-decoration:none;color:inherit;">
+  <a href="${R}" class="logo" style="text-decoration:none;color:inherit;">
     <svg viewBox="0 0 130 36" xmlns="http://www.w3.org/2000/svg" height="32" aria-label="Albexia">
       <polygon points="2,10 14,32 10,32" fill="#ff6b9d"/>
       <polygon points="14,2 18,12 10,12" fill="#ff6b9d" opacity="0.6"/>
@@ -3245,10 +3245,10 @@ function tutoNavHTML(outilId, outilNom) {
     </svg>
   </a>
   <div class="nav-links">
-    <a href="${R}index.html#tools" class="nav-link" style="text-decoration:none;">Outils</a>
-    <a href="${R}index.html#blog" class="nav-link" style="text-decoration:none;">Blog</a>
-    <a href="${R}index.html#gallery" class="nav-link" style="text-decoration:none;">Galerie</a>
-    <a href="${R}tutoriels/index.html" class="nav-link active" style="text-decoration:none;">Tutoriels</a>
+    <a href="${R}#tools" class="nav-link" style="text-decoration:none;">Outils</a>
+    <a href="${R}#blog" class="nav-link" style="text-decoration:none;">Blog</a>
+    <a href="${R}#gallery" class="nav-link" style="text-decoration:none;">Galerie</a>
+    <a href="${R}tutoriels/" class="nav-link active" style="text-decoration:none;">Tutoriels</a>
     <a href="${R}comparateur/" class="nav-link" style="text-decoration:none;">Comparateur</a>
     <a href="${R}ressources.html" class="nav-link" style="text-decoration:none;">Ressources</a>
   </div>
@@ -3262,7 +3262,7 @@ function tutoHubNavHTML(langue) {
   const L = tutoL(langue);
   const lien = (k, href) => `<a href="${href}" class="nav-link"${st ? '' : ` data-i18n="nav.${k}"`} style="text-decoration:none;">${L[k]}</a>`;
   return `<nav>
-  <a href="${R}index.html" class="logo" style="text-decoration:none;color:inherit;">
+  <a href="${R}" class="logo" style="text-decoration:none;color:inherit;">
     <svg viewBox="0 0 130 36" xmlns="http://www.w3.org/2000/svg" height="32" aria-label="Albexia">
       <polygon points="2,10 14,32 10,32" fill="#ff6b9d"/>
       <polygon points="14,2 18,12 10,12" fill="#ff6b9d" opacity="0.6"/>
@@ -3271,9 +3271,9 @@ function tutoHubNavHTML(langue) {
     </svg>
   </a>
   <div class="nav-links">
-    ${lien('home', R + 'index.html')}
-    ${lien('tools', R + 'index.html#tools')}
-    ${lien('blog', R + 'index.html#blog')}
+    ${lien('home', R + '')}
+    ${lien('tools', R + '#tools')}
+    ${lien('blog', R + '#blog')}
   </div>
 </nav>`;
 }
@@ -3283,9 +3283,9 @@ function tutoFooterHTML(langue) {
   const L = tutoL(langue);
   return `<footer style="border-top:1px solid var(--border);padding:32px;text-align:center;color:var(--text-dim);font-size:12px;margin-top:auto;">
   <p style="margin-bottom:8px;">
-    <a href="${R}index.html#tools" style="color:var(--text-dim);text-decoration:none;margin:0 10px;">${L.tools}</a>
-    <a href="${R}index.html#blog" style="color:var(--text-dim);text-decoration:none;margin:0 10px;">${L.blog}</a>
-    <a href="${R}tutoriels/index.html" style="color:var(--accent2);text-decoration:none;margin:0 10px;">${L.tutorials}</a>
+    <a href="${R}#tools" style="color:var(--text-dim);text-decoration:none;margin:0 10px;">${L.tools}</a>
+    <a href="${R}#blog" style="color:var(--text-dim);text-decoration:none;margin:0 10px;">${L.blog}</a>
+    <a href="${R}tutoriels/" style="color:var(--accent2);text-decoration:none;margin:0 10px;">${L.tutorials}</a>
     <a href="${R}mentions-legales.html" style="color:var(--text-dim);text-decoration:none;margin:0 10px;">${L.legal}</a>
     <a href="${R}politique-confidentialite.html" style="color:var(--text-dim);text-decoration:none;margin:0 10px;">${L.privacy}</a>
   </p>
@@ -3651,9 +3651,9 @@ ${noteFn}
 </script>`;
 }
 
-// ── Page vitrine : tutoriels/index.html (structure identique à l'ancien tutoriels.html) ──
+// ── Page vitrine : tutoriels/ (structure identique à l'ancien tutoriels.html) ──
 function generateVideothequeHub(toolsAvecVideos, tousOutils = []) {
-  const canonicalUrl = `${SITE_ORIGIN}/tutoriels/index.html`;
+  const canonicalUrl = `${SITE_ORIGIN}/tutoriels/`;
   const titleTag = `Tutoriels vidéo IA : apprendre ChatGPT, Midjourney et plus | Albexia`;
   const metaDesc = `Toute la vidéothèque Albexia : des tutoriels vidéo gratuits, en français, pour apprendre à utiliser les meilleurs outils IA.`;
   const totalVideos = toolsAvecVideos.reduce((s, t) => s + (t.videotheque||[]).length, 0);
@@ -4386,11 +4386,11 @@ async function main() {
 
   console.log(`\n✅ Outils — ${generated} régénérée(s), ${unchanged} inchangée(s) (skip), ${noFiche} ignorée(s) (generer_fiche=false), ${skipped} slug vide(s).`);
   console.log(`\nStructure :`);
-  console.log(`  tools/featured/fr/{slug}/index.html`);
-  console.log(`  tools/featured/en/{slug}/index.html`);
-  console.log(`  tools/featured/es/{slug}/index.html`);
-  console.log(`  tools/starter/{langue}/{slug}/index.html`);
-  console.log(`  tools/standard/{langue}/{slug}/index.html`);
+  console.log(`  tools/featured/fr/{slug}/`);
+  console.log(`  tools/featured/en/{slug}/`);
+  console.log(`  tools/featured/es/{slug}/`);
+  console.log(`  tools/starter/{langue}/{slug}/`);
+  console.log(`  tools/standard/{langue}/{slug}/`);
 
   // ─── FLAG fiche_generee SUR LES OUTILS ───
   // Écrit uniquement les changements (pas de timestamp : évite de modifier le hash à chaque run).
@@ -4521,7 +4521,7 @@ async function main() {
   }
 
   console.log(`✅ Vidéothèques outil — ${vtGenerated} régénérée(s), ${vtUnchanged} inchangée(s) (skip), ${vtSkipped} ignorée(s).`);
-  console.log(`  tools/{plan}/{fr|en|es}/{slug}/tutoriels/index.html`);
+  console.log(`  tools/{plan}/{fr|en|es}/{slug}/tutoriels/`);
 
   // ── Page vitrine (hub) — un seul fichier, régénéré à chaque run ──
   // Coût négligeable (une seule écriture) et évite de suivre un hash
@@ -4531,7 +4531,7 @@ async function main() {
 
   fs.mkdirSync('tutoriels', { recursive: true });
   fs.writeFileSync(path.join('tutoriels', 'index.html'), generateVideothequeHub(toolsAvecVideosUniques, tools), 'utf8');
-  console.log(`✅ Page vitrine — tutoriels/index.html (${toolsAvecVideosUniques.length} outils, régénérée à chaque run).`);
+  console.log(`✅ Page vitrine — tutoriels/ (${toolsAvecVideosUniques.length} outils, régénérée à chaque run).`);
 
   // ── Nettoyage des vidéothèques orphelines (outil supprimé ou vidéos retirées) ──
   // Dossiers valides = ceux des documents qui ont leur propre vidéothèque + ceux générés
@@ -4605,9 +4605,9 @@ async function main() {
 
   console.log(`\n✅ Articles — ${articlesGenerated} régénéré(s), ${articlesUnchanged} inchangé(s) (skip), ${articlesSkippedNoCorps} ignoré(s) (corps_html vide), ${articlesSkippedNoSlug} slug vide.`);
   console.log(`\nStructure :`);
-  console.log(`  articles/fr/{slug}/index.html`);
-  console.log(`  articles/en/{slug}/index.html`);
-  console.log(`  articles/es/{slug}/index.html`);
+  console.log(`  articles/fr/{slug}/`);
+  console.log(`  articles/en/{slug}/`);
+  console.log(`  articles/es/{slug}/`);
 
   // ════════════════════════════════════════════════════════════
   //  ARTICLES CRÉATEURS (revendication + rédaction, voir schéma dédié)
@@ -4778,9 +4778,9 @@ async function main() {
 
   console.log(`\n✅ Comparateur — ${compGenerated} régénérée(s) (dont ${compCascade} via cascade outil modifié), ${compUnchanged} inchangée(s) (skip), ${compSkippedNoSlug} ignorée(s) (slug vide).`);
   console.log(`\nStructure :`);
-  console.log(`  comparateur/{slug}/index.html            (FR)`);
-  console.log(`  comparateur/en/{slug}/index.html         (EN)`);
-  console.log(`  comparateur/es/{slug}/index.html         (ES)`);
+  console.log(`  comparateur/{slug}/            (FR)`);
+  console.log(`  comparateur/en/{slug}/         (EN)`);
+  console.log(`  comparateur/es/{slug}/         (ES)`);
 
   // ─── NETTOYAGE DES COMPARAISONS ORPHELINES ───
   console.log(`\n🧹 Nettoyage des pages comparateur orphelines...`);
@@ -4824,7 +4824,7 @@ async function main() {
   console.log(`✓ ${removedComparaisons} dossier(s) comparateur orphelin(s) supprimé(s).`);
 
   // ════════════════════════════════════════════════════════════
-  // COMPARATEUR — PAGE LISTING PAGINÉE (comparateur/index.html)
+  // COMPARATEUR — PAGE LISTING PAGINÉE (comparateur/)
   // ════════════════════════════════════════════════════════════
   // Régénérée si : une comparaison a été ajoutée/modifiée/supprimée
   // (le nombre total ou le hash de l'ensemble a changé), ou si le
@@ -4893,17 +4893,17 @@ async function main() {
   <script src="${R}js/theme.js"></script>
   <title>Redirection — Comparateur | Albexia</title>
   <meta name="robots" content="noindex, follow" />
-  <link rel="canonical" href="${SITE_ORIGIN}/comparateur/index.html" />
-  <meta http-equiv="refresh" content="0; url=${R}comparateur/index.html" />
-  <script>window.location.replace('${R}comparateur/index.html');</script>
+  <link rel="canonical" href="${SITE_ORIGIN}/comparateur/" />
+  <meta http-equiv="refresh" content="0; url=${R}comparateur/" />
+  <script>window.location.replace('${R}comparateur/');</script>
   <link rel="stylesheet" href="${R}css/themes.css">
 </head>
 <body>
   <p>Cette page a été déplacée. Si vous n'êtes pas redirigé automatiquement,
-  <a href="${R}comparateur/index.html">cliquez ici</a>.</p>
+  <a href="${R}comparateur/">cliquez ici</a>.</p>
 </body>
 </html>`, 'utf8');
-  console.log(`\n↪️  Redirection tools/comparateur.html → comparateur/index.html écrite.`);
+  console.log(`\n↪️  Redirection tools/comparateur.html → comparateur/ écrite.`);
 
   // ════════════════════════════════════════════════════════════
   // NICHES (micro-niches SEO par métier)
@@ -4975,9 +4975,9 @@ async function main() {
 
   console.log(`\n✅ Niches — ${nichesGenerated} régénérée(s) (dont ${nichesCascade} via cascade outil modifié), ${nichesUnchanged} inchangée(s) (skip), ${nichesSkippedBrouillon} non publiée(s) (brouillon ou traduction incomplète), ${nichesSkippedNoSlug} ignorée(s) (slug vide).`);
   console.log(`\nStructure :`);
-  console.log(`  niches/{slug}/index.html          (FR)`);
-  console.log(`  niches/en/{slug}/index.html       (EN)`);
-  console.log(`  niches/es/{slug}/index.html       (ES)`);
+  console.log(`  niches/{slug}/          (FR)`);
+  console.log(`  niches/en/{slug}/       (EN)`);
+  console.log(`  niches/es/{slug}/       (ES)`);
 
   // ─── NETTOYAGE DES NICHES ORPHELINES OU DÉPUBLIÉES ───
   console.log(`\n🧹 Nettoyage des pages niches orphelines ou dépubliées...`);
@@ -5084,10 +5084,10 @@ async function main() {
 
   console.log(`\n✅ Glossaire — ${glossGenerated} régénéré(s) (dont ${glossCascade} via cascade outil modifié), ${glossUnchanged} inchangé(s) (skip), ${glossSkippedBrouillon} en brouillon (non générés), ${glossSkippedNoSlug} ignoré(s) (slug vide).`);
   console.log(`\nStructure :`);
-  console.log(`  glossaire/{slug}/index.html (FR)`);
-  console.log(`  glossaire/{slug}/en/index.html (EN, si traduit)`);
-  console.log(`  glossaire/{slug}/es/index.html (ES, si traduit)`);
-  console.log(`  glossaire/index.html (hub)`);
+  console.log(`  glossaire/{slug}/ (FR)`);
+  console.log(`  glossaire/{slug}/en/ (EN, si traduit)`);
+  console.log(`  glossaire/{slug}/es/ (ES, si traduit)`);
+  console.log(`  glossaire/ (hub)`);
 
   // ─── NETTOYAGE DES PAGES GLOSSAIRE ORPHELINES OU DÉPUBLIÉES ───
   console.log(`\n🧹 Nettoyage des pages glossaire orphelines ou dépubliées...`);
@@ -5293,7 +5293,7 @@ async function main() {
     libellesFirestore: libellesCategories,
   });
   console.log(`✅ Catégories — ${catResult.genere} page(s) générée(s) sur ${catResult.langues} langue(s)${catResult.redirections ? `, ${catResult.redirections} redirection(s) d'anciennes URLs` : ''}.`);
-  console.log(`  categorie/{langue}/{slug}/index.html`);
+  console.log(`  categorie/{langue}/{slug}/`);
 
   // ─── SAUVEGARDE DE L'ÉTAT DE GÉNÉRATION ───
   // newState ne contient que les docs actuellement en base : un doc supprimé

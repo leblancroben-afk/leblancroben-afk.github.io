@@ -4599,23 +4599,6 @@ async function main() {
   }
 
   let removedComparaisons = 0;
-  // Ancien slug EN/ES d'une comparaison (= slug FR) remplacé par un slug saisi : redirection noindex.
-  for (const comp of comparaisons) {
-    const lang = comp.langue || 'fr';
-    if (lang === 'fr' || !comp.traductions || !comp.traductions.fr || !comp.slug) continue;
-    const frDoc = comparaisons.find(c => String(c.id) === String(comp.traductions.fr));
-    if (!frDoc || !frDoc.slug || frDoc.slug === comp.slug) continue;
-    if (comparaisons.some(c => (c.langue || 'fr') === lang && c.slug === frDoc.slug)) continue;
-    const url = `${SITE_ORIGIN}/comparateur/${lang}/${comp.slug}/`;
-    const dir = path.join('comparateur', lang, frDoc.slug);
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'),
-      `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><title>Albexia</title>
-<link rel="canonical" href="${url}"><meta http-equiv="refresh" content="0;url=${url}"><meta name="robots" content="noindex,follow">
-<script>location.replace(${JSON.stringify(url)})</script></head><body><a href="${url}">${url}</a></body></html>`, 'utf8');
-    validComparaisonPaths.add(path.join('comparateur', lang, frDoc.slug));
-  }
-
   if (fs.existsSync('comparateur')) {
     // Racine : comparaisons FR (dossiers slug directs). 'page', 'en' et 'es'
     // sont des dossiers réservés (pagination / langues), jamais une comparaison.

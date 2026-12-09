@@ -2016,6 +2016,11 @@ function nettoyerCorpsComparatif(html, titre) {
   if (!slug || !comp.meta_title || !comp.meta_description || !(comp.corps_html || '').trim()) return null;
 
   const langPrefix = (l) => (l === 'fr' || !l) ? '' : `${l}/`;
+  const ogImage = (comp.og_image || '').trim();
+  // Couverture affichée en tête de page : 16:9, pleine largeur de la colonne, coins arrondis (styles inline, sans CSS externe)
+  const coverHTML = ogImage
+    ? `<figure style="margin:0 0 24px"><img src="${escHtml(ogImage)}" alt="${escHtml(comp.titre || '')}" loading="eager" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px" /></figure>`
+    : '';
   const canonicalUrl = `${SITE_ORIGIN}/comparateur/${langPrefix(langue)}${slug}/`;
 
   const langueUrls = { [langue]: canonicalUrl };
@@ -2046,6 +2051,7 @@ ${hreflangTags}
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${canonicalUrl}" />
   <meta property="og:locale" content="${ogLocales[langue] || 'fr_FR'}" />
+  ${ogImage ? `<meta property="og:image" content="${escHtml(ogImage)}" />\n  <meta name="twitter:image" content="${escHtml(ogImage)}" />` : ''}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escHtml(comp.meta_title)}" />
   <meta name="twitter:description" content="${escHtml(comp.meta_description)}" />
@@ -2057,7 +2063,7 @@ ${hreflangTags}
 </head>
 <body>
 ${navHTML(langue)}
-<main class="cp-html-body"><div class="cp-html-inner">${nettoyerCorpsComparatif(comp.corps_html, comp.titre)}</div></main>
+<main class="cp-html-body">${coverHTML}<div class="cp-html-inner">${nettoyerCorpsComparatif(comp.corps_html, comp.titre)}</div></main>
 ${footerHTML(langue)}
 ${sharedJS()}
 </body>

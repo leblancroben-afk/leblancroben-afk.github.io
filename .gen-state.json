@@ -1481,16 +1481,16 @@
   },
   "comparaisons": {
     "chatgpt-vs-claude": {
-      "hash": "89a06dbdd980630be0b2bf24eefc6843a7ea487efe921468edd251d3f4190746",
-      "updatedAtMs": 1796825408688
+      "hash": "6de412a61bdd500dd0116ea11adbfd8ddf170131ae2bb75c039f48c442db8e2c",
+      "updatedAtMs": 1796826348610
     },
     "chatgpt-vs-claude-en": {
-      "hash": "3dba57f14932b358485b21068e66f6bcb823e932a7d54a97a28dcf13696cf0f3",
-      "updatedAtMs": 1796825408997
+      "hash": "8f3ada8de0553cb5469a92dfdce013ac4bc66111dec705f858a5d8f667165069",
+      "updatedAtMs": 1796826348940
     },
     "chatgpt-vs-claude-es": {
-      "hash": "c7ea86b68c116968d0a0bfcc302835842d56b9bf76b6d5e1c631fa577a210d3e",
-      "updatedAtMs": 1796825409292
+      "hash": "8bad1fceef4691a22cdc53185925858517c36d07a06a1677cd7765c25daee244",
+      "updatedAtMs": 1796826349284
     },
     "chatgpt-vs-gemini-ai": {
       "hash": "c8d1dcba41eb823ebbe7b3db76f4154507d6fe8ca08a3e97757d7fc7d44208eb",

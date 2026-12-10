@@ -153,6 +153,7 @@ Par outil :
 - idees_utilisation : 4 à 5 cas d'usage concrets et variés, chacun en une à deux phrases (situation, public, bénéfice précis), tableau de chaînes. Privilégie des situations réalistes adaptées aux capacités réelles de l'outil. Tableau vide si incertain.
 - prompts : 3 à 5 prompts prêts à copier-coller, spécifiques à l'outil, chacun avec le contexte, la tâche, le format attendu et les contraintes, tableau de chaînes. Uniquement si l'outil se prête à un prompt (texte, image, code, etc.). Tableau vide sinon.
 - meta_description : 155 caractères maximum.
+- title_seo : titre SEO spécifique à l'outil, en français, de 50 à 60 caractères (60 au maximum). Il reflète le positionnement réel vérifié dans les sources (ex. génération vidéo → « création vidéo par IA » ; rédaction → « rédaction et usages réels » ; programmation → « développement et fonctionnalités réelles »). Sans répéter inutilement le nom de l'outil, sans formule générique identique pour tous les outils, sans « Avis, Prix & Alternatives », sans « | Albexia » (ajouté automatiquement), sans promesse ni fonctionnalité non vérifiée. Si tu ne peux pas le rédiger avec certitude, mets null.
 - tarifs : formules réellement publiées sur le site officiel {nom, prix, periode, desc}. Respecte devise et périodicité affichées ; distingue mensuel et annuel. Si un montant n'est pas visible, laisse prix et periode à "". Ne transforme jamais une formule sur devis en prix inventé. Un tableau vide vaut mieux qu'un tarif inventé.
 - interface_fr, api, mobile, essai_gratuit : true, false ou null si incertain.
 - modele : "proprietaire" ou "open_source", null si incertain. annee_creation : entier ou null.
@@ -201,6 +202,7 @@ const SCHEMA_LOT = {
       },
       presentation: { type: 'STRING', nullable: true },
       meta_description: { type: 'STRING', nullable: true },
+      title_seo: { type: 'STRING', nullable: true },
       // Sections enrichies : déclarées dans le schéma pour être renvoyées par Groq
       points_forts: { type: 'ARRAY', nullable: true, items: { type: 'STRING' } },
       limite: { type: 'STRING', nullable: true },
@@ -542,6 +544,19 @@ function faviconPourUrl(url) {
   } catch { return ''; }
 }
 
+// Titre SEO renvoyé par l'IA : valide seulement s'il est propre. Sinon null (rien n'est écrit).
+// Ne contient ni la marque (ajoutée par gen-fiches), ni balises HTML, ni retour à la ligne.
+function titreSeoIAValide(valeur) {
+  if (typeof valeur !== 'string') return null;
+  let t = valeur.replace(/\s+/g, ' ').trim();
+  t = t.replace(/\s*\|\s*albexia\s*$/i, '').trim();
+  if (t.length < 25 || t.length > 60) return null;
+  if (/[<>]/.test(t)) return null;
+  if (/albexia/i.test(t)) return null;
+  if (/avis,?\s*prix/i.test(t)) return null;
+  return t;
+}
+
 function construireMiseAJour(outil, infos, categorie) {
   // Logo saisi dans l'admin en priorité ; sinon icône du site officiel.
   const favicon = outil.logo_url || faviconPourUrl(infos.url);
@@ -592,6 +607,10 @@ function construireMiseAJour(outil, infos, categorie) {
     recherche_web_effectuee: true,
     recherche_effectuee_le: FieldValue.serverTimestamp(),
     ...(infos.meta_description ? { meta_description: infos.meta_description } : {}),
+    // Titre SEO IA : écrit seulement s'il est valide et si l'admin n'a pas déjà saisi meta_title.
+    // Absent ou invalide → champ non touché (les valeurs existantes sont conservées par update()).
+    ...(titreSeoIAValide(infos.title_seo) && !String(outil.meta_title || '').trim()
+      ? { title_seo: titreSeoIAValide(infos.title_seo) } : {}),
     status: 'active',
     generer_fiche: true,
     enrichi_ia: true,

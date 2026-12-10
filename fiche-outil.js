@@ -324,6 +324,15 @@ function statsJS(toolId) {
   return `<script>(function(){var W='https://albexia-paiement.leblancroben.workers.dev/stats',ID='${id}';function s(b){try{fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){});}catch(e){}}s({outil_id:ID,type:'vue'});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.fo-hero-btns a[target="_blank"]');if(a)s({outil_id:ID,type:'clic',source:'autre'});});})();</script>`;
 }
 
+// Titre SEO IA → titre final avec la marque une seule fois. Retourne '' si invalide (→ gabarit).
+function titreSeoFinal(valeur) {
+  if (typeof valeur !== 'string') return '';
+  let t = valeur.replace(/\s+/g, ' ').trim();
+  t = t.replace(/\s*\|\s*albexia\s*$/i, '').trim();
+  if (!t || /[<>]/.test(t) || /albexia/i.test(t)) return '';
+  return `${t} | Albexia`;
+}
+
 function generateFiche(tool, allTools = [], deps) {
   const { esc, slugify, seoHeadTags, toolLangueUrls, toolFicheUrl, navHTML, footerHTML, faqJS, tutorialJS, sharedJS, R } = deps;
   const langue = ['fr', 'en', 'es'].includes(tool.langue) ? tool.langue : 'fr';
@@ -664,8 +673,9 @@ function generateFiche(tool, allTools = [], deps) {
 
   // ── SEO ──
   // Titre SEO personnalisé (saisi dans l'admin, par langue). Repli sur le gabarit générique.
-  const titreSeo = String(tool.meta_title || '').trim();
-  const titre = titreSeo || `${name} — ${T.title} | Albexia`;
+  // Priorité : 1) meta_title saisi à la main dans l'admin  2) title_seo généré par l'IA  3) gabarit générique.
+  const titreManuel = String(tool.meta_title || '').trim();
+  const titre = titreManuel || titreSeoFinal(tool.title_seo) || `${name} — ${T.title} | Albexia`;
   const metaDesc = E(((tool.meta_description || description) || '').slice(0, 155));
   const { canonicalUrl, hreflangTags, ogLocale, ogLocaleAlternates } = seoHeadTags(langue, toolLangueUrls(tool, allTools));
 

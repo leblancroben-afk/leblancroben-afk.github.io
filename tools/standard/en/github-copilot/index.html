@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-static-lang>
+<head>
+  <meta charset="UTF-8">
+  <script src="/js/theme.js"></script><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Copilot : IA assistant for coding</title>
+  <meta name="description" content="Discover GitHub Copilot: code generation, debugging, AI agents and integration into key development environments.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://albexia.com/tools/standard/en/github-copilot/">
+  <link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/github-copilot/" />
+  <link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/github-copilot/" />
+  <link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/github-copilot/" />
+  <meta property="og:title" content="GitHub Copilot : IA assistant for coding">
+  <meta property="og:description" content="Discover GitHub Copilot: code generation, debugging, AI agents and integration into key development environments.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://albexia.com/tools/standard/en/github-copilot/">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <link rel="icon" type="image/png" sizes="512x512" href="https://albexia.com/assets/logo-512.png"><link rel="apple-touch-icon" href="https://albexia.com/assets/logo-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/tool-detail.css">
+  <link rel="stylesheet" href="/css/fiche-outil.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GitHub Copilot","description":"GitHub Copilot is a programming assistant based on artificial intelligence. Integrated with code editors and GitHub, it helps developers write code, understand a project, correct errors, generate tests and automate certain development tasks.","url":"https://albexia.com/tools/standard/en/github-copilot/","inLanguage":"en","applicationCategory":"Programming & app building","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"months"},{"@type":"Offer","name":"Pro","price":"10","priceCurrency":"USD","description":"months"},{"@type":"Offer","name":"Pro+","price":"39","priceCurrency":"USD","description":"months"},{"@type":"Offer","name":"Max","price":"100","priceCurrency":"USD","description":"months"}],"dateModified":"2026-12-10"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://albexia.com/"},{"@type":"ListItem","position":2,"name":"Programming & app building","item":"https://albexia.com/categorie/en/programmation-et-creation-d-applications/"},{"@type":"ListItem","position":3,"name":"GitHub Copilot","item":"https://albexia.com/tools/standard/en/github-copilot/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is GitHub Copilot?","acceptedAnswer":{"@type":"Answer","text":"GitHub Copilot is an IA programming assistant developed by GitHub. It helps to write, understand, correct and improve code in different development environments."}},{"@type":"Question","name":"Is GitHub Copilot free?","acceptedAnswer":{"@type":"Answer","text":"Yes. GitHub offers a Free formula with a limited number of code additions and interactions with the wizard. Pay subscriptions offer more capacity."}},{"@type":"Question","name":"What programming languages does GitHub Copilot support?","acceptedAnswer":{"@type":"Answer","text":"GitHub Copilot works with languages present in public depots used for training. The quality of suggestions varies according to language and context."}},{"@type":"Question","name":"Does GitHub Copilot work with Visual Studio Code?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is integrated into Visual Studio Code and compatible with several other publishers and environments, including Visual Studio, JetBrains, Xcode and Eclipse."}},{"@type":"Question","name":"Can GitHub Copilot edit multiple files?","acceptedAnswer":{"@type":"Answer","text":"Yes. Its Agent mode can scan a project and make changes on several files to perform a development task."}},{"@type":"Question","name":"Can GitHub Copilot replace a developer?","acceptedAnswer":{"@type":"Answer","text":"No. It can speed up some programming tasks, but the developer has to check the code, test the results and make technical decisions."}}]}</script>
+</head>
+<body>
+<nav>
+  <div class="logo"><a href="/index.html" aria-label="Albexia" style="display:flex;text-decoration:none">
+    <svg viewBox="0 0 130 36" xmlns="http://www.w3.org/2000/svg" height="32" aria-label="Albexia">
+      <style>.poly-part{animation:buildIn 1.2s ease-out forwards;opacity:0}.logo-text{animation:fadeIn 1s ease-out 0.8s forwards;opacity:0}@keyframes buildIn{0%{opacity:0;transform:translateY(10px) scale(.8)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes fadeIn{0%{opacity:0;transform:translateX(-5px)}100%{opacity:1;transform:translateX(0)}}.part-1{animation-delay:.1s}.part-2{animation-delay:.3s}.part-3{animation-delay:.5s}</style>
+      <polygon class="poly-part part-1" points="2,10 14,32 10,32" fill="#ff6b9d"/>
+      <polygon class="poly-part part-2" points="14,2 18,12 10,12" fill="#ff6b9d" opacity="0.6"/>
+      <polygon class="poly-part part-3" points="26,10 14,32 18,32" fill="#ff6b9d"/>
+      <text class="logo-text" x="36" y="26" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#f0f0f5" letter-spacing="-0.5">Albe<tspan fill="#ff6b9d">x</tspan>ia</text>
+    </svg>
+  </a></div>
+  <div class="nav-links">
+    <a class="nav-link" href="/index.html" style="text-decoration:none;display:inline-flex;align-items:center">Home</a>
+    <a class="nav-link" href="/index.html#tools" style="text-decoration:none;display:inline-flex;align-items:center">Tools</a>
+    <a class="nav-link" href="/index.html#blog" style="text-decoration:none;display:inline-flex;align-items:center">Blog</a>
+  </div>
+  <button type="button" class="nav-search-btn" id="search-open" aria-label="Rechercher" data-i18n-aria-label="search.open"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="nav-profile-slot">
+    <a href="/profil.html" id="nav-profile-btn" class="nav-avatar-link" style="display:none" title="My profile">
+      <div class="nav-avatar" id="nav-avatar">?</div>
+    </a>
+    <a href="/profil.html" id="nav-login-btn" class="nav-link" style="display:none">Log in</a>
+  </div>
+  <a href="/soumettre/" class="nav-cta">Submit a tool +</a>
+</nav>
+<div class="search-overlay" id="search-overlay" hidden role="dialog" aria-modal="true" aria-label="Recherche">
+  <form class="search-bar" id="search-form" autocomplete="off">
+    <span class="search-bar-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <input class="search-bar-input" id="search-input" type="search" placeholder="Rechercher un outil, un tutoriel, un article..." data-i18n-placeholder="search.placeholder" autocomplete="off">
+    <button type="submit" class="search-bar-go" aria-label="Rechercher" data-i18n-aria-label="search.submit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="search-bar-close" id="search-close" aria-label="Fermer" data-i18n-aria-label="search.close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </form>
+  <div class="search-results" id="search-results"></div>
+</div>
+<script type="module" src="/js/auth-nav.js"></script>
+<script type="module" src="/js/notifications.js"></script>
+<script src="/js/header.js" defer></script>
+<main class="fo-page fo-theme-template" data-fo-id="125-en">
+
+<header class="fo-hero">
+  <div class="fo-wrap">
+    <nav class="fo-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/categorie/en/programmation-et-creation-d-applications/">Programming &amp; app building</a></li><li aria-current="page">GitHub Copilot</li></ol></nav>
+    <div class="fo-topbar">
+      <div class="fo-actions-top">
+        <button type="button" class="fo-pill" data-fo-share data-copied="Link copied"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
+        <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="In your favorites" data-off="Add to favorites"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Add to favorites</span></button>
+      </div>
+    </div>
+    <div class="fo-hero-grid">
+      <div class="fo-hero-left">
+        <div class="fo-id">
+          <div class="fo-logo" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=128&amp;domain=github.com https://icons.duckduckgo.com/ip3/github.com.ico"><span class="fo-letter" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?sz=128&amp;domain=github.com" alt="GitHub Copilot logo" fetchpriority="high" referrerpolicy="no-referrer"></div>
+          <div class="fo-id-info">
+            <h1 class="fo-title">GitHub Copilot</h1>
+            <p class="fo-short">GitHub Copilot is a programming assistant based on artificial intelligence. Integrated with code editors and GitHub, it helps developers write code, understand a project, correct errors, generate tests and automate certain development tasks.</p>
+            <div class="fo-rating"><span class="fo-stars" data-fo-stars data-fo-static aria-hidden="true" hidden><span class=""><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span class=""><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span class=""><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span class=""><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span class=""><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span></span><span class="fo-score" data-fo-score data-fo-static hidden></span><span class="fo-badge fo-badge-new" data-fo-new>New</span></div>
+          </div>
+        </div>
+        <div class="fo-tags"><span class="fo-tag">GitHub Copilot</span><span class="fo-tag">assistant de code</span><span class="fo-tag">programmation</span><span class="fo-tag">développement logiciel</span></div>
+        <div class="fo-hero-btns">
+          <a href="https://github.com/features/copilot" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>Visit website</span><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        </div>
+      </div>
+      <div class="fo-hero-right"><div class="fo-sponsor" hidden></div>
+<script type="module">
+import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
+const ID = "125-en";
+// Identifiant de l'outil de base : la version FR (les versions EN/ES sont « ID-en » et « ID-es »)
+const BASE = ID.replace(/-(en|es)$/, '');
+const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
+const TXT = { fr: { sp: 'Sponsorisé', voir: 'Voir la fiche' }, en: { sp: 'Sponsored', voir: 'View listing' }, es: { sp: 'Patrocinado', voir: 'Ver la ficha' } }[LANG] || { sp: 'Sponsorisé', voir: 'Voir la fiche' };
+const zone = document.querySelector('.fo-sponsor');
+// Plan en direct : la fiche se met à jour dès qu'un outil passe à Featured, sans régénération
+(async () => {
+  try {
+    const snap = await getDoc(doc(db, 'outils', ID));
+    if (!snap.exists() || snap.data().plan !== 'featured') return;
+    const rating = document.querySelector('.fo-rating');
+    if (!rating) return;
+    const lang = (document.documentElement.lang || 'fr').slice(0, 2);
+    const libelle = lang === 'en' ? 'Recommended' : lang === 'es' ? 'Recomendado' : 'Recommandé';
+    // Le badge généré (ex. « Partenaire » pour Starter) est remplacé par le badge Featured
+    let b = rating.querySelector('.fo-badge-plan');
+    if (b && b.dataset.foPlanLive === 'featured' && b.textContent === libelle) return;
+    if (!b) { b = document.createElement('span'); rating.append(b); }
+    b.className = 'fo-badge fo-badge-plan';
+    b.dataset.foPlanLive = 'featured';
+    b.textContent = libelle;
+  } catch (e) { console.error('[plan en direct]', e); }
+})();
+const DUREE = 15000;
+function carte(o) {
+  const c = document.createElement('div');
+  c.style.cssText = 'border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;background:linear-gradient(135deg,#0b1020,#1b1b3a);color:#fff;display:flex;flex-direction:column;gap:10px';
+  const haut = document.createElement('div');
+  haut.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';
+  const logo = document.createElement(o.favicon ? 'img' : 'div');
+  logo.style.cssText = 'width:44px;height:44px;border-radius:10px;background:#fff1;display:flex;align-items:center;justify-content:center;font-weight:700';
+  if (o.favicon) { logo.src = o.favicon; logo.alt = ''; } else { logo.textContent = (o.name || '?').charAt(0).toUpperCase(); }
+  const nom = document.createElement('b');
+  nom.style.cssText = 'font-size:1.1rem';
+  nom.textContent = o.name || '';
+  const badge = document.createElement('span');
+  badge.style.cssText = 'background:#f59e0b33;color:#fbbf24;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:600';
+  badge.textContent = TXT.sp;
+  haut.append(logo, nom, badge);
+  const desc = document.createElement('p');
+  desc.style.cssText = 'margin:0;opacity:.85;font-size:.9rem';
+  desc.textContent = o.description || '';
+  c.append(haut, desc);
+  // Lien vers la fiche : première page réellement publiée (featured, puis starter, puis standard)
+  const slugF = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  if (o.name) {
+    const lien = document.createElement('a');
+    lien.textContent = TXT.voir;
+    lien.style.cssText = 'align-self:flex-start;color:#fbbf24;font-weight:600;text-decoration:none;display:none';
+    c.append(lien);
+    (async () => {
+      for (const plan of ['featured', 'starter', 'standard']) {
+        const url = '/tools/' + plan + '/' + LANG + '/' + slugF(o.name) + '/';
+        try {
+          const r = await fetch(url, { method: 'HEAD' });
+          if (r.ok) { lien.href = url; lien.style.display = ''; return; }
+        } catch (e) { /* hors ligne */ }
+      }
+      lien.remove();
+    })();
+  }
+  return c;
+}
+let liste = [], index = 0;
+function afficher() {
+  if (!liste.length) return;
+  zone.replaceChildren(carte(liste[index]));
+  index = (index + 1) % liste.length;
+}
+(async () => {
+  try {
+    const snap = await getDocs(query(collection(db, 'outils'), where('boost_jusquau', '>', new Date())));
+    const bases = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .filter(o => !/-(en|es)$/.test(o.id) && o.fiche_generee === true && o.name && o.id !== BASE);
+    // Uniquement les outils qui ont une version dans la langue de la page (« ID-en » ou « ID-es ») : pas de repli
+    const traduits = await Promise.all(bases.map(async o => {
+      if (LANG === 'fr') return o;
+      try {
+        const t = await getDoc(doc(db, 'outils', o.id + '-' + LANG));
+        if (t.exists() && t.data().name) {
+          return { ...o, name: t.data().name, description: t.data().description || '' };
+        }
+      } catch (e) { console.error('[sponsor traduction]', e); }
+      return null;
+    }));
+    liste = traduits.filter(Boolean);
+    if (!liste.length) return;
+    zone.hidden = false;
+    afficher();
+    if (liste.length > 1) setInterval(afficher, DUREE);
+  } catch (e) { console.error('[sponsor hero]', e); }
+})();
+</script></div>
+    </div>
+  </div>
+</header>
+<div class="fo-tabs"><div class="fo-wrap"><nav aria-label="GitHub Copilot"><a href="#fo-presentation" class="fo-tab active" data-label="Overview">Overview</a><a href="#fo-fonctionnalites" class="fo-tab" data-label="Features">Features</a><a href="#fo-avantages" class="fo-tab" data-label="Strengths and limitations">Strengths and limitations</a><a href="#fo-usages" class="fo-tab" data-label="Use ideas">Use ideas</a><a href="#fo-prompts" class="fo-tab" data-label="Useful prompts">Useful prompts</a><a href="#fo-tarifs" class="fo-tab" data-label="Pricing">Pricing</a><a href="#fo-avis" class="fo-tab" data-label="Reviews">Reviews</a><a href="#fo-alternatives" class="fo-tab" data-label="Alternatives">Alternatives</a></nav></div></div>
+<div class="fo-body"><div class="fo-wrap">
+  <div class="fo-grid">
+    <div class="fo-col-main">
+      
+<section class="fo-card" id="fo-presentation">
+  <h2>About GitHub Copilot</h2>
+  <div class="fo-text"><p>GitHub Copilot is a programming assistant developed by GitHub, the Microsoft owned company. Launched initially in 2021, it has gradually evolved from a code suggestion tool to a more comprehensive support environment, capable of intervening in several stages of software development. Its goal is to help developers write, understand, test and improve their applications without leaving their usual working environment.</p><p>Its historical function is based on code completion. While the developer is writing, Copilot analyzes the context and proposes lines or blocks of code that may match his intent. It can also explain a function, reformulate an instruction, generate tests, identify errors and propose corrections. His conversational assistant allows you to ask questions about the code and work from the context of the project.</p><p>With Agent mode, GitHub Copilot goes further than simply suggesting lines. It can scan multiple files, plan a change, make changes in a project and use tools to move on a task. GitHub also offers a cloud agent to which it is possible to entrust certain works directly from a exit or repository. According to the subscription, code review and delegation functions to third party agents are also available.</p><p>One of its main advantages is its compatibility with many development environments. Copilot works with Visual Studio Code, Visual Studio, JetBrains IDE, Xcode, Eclipse, Vim and Neovim. It is also accessible from GitHub, the terminal and its dedicated applications. This diversity makes it possible to integrate it into very different working habits, from independent developer to professional teams.</p><p>GitHub Copilot offers several formulas, including a free version and individual subscriptions Pro, Pro+ and Max. Paid subscriptions provide more AI credits, expanded model access and additional agent capacity. However, there is a need to distinguish between code suggestions, which are unlimited in pay offers, and interactions with agents and models, which consume credits according to their use.</p><p>.</p></div>
+  <div class="fo-meta"><div class="fo-meta-item"><div class="fo-meta-ico"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><div><small>Official website</small><a href="https://github.com/features/copilot" target="_blank" rel="noopener">github.com</a></div></div><div class="fo-meta-item"><div class="fo-meta-ico"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 3-3 7-7 9M13 20l4-9 4 9M14.5 17h5"/></svg></div><div><small>Language</small><span>Anglais+</span></div></div><div class="fo-meta-item"><div class="fo-meta-ico"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><div><small>Created in</small><span>2021</span></div></div><div class="fo-meta-item"><div class="fo-meta-ico"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div><small>Type</small><span>Assistant IA</span></div></div></div>
+</section>
+      
+<section class="fo-card" id="fo-fonctionnalites">
+  <h2>Key features</h2>
+  <div class="fo-feat-grid"><div class="fo-feat"><div class="fo-feat-ico"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></div><div><h3>Code completion</h3><p>Automatically offers lines and blocks of code depending on the project context.</p></div></div><div class="fo-feat"><div class="fo-feat-ico"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><div><h3>IA Chat for Developers</h3><p>Allows you to ask questions, understand code and get explanations directly in the development environment.</p></div></div><div class="fo-feat"><div class="fo-feat-ico"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="4" r="1"/></svg></div><div><h3>Agent Mode</h3><p>Analyzes a task, intervenes on several files and makes changes in the project.</p></div></div><div class="fo-feat"><div class="fo-feat-ico"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div><div><h3>Debugging and correction</h3><p>Helps identify errors, understand their origin and propose corrections.</p></div></div><div class="fo-feat"><div class="fo-feat-ico"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div><div><h3>Generation of tests</h3><p>Creates tests to verify the operation of the code and improve its reliability.</p></div></div><div class="fo-feat"><div class="fo-feat-ico"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div><div><h3>Code review</h3><p>Analyses changes and pull requests to report problems and suggest improvements.</p></div></div></div>
+</section>
+      
+<section class="fo-card" id="fo-avantages">
+  <h2>Strengths and limitations</h2>
+  <div class="fo-pl-grid">
+    <div><h3>Strengths</h3><ul class="fo-pros"><li>Real-time code suggestions directly in the editor.</li><li>Compatible with many IDEs and development environments.</li><li>Agent mode able to work on multiple files.</li><li>Access to several AI models according to the formula.</li><li>Direct integration with GitHub, deposits and pull requests.</li><li>Code review and development automation functions.</li></ul></div>
+    <div><h3>Limitations</h3><ul class="fo-cons"><li>IA credits can be consumed quickly during complex tasks.</li><li>Advanced features and models available depend on subscription.</li><li>The generated code may contain errors or security issues.</li><li>Delegation to third party agents such as Claude Code and Codex is not included in all forms.</li></ul></div>
+  </div>
+</section>
+      
+<section class="fo-card" id="fo-usages">
+  <h2>Use ideas</h2>
+  <ul class="fo-usages"><li>Create a function from a natural language description.</li><li>Understand how a project works with multiple files.</li><li>Fix a JavaScript, Python, PHP or other language error.</li><li>Generate unit tests for an application.</li><li>Improve the readability and structure of an existing code.</li><li>Create a prototype website or application.</li></ul>
+</section>
+      
+<section class="fo-card" id="fo-prompts">
+  <h2>Useful prompts</h2>
+  <div class="fo-prompt-list"><div class="fo-prompt"><pre>Analyses the current project. Presents its architecture, explains the role of the main files and indicates how the different parties communicate with each other. Do not edit any files.</pre><button type="button" class="fo-copy" data-copy="Analyses the current project. Presents its architecture, explains the role of the main files and indicates how the different parties communicate with each other. Do not edit any files." data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Creates a function that [describes need]. Respects the project conventions, explains the code and indicates the specific cases to be considered.</pre><button type="button" class="fo-copy" data-copy="Creates a function that [describes need]. Respects the project conventions, explains the code and indicates the specific cases to be considered." data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Review this code and look for errors, potential flaws and performance problems. Classifies problems by severity and proposes corrections.</pre><button type="button" class="fo-copy" data-copy="Review this code and look for errors, potential flaws and performance problems. Classifies problems by severity and proposes corrections." data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Adds a feature to [describe functionality]. Before changing the project, explain the relevant files and the intervention plan.</pre><button type="button" class="fo-copy" data-copy="Adds a feature to [describe functionality]. Before changing the project, explain the relevant files and the intervention plan." data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Write unit tests for [function or module]. Covers normal cases, limit values and possible errors.</pre><button type="button" class="fo-copy" data-copy="Write unit tests for [function or module]. Covers normal cases, limit values and possible errors." data-label="Copy" data-done="Copied">Copy</button></div></div>
+</section><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fo-copy');if(!b)return;var t=b.getAttribute('data-copy')||'';var label=b.getAttribute('data-label')||'';var done=b.getAttribute('data-done')||'';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent=done;setTimeout(function(){b.textContent=label;},1500);});}});</script>
+      
+      
+      <section class="fo-card" id="fo-faq"><h2>FAQ</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">What is GitHub Copilot?</button><div class="faq-a">GitHub Copilot is an IA programming assistant developed by GitHub. It helps to write, understand, correct and improve code in different development environments.</div></div><div class="faq-item"><button class="faq-q">Is GitHub Copilot free?</button><div class="faq-a">Yes. GitHub offers a Free formula with a limited number of code additions and interactions with the wizard. Pay subscriptions offer more capacity.</div></div><div class="faq-item"><button class="faq-q">What programming languages does GitHub Copilot support?</button><div class="faq-a">GitHub Copilot works with languages present in public depots used for training. The quality of suggestions varies according to language and context.</div></div><div class="faq-item"><button class="faq-q">Does GitHub Copilot work with Visual Studio Code?</button><div class="faq-a">Yes. It is integrated into Visual Studio Code and compatible with several other publishers and environments, including Visual Studio, JetBrains, Xcode and Eclipse.</div></div><div class="faq-item"><button class="faq-q">Can GitHub Copilot edit multiple files?</button><div class="faq-a">Yes. Its Agent mode can scan a project and make changes on several files to perform a development task.</div></div><div class="faq-item"><button class="faq-q">Can GitHub Copilot replace a developer?</button><div class="faq-a">No. It can speed up some programming tasks, but the developer has to check the code, test the results and make technical decisions.</div></div></div></section>
+      
+      
+      <section class="fo-card" id="fo-avis"><div id="reviews-section" data-fo-slugs="github-copilot"><div class="fo-card-head"><h2>User reviews</h2></div></div></section>
+    </div>
+    <aside class="fo-col-side">
+      <section class="fo-card" id="fo-infos"><h3 class="fo-h3">Key information</h3><dl class="fo-info"><div><dt>Category</dt><dd class="">Programming &amp; app building</dd></div><div><dt>Model</dt><dd class="">Proprietary</dd></div><div><dt>Pricing</dt><dd class="">Freemium</dd></div><div><dt>Starting at</dt><dd class="is-strong">0 $ / mois</dd></div><div><dt>Platforms</dt><dd class=""><div class="fo-plats"><span class="fo-plat" title="Web" role="img" aria-label="Web"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="fo-plat" title="Windows" role="img" aria-label="Windows"><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12 4.3L21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5H21V21l-9-1.3z"/></svg></span><span class="fo-plat" title="Apple (Mac / iOS)" role="img" aria-label="Apple (Mac / iOS)"><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span><span class="fo-plat" title="Android" role="img" aria-label="Android"><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg></span></div></dd></div><div><dt>API</dt><dd class="">No</dd></div><div><dt>Support</dt><dd class="">https://support.github.com/</dd></div><div><dt>Information verified on</dt><dd class="">2026-12-10</dd></div><div><dt>Social media</dt><dd class=""><div class="fo-socials"><a href="https://x.com/github" target="_blank" rel="noopener nofollow" aria-label="X" title="X"><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"/></svg></a><a href="https://www.linkedin.com/company/github/" target="_blank" rel="noopener nofollow" aria-label="LinkedIn" title="LinkedIn"><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@GitHub" target="_blank" rel="noopener nofollow" aria-label="YouTube" title="YouTube"><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></dd></div></dl></section>
+      
+<section class="fo-card" id="fo-tarifs">
+  <div class="fo-card-head"><h3 class="fo-h3">Pricing</h3><a class="fo-link" href="https://github.com/features/copilot/plans" target="_blank" rel="noopener">See all pricing</a></div>
+  <div class="fo-plans"><div class="fo-plan"><div><b>Free</b>
+    <strong>0 $ <small>months</small></strong><em>2,000 code additions per month and limited access to IA features.</em></div>
+    <a class="fo-btn fo-btn-outline" href="https://github.com/features/copilot/plans" target="_blank" rel="noopener">Get started</a></div><div class="fo-plan"><div><b>Pro</b>
+    <strong>10 $ <small>months</small></strong><em>Unlimited code additions, model selection, cloud copilot, code review and $15 monthly IA credits in total.</em></div>
+    <a class="fo-btn fo-btn-softsm" href="https://github.com/features/copilot/plans" target="_blank" rel="noopener">View plan</a></div><div class="fo-plan"><div><b>Pro+</b>
+    <strong>39 $ <small>months</small></strong><em>Pro Features, access to premium models, $70 monthly IA credits in total and access to advanced Copilot Fusion levels.</em></div>
+    <a class="fo-btn fo-btn-softsm" href="https://github.com/features/copilot/plans" target="_blank" rel="noopener">View plan</a></div><div class="fo-plan"><div><b>Max</b>
+    <strong>100 $ <small>months</small></strong><em>Pro+ features, priority access to new models and features and $200 IA credits in total.</em></div>
+    <a class="fo-btn fo-btn-softsm" href="https://github.com/features/copilot/plans" target="_blank" rel="noopener">View plan</a></div></div>
+</section>
+      
+      
+<section class="fo-card" id="fo-alternatives"><div class="fo-card-head"><h3 class="fo-h3">Popular alternatives</h3><a class="fo-link" href="/#tools">See more</a></div>
+  <div class="fo-alt-grid"><a class="fo-alt-card" href="/tools/standard/en/washable/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=lovable.dev https://www.google.com/s2/favicons?sz=128&amp;domain=lovable.dev https://icons.duckduckgo.com/ip3/lovable.dev.ico"><span class="fo-letter" aria-hidden="true">W</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=lovable.dev" alt="Washable" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Washable</b>
+        <span class="fo-alt-desc">Lovants is a web development AI assistant that generates and deploys complete web applications from natural language descriptions.</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/standard/en/comemor/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=comemor.tech https://www.google.com/s2/favicons?sz=128&amp;domain=comemor.tech https://icons.duckduckgo.com/ip3/comemor.tech.ico"><span class="fo-letter" aria-hidden="true">C</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=comemor.tech" alt="CoMemor" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>CoMemor</b>
+        <span class="fo-alt-desc">CoMemor is a local server that memorizes the incident resolutions from the IA in your repository. Each agent reuses previous corrections, reducing the calls…</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Free</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/standard/en/bubble/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=bubble.io https://www.google.com/s2/favicons?sz=128&amp;domain=bubble.io https://icons.duckduckgo.com/ip3/bubble.io.ico"><span class="fo-letter" aria-hidden="true">B</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=bubble.io" alt="Bubble" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Bubble</b>
+        <span class="fo-alt-desc">Bubble is a complete no-code platform for image, design and deployment of complex and responsive web applications without code writing.</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/standard/en/flutterflow-ai/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=flutterflow.io https://www.google.com/s2/favicons?sz=128&amp;domain=flutterflow.io https://icons.duckduckgo.com/ip3/flutterflow.io.ico"><span class="fo-letter" aria-hidden="true">F</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=flutterflow.io" alt="FlutterFlow AI" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>FlutterFlow AI</b>
+        <span class="fo-alt-desc">Creator of mobile and web low-code applications with IA to generate screens, prototype quickly and deploy agents.</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/featured/en/claude/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=claude.ai https://www.google.com/s2/favicons?sz=128&amp;domain=claude.ai https://icons.duckduckgo.com/ip3/claude.ai.ico"><span class="fo-letter" aria-hidden="true">C</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=claude.ai" alt="Claude" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Claude</b>
+        <span class="fo-alt-desc">Anthropic's IA assistant known for his natural feather, his voluminous document analysis capabilities and revolutionary Artifacts functionality to preview code.</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/standard/en/hemmingway-cloud/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=cloud.hemmingway.io https://www.google.com/s2/favicons?sz=128&amp;domain=cloud.hemmingway.io https://icons.duckduckgo.com/ip3/cloud.hemmingway.io.ico"><span class="fo-letter" aria-hidden="true">H</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=cloud.hemmingway.io" alt="Hemmingway Cloud" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Hemmingway Cloud</b>
+        <span class="fo-alt-desc">Hemmingway Cloud offers an ultra-fast AI with 1500 tokens/s, responses in 0.1 s and a 250 k tokens context, accessible via API and integrations like LangChain.</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Paid</span></span>
+      </span></a></div><a class="fo-btn fo-btn-block" href="/#tools">Compare alternatives</a></section>
+    </aside>
+  </div>
+  
+<div class="fo-foot">
+  <div class="fo-foot-l"><span class="t">Was this tool useful?</span>
+    <button type="button" class="fo-vote" data-fo-vote="up" aria-pressed="false"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9h3zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1 6.5A2 2 0 0 1 18 20H7"/></svg><span>Yes</span></button>
+    <button type="button" class="fo-vote down" data-fo-vote="down" aria-pressed="false"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9h3zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1 6.5A2 2 0 0 1 18 20H7"/></svg><span>No</span></button>
+    <span class="t" data-fo-thanks hidden>Thanks for your feedback</span></div>
+</div>
+</div></div>
+</main>
+<link rel="stylesheet" href="/css/footer.css">
+<footer id="site-footer">
+  <div style="text-align:center;padding:24px;font-size:13px;color:#4a4a6a;border-top:1px solid rgba(255,255,255,0.07)">
+    &copy; 2025-2026 <a href="/index.html" style="color:#a8a3ff;text-decoration:none">Albexia</a> —
+    <a href="/mentions-legales.html" style="color:#7a7a9a;text-decoration:none">Legal notice</a> ·
+    <a href="/politique-confidentialite.html" style="color:#7a7a9a;text-decoration:none">Privacy</a> ·
+    <a href="/contact.html" style="color:#7a7a9a;text-decoration:none">Contact</a>
+  </div>
+</footer>
+<script src="/js/footer.js" defer></script>
+<script>
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+  });
+</script>
+
+
+<script type="module" src="/js/reviews-widget.js"></script>
+<script type="module" src="/js/fiche-utile.js"></script>
+<script src="/js/i18n.js"></script>
+<script>
+(function(){
+  var d=document, root=d.documentElement;
+  function setH(){var n=d.querySelector('nav:not(.fo-tabs nav)'); if(n) root.style.setProperty('--fo-nav-h', n.offsetHeight+'px');}
+  setH(); addEventListener('resize', setH);
+  var page=d.querySelector('[data-fo-id]'); var id=page?page.getAttribute('data-fo-id'):'';
+  function ls(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null;}}
+
+  // Aperçu : miniatures
+  d.querySelectorAll('[data-fo-thumb]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var im=d.getElementById('fo-preview-img'), cap=d.getElementById('fo-preview-cap');
+      if(im) im.src=b.getAttribute('data-src'); if(cap) cap.textContent=b.getAttribute('data-cap');
+      d.querySelectorAll('[data-fo-thumb]').forEach(function(x){x.classList.remove('active');}); b.classList.add('active');
+    });
+  });
+
+  // Onglets : surbrillance selon la section visible
+  var links=[].slice.call(d.querySelectorAll('.fo-tab'));
+  if('IntersectionObserver' in window && links.length){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id); }); } });
+    },{rootMargin:'-140px 0px -60% 0px'});
+    links.forEach(function(l){var s=d.getElementById(l.getAttribute('href').slice(1)); if(s) io.observe(s);});
+  }
+
+  // Logos : on essaie chaque source ; si aucune ne convient, l'initiale reste affichée
+  d.querySelectorAll('[data-fo-logo]').forEach(function(box){
+    var img=box.querySelector('img'); if(!img) return;
+    var srcs=(box.getAttribute('data-srcs')||'').split(' ').filter(Boolean), i=0;
+    function fail(){ i++; if(i<srcs.length){ img.src=srcs[i]; } else { img.remove(); } }
+    function check(){ if(img.naturalWidth>=24){ box.classList.add('has-logo'); } else { fail(); } }
+    img.addEventListener('load',check); img.addEventListener('error',fail);
+    if(img.complete){ if(img.naturalWidth){ check(); } else { fail(); } }
+  });
+
+  // Partager
+  var sh=d.querySelector('[data-fo-share]');
+  if(sh) sh.addEventListener('click',function(){
+    var u=location.href, t=d.title;
+    if(navigator.share){ navigator.share({title:t,url:u}).catch(function(){}); return; }
+    var lab=sh.querySelector('span'), old=lab.textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){ lab.textContent=sh.getAttribute('data-copied'); setTimeout(function(){lab.textContent=old;},2000); }).catch(function(){});
+  });
+
+  // Favoris (stockage local, par navigateur)
+  var fv=d.querySelector('[data-fo-fav]');
+  if(fv){
+    var list=[]; try{list=JSON.parse(ls('albexia_fiche_favoris')||'[]');}catch(e){}
+    function paint(on){ fv.setAttribute('aria-pressed',on); fv.querySelector('span').textContent=fv.getAttribute(on?'data-on':'data-off'); }
+    paint(list.indexOf(id)>-1);
+    fv.addEventListener('click',function(){
+      var i=list.indexOf(id); if(i>-1) list.splice(i,1); else list.push(id);
+      ls('albexia_fiche_favoris', JSON.stringify(list)); paint(i===-1);
+    });
+  }
+
+  // Carrousel de captures
+  d.querySelectorAll('[data-fo-car]').forEach(function(c){
+    var tr=c.querySelector('[data-fo-track]'), dots=c.parentNode.querySelectorAll('[data-fo-dots] i');
+    function by(dir){ tr.scrollBy({left:dir*tr.clientWidth*0.9, behavior:'smooth'}); }
+    var p=c.querySelector('[data-fo-prev]'), n=c.querySelector('[data-fo-next]');
+    if(p) p.addEventListener('click',function(){by(-1);}); if(n) n.addEventListener('click',function(){by(1);});
+    tr.addEventListener('scroll',function(){
+      if(!dots.length) return; var i=Math.round(tr.scrollLeft/(tr.scrollWidth/dots.length));
+      dots.forEach(function(x,k){x.classList.toggle('on',k===Math.min(i,dots.length-1));});
+    },{passive:true});
+  });
+
+  // Masque la carte « Articles liés » si le chargeur n'a rien injecté
+  setTimeout(function(){ d.querySelectorAll('.fo-articles').forEach(function(c){ var b=c.querySelector('[id^="articles-sidebar"]'); if(b && !b.children.length) c.style.display='none'; }); }, 2500);
+
+})();</script>
+<script>(function(){var W='https://albexia-paiement.leblancroben.workers.dev/stats',ID='125-en';function s(b){try{fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){});}catch(e){}}s({outil_id:ID,type:'vue'});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.fo-hero-btns a[target="_blank"]');if(a)s({outil_id:ID,type:'clic',source:'autre'});});})();</script>
+</body>
+</html>

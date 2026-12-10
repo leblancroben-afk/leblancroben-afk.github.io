@@ -227,7 +227,42 @@ function afficher() {
   <div class="fo-prompt-list"><div class="fo-prompt"><pre>Crée un script de Reel de 45 secondes sur « [sujet] », avec une accroche forte, 3 conseils et un appel à l’action.</pre><button type="button" class="fo-copy" data-copy="Crée un script de Reel de 45 secondes sur « [sujet] », avec une accroche forte, 3 conseils et un appel à l’action." data-label="Copier" data-done="Copié">Copier</button></div><div class="fo-prompt"><pre>Rédige un script de vidéo TikTok sur « [sujet] » en français, avec un ton motivant et des phrases courtes.</pre><button type="button" class="fo-copy" data-copy="Rédige un script de vidéo TikTok sur « [sujet] » en français, avec un ton motivant et des phrases courtes." data-label="Copier" data-done="Copié">Copier</button></div><div class="fo-prompt"><pre>Transforme ce texte en script de Reel de 60 secondes, avec sous-titres courts et un appel à l’action final.</pre><button type="button" class="fo-copy" data-copy="Transforme ce texte en script de Reel de 60 secondes, avec sous-titres courts et un appel à l’action final." data-label="Copier" data-done="Copié">Copier</button></div><div class="fo-prompt"><pre>Crée une série de 7 idées de vidéos courtes sur « [thème] », avec une accroche différente pour chaque vidéo.</pre><button type="button" class="fo-copy" data-copy="Crée une série de 7 idées de vidéos courtes sur « [thème] », avec une accroche différente pour chaque vidéo." data-label="Copier" data-done="Copié">Copier</button></div><div class="fo-prompt"><pre>Rédige un script de vidéo YouTube Shorts sur « [sujet] », avec une introduction percutante et une conclusion engageante.</pre><button type="button" class="fo-copy" data-copy="Rédige un script de vidéo YouTube Shorts sur « [sujet] », avec une introduction percutante et une conclusion engageante." data-label="Copier" data-done="Copié">Copier</button></div></div>
 </section><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fo-copy');if(!b)return;var t=b.getAttribute('data-copy')||'';var label=b.getAttribute('data-label')||'';var done=b.getAttribute('data-done')||'';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent=done;setTimeout(function(){b.textContent=label;},1500);});}});</script>
       
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Tutoriels vidéo</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/vXLbWFFWBR0/mqdefault.jpg" alt="How to use ReelForge: step-by-step guide" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>How to use ReelForge: step-by-step guide</div><div class="tutorial-duration" data-vid-dur>6:21</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/vXLbWFFWBR0" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"vXLbWFFWBR0","titre":"How to use ReelForge: step-by-step guide","duree":"6:21"},{"id":"ePSVFG5EUU8","titre":"ReelForge AI Movie Studio Demo | Create AI Movies, Cartoons, Reels & Marketing Videos With AIReel","duree":"5:01"},{"id":"G1epcydyicQ","titre":"The Reel Forge — Overview: from idea to a published video","duree":"3:15"},{"id":"TCjbrjB5SF8","titre":"How to make Ai videos from text or image (easy)","duree":"5:44"},{"id":"_wfviLTNrJg","titre":"Three ways to run the AI writer: CLI · your own API key · Cloud","duree":"4:15"},{"id":"B5NK7UTxaCo","titre":"AI Cloud & credits — generate images and video with no API key","duree":"4:00"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>Questions fréquentes</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">Qu’est-ce que ReelForge AI ?</button><div class="faq-a">ReelForge AI est une plateforme IA qui transforme une idée ou un script en vidéo courte sans visage pour TikTok, Instagram Reels et YouTube Shorts.</div></div><div class="faq-item"><button class="faq-q">ReelForge AI est-il gratuit ?</button><div class="faq-a">Oui. Le plan Explorer est gratuit et permet de créer 3 vidéos par mois, en 720p, jusqu’à 45 secondes, avec filigrane et en anglais.</div></div><div class="faq-item"><button class="faq-q">ReelForge AI propose-t-il un essai gratuit ?</button><div class="faq-a">Oui. Le plan Creator inclut un essai gratuit de 14 jours, annulable à tout moment.</div></div><div class="faq-item"><button class="faq-q">Les vidéos sont-elles de vraies séquences filmées ?</button><div class="faq-a">Non. ReelForge AI utilise des images IA avec mouvement de caméra, une voix off, des sous-titres et de la musique.</div></div><div class="faq-item"><button class="faq-q">Sur quelles plateformes peut-on publier ?</button><div class="faq-a">TikTok, Instagram Reels, YouTube Shorts, Facebook, X, LinkedIn, Threads, Pinterest, Reddit, Bluesky, Google Business et Telegram.</div></div><div class="faq-item"><button class="faq-q">ReelForge AI propose-t-il une API ?</button><div class="faq-a">Oui. L’API est incluse dans le plan Mogul et permet de créer des vidéos, gérer la bibliothèque et recevoir des notifications.</div></div></div></section>
       
       

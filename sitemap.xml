@@ -2128,6 +2128,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/getaiphotoeditor/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/en/github-copilot/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/github-copilot/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/github-copilot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/github-copilot/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/en/google-ai-studio/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/google-ai-studio/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/google-ai-studio/"/>
@@ -3006,6 +3012,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/getaiphotoeditor/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/es/github-copilot/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/github-copilot/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/github-copilot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/github-copilot/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/es/google-ai-studio/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/google-ai-studio/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/google-ai-studio/"/>
@@ -3863,6 +3875,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/getaiphotoeditor/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/getaiphotoeditor/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/getaiphotoeditor/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/fr/github-copilot/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/github-copilot/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/github-copilot/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/github-copilot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/github-copilot/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/fr/google-ai-studio/</loc>

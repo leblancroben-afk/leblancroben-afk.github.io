@@ -9,8 +9,8 @@
             tarifs (non vérifiés), presentation, meta_description, etc.
             puis status='active', generer_fiche=true, enrichi_ia=true.
 
-   DÉCOUVERTE : flux RSS officiel Product Hunt (catégorie IA), Tavily et
-   Hacker News Show HN. Groq filtre les produits, puis Tavily vérifie
+   DÉCOUVERTE : API officielle Product Hunt V2, Tavily et Hacker News Show HN.
+   Groq filtre les produits, puis Tavily vérifie
    indépendamment leur site officiel avant insertion dans Firestore.
 
    RECHERCHE : jusqu'à 3 recherches ciblées Tavily par outil, puis
@@ -59,10 +59,14 @@ const MAX_ENRICHISSEMENTS_PAR_JOUR = 10;
 const MAX_FILE_AVANT_PAUSE_DECOUVERTE = 60;
 const DUREE_VERROU_MS = 60 * 60 * 1000;
 const HN_API = 'https://hacker-news.firebaseio.com/v0';
-// Flux RSS officiel Product Hunt, limité à la catégorie Intelligence artificielle.
-// Aucun scraping de pages HTML ni API tierce : uniquement le flux publié par Product Hunt.
-const PRODUCT_HUNT_RSS_URL = 'https://www.producthunt.com/feed?category=artificial-intelligence';
+// API officielle Product Hunt V2 (GraphQL). Identifiants fournis par GitHub Actions.
+const PRODUCT_HUNT_CLIENT_ID = process.env.PRODUCT_HUNT_CLIENT_ID;
+const PRODUCT_HUNT_CLIENT_SECRET = process.env.PRODUCT_HUNT_CLIENT_SECRET;
+const PRODUCT_HUNT_TOKEN_URL = 'https://api.producthunt.com/v2/oauth/token';
+const PRODUCT_HUNT_GRAPHQL_URL = 'https://api.producthunt.com/v2/api/graphql';
 const PRODUCT_HUNT_MAX_ENTREES = 50;
+let productHuntAccessToken = null;
+let productHuntTokenExpiresAt = 0;
 const PRODUCT_HUNT_REESSAI_VERIFICATION_MS = 7 * 24 * 60 * 60 * 1000;
 
 const CATEGORIES_EXCLUES_IA = ['Outils IA'];
@@ -880,41 +884,126 @@ async function marquerProductHuntTraite(candidat, statut) {
   }, { merge: true });
 }
 
-function parserFluxProductHunt(xml) {
-  const blocs = [...String(xml || '').matchAll(/<(?:entry|item)\b[^>]*>([\s\S]*?)<\/(?:entry|item)\s*>/gi)]
-    .map(m => m[1]).slice(0, PRODUCT_HUNT_MAX_ENTREES);
-  return blocs.map(parserEntreeProductHunt).filter(Boolean);
+async function obtenirTokenProductHunt() {
+  if (productHuntAccessToken && Date.now() < productHuntTokenExpiresAt - 60_000) {
+    return productHuntAccessToken;
+  }
+  if (!PRODUCT_HUNT_CLIENT_ID || !PRODUCT_HUNT_CLIENT_SECRET) {
+    throw new Error('Secrets PRODUCT_HUNT_CLIENT_ID ou PRODUCT_HUNT_CLIENT_SECRET absents.');
+  }
+
+  const res = await fetch(PRODUCT_HUNT_TOKEN_URL, {
+    method: 'POST',
+    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      client_id: PRODUCT_HUNT_CLIENT_ID,
+      client_secret: PRODUCT_HUNT_CLIENT_SECRET,
+      grant_type: 'client_credentials',
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.access_token) {
+    throw new Error(`Authentification API Product Hunt impossible (${res.status}) : ${data.error_description || data.error || 'réponse sans access_token'}.`);
+  }
+  productHuntAccessToken = data.access_token;
+  const dureeSecondes = Number(data.expires_in || 3600);
+  productHuntTokenExpiresAt = Date.now() + dureeSecondes * 1000;
+  return productHuntAccessToken;
+}
+
+async function appelerProductHuntGraphQL(query) {
+  const token = await obtenirTokenProductHunt();
+  const res = await fetch(PRODUCT_HUNT_GRAPHQL_URL, {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
+    },
+    body: JSON.stringify({ query }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(`API Product Hunt GraphQL indisponible (${res.status}) : ${data.error || data.message || 'erreur HTTP'}.`);
+  }
+  if (Array.isArray(data.errors) && data.errors.length) {
+    throw new Error(`Erreur GraphQL Product Hunt : ${data.errors.map(e => e.message).join(' ; ')}`);
+  }
+  return data.data || {};
+}
+
+function estPisteIAProductHunt(post) {
+  const texte = normaliserNomDedup([
+    post.name, post.tagline, post.description,
+    ...(post.topics || []).flatMap(t => [t.name, t.slug]),
+  ].filter(Boolean).join(' '));
+  return /\b(ai|artificial intelligence|machine learning|deep learning|generative ai|llm|large language model|gpt|copilot|chatbot|ai agent|agentic|neural network|text to image|text to video|speech to text|text to speech|image generation|video generation|code generation)\b/i.test(texte);
 }
 
 async function collecterCandidatsProductHunt() {
-  const res = await fetch(PRODUCT_HUNT_RSS_URL, {
-    headers: {
-      Accept: 'application/atom+xml, application/rss+xml, application/xml, text/xml',
-      'User-Agent': 'Albexia-Discovery/1.0 (+https://albexia.com)',
-    },
-  });
-  if (!res.ok) throw new Error(`Flux RSS Product Hunt indisponible (${res.status}).`);
-  const xml = await res.text();
-  const candidats = parserFluxProductHunt(xml);
-  if (!candidats.length) throw new Error('Le flux RSS Product Hunt ne contient aucune entrée exploitable ou son format a changé.');
+  // L'API renvoie des données structurées. On ne collecte que les lancements
+  // récents ayant des indices IA dans leur titre, résumé ou sujets associés.
+  const query = `query {
+    posts(first: ${PRODUCT_HUNT_MAX_ENTREES}, order: NEWEST) {
+      edges {
+        node {
+          id
+          name
+          tagline
+          description
+          website
+          url
+          createdAt
+          topics(first: 10) { edges { node { name slug } } }
+        }
+      }
+    }
+  }`;
+  const data = await appelerProductHuntGraphQL(query);
+  const posts = data?.posts?.edges?.map(edge => edge?.node).filter(Boolean) || [];
+  if (!posts.length) throw new Error('L’API Product Hunt a répondu, mais aucun lancement récent n’a été retourné.');
+
+  const candidats = posts
+    .filter(estPisteIAProductHunt)
+    .map(post => {
+      const url = String(post.website || '').trim();
+      if (!/^https?:\/\//i.test(url) || memeDomaine(url, 'producthunt.com')) return null;
+      const topics = post.topics?.edges?.map(edge => edge?.node).filter(Boolean) || [];
+      return {
+        titre: nettoyerTexteRecherche(post.name, 250),
+        url: normaliserUrlDedup(url),
+        extrait: nettoyerTexteRecherche([
+          post.tagline || '', post.description || '',
+          topics.map(topic => topic.name).join(', '),
+        ].filter(Boolean).join(' | '), 1800),
+        source: 'product_hunt',
+        source_url: String(post.url || ''),
+        source_id: String(post.id),
+        source_date: post.createdAt || null,
+      };
+    })
+    .filter(c => c && c.titre && c.url);
+
+  if (!candidats.length) {
+    throw new Error(`${posts.length} lancement(s) reçus de l’API, mais aucun produit IA avec site officiel exploitable n’a été identifié.`);
+  }
   const nouveaux = await filtrerProductHuntDejaTraites(candidats);
-  console.log(`Product Hunt : ${candidats.length} entrée(s) lues, ${nouveaux.length} nouvelle(s), ${candidats.length - nouveaux.length} déjà traitée(s).`);
+  console.log(`Product Hunt API : ${posts.length} lancement(s) récupérés, ${candidats.length} piste(s) IA avec site officiel, ${nouveaux.length} nouvelle(s), ${candidats.length - nouveaux.length} déjà traitée(s).`);
   return nouveaux;
 }
 
 async function collecterCandidatsDecouverte() {
   const candidats = [];
 
-  // Product Hunt : flux RSS officiel de la catégorie Intelligence artificielle.
-  // Il est prioritaire pour examiner les lancements de produits IA avant les autres sources.
+  // Product Hunt : API officielle V2, prioritaire pour examiner les lancements récents.
   try {
     const ph = await collecterCandidatsProductHunt();
     candidats.push(...ph);
     bilanDecouverte.sources.product_hunt.collectes += ph.length;
-    console.log(`Product Hunt RSS : ${ph.length} lancement(s) exploitable(s) récupéré(s).`);
+    console.log(`Product Hunt API : ${ph.length} lancement(s) exploitable(s) récupéré(s).`);
   } catch (err) {
     bilanDecouverte.sources.product_hunt.erreurs++;
-    console.warn(`  ! Product Hunt RSS ignoré pour ce run : ${err.message}`);
+    console.warn(`  ! Product Hunt API ignorée pour ce run : ${err.message}`);
   }
 
   const requetes = [

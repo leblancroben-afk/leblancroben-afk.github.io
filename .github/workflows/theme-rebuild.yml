@@ -1,22 +1,13 @@
 name: Thème — régénérer css/themes.css
 
-# Se lance tout seul quand un CSS de css/ (ou js/niche.css) est modifié,
-# et à la main (Actions → Run workflow). Il relit tes CSS, régénère
-# css/themes.css (surcharges du thème clair) et ne commit que si le
-# résultat a changé. Le thème sombre n'est jamais touché.
+# Le déclenchement automatique par push est suspendu pour préserver
+# css/themes.css. Le workflow reste lançable manuellement (Actions → Run workflow).
+# Il relit les CSS et ne commit que si le résultat a changé.
 # Pour changer une couleur du thème clair lui-même : modifier
 # scripts/themes-core.css, puis relancer ce workflow.
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'css/**'
-      - 'js/niche.css'
-      - 'scripts/themes-core.css'
-      - 'scripts/build-themes.js'
-      - '!css/themes.css'
 
 permissions:
   contents: write

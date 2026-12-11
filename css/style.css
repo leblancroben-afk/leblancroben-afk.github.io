@@ -3725,11 +3725,12 @@ nav .logo { display: flex; align-items: center; }
 }
 
 /* ─── Bandeau outils sponsorisés (marquee 2 lignes) ─── */
-.home-sponsors {
+.home-sponsors, .page-sponsors {
   border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
   padding: 14px 0 16px; margin-top: 16px; overflow: hidden;
 }
-.home-sponsors[hidden] { display: none; }
+.home-sponsors[hidden], .page-sponsors[hidden] { display: none; }
+.page-sponsors { margin-bottom: 24px; }
 .home-sponsors-bar {
   display: flex; align-items: center; justify-content: space-between;
   max-width: 1100px; margin: 0 auto 12px; padding: 0 32px;
@@ -3753,7 +3754,8 @@ nav .logo { display: flex; align-items: center; }
 }
 .home-marquee-track.reverse { animation-name: marqueeRight; }
 .home-marquee:hover .home-marquee-track,
-.home-sponsors.is-paused .home-marquee-track { animation-play-state: paused; }
+.home-sponsors.is-paused .home-marquee-track,
+.page-sponsors.is-paused .home-marquee-track { animation-play-state: paused; }
 @keyframes marqueeLeft  { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
 @keyframes marqueeRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 

@@ -361,15 +361,6 @@ document.addEventListener('click', event => {
 
   window.showPage(pageId);
 
-  /*
-   * Met à jour l'URL sans recharger la page.
-   */
-  history.replaceState(
-    null,
-    '',
-    `/index.html#${pageId}`
-  );
-
 });
 
 

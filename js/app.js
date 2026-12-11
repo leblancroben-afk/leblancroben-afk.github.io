@@ -546,13 +546,41 @@ function filtrerParLangue(items) {
 // ═══════════════════════════════════════
 
 function showPage(pageId) {
+  if (pageId === 'profile') {
+    window.location.href = 'profil.html';
+    return;
+  }
+  const page = document.getElementById(pageId);
+  if (!page || !page.classList.contains('page')) return;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
-  document.getElementById(pageId).classList.add('active');
+  page.classList.add('active');
   const btn = document.querySelector(`.nav-link[data-page="${pageId}"]`);
   if (btn) btn.classList.add('active');
+  try {
+    localStorage.setItem('albexia:last-page', pageId);
+  } catch (err) {
+    console.warn('[navigation] Impossible de mémoriser la section :', err);
+  }
+  const url = new URL(window.location.href);
+  url.hash = pageId;
+  window.history.replaceState(null, '', url.toString());
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  if (pageId === 'profile') window.location.href = 'profil.html';
+}
+
+function restoreLastPage() {
+  const hashPage = window.location.hash.slice(1);
+  let storedPage = '';
+  try {
+    storedPage = localStorage.getItem('albexia:last-page') || '';
+  } catch (err) {
+    console.warn('[navigation] Impossible de lire la section mémorisée :', err);
+  }
+  const pageId = [hashPage, storedPage, 'home'].find(id => {
+    const page = document.getElementById(id);
+    return page && page.classList.contains('page');
+  });
+  if (pageId) showPage(pageId);
 }
 
 // ═══════════════════════════════════════
@@ -1247,15 +1275,17 @@ function renderHome() {
     };
   }
 
-  // Bandeau « Outils sponsorisés » : 2 lignes défilantes (plan featured)
+  // Les mêmes pistes sponsorisées sont partagées entre l'accueil et les pages principales.
   const spEl = document.getElementById('home-sponsors');
   if (spEl) {
     const sponsored = tools.filter(x => x.plan === 'featured');
     const row1 = document.getElementById('home-marquee-1');
     const row2 = document.getElementById('home-marquee-2');
     const pauseBtn = document.getElementById('home-sponsors-pause');
+    const pageSlots = document.querySelectorAll('[data-sponsored-slot]');
     if (!sponsored.length || !row1 || !row2) {
       spEl.hidden = true;
+      pageSlots.forEach(slot => { slot.hidden = true; });
     } else {
       const card = (x, clone) => {
         const col  = catColors[x.category] || { bg: 'rgba(255,255,255,0.08)' };
@@ -1277,17 +1307,38 @@ function renderHome() {
       let copies = Math.max(4, Math.ceil(16 / n));
       if (copies % 2) copies++;
       const fill = list => Array.from({ length: copies }, (_, k) => list.map(x => card(x, k > 0)).join('')).join('');
-      row1.innerHTML = fill(sponsored);
-      row2.innerHTML = fill([...sponsored].reverse());
+      const renderTracks = () => {
+        const first = fill(sponsored);
+        const second = fill([...sponsored].reverse());
+        return [
+          `<div class="home-marquee"><div class="home-marquee-track">${first}</div></div>`,
+          `<div class="home-marquee"><div class="home-marquee-track reverse">${second}</div></div>`,
+        ].join('');
+      };
       const dur = (copies / 2) * n * 5; // ~40 px/s
       row1.style.setProperty('--marquee-dur', dur + 's');
       row2.style.setProperty('--marquee-dur', dur + 's');
+      row1.innerHTML = fill(sponsored);
+      row2.innerHTML = fill([...sponsored].reverse());
       spEl.hidden = false;
+      pageSlots.forEach(slot => {
+        slot.innerHTML = renderTracks();
+        slot.querySelectorAll('.home-marquee-track').forEach(track => {
+          track.style.setProperty('--marquee-dur', dur + 's');
+        });
+        slot.classList.toggle('is-paused', spEl.classList.contains('is-paused'));
+        slot.hidden = false;
+      });
       if (pauseBtn) {
         const setLabel = () => {
           pauseBtn.textContent = t(spEl.classList.contains('is-paused') ? 'home.play' : 'home.pause', lang);
         };
-        pauseBtn.onclick = () => { spEl.classList.toggle('is-paused'); setLabel(); };
+        pauseBtn.onclick = () => {
+          const paused = !spEl.classList.contains('is-paused');
+          spEl.classList.toggle('is-paused', paused);
+          pageSlots.forEach(slot => slot.classList.toggle('is-paused', paused));
+          setLabel();
+        };
         setLabel();
       }
     }
@@ -1505,6 +1556,7 @@ function readSearchFromURL() {
 // ═══════════════════════════════════════
 
 document.addEventListener('DOMContentLoaded', () => {
+  restoreLastPage();
 
   document.querySelectorAll('.nav-link').forEach(btn => {
     if (btn.dataset.page) btn.addEventListener('click', () => showPage(btn.dataset.page));
@@ -2005,17 +2057,6 @@ function closeSpotlight() {
 }
 
 window.closeSpotlight = closeSpotlight;
-
-// ── NAVIGATION DEPUIS LES PAGES SECONDAIRES ──
-(function() {
-  const hash = window.location.hash.replace('#', '');
-  const pages = ['tools', 'blog', 'gallery', 'favorites'];
-  if (pages.includes(hash) && document.getElementById(hash)) {
-    window.addEventListener('DOMContentLoaded', () => {
-      if (typeof showPage === 'function') showPage(hash);
-    });
-  }
-})();
 
 // ═══════════════════════════════════════
 // COLLECTION PICKER — fallback

@@ -64,7 +64,8 @@ const PRODUCT_HUNT_CLIENT_ID = process.env.PRODUCT_HUNT_CLIENT_ID;
 const PRODUCT_HUNT_CLIENT_SECRET = process.env.PRODUCT_HUNT_CLIENT_SECRET;
 const PRODUCT_HUNT_TOKEN_URL = 'https://api.producthunt.com/v2/oauth/token';
 const PRODUCT_HUNT_GRAPHQL_URL = 'https://api.producthunt.com/v2/api/graphql';
-const PRODUCT_HUNT_MAX_ENTREES = 50;
+const PRODUCT_HUNT_MAX_ENTREES = 60;
+const PRODUCT_HUNT_TAILLE_PAGE = 20;
 let productHuntAccessToken = null;
 let productHuntTokenExpiresAt = 0;
 const PRODUCT_HUNT_REESSAI_VERIFICATION_MS = 7 * 24 * 60 * 60 * 1000;
@@ -931,7 +932,7 @@ async function obtenirTokenProductHunt() {
   return productHuntAccessToken;
 }
 
-async function appelerProductHuntGraphQL(query) {
+async function appelerProductHuntGraphQL(query, variables = {}) {
   const token = await obtenirTokenProductHunt();
   const res = await fetch(PRODUCT_HUNT_GRAPHQL_URL, {
     method: 'POST',
@@ -940,7 +941,7 @@ async function appelerProductHuntGraphQL(query) {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${token}`,
     },
-    body: JSON.stringify({ query }),
+    body: JSON.stringify({ query, variables }),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -965,26 +966,39 @@ function estPisteIAProductHunt(post) {
 }
 
 async function collecterCandidatsProductHunt() {
-  // L'API renvoie des données structurées. On ne collecte que les lancements
-  // récents ayant des indices IA dans leur titre, résumé ou sujets associés.
-  const query = `query {
-    posts(first: ${PRODUCT_HUNT_MAX_ENTREES}, order: NEWEST) {
-      edges {
-        node {
-          id
-          name
-          tagline
-          description
-          website
-          url
-          createdAt
-          topics(first: 10) { edges { node { name slug } } }
+  // Product Hunt renvoie les lancements par pages. On parcourt plusieurs pages
+  // pour ne pas limiter la découverte aux seuls 20 lancements les plus récents.
+  const posts = [];
+  let after = null;
+  const nombrePagesMax = Math.ceil(PRODUCT_HUNT_MAX_ENTREES / PRODUCT_HUNT_TAILLE_PAGE);
+
+  for (let page = 0; page < nombrePagesMax; page++) {
+    const query = `query($after: String) {
+      posts(first: ${PRODUCT_HUNT_TAILLE_PAGE}, after: $after, order: NEWEST) {
+        edges {
+          cursor
+          node {
+            id
+            name
+            tagline
+            description
+            website
+            url
+            createdAt
+            topics(first: 10) { edges { node { name slug } } }
+          }
         }
+        pageInfo { hasNextPage endCursor }
       }
-    }
-  }`;
-  const data = await appelerProductHuntGraphQL(query);
-  const posts = data?.posts?.edges?.map(edge => edge?.node).filter(Boolean) || [];
+    }`;
+    const data = await appelerProductHuntGraphQL(query, { after });
+    const connexion = data?.posts;
+    const pagePosts = connexion?.edges?.map(edge => edge?.node).filter(Boolean) || [];
+    posts.push(...pagePosts);
+    if (!connexion?.pageInfo?.hasNextPage || !connexion.pageInfo.endCursor || !pagePosts.length) break;
+    after = connexion.pageInfo.endCursor;
+  }
+
   if (!posts.length) throw new Error('L’API Product Hunt a répondu, mais aucun lancement récent n’a été retourné.');
 
   const candidats = posts
@@ -1011,10 +1025,10 @@ async function collecterCandidatsProductHunt() {
     .filter(c => c && c.titre && c.url);
 
   if (!candidats.length) {
-    throw new Error(`${posts.length} lancement(s) reçus de l’API, mais aucun produit IA avec site officiel exploitable n’a été identifié.`);
+    throw new Error(`${posts.length} lancement(s) reçus de l’API sur ${Math.min(PRODUCT_HUNT_MAX_ENTREES, posts.length)} examinés, mais aucun produit IA avec site officiel exploitable n’a été identifié.`);
   }
   const nouveaux = await filtrerProductHuntDejaTraites(candidats);
-  console.log(`Product Hunt API : ${posts.length} lancement(s) récupérés, ${candidats.length} piste(s) IA avec site officiel, ${nouveaux.length} nouvelle(s), ${candidats.length - nouveaux.length} déjà traitée(s).`);
+  console.log(`Product Hunt API : ${posts.length} lancement(s) récupérés sur plusieurs pages, ${candidats.length} piste(s) IA avec site officiel, ${nouveaux.length} nouvelle(s), ${candidats.length - nouveaux.length} déjà traitée(s).`);
   return nouveaux;
 }
 
@@ -1148,8 +1162,37 @@ Réponds uniquement en JSON sous la forme {"candidats":[{"index":0,"is_ai_tool":
         { role: 'system', content: promptSysteme },
         { role: 'user', content: JSON.stringify(candidats.map((c, index) => ({ index, ...c }))) }
       ],
-      response_format: { type: 'json_object' },
-      max_tokens: 900,
+      response_format: {
+        type: 'json_schema',
+        json_schema: {
+          name: 'albexia_decouverte_candidats',
+          strict: true,
+          schema: {
+            type: 'object',
+            properties: {
+              candidats: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  properties: {
+                    index: { type: 'integer' },
+                    is_ai_tool: { type: 'boolean' },
+                    name: { type: 'string' },
+                    official_url: { type: 'string' },
+                    category: { type: 'string' },
+                    reason: { type: 'string' }
+                  },
+                  required: ['index', 'is_ai_tool', 'name', 'official_url', 'category', 'reason'],
+                  additionalProperties: false
+                }
+              }
+            },
+            required: ['candidats'],
+            additionalProperties: false
+          }
+        }
+      },
+      max_tokens: 1200,
       temperature: 0.1
     })
   });

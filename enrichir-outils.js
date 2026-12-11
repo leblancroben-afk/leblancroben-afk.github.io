@@ -83,6 +83,7 @@ let requetesGroqUtilisees = 0;
 // Diagnostic détaillé de la découverte (compteurs limités au run courant).
 const bilanDecouverte = {
   pistesBrutes: 0,
+  rejeteesAvantGroq: 0,
   doublonsEntreSources: 0,
   candidatsUniques: 0,
   candidatsEnvoyesGroq: 0,
@@ -98,9 +99,9 @@ const bilanDecouverte = {
   acceptes: 0,
   quotaDejaConsommeAvantRun: 0,
   sources: {
-    product_hunt: { collectes: 0, dejaTraites: 0, envoyesGroq: 0, acceptes: 0, erreurs: 0 },
-    tavily: { collectes: 0, envoyesGroq: 0, acceptes: 0, erreurs: 0 },
-    hacker_news: { collectes: 0, envoyesGroq: 0, acceptes: 0, erreurs: 0 },
+    product_hunt: { collectes: 0, prefiltrees: 0, dejaTraites: 0, envoyesGroq: 0, acceptes: 0, erreurs: 0 },
+    tavily: { collectes: 0, prefiltrees: 0, envoyesGroq: 0, acceptes: 0, erreurs: 0 },
+    hacker_news: { collectes: 0, prefiltrees: 0, envoyesGroq: 0, acceptes: 0, erreurs: 0 },
   },
 };
 
@@ -952,9 +953,13 @@ async function appelerProductHuntGraphQL(query) {
 }
 
 function estPisteIAProductHunt(post) {
+  if (!post || typeof post !== 'object') return false;
+  const topics = Array.isArray(post.topics?.edges)
+    ? post.topics.edges.map(edge => edge?.node).filter(Boolean)
+    : [];
   const texte = normaliserNomDedup([
     post.name, post.tagline, post.description,
-    ...(post.topics || []).flatMap(t => [t.name, t.slug]),
+    ...topics.flatMap(t => [t.name, t.slug]),
   ].filter(Boolean).join(' '));
   return /\b(ai|artificial intelligence|machine learning|deep learning|generative ai|llm|large language model|gpt|copilot|chatbot|ai agent|agentic|neural network|text to image|text to video|speech to text|text to speech|image generation|video generation|code generation)\b/i.test(texte);
 }
@@ -987,7 +992,9 @@ async function collecterCandidatsProductHunt() {
     .map(post => {
       const url = String(post.website || '').trim();
       if (!/^https?:\/\//i.test(url) || memeDomaine(url, 'producthunt.com')) return null;
-      const topics = post.topics?.edges?.map(edge => edge?.node).filter(Boolean) || [];
+      const topics = Array.isArray(post.topics?.edges)
+        ? post.topics.edges.map(edge => edge?.node).filter(Boolean)
+        : [];
       return {
         titre: nettoyerTexteRecherche(post.name, 250),
         url: normaliserUrlDedup(url),
@@ -1011,6 +1018,24 @@ async function collecterCandidatsProductHunt() {
   return nouveaux;
 }
 
+// Préfiltrage peu coûteux : écarte les pages éditoriales évidentes avant
+// qu'elles ne consomment une place du quota quotidien Groq.
+const MOTIFS_IA_DECOUVERTE = /\b(ai|artificial intelligence|machine learning|deep learning|generative ai|llm|large language model|gpt|copilot|chatbot|ai agent|agentic|neural network|text to image|text to video|speech to text|text to speech|image generation|video generation|code generation|intelligence artificielle|modèle de langage|génération d'images|génération vidéo)\b/i;
+const MOTIFS_PAGE_EDITORIAL = /\b(best|top|list|roundup|alternatives|comparison|vs\.?|review|reviews|news|blog|articles?|directory|catalog|catalogue|10 tools|15 tools|20 tools|new ai tools|ai tools of|tools to try|guide|how to|what is)\b/i;
+
+function candidatSembleProduit(candidat) {
+  const titre = String(candidat?.titre || '').trim();
+  const url = String(candidat?.url || '').trim();
+  const extrait = String(candidat?.extrait || '').trim();
+  const domaine = domaineDepuisUrl(url);
+  if (!titre || !domaine || !/^https?:\/\//i.test(url)) return false;
+  const chemin = (() => { try { return new URL(url).pathname; } catch { return ''; } })();
+  if (MOTIFS_PAGE_EDITORIAL.test(titre) || /\/(blog|news|articles?|category|tag|topics|directory|resources)(\/|$)/i.test(chemin)) return false;
+  // Le nom de domaine n'a pas besoin de contenir « AI » : le signal peut
+  // apparaître dans le titre ou l'extrait du produit.
+  return MOTIFS_IA_DECOUVERTE.test(`${titre} ${extrait}`);
+}
+
 async function collecterCandidatsDecouverte() {
   const candidats = [];
 
@@ -1019,6 +1044,7 @@ async function collecterCandidatsDecouverte() {
     const ph = await collecterCandidatsProductHunt();
     candidats.push(...ph);
     bilanDecouverte.sources.product_hunt.collectes += ph.length;
+    bilanDecouverte.sources.product_hunt.prefiltrees += ph.length;
     console.log(`Product Hunt API : ${ph.length} lancement(s) exploitable(s) récupéré(s).`);
   } catch (err) {
     bilanDecouverte.sources.product_hunt.erreurs++;
@@ -1041,13 +1067,19 @@ async function collecterCandidatsDecouverte() {
     recherchesTavilyUtilisees++;
     for (const r of (data.results || [])) {
       if (!r.url || !domaineDepuisUrl(r.url)) continue;
-      candidats.push({
+      const candidat = {
         titre: nettoyerTexteRecherche(r.title, 250),
         url: String(r.url),
         extrait: nettoyerTexteRecherche(r.content, 1800),
         source: 'tavily'
-      });
+      };
       bilanDecouverte.sources.tavily.collectes++;
+      if (!candidatSembleProduit(candidat)) {
+        bilanDecouverte.rejeteesAvantGroq++;
+        continue;
+      }
+      bilanDecouverte.sources.tavily.prefiltrees++;
+      candidats.push(candidat);
     }
   }
 
@@ -1063,14 +1095,20 @@ async function collecterCandidatsDecouverte() {
     }));
     for (const item of items) {
       if (!item || item.type !== 'story' || item.dead || item.deleted || !item.url) continue;
-      candidats.push({
+      const candidat = {
         titre: nettoyerTexteRecherche(item.title, 250),
         url: String(item.url),
         extrait: nettoyerTexteRecherche(item.text, 1200),
         source: 'hacker_news',
         source_id: item.id
-      });
+      };
       bilanDecouverte.sources.hacker_news.collectes++;
+      if (!candidatSembleProduit(candidat)) {
+        bilanDecouverte.rejeteesAvantGroq++;
+        continue;
+      }
+      bilanDecouverte.sources.hacker_news.prefiltrees++;
+      candidats.push(candidat);
     }
   }
 
@@ -1600,7 +1638,8 @@ async function main() {
     console.log(`Découverte suspendue aujourd’hui : ${compteursFin.decouverte_suspendue === true ? 'oui' : 'non'}`);
     console.log(`Tavily : ${recherchesTavilyUtilisees} recherches, ${extractionsTavilyUtilisees} extractions ; Groq : ${requetesGroqUtilisees} requêtes.`);
     console.log('\n──────── Diagnostic de découverte ────────');
-    console.log(`Pistes collectées : ${bilanDecouverte.pistesBrutes}`);
+    console.log(`Pistes retenues après préfiltrage : ${bilanDecouverte.pistesBrutes}`);
+    console.log(`Pages rejetées avant Groq : ${bilanDecouverte.rejeteesAvantGroq}`);
     console.log(`Candidats avec URL unique : ${bilanDecouverte.candidatsUniques}`);
     console.log(`Doublons entre sources : ${bilanDecouverte.doublonsEntreSources}`);
     console.log(`Quota déjà consommé avant ce run : ${bilanDecouverte.quotaDejaConsommeAvantRun}/${MAX_CANDIDATS_PAR_JOUR}`);
@@ -1617,7 +1656,7 @@ async function main() {
     console.log(`Candidats acceptés et insérés : ${bilanDecouverte.acceptes}`);
     console.log('Résultats par source :');
     for (const [source, stats] of Object.entries(bilanDecouverte.sources)) {
-      console.log(`  ${source} : ${stats.collectes} piste(s), ${stats.dejaTraites || 0} déjà traitée(s), ${stats.envoyesGroq} envoyée(s) à Groq, ${stats.acceptes} insérée(s), ${stats.erreurs} erreur(s) de source.`);
+      console.log(`  ${source} : ${stats.collectes} récupérée(s), ${stats.prefiltrees || 0} retenue(s) au préfiltrage, ${stats.dejaTraites || 0} déjà traitée(s), ${stats.envoyesGroq} envoyée(s) à Groq, ${stats.acceptes} insérée(s), ${stats.erreurs} erreur(s) de source.`);
     }
     if (quotaEpuise) console.log('Arrêt anticipé : quota ou refus Groq.');
     if (succes > 0) console.log('⚠️ gen-fiches.js doit tourner pour générer les fiches HTML.');

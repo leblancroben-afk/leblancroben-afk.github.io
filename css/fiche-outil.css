@@ -33,9 +33,23 @@
 .fo-hero > .fo-wrap { position: relative; }
 .fo-preview { color: var(--text); }
 .fo-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 8px 0; font-size: 12px; color: var(--text-muted); }
-.fo-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fo-crumbs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.fo-crumbs::-webkit-scrollbar { display: none; }
 .fo-crumbs a { color: var(--text); opacity: .75; text-decoration: none; }
-.fo-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.fo-crumbs ol { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; width: max-content; min-width: max-content; list-style: none; margin: 0; padding: 0; }
+.fo-crumbs li { flex: none; white-space: nowrap; }
 .fo-crumbs li + li::before { content: "›"; margin-right: 6px; opacity: .6; }
 .fo-crumbs a:hover { text-decoration: underline; }
 .fo-crumbs [aria-current] { color: var(--text); font-weight: 500; }

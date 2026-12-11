@@ -164,11 +164,13 @@ export function rendreCartesPlans(plans, onSelectFnName, langue = 'fr') {
   `;
 }
 
-const ETATS_CHARGEMENT = {
-  fr: 'Chargement des formules...',
-  en: 'Loading plans...',
-  es: 'Cargando planes...',
-};
+function squelettePlans() {
+  return `<div class="plans-grid plans-loading" aria-hidden="true">
+    <div class="home-skel tall"></div>
+    <div class="home-skel tall"></div>
+    <div class="home-skel tall"></div>
+  </div>`;
+}
 
 let renduPlanEnCours = 0;
 let dernierEchecPlan = null;
@@ -201,8 +203,7 @@ export async function afficherCartesPlans(containerId, onSelectFnName, langue = 
   relancePlansTimer = null;
   container.setAttribute('aria-busy', 'true');
   if (!container.querySelector('.plans-grid')) {
-    const loading = ETATS_CHARGEMENT[langue] || ETATS_CHARGEMENT.fr;
-    container.innerHTML = `<div class="loading" role="status"><div class="spinner"></div>${loading}</div>`;
+    container.innerHTML = squelettePlans();
   }
   try {
     const plans = await chargerPlans();

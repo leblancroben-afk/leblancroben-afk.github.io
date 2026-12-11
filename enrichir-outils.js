@@ -47,13 +47,16 @@ const TAVILY_MAX_RESULTATS = 5;
 const TAVILY_MAX_EXTRACTIONS = 5;
 
 // Groq limite ici le total des tokens traités par minute (entrée + sortie).
-// La sortie est plafonnée pour garder une marge sous la limite de 8 000 TPM.
-const MAX_TOKENS_SORTIE = 3500;
-const GROQ_MAX_RESULTATS_ENVOYES = 3;
-const GROQ_MAX_CHARS_PAR_EXTRAIT = 2200;
+// Le contexte envoyé à Groq est volontairement compact : le dossier complet
+// reste dans Firestore, mais seuls 2 extraits courts sont transmis au modèle.
+// Cela garde une marge sous la limite de 8 000 tokens/minute (entrée + sortie).
+const MAX_TOKENS_SORTIE = 3000;
+const GROQ_MAX_RESULTATS_ENVOYES = 2;
+const GROQ_MAX_CHARS_PAR_EXTRAIT = 1400;
 
 const TIMEZONE_ALBEXIA = 'America/Port-au-Prince';
-const MAX_CANDIDATS_PAR_JOUR = 90;
+// Plafond relevé pour le 4e test de découverte.
+const MAX_CANDIDATS_PAR_JOUR = 120;
 const TAILLE_LOT_DECOUVERTE = 2;
 const MAX_ENRICHISSEMENTS_PAR_JOUR = 10;
 const MAX_FILE_AVANT_PAUSE_DECOUVERTE = 60;

@@ -53,6 +53,10 @@ const TAVILY_MAX_EXTRACTIONS = 5;
 const MAX_TOKENS_SORTIE = 3000;
 const GROQ_MAX_RESULTATS_ENVOYES = 2;
 const GROQ_MAX_CHARS_PAR_EXTRAIT = 1400;
+// Un seul appel Groq à la fois, avec un intervalle minimal entre deux requêtes
+// de découverte et d'enrichissement pour limiter les pointes de TPM.
+const GROQ_INTERVALLE_MIN_MS = 8000;
+let groqProchaineRequeteAutorisee = 0;
 
 const TIMEZONE_ALBEXIA = 'America/Port-au-Prince';
 // Plafond relevé pour le 4e test de découverte.
@@ -264,6 +268,13 @@ function delaiAvantNouvelEssaiGroq(message, headers, tentative) {
   return Math.max(ATTENTE_MIN_429_MS, delaiMessage, delaiHeader, delaiProgressif);
 }
 
+async function attendreAvantAppelGroq() {
+  const maintenant = Date.now();
+  const attente = Math.max(0, groqProchaineRequeteAutorisee - maintenant);
+  if (attente > 0) await new Promise(resolve => setTimeout(resolve, attente));
+  groqProchaineRequeteAutorisee = Date.now() + GROQ_INTERVALLE_MIN_MS;
+}
+
 async function attendreEtReessayerGroq(lot, categories, tentative, delai, raison) {
   const secondes = Math.ceil(delai / 1000);
   console.warn(`  ! ${raison} — nouvelle tentative ${tentative + 1}/${MAX_TENTATIVES_GROQ} dans ${secondes}s.`);
@@ -271,10 +282,12 @@ async function attendreEtReessayerGroq(lot, categories, tentative, delai, raison
   return appelerGroqLot(lot, categories, tentative + 1);
 }
 
-async function appelerGroqLot(lot, categories, tentative = 0) {
+async function appelerGroqLot(lot, categories, tentative = 0, repriseTroncature = false) {
   // Le dossier intégral reste conservé pour Firestore. Pour Groq, on envoie
   // une version compacte afin d'éviter de transmettre deux fois les mêmes
   // extraits (dans « resultats » et « sources »).
+  const limiteExtrait = repriseTroncature ? 700 : GROQ_MAX_CHARS_PAR_EXTRAIT;
+  const nombreResultats = repriseTroncature ? 1 : GROQ_MAX_RESULTATS_ENVOYES;
   const contenuCompact = lot.map((o, i) => {
     const dossier = o.dossier_recherche || {};
     return {
@@ -288,13 +301,13 @@ async function appelerGroqLot(lot, categories, tentative = 0) {
         domaine_candidat: dossier.domaine_candidat || null,
         recherches_effectuees: dossier.recherches_effectuees || 0,
         resultats: (dossier.resultats || [])
-          .slice(0, GROQ_MAX_RESULTATS_ENVOYES)
+          .slice(0, nombreResultats)
           .map(r => ({
             url: r.url,
-            contenu: nettoyerTexteRecherche(r.contenu, GROQ_MAX_CHARS_PAR_EXTRAIT),
+            contenu: nettoyerTexteRecherche(r.contenu, limiteExtrait),
           })),
         // Les sources sont transmises comme références, sans répéter leurs extraits.
-        sources: (dossier.sources || []).slice(0, 6).map(source => ({
+        sources: (dossier.sources || []).slice(0, (repriseTroncature ? 3 : 6)).map(source => ({
           url: source.url,
           titre: source.titre,
           source_officielle_confirmee: source.source_officielle_confirmee,
@@ -305,6 +318,7 @@ async function appelerGroqLot(lot, categories, tentative = 0) {
   const contenu = `Outils à structurer avec leur recherche web :\n${JSON.stringify(contenuCompact)}`;
 
   const url = `https://api.groq.com/openai/v1/chat/completions`;
+  await attendreAvantAppelGroq();
   requetesGroqUtilisees++;
   
   const res = await fetch(url, {
@@ -325,7 +339,7 @@ async function appelerGroqLot(lot, categories, tentative = 0) {
         { role: 'user', content: contenu }
       ],
       response_format: { type: 'json_object' }, 
-      max_tokens: MAX_TOKENS_SORTIE,
+      max_tokens: repriseTroncature ? 4500 : MAX_TOKENS_SORTIE,
       temperature: 0.2,
     }),
   });
@@ -358,7 +372,11 @@ async function appelerGroqLot(lot, categories, tentative = 0) {
   const candidat = data?.choices?.[0];
   
   if (candidat?.finish_reason === 'length') {
-    throw new Error('Réponse Groq tronquée (finish_reason: length) : lot ignoré, outils restent en file.');
+    if (!repriseTroncature) {
+      console.warn('  ! Réponse Groq tronquée : reprise unique avec dossier réduit et marge de sortie supplémentaire.');
+      return appelerGroqLot(lot, categories, 0, true);
+    }
+    throw new Error('Réponse Groq encore tronquée après reprise compacte : outil conservé en file.');
   }
   
   const texte = candidat?.message?.content;
@@ -1028,7 +1046,13 @@ async function collecterCandidatsProductHunt() {
     .filter(c => c && c.titre && c.url);
 
   if (!candidats.length) {
-    throw new Error(`${posts.length} lancement(s) reçus de l’API sur ${Math.min(PRODUCT_HUNT_MAX_ENTREES, posts.length)} examinés, mais aucun produit IA avec site officiel exploitable n’a été identifié.`);
+    const pistesIA = posts.filter(estPisteIAProductHunt);
+    const avecSite = pistesIA.filter(post => {
+      const url = String(post.website || '').trim();
+      return /^https?:\/\//i.test(url) && !memeDomaine(url, 'producthunt.com');
+    }).length;
+    console.log(`Product Hunt diagnostic : ${posts.length} lancements examinés, ${pistesIA.length} avec signal IA, ${avecSite} avec site externe exploitable, 0 candidat final.`);
+    return [];
   }
   const nouveaux = await filtrerProductHuntDejaTraites(candidats);
   console.log(`Product Hunt API : ${posts.length} lancement(s) récupérés sur plusieurs pages, ${candidats.length} piste(s) IA avec site officiel, ${nouveaux.length} nouvelle(s), ${candidats.length - nouveaux.length} déjà traitée(s).`);
@@ -1156,6 +1180,7 @@ Ne retiens pas une simple fonctionnalité, une mise à jour, une collection, un 
 Ne fabrique jamais de nom, d'URL officielle ou de catégorie. Si le candidat n'est pas clairement un outil IA autonome et distinct, is_ai_tool=false.
 La catégorie doit être exactement une valeur de cette liste : ${JSON.stringify(categories)}.
 Réponds uniquement en JSON sous la forme {"candidats":[{"index":0,"is_ai_tool":true,"name":"...","official_url":"https://...","category":"...","reason":"..."}]}.`;
+  await attendreAvantAppelGroq();
   const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_API_KEY}` },

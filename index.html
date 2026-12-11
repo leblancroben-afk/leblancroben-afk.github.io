@@ -318,7 +318,9 @@
     <div class="container home-block home-plans-block">
       <div class="home-block-head"><h2 data-i18n="home.plansTitle">Choisissez votre visibilité</h2></div>
       <p class="home-block-sub" data-i18n="home.plansSub">Sélectionnez le plan qui correspond le mieux à vos objectifs.</p>
-      <div id="plans-cards-container"></div>
+      <div id="plans-cards-container" aria-busy="true">
+        <div class="loading" role="status"><div class="spinner"></div><span data-i18n="soum.loadingPlans">Chargement des formules…</span></div>
+      </div>
     </div>
 
     <!-- FAQ (accueil) -->
@@ -693,9 +695,21 @@ function handleFooterNewsletter(e) {
 
 
 <script type="module">
-  import { db, collection, addDoc, getDocs, serverTimestamp } from './js/firebase-config.js';
-  import { loginWithGoogle } from './js/auth.js';
-  import { afficherCartesPlans, PLANS_PAYANTS_OUVERTS } from './js/plans-cards.js';
+let moduleAccueilEnCours = false;
+let moduleAccueilTimer = null;
+let moduleAccueilTentative = 0;
+
+async function initialiserModuleAccueil() {
+  if (moduleAccueilEnCours) return;
+  moduleAccueilEnCours = true;
+  try {
+  const [{ db, collection, addDoc, getDocs, serverTimestamp },
+    { loginWithGoogle },
+    { afficherCartesPlans, PLANS_PAYANTS_OUVERTS }] = await Promise.all([
+    import('./js/firebase-config.js'),
+    import('./js/auth.js'),
+    import('./js/plans-cards.js'),
+  ]);
 
   const WORKER_SOUMISSION_URL = 'https://albexia-paiement.leblancroben.workers.dev/soumettre-payant';
   const modal = document.getElementById('modal-soumission');
@@ -864,6 +878,30 @@ function handleFooterNewsletter(e) {
     traduireFormulaire();
     chargerCategoriesFormulaire();
   };
+  } catch (err) {
+    console.warn('[accueil] Initialisation interrompue, nouvelle tentative programmée :', err);
+    const delai = Math.min(1000 * (2 ** moduleAccueilTentative), 30000);
+    moduleAccueilTentative++;
+    clearTimeout(moduleAccueilTimer);
+    moduleAccueilTimer = setTimeout(() => {
+      moduleAccueilTimer = null;
+      initialiserModuleAccueil();
+    }, delai);
+  } finally {
+    moduleAccueilEnCours = false;
+  }
+}
+
+window.addEventListener('online', () => {
+  if (moduleAccueilTimer) {
+    clearTimeout(moduleAccueilTimer);
+    moduleAccueilTimer = null;
+  }
+  moduleAccueilTentative = 0;
+  initialiserModuleAccueil();
+});
+
+initialiserModuleAccueil();
 </script>
   <!-- Section Écosystème Albexia : fond fibres de neurones -->
   <script>

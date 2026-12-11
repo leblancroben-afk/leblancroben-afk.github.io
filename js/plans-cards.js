@@ -67,39 +67,44 @@ export const TEXTES_UI = {
   },
 };
 
-/** Récupère les plans depuis Firestore, avec repli sur les valeurs par défaut. */
+/** Récupère les plans depuis Firestore, avec repli si le document est absent. */
 export async function chargerPlans() {
-  try {
-    const snap = await getDoc(doc(db, 'config', 'plans'));
-    if (!snap.exists()) return PLANS_DEFAUT;
-    const data = snap.data();
-    const pick = (obj, cle, defaut) => (obj?.[cle]?.length ? obj[cle] : defaut);
-    return {
-      standard: {
-        features_fr: pick(data.standard, 'features_fr', PLANS_DEFAUT.standard.features_fr),
-        features_en: pick(data.standard, 'features_en', PLANS_DEFAUT.standard.features_en),
-        features_es: pick(data.standard, 'features_es', PLANS_DEFAUT.standard.features_es),
-      },
-      starter: {
-        prix: typeof data.starter?.prix === 'number' ? data.starter.prix : PLANS_DEFAUT.starter.prix,
-        features_fr: pick(data.starter, 'features_fr', PLANS_DEFAUT.starter.features_fr),
-        features_en: pick(data.starter, 'features_en', PLANS_DEFAUT.starter.features_en),
-        features_es: pick(data.starter, 'features_es', PLANS_DEFAUT.starter.features_es),
-      },
-      featured: {
-        prix: typeof data.featured?.prix === 'number' ? data.featured.prix : PLANS_DEFAUT.featured.prix,
-        badge_fr: data.featured?.badge_fr || PLANS_DEFAUT.featured.badge_fr,
-        badge_en: data.featured?.badge_en || PLANS_DEFAUT.featured.badge_en,
-        badge_es: data.featured?.badge_es || PLANS_DEFAUT.featured.badge_es,
-        features_fr: pick(data.featured, 'features_fr', PLANS_DEFAUT.featured.features_fr),
-        features_en: pick(data.featured, 'features_en', PLANS_DEFAUT.featured.features_en),
-        features_es: pick(data.featured, 'features_es', PLANS_DEFAUT.featured.features_es),
-      },
-    };
-  } catch (err) {
-    console.error('[plans-cards] Erreur de chargement config/plans, repli sur les valeurs par défaut :', err);
-    return PLANS_DEFAUT;
+  let lastError;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const snap = await getDoc(doc(db, 'config', 'plans'));
+      if (!snap.exists()) return PLANS_DEFAUT;
+      const data = snap.data();
+      const pick = (obj, cle, defaut) => (obj?.[cle]?.length ? obj[cle] : defaut);
+      return {
+        standard: {
+          features_fr: pick(data.standard, 'features_fr', PLANS_DEFAUT.standard.features_fr),
+          features_en: pick(data.standard, 'features_en', PLANS_DEFAUT.standard.features_en),
+          features_es: pick(data.standard, 'features_es', PLANS_DEFAUT.standard.features_es),
+        },
+        starter: {
+          prix: typeof data.starter?.prix === 'number' ? data.starter.prix : PLANS_DEFAUT.starter.prix,
+          features_fr: pick(data.starter, 'features_fr', PLANS_DEFAUT.starter.features_fr),
+          features_en: pick(data.starter, 'features_en', PLANS_DEFAUT.starter.features_en),
+          features_es: pick(data.starter, 'features_es', PLANS_DEFAUT.starter.features_es),
+        },
+        featured: {
+          prix: typeof data.featured?.prix === 'number' ? data.featured.prix : PLANS_DEFAUT.featured.prix,
+          badge_fr: data.featured?.badge_fr || PLANS_DEFAUT.featured.badge_fr,
+          badge_en: data.featured?.badge_en || PLANS_DEFAUT.featured.badge_en,
+          badge_es: data.featured?.badge_es || PLANS_DEFAUT.featured.badge_es,
+          features_fr: pick(data.featured, 'features_fr', PLANS_DEFAUT.featured.features_fr),
+          features_en: pick(data.featured, 'features_en', PLANS_DEFAUT.featured.features_en),
+          features_es: pick(data.featured, 'features_es', PLANS_DEFAUT.featured.features_es),
+        },
+      };
+    } catch (err) {
+      lastError = err;
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 600 * (2 ** attempt)));
+    }
   }
+  console.error('[plans-cards] Impossible de charger config/plans après plusieurs tentatives :', lastError);
+  throw lastError;
 }
 
 function echapperHtml(str) {
@@ -159,10 +164,69 @@ export function rendreCartesPlans(plans, onSelectFnName, langue = 'fr') {
   `;
 }
 
-/** Combine les deux : charge depuis Firestore puis injecte dans le conteneur donné. */
+const ETATS_CHARGEMENT = {
+  fr: 'Chargement des formules...',
+  en: 'Loading plans...',
+  es: 'Cargando planes...',
+};
+
+let renduPlanEnCours = 0;
+let dernierEchecPlan = null;
+let relancePlansTimer = null;
+let relancePlansTentative = 0;
+
+function programmerRelancePlans() {
+  if (relancePlansTimer || !dernierEchecPlan) return;
+  const delai = Math.min(1000 * (2 ** relancePlansTentative), 30000);
+  relancePlansTentative++;
+  relancePlansTimer = setTimeout(() => {
+    relancePlansTimer = null;
+    if (dernierEchecPlan) {
+      afficherCartesPlans(
+        dernierEchecPlan.containerId,
+        dernierEchecPlan.onSelectFnName,
+        dernierEchecPlan.langue
+      );
+    }
+  }, delai);
+}
+
+/** Charge et affiche les plans, avec état de chargement et reprise après erreur. */
 export async function afficherCartesPlans(containerId, onSelectFnName, langue = 'fr') {
   const container = document.getElementById(containerId);
   if (!container) return;
-  const plans = await chargerPlans();
-  container.innerHTML = rendreCartesPlans(plans, onSelectFnName, langue);
+  const demande = ++renduPlanEnCours;
+  dernierEchecPlan = { containerId, onSelectFnName, langue };
+  clearTimeout(relancePlansTimer);
+  relancePlansTimer = null;
+  container.setAttribute('aria-busy', 'true');
+  if (!container.querySelector('.plans-grid')) {
+    const loading = ETATS_CHARGEMENT[langue] || ETATS_CHARGEMENT.fr;
+    container.innerHTML = `<div class="loading" role="status"><div class="spinner"></div>${loading}</div>`;
+  }
+  try {
+    const plans = await chargerPlans();
+    if (demande !== renduPlanEnCours) return;
+    container.innerHTML = rendreCartesPlans(plans, onSelectFnName, langue);
+    container.removeAttribute('aria-busy');
+    dernierEchecPlan = null;
+    relancePlansTentative = 0;
+  } catch {
+    if (demande !== renduPlanEnCours) return;
+    console.warn('[plans-cards] Chargement interrompu, nouvelle tentative programmée.');
+    programmerRelancePlans();
+  }
 }
+
+window.addEventListener('online', () => {
+  if (dernierEchecPlan) {
+    clearTimeout(relancePlansTimer);
+    relancePlansTimer = null;
+    relancePlansTentative = 0;
+    afficherCartesPlans(
+      dernierEchecPlan.containerId,
+      dernierEchecPlan.onSelectFnName,
+      dernierEchecPlan.langue
+    );
+  }
+});

@@ -8,7 +8,8 @@ import { getAuth, GoogleAuthProvider, signInWithPopup,
          createUserWithEmailAndPassword, signInWithEmailAndPassword,
          signOut, onAuthStateChanged, updateProfile }
   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getFirestore, doc, setDoc, getDoc, updateDoc,
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
+         doc, setDoc, getDoc, updateDoc,
          collection, addDoc, getDocs, deleteDoc, query, orderBy,
          where, increment, arrayUnion, arrayRemove, serverTimestamp, writeBatch,
          runTransaction, Timestamp,
@@ -27,7 +28,17 @@ const firebaseConfig = {
 
 const app  = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db   = getFirestore(app);
+let db;
+try {
+  db = initializeFirestore(app, {
+    localCache: persistentLocalCache({
+      tabManager: persistentMultipleTabManager(),
+    }),
+  });
+} catch (err) {
+  console.warn('[Firebase] Cache persistant indisponible, utilisation du cache mémoire :', err);
+  db = getFirestore(app);
+}
 const googleProvider = new GoogleAuthProvider();
 
 export {

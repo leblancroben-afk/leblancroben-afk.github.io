@@ -153,6 +153,7 @@ const state = {
   blog:    [],
   gallery: [],
   langue:  detecterLangue(),
+  dataStatus: 'loading',
   activeToolCat:    'Tous',
   activeBlogCat:    'Tous',
   activeGalleryCat: 'Tous',
@@ -360,7 +361,68 @@ async function loadJSON(path) {
   return res.json();
 }
 
+async function retryDataRequest(request, attempts = 3) {
+  let lastError;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    try {
+      return await request();
+    } catch (err) {
+      lastError = err;
+      if (attempt < attempts - 1) {
+        await new Promise(resolve => setTimeout(resolve, 600 * (2 ** attempt)));
+      }
+    }
+  }
+  throw lastError;
+}
+
+let loadAllDataPromise = null;
+let dataRetryTimer = null;
+let dataRetryAttempt = 0;
+
 async function loadAllData() {
+  if (loadAllDataPromise) return loadAllDataPromise;
+  loadAllDataPromise = loadAllDataOnce();
+  try {
+    await loadAllDataPromise;
+    dataRetryAttempt = 0;
+    clearTimeout(dataRetryTimer);
+    dataRetryTimer = null;
+  } catch (err) {
+    console.warn('Chargement des données interrompu, nouvelle tentative programmée :', err);
+    state.dataStatus = 'loading';
+    const delay = Math.min(1000 * (2 ** dataRetryAttempt), 30000);
+    dataRetryAttempt++;
+    clearTimeout(dataRetryTimer);
+    dataRetryTimer = setTimeout(() => {
+      dataRetryTimer = null;
+      loadAllData();
+    }, delay);
+  } finally {
+    loadAllDataPromise = null;
+  }
+}
+
+window.retryLoadAllData = loadAllData;
+
+function showDataLoadingState() {
+  ['tools-grid', 'blog-list', 'gallery-grid', 'tools-cat-grid', 'home-cat-row',
+    'home-top-tools', 'home-latest-articles'].forEach(id => {
+    document.getElementById(id)?.setAttribute('aria-busy', 'true');
+  });
+}
+
+function clearDataLoadingState() {
+  ['tools-grid', 'blog-list', 'gallery-grid', 'tools-cat-grid', 'home-cat-row',
+    'home-top-tools', 'home-latest-articles'].forEach(id => {
+    document.getElementById(id)?.removeAttribute('aria-busy');
+  });
+}
+
+async function loadAllDataOnce() {
+  state.dataStatus = 'loading';
+  if (!state.tools.length) showDataLoadingState();
+
   // Pages catégorie statiques générées par gen-fiches.js : les outils de la
   // catégorie (une seule langue par page désormais — vraies URLs par langue,
   // voir categorie-template.js) sont déjà embarqués dans le HTML
@@ -381,11 +443,12 @@ async function loadAllData() {
       document.documentElement.lang = state.langue;
     }
     state.activeToolCat = (window.CATEGORY_TOOLS[0] && window.CATEGORY_TOOLS[0].category) || 'Tous';
+    state.dataStatus = 'loaded';
+    clearDataLoadingState();
     renderTools();
     return;
   }
 
-  try {
     // Outils, articles et galerie viennent tous de Firestore désormais
     // (mise à jour immédiate sans redéploiement ni fichier JSON à régénérer
     // manuellement). Les fiches/articles HTML individuels restent générés
@@ -393,13 +456,17 @@ async function loadAllData() {
     // (grille d'outils, liste blog, galerie) est toujours lu en direct.
     const { db, collection, getDocs, query, where } = await import('./firebase-config.js');
 
-    const [toolsSnap, articlesSnap, gallerySnap, articlesCreateursSnap, categoriesSnap] = await Promise.all([
-      getDocs(collection(db, 'outils')).catch(() => ({ docs: [] })),
-      getDocs(collection(db, 'articles')).catch(() => ({ docs: [] })),
-      getDocs(collection(db, 'galerie')).catch(() => ({ docs: [] })),
-      getDocs(query(collection(db, 'articles_createurs'), where('statut', '==', 'publie'))).catch(() => ({ docs: [] })),
-      getDocs(collection(db, 'categories')).catch(() => ({ docs: [] })),
+    const results = await Promise.allSettled([
+      retryDataRequest(() => getDocs(collection(db, 'outils'))),
+      retryDataRequest(() => getDocs(collection(db, 'articles'))),
+      retryDataRequest(() => getDocs(collection(db, 'galerie'))),
+      retryDataRequest(() => getDocs(query(collection(db, 'articles_createurs'), where('statut', '==', 'publie')))),
+      retryDataRequest(() => getDocs(collection(db, 'categories'))),
     ]);
+    const failedResult = results.find(result => result.status === 'rejected');
+    if (failedResult) throw failedResult.reason;
+    const [toolsSnap, articlesSnap, gallerySnap, articlesCreateursSnap, categoriesSnap] =
+      results.map(result => result.value);
 
     // Un outil encore en attente d'enrichissement IA est incomplet : jamais affiché.
     // Ne montre que les outils dont la fiche existe sur le site (évite les 404 pendant la génération).
@@ -447,38 +514,27 @@ async function loadAllData() {
     );
     const _AC = window.AlbexiaArticleCats;
     // Seuls les articles dont la page HTML existe sont affichés (voir articles/publies.json).
-    const pagesDisponibles = await chargerPagesArticles();
+    const pagesDisponibles = await retryDataRequest(chargerPagesArticles);
     state.blog = [...articlesSnap.docs.map(d => d.data()), ...articlesCreateurs]
       .filter(p => pagesDisponibles.has(`${p.langue || 'fr'}/${p.slug || slugify(p.title || '')}`))
       .map(p => _AC ? { ...p, category: _AC.normaliser(p.category) || p.category } : p);
+    state.dataStatus = 'loaded';
+    clearDataLoadingState();
     renderTools();
     renderBlog();
     renderGallery();
     renderHome();
     checkToolsParam();
-  } catch (err) {
-    console.error('Erreur chargement données:', err);
-    showError('tools-grid',   'Impossible de charger les outils.');
-    showError('blog-list',    'Impossible de charger les articles.');
-    showError('gallery-grid', 'Impossible de charger la galerie.');
-    showError('home-top-tools', 'Impossible de charger les outils.');
-    showError('home-latest-articles', 'Impossible de charger les articles.');
-  }
 }
 
 // Liste des pages d'articles réellement générées par gen-fiches.js
 // (articles/publies.json). Un article absent de cette liste n'est pas affiché :
 // sa page n'existe pas encore, il provoquerait un 404.
 async function chargerPagesArticles() {
-  try {
-    const res = await fetch('/articles/publies.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    return new Set(Array.isArray(data.pages) ? data.pages : []);
-  } catch (err) {
-    console.error('Index des articles indisponible :', err);
-    return new Set();
-  }
+  const res = await fetch('/articles/publies.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  return new Set(Array.isArray(data.pages) ? data.pages : []);
 }
 
 function filtrerParLangue(items) {
@@ -659,6 +715,8 @@ async function renderRatingsOnCards() {
 const PRICE_FIELD_MAP = { freemium: 'freemium', gratuit: 'free', payant: 'paid' };
 
 function renderTools() {
+  if (state.dataStatus !== 'loaded') return;
+
   const toolsLangue = filtrerParLangue(state.tools);
 
   // Grille de catégories partagée (identique à l'accueil)
@@ -1166,6 +1224,7 @@ function renderHome() {
   const topEl  = document.getElementById('home-top-tools');
   const artEl  = document.getElementById('home-latest-articles');
   if (!catRow && !topEl && !artEl) return; // page sans accueil (ex: page catégorie statique)
+  if (state.dataStatus !== 'loaded') return;
 
   const lang  = window.detecterLangue ? window.detecterLangue() : 'fr';
   const tools = filtrerParLangue(state.tools).filter(x => x.status !== 'offline' && x.status !== 'a_enrichir');
@@ -1485,6 +1544,14 @@ document.addEventListener('DOMContentLoaded', () => {
   renderNiches(state.langue);
   initNicheCarousel();
   initNewsletter();
+  window.addEventListener('online', () => {
+    if (state.dataStatus !== 'loaded') {
+      clearTimeout(dataRetryTimer);
+      dataRetryTimer = null;
+      dataRetryAttempt = 0;
+      loadAllData();
+    }
+  });
   readSearchFromURL();
   loadAllData();
 

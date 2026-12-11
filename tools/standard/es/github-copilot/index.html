@@ -225,7 +225,42 @@ function afficher() {
   <div class="fo-prompt-list"><div class="fo-prompt"><pre>Analiza el proyecto actual. Presenta su arquitectura, explica el papel de los archivos principales e indica cómo las diferentes partes se comunican entre sí. No edite ningún archivo.</pre><button type="button" class="fo-copy" data-copy="Analiza el proyecto actual. Presenta su arquitectura, explica el papel de los archivos principales e indica cómo las diferentes partes se comunican entre sí. No edite ningún archivo." data-label="Copiar" data-done="Copiado">Copiar</button></div><div class="fo-prompt"><pre>Crea una función que [los descriptos necesitan]. Respeta las convenciones del proyecto, explica el código e indica los casos específicos a considerar.</pre><button type="button" class="fo-copy" data-copy="Crea una función que [los descriptos necesitan]. Respeta las convenciones del proyecto, explica el código e indica los casos específicos a considerar." data-label="Copiar" data-done="Copiado">Copiar</button></div><div class="fo-prompt"><pre>Revise este código y busque errores, posibles fallas y problemas de rendimiento. Clasifica problemas por gravedad y propone correcciones.</pre><button type="button" class="fo-copy" data-copy="Revise este código y busque errores, posibles fallas y problemas de rendimiento. Clasifica problemas por gravedad y propone correcciones." data-label="Copiar" data-done="Copiado">Copiar</button></div><div class="fo-prompt"><pre>Añade una característica a [describe funcionalidad]. Antes de cambiar el proyecto, explique los archivos pertinentes y el plan de intervención.</pre><button type="button" class="fo-copy" data-copy="Añade una característica a [describe funcionalidad]. Antes de cambiar el proyecto, explique los archivos pertinentes y el plan de intervención." data-label="Copiar" data-done="Copiado">Copiar</button></div><div class="fo-prompt"><pre>Escribe pruebas de unidad para [función o módulo]. Cubre casos normales, valores límite y posibles errores.</pre><button type="button" class="fo-copy" data-copy="Escribe pruebas de unidad para [función o módulo]. Cubre casos normales, valores límite y posibles errores." data-label="Copiar" data-done="Copiado">Copiar</button></div></div>
 </section><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fo-copy');if(!b)return;var t=b.getAttribute('data-copy')||'';var label=b.getAttribute('data-label')||'';var done=b.getAttribute('data-done')||'';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent=done;setTimeout(function(){b.textContent=label;},1500);});}});</script>
       
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Tutoriales en vídeo</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/jXp5D5ZnxGM/mqdefault.jpg" alt="Get to know GitHub Copilot in VS Code and be productive IMMEDIATELY" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>Get to know GitHub Copilot in VS Code and be productive IMMEDIATELY</div><div class="tutorial-duration" data-vid-dur>4:45</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/jXp5D5ZnxGM" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"jXp5D5ZnxGM","titre":"Get to know GitHub Copilot in VS Code and be productive IMMEDIATELY","duree":"4:45"},{"id":"n0NlxUyA7FI","titre":"Getting started with GitHub Copilot | Tutorial","duree":"10:54"},{"id":"SJqGYwRq0uc","titre":"How to use GitHub Copilot (the complete beginner's guide)","duree":"1:33:24"},{"id":"b5xcWdzAB5c","titre":"GitHub Copilot 101 - Essential features | Tutorial","duree":"11:27"},{"id":"Z6BYhJl9hV8","titre":"How I Code with GitHub Copilot in Visual Studio 2022 to Boost Productivity Everyday","duree":"24:04"},{"id":"2CzwdX3jLX4","titre":"Apprendre GitHub COPILOT en juste 5 MINUTES","duree":"5:03"},{"id":"hzqF-vJdjg0","titre":"GitHub Copilot App Tutorial #1 - Intro & Setup","duree":"12:11"},{"id":"Xagh-g3zyuw","titre":"Codez plus vite avec l'IA GitHub Copilot (et c'est gratuit !)","duree":"15:21"},{"id":"ITofuK5GHHA","titre":"Débutants sur GitHub Copilot ? Voici ce que 99% ratent (et comment bien l’utiliser)","duree":"9:39"},{"id":"BDxRhhs36ns","titre":"Getting started with GitHub Copilot CLI | Tutorial for beginners","duree":"3:48"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">¿Qué es GitHub Copilot?</button><div class="faq-a">GitHub Copilot es un asistente de programación de IA desarrollado por GitHub. Ayuda a escribir, comprender, corregir y mejorar el código en diferentes entornos de desarrollo.</div></div><div class="faq-item"><button class="faq-q">¿GitHub Copilot está libre?</button><div class="faq-a">Sí. GitHub ofrece una fórmula gratuita con un número limitado de adiciones de código e interacciones con el mago. Las suscripciones de pago ofrecen más capacidad.</div></div><div class="faq-item"><button class="faq-q">¿Qué lenguajes de programación soporta GitHub Copilot?</button><div class="faq-a">GitHub Copilot trabaja con idiomas presentes en depósitos públicos utilizados para el entrenamiento. La calidad de las sugerencias varía según el idioma y el contexto.</div></div><div class="faq-item"><button class="faq-q">¿Funciona GitHub Copilot con Visual Studio Code?</button><div class="faq-a">Sí. Está integrado en el código Visual Studio y compatible con varios otros editores y entornos, incluyendo Visual Studio, JetBrains, Xcode y Eclipse.</div></div><div class="faq-item"><button class="faq-q">¿Puede GitHub Copilot editar múltiples archivos?</button><div class="faq-a">Sí. Su modo Agente puede escanear un proyecto y hacer cambios en varios archivos para realizar una tarea de desarrollo.</div></div><div class="faq-item"><button class="faq-q">¿Puede GitHub Copilot reemplazar a un desarrollador?</button><div class="faq-a">No. Puede acelerar algunas tareas de programación, pero el desarrollador tiene que revisar el código, probar los resultados y tomar decisiones técnicas.</div></div></div></section>
       
       

@@ -1116,12 +1116,32 @@ async function planifierDecouverteAvecGroq(categories) {
     })
   });
   requetesGroqUtilisees++;
-  const data = await res.json().catch(() => ({}));
+  // Lire d'abord le corps brut pour ne perdre aucune information renvoyée
+  // par Groq, même si la réponse d'erreur n'est pas un JSON valide.
+  const corpsBrut = await res.text();
+  let data = {};
+  try { data = corpsBrut ? JSON.parse(corpsBrut) : {}; }
+  catch { data = { _corps_brut: corpsBrut }; }
   if (!res.ok) {
-    const message = String(data?.error?.message || 'erreur inconnue');
-    const generation = String(data?.error?.failed_generation || '').trim();
-    const diagnostic = generation ? ` | failed_generation: ${generation.slice(0, 1200)}` : '';
-    throw new Error(`Planification Groq ${res.status}: ${message}${diagnostic}`);
+    const erreur = data?.error && typeof data.error === 'object' ? data.error : {};
+    const message = String(erreur.message || data?.message || 'erreur inconnue');
+    const generation = String(
+      erreur.failed_generation ||
+      data?.failed_generation ||
+      erreur.metadata?.failed_generation ||
+      data?.metadata?.failed_generation ||
+      ''
+    ).trim();
+    // Le détail est borné pour éviter de saturer les journaux GitHub Actions.
+    // On exclut explicitement les en-têtes HTTP, notamment Authorization.
+    const detailErreur = JSON.stringify(data).slice(0, 5000);
+    const diagnostic = [
+      `modèle: ${GROQ_MODEL}`,
+      'format: json_schema strict',
+      generation ? `failed_generation: ${generation.slice(0, 2500)}` : 'failed_generation: absent dans les champs connus',
+      `réponse API: ${detailErreur || '(corps vide)'}`
+    ].join(' | ');
+    throw new Error(`Planification Groq ${res.status}: ${message} | ${diagnostic}`);
   }
   let parsed;
   const contenu = data?.choices?.[0]?.message?.content;

@@ -1307,14 +1307,7 @@ function renderHome() {
       let copies = Math.max(4, Math.ceil(16 / n));
       if (copies % 2) copies++;
       const fill = list => Array.from({ length: copies }, (_, k) => list.map(x => card(x, k > 0)).join('')).join('');
-      const renderTracks = () => {
-        const first = fill(sponsored);
-        const second = fill([...sponsored].reverse());
-        return [
-          `<div class="home-marquee"><div class="home-marquee-track">${first}</div></div>`,
-          `<div class="home-marquee"><div class="home-marquee-track reverse">${second}</div></div>`,
-        ].join('');
-      };
+      const renderTrack = () => `<div class="home-marquee"><div class="home-marquee-track">${fill(sponsored)}</div></div>`;
       const dur = (copies / 2) * n * 5; // ~40 px/s
       row1.style.setProperty('--marquee-dur', dur + 's');
       row2.style.setProperty('--marquee-dur', dur + 's');
@@ -1322,7 +1315,7 @@ function renderHome() {
       row2.innerHTML = fill([...sponsored].reverse());
       spEl.hidden = false;
       pageSlots.forEach(slot => {
-        slot.innerHTML = renderTracks();
+        slot.innerHTML = renderTrack();
         slot.querySelectorAll('.home-marquee-track').forEach(track => {
           track.style.setProperty('--marquee-dur', dur + 's');
         });

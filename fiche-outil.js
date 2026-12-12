@@ -228,6 +228,8 @@ const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
 const TXT = { fr: { sp: 'Sponsorisé', voir: 'Voir la fiche' }, en: { sp: 'Sponsored', voir: 'View listing' }, es: { sp: 'Patrocinado', voir: 'Ver la ficha' } }[LANG] || { sp: 'Sponsorisé', voir: 'Voir la fiche' };
 const zone = document.querySelector('.fo-sponsor');
+const heroRight = zone.closest('.fo-hero-right');
+const heroGrid = zone.closest('.fo-hero-grid');
 // Plan en direct : la fiche se met à jour dès qu'un outil passe à Featured, sans régénération
 (async () => {
   try {
@@ -311,6 +313,8 @@ function afficher() {
     liste = traduits.filter(Boolean);
     if (!liste.length) return;
     zone.hidden = false;
+    heroRight.hidden = false;
+    heroGrid.classList.remove('fo-hero-no-sponsor');
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
   } catch (e) { console.error('[sponsor hero]', e); }
@@ -421,14 +425,8 @@ function generateFiche(tool, allTools = [], deps) {
     ? `<span class="fo-badge fo-badge-ok">${ic('check')} ${E(T.verified)}</span>` : '';
 
   const previewImg = galerie[0];
-  // Image de partage (X, Facebook, WhatsApp) : la même que l'aperçu de la fiche.
+  // L'image principale reste l'image de partage et la première capture de la fiche.
   const imageSociale = previewImg ? safeUrl(previewImg.url) : '';
-  const previewBlock = previewImg
-    ? `<div class="fo-preview has-img"><div class="fo-preview-bar"><span class="fo-preview-mono" id="fo-preview-cap">${E(previewImg.legende || name)}</span></div>
-        <img id="fo-preview-img" src="${E(safeUrl(previewImg.url))}" alt="${E(name)} — interface" fetchpriority="high"></div>`
-    : '';
-  const thumbsBlock = galerie.length > 1
-    ? `<div class="fo-thumbs">${galerie.map((x, i) => `<button type="button" class="fo-thumb${i === 0 ? ' active' : ''}" data-fo-thumb data-src="${E(safeUrl(x.url))}" data-cap="${E(x.legende || name)}" aria-label="${E(T.shotsAlt)} ${i + 1}"><img src="${E(safeUrl(x.url))}" alt="" loading="lazy"></button>`).join('')}</div>` : '';
 
   const hero = `
 <header class="fo-hero">
@@ -440,7 +438,7 @@ function generateFiche(tool, allTools = [], deps) {
         <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="${E(T.favOn)}" data-off="${E(T.fav)}">${ic('heart')}<span>${E(T.fav)}</span></button>
       </div>
     </div>
-    <div class="fo-hero-grid">
+    <div class="fo-hero-grid fo-hero-no-sponsor">
       <div class="fo-hero-left">
         <div class="fo-id">
           ${logoBox('fo-logo', name.charAt(0).toUpperCase(), logoSources(tool.favicon, hostOf(url), 128), `${name} logo`, true)}
@@ -455,7 +453,7 @@ function generateFiche(tool, allTools = [], deps) {
           <a href="${E(url)}" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>${E(T.visit)}</span>${ic('ext')}</a>
         </div>
       </div>
-      <div class="fo-hero-right">${previewBlock}${thumbsBlock}${sponsorBlockHTML(R, tool.id)}</div>
+      <div class="fo-hero-right" hidden>${sponsorBlockHTML(R, tool.id)}</div>
     </div>
   </div>
 </header>`;
@@ -513,7 +511,7 @@ function generateFiche(tool, allTools = [], deps) {
 </section>${promptsScript}` : '';
 
   // ── Captures (Featured) ──
-  const shotsSection = galerie.length > 1 ? `
+  const shotsSection = galerie.length > 0 ? `
 <section class="fo-card" id="fo-captures">
   <div class="fo-card-head"><h2>${E(T.shots)}</h2></div>
   <div class="fo-car" data-fo-car>
@@ -735,15 +733,6 @@ function generateFiche(tool, allTools = [], deps) {
   setH(); addEventListener('resize', setH);
   var page=d.querySelector('[data-fo-id]'); var id=page?page.getAttribute('data-fo-id'):'';
   function ls(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null;}}
-
-  // Aperçu : miniatures
-  d.querySelectorAll('[data-fo-thumb]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var im=d.getElementById('fo-preview-img'), cap=d.getElementById('fo-preview-cap');
-      if(im) im.src=b.getAttribute('data-src'); if(cap) cap.textContent=b.getAttribute('data-cap');
-      d.querySelectorAll('[data-fo-thumb]').forEach(function(x){x.classList.remove('active');}); b.classList.add('active');
-    });
-  });
 
   // Onglets : surbrillance selon la section visible
   var links=[].slice.call(d.querySelectorAll('.fo-tab'));

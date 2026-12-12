@@ -60,7 +60,9 @@
 .fo-pill[aria-pressed="true"] { color: var(--accent2); border-color: var(--accent2); }
 .fo-hero-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; align-items: start; margin-top: 24px; }
 .fo-hero-left { grid-column: span 6; display: flex; flex-direction: column; gap: 20px; }
+.fo-hero-no-sponsor .fo-hero-left { grid-column: 1 / -1; }
 .fo-hero-right { grid-column: span 6; display: flex; flex-direction: column; gap: 12px; }
+.fo-hero-right[hidden] { display: none; }
 .fo-id { display: flex; align-items: flex-start; gap: 16px; }
 .fo-logo { width: 80px; height: 80px; background: var(--text); border-radius: var(--radius, 4px); padding: 0; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   box-shadow: 0 10px 30px color-mix(in srgb, var(--bg) 60%, transparent); }

@@ -1092,19 +1092,44 @@ async function planifierDecouverteAvecGroq(categories) {
         { role: 'system', content: 'Tu es le coordinateur de recherche Albexia. Respecte les sources autorisées et les plafonds.' },
         { role: 'user', content: prompt }
       ],
-      // Le mode json_schema strict provoquait une erreur 400 sur ce modèle
-      // Groq. Le mode json_object est déjà utilisé ailleurs dans ce fichier
-      // et reste compatible avec le parseur et la validation locale ci-dessous.
-      response_format: { type: 'json_object' },
+      // GPT-OSS 120B prend en charge le mode strict : le format est garanti
+      // par le schéma plutôt que laissé à la génération libre en json_object.
+      response_format: {
+        type: 'json_schema',
+        json_schema: {
+          name: 'albexia_plan_decouverte',
+          strict: true,
+          schema: {
+            type: 'object',
+            properties: {
+              priorites: { type: 'array', items: { type: 'string' } },
+              recherches_tavily: { type: 'array', items: { type: 'string' } },
+              utiliser_hacker_news: { type: 'boolean' },
+              raison: { type: 'string' }
+            },
+            required: ['priorites', 'recherches_tavily', 'utiliser_hacker_news', 'raison'],
+            additionalProperties: false
+          }
+        }
+      },
       max_tokens: 700, temperature: 0.2
     })
   });
   requetesGroqUtilisees++;
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`Planification Groq ${res.status}: ${data?.error?.message || 'erreur inconnue'}`);
+  if (!res.ok) {
+    const message = String(data?.error?.message || 'erreur inconnue');
+    const generation = String(data?.error?.failed_generation || '').trim();
+    const diagnostic = generation ? ` | failed_generation: ${generation.slice(0, 1200)}` : '';
+    throw new Error(`Planification Groq ${res.status}: ${message}${diagnostic}`);
+  }
   let parsed;
-  try { parsed = JSON.parse(data?.choices?.[0]?.message?.content || ''); }
-  catch { throw new Error('Plan de découverte Groq invalide.'); }
+  const contenu = data?.choices?.[0]?.message?.content;
+  if (typeof contenu !== 'string' || !contenu.trim()) {
+    throw new Error(`Plan de découverte Groq vide ou absent (finish_reason: ${data?.choices?.[0]?.finish_reason || 'inconnue'}).`);
+  }
+  try { parsed = JSON.parse(contenu); }
+  catch { throw new Error(`Plan de découverte Groq invalide : ${contenu.slice(0, 500)}`); }
   const plan = parsed?.plan || parsed;
   if (!plan || !Array.isArray(plan.recherches_tavily)) throw new Error('Plan de découverte Groq incomplet.');
   const recherches = [...new Set(plan.recherches_tavily.map(q => String(q || '').trim()).filter(q => q.length >= 12))]

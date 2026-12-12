@@ -78,7 +78,7 @@
         <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="Dans vos favoris" data-off="Ajouter aux favoris"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Ajouter aux favoris</span></button>
       </div>
     </div>
-    <div class="fo-hero-grid">
+    <div class="fo-hero-grid fo-hero-no-sponsor">
       <div class="fo-hero-left">
         <div class="fo-id">
           <div class="fo-logo" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=sourcegraph.com https://www.google.com/s2/favicons?sz=128&amp;domain=sourcegraph.com https://icons.duckduckgo.com/ip3/sourcegraph.com.ico"><span class="fo-letter" aria-hidden="true">S</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=sourcegraph.com" alt="Sourcegraph Cody logo" fetchpriority="high" referrerpolicy="no-referrer"></div>
@@ -93,7 +93,7 @@
           <a href="https://sourcegraph.com/docs/cody" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>Visiter le site</span><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <div class="fo-hero-right"><div class="fo-sponsor" hidden></div>
+      <div class="fo-hero-right" hidden><div class="fo-sponsor" hidden></div>
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "91";
@@ -102,6 +102,8 @@ const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
 const TXT = { fr: { sp: 'Sponsorisé', voir: 'Voir la fiche' }, en: { sp: 'Sponsored', voir: 'View listing' }, es: { sp: 'Patrocinado', voir: 'Ver la ficha' } }[LANG] || { sp: 'Sponsorisé', voir: 'Voir la fiche' };
 const zone = document.querySelector('.fo-sponsor');
+const heroRight = zone.closest('.fo-hero-right');
+const heroGrid = zone.closest('.fo-hero-grid');
 // Plan en direct : la fiche se met à jour dès qu'un outil passe à Featured, sans régénération
 (async () => {
   try {
@@ -185,6 +187,8 @@ function afficher() {
     liste = traduits.filter(Boolean);
     if (!liste.length) return;
     zone.hidden = false;
+    heroRight.hidden = false;
+    heroGrid.classList.remove('fo-hero-no-sponsor');
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
   } catch (e) { console.error('[sponsor hero]', e); }
@@ -277,24 +281,24 @@ function afficher() {
         <b>Windsurf</b>
         <span class="fo-alt-desc">Windsurf est un IDE alimenté par l'IA développé par Codeium, intégrant des agents intelligents pour faciliter le codage et l'analyse de projets.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Pas encore noté</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/fr/supabase-ai/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=supabase.com https://www.google.com/s2/favicons?sz=128&amp;domain=supabase.com https://icons.duckduckgo.com/ip3/supabase.com.ico"><span class="fo-letter" aria-hidden="true">S</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=supabase.com" alt="Supabase AI" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/standard/fr/google-ai-studio/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=ai.google.dev https://www.google.com/s2/favicons?sz=128&amp;domain=ai.google.dev https://icons.duckduckgo.com/ip3/ai.google.dev.ico"><span class="fo-letter" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=ai.google.dev" alt="Google AI Studio" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Supabase AI</b>
-        <span class="fo-alt-desc">Assistant et intégrations IA pour connecter des agents de code à une base Supabase, avec MCP, instructions réutilisables et plugins.</span>
+        <b>Google AI Studio</b>
+        <span class="fo-alt-desc">Google AI Studio est une plateforme cloud qui permet de créer, tester et déployer des applications IA avec les modèles Gemini. Elle propose des agents de code,…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Pas encore noté</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/fr/bubble/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=bubble.io https://www.google.com/s2/favicons?sz=128&amp;domain=bubble.io https://icons.duckduckgo.com/ip3/bubble.io.ico"><span class="fo-letter" aria-hidden="true">B</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=bubble.io" alt="Bubble" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/featured/fr/claude/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=claude.ai https://www.google.com/s2/favicons?sz=128&amp;domain=claude.ai https://icons.duckduckgo.com/ip3/claude.ai.ico"><span class="fo-letter" aria-hidden="true">C</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=claude.ai" alt="Claude" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Bubble</b>
-        <span class="fo-alt-desc">Bubble est une plateforme no-code complète permettant d'imager, concevoir et déployer des applications web complexes et réactives sans écrire de code.</span>
+        <b>Claude</b>
+        <span class="fo-alt-desc">L'assistant IA d'Anthropic réputé pour sa plume naturelle, ses capacités d'analyse de documents volumineux et sa fonctionnalité révolutionnaire Artifacts pour…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Pas encore noté</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/fr/lovable/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=lovable.dev https://www.google.com/s2/favicons?sz=128&amp;domain=lovable.dev https://icons.duckduckgo.com/ip3/lovable.dev.ico"><span class="fo-letter" aria-hidden="true">L</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=lovable.dev" alt="Lovable" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/standard/fr/comemor/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=comemor.tech https://www.google.com/s2/favicons?sz=128&amp;domain=comemor.tech https://icons.duckduckgo.com/ip3/comemor.tech.ico"><span class="fo-letter" aria-hidden="true">C</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=comemor.tech" alt="CoMemor" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Lovable</b>
-        <span class="fo-alt-desc">Lovable est un assistant IA de développement web qui génère et déploie des applications web complètes à partir de descriptions en langage naturel.</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Pas encore noté</span><span class="fo-alt-price">Freemium</span></span>
+        <b>CoMemor</b>
+        <span class="fo-alt-desc">CoMemor est un serveur local qui mémorise les résolutions d’incidents d’IA dans votre dépôt. Chaque agent réutilise les corrections précédentes, réduisant les…</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Pas encore noté</span><span class="fo-alt-price">Gratuit</span></span>
       </span></a></div><a class="fo-btn fo-btn-block" href="/#tools">Comparer les alternatives</a></section>
     </aside>
   </div>
@@ -334,15 +338,6 @@ function afficher() {
   setH(); addEventListener('resize', setH);
   var page=d.querySelector('[data-fo-id]'); var id=page?page.getAttribute('data-fo-id'):'';
   function ls(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null;}}
-
-  // Aperçu : miniatures
-  d.querySelectorAll('[data-fo-thumb]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var im=d.getElementById('fo-preview-img'), cap=d.getElementById('fo-preview-cap');
-      if(im) im.src=b.getAttribute('data-src'); if(cap) cap.textContent=b.getAttribute('data-cap');
-      d.querySelectorAll('[data-fo-thumb]').forEach(function(x){x.classList.remove('active');}); b.classList.add('active');
-    });
-  });
 
   // Onglets : surbrillance selon la section visible
   var links=[].slice.call(d.querySelectorAll('.fo-tab'));

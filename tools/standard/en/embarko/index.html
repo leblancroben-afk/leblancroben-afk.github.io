@@ -76,7 +76,7 @@
         <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="In your favorites" data-off="Add to favorites"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Add to favorites</span></button>
       </div>
     </div>
-    <div class="fo-hero-grid">
+    <div class="fo-hero-grid fo-hero-no-sponsor">
       <div class="fo-hero-left">
         <div class="fo-id">
           <div class="fo-logo" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=embarko.ai https://www.google.com/s2/favicons?sz=128&amp;domain=embarko.ai https://icons.duckduckgo.com/ip3/embarko.ai.ico"><span class="fo-letter" aria-hidden="true">E</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=embarko.ai" alt="Embarko logo" fetchpriority="high" referrerpolicy="no-referrer"></div>
@@ -91,7 +91,7 @@
           <a href="https://embarko.ai" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>Visit website</span><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <div class="fo-hero-right"><div class="fo-sponsor" hidden></div>
+      <div class="fo-hero-right" hidden><div class="fo-sponsor" hidden></div>
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "6VwWdDQNsMAv0zJIlx48-en";
@@ -100,6 +100,8 @@ const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
 const TXT = { fr: { sp: 'Sponsorisé', voir: 'Voir la fiche' }, en: { sp: 'Sponsored', voir: 'View listing' }, es: { sp: 'Patrocinado', voir: 'Ver la ficha' } }[LANG] || { sp: 'Sponsorisé', voir: 'Voir la fiche' };
 const zone = document.querySelector('.fo-sponsor');
+const heroRight = zone.closest('.fo-hero-right');
+const heroGrid = zone.closest('.fo-hero-grid');
 // Plan en direct : la fiche se met à jour dès qu'un outil passe à Featured, sans régénération
 (async () => {
   try {
@@ -183,6 +185,8 @@ function afficher() {
     liste = traduits.filter(Boolean);
     if (!liste.length) return;
     zone.hidden = false;
+    heroRight.hidden = false;
+    heroGrid.classList.remove('fo-hero-no-sponsor');
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
   } catch (e) { console.error('[sponsor hero]', e); }
@@ -253,35 +257,35 @@ function afficher() {
         <b>NotebookLM</b>
         <span class="fo-alt-desc">NotebookLM is a search assistant based on Google's artificial intelligence. It allows you to import documents, PDFs, websites and YouTube videos to get…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating"><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg> 4.5 <small>(2 reviews)</small></span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/featured/en/make/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=make.com https://www.google.com/s2/favicons?sz=128&amp;domain=make.com https://icons.duckduckgo.com/ip3/make.com.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=make.com" alt="Make" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>Make</b>
-        <span class="fo-alt-desc">The visual no-code automation platform par excellence. Connect your favorite apps, manipulate data and integrate AI to create powerful workflows.</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
       </span></a><a class="fo-alt-card" href="/tools/standard/en/droply/">
       <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=droply.so https://www.google.com/s2/favicons?sz=128&amp;domain=droply.so https://icons.duckduckgo.com/ip3/droply.so.ico"><span class="fo-letter" aria-hidden="true">D</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=droply.so" alt="Droply" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
         <b>Droply</b>
         <span class="fo-alt-desc">Droply transforms a file, PDF or HTML page created by IA into a shared link, without a server or technical configuration.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/en/mangatranslate/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=mangatranslate.com https://www.google.com/s2/favicons?sz=128&amp;domain=mangatranslate.com https://icons.duckduckgo.com/ip3/mangatranslate.com.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=mangatranslate.com" alt="MangaTranslate" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/standard/en/n8n/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=n8n.io https://www.google.com/s2/favicons?sz=128&amp;domain=n8n.io https://icons.duckduckgo.com/ip3/n8n.io.ico"><span class="fo-letter" aria-hidden="true">N</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=n8n.io" alt="n8n" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>MangaTranslate</b>
-        <span class="fo-alt-desc">MangaTranslate translates mangas into French from images or PDF, with recognition of dialogues, erasure of text and reintegration into bubbles.</span>
+        <b>n8n</b>
+        <span class="fo-alt-desc">n8n is a flexible and extensible workflow automation platform that can easily connect applications and integrate AI agents.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/starter/en/magnus/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=getmagnus.co https://www.google.com/s2/favicons?sz=128&amp;domain=getmagnus.co https://icons.duckduckgo.com/ip3/getmagnus.co.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=getmagnus.co" alt="Magnus" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/featured/en/make/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=make.com https://www.google.com/s2/favicons?sz=128&amp;domain=make.com https://icons.duckduckgo.com/ip3/make.com.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=make.com" alt="Make" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Magnus</b>
-        <span class="fo-alt-desc">Magnus is an IA Chef de Cabinet for founders, startups and SMEs. It keeps the company's objectives in sight and proposes the next steps, writes documents (PDF,…</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Paid</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/en/otter-a/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=otter.ai https://www.google.com/s2/favicons?sz=128&amp;domain=otter.ai https://icons.duckduckgo.com/ip3/otter.ai.ico"><span class="fo-letter" aria-hidden="true">O</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=otter.ai" alt="Otter. a" loading="lazy" referrerpolicy="no-referrer"></div>
+        <b>Make</b>
+        <span class="fo-alt-desc">The visual no-code automation platform par excellence. Connect your favorite apps, manipulate data and integrate AI to create powerful workflows.</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/standard/en/relecture/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=128&amp;domain=github.com https://icons.duckduckgo.com/ip3/github.com.ico"><span class="fo-letter" aria-hidden="true">R</span><img src="https://www.google.com/s2/favicons?sz=128&amp;domain=github.com" alt="Relecture" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Otter. a</b>
-        <span class="fo-alt-desc">Otter.ai is an automatic transcription assistant based on AI. It records, transcribes and summarizes your meetings and voice notes in real time to optimize…</span>
+        <b>Relecture</b>
+        <span class="fo-alt-desc">Rereading is an open source multilingual grammatical corrector developed in Rust. Works locally under Linux and Windows, integrates with LibreOffice and…</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Free</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/featured/en/todoist-ai/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=todoist.com https://www.google.com/s2/favicons?sz=128&amp;domain=todoist.com https://icons.duckduckgo.com/ip3/todoist.com.ico"><span class="fo-letter" aria-hidden="true">T</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=todoist.com" alt="Todoist AI" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Todoist AI</b>
+        <span class="fo-alt-desc">Todoist AI is an integrated extension to Todoist that uses artificial intelligence to reformulate, cut and plan your daily tasks efficiently.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
       </span></a></div><a class="fo-btn fo-btn-block" href="/#tools">Compare alternatives</a></section>
     </aside>
@@ -322,15 +326,6 @@ function afficher() {
   setH(); addEventListener('resize', setH);
   var page=d.querySelector('[data-fo-id]'); var id=page?page.getAttribute('data-fo-id'):'';
   function ls(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null;}}
-
-  // Aperçu : miniatures
-  d.querySelectorAll('[data-fo-thumb]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var im=d.getElementById('fo-preview-img'), cap=d.getElementById('fo-preview-cap');
-      if(im) im.src=b.getAttribute('data-src'); if(cap) cap.textContent=b.getAttribute('data-cap');
-      d.querySelectorAll('[data-fo-thumb]').forEach(function(x){x.classList.remove('active');}); b.classList.add('active');
-    });
-  });
 
   // Onglets : surbrillance selon la section visible
   var links=[].slice.call(d.querySelectorAll('.fo-tab'));

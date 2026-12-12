@@ -78,7 +78,7 @@
         <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="In your favorites" data-off="Add to favorites"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Add to favorites</span></button>
       </div>
     </div>
-    <div class="fo-hero-grid">
+    <div class="fo-hero-grid fo-hero-no-sponsor">
       <div class="fo-hero-left">
         <div class="fo-id">
           <div class="fo-logo" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=xcrawl.ai https://www.google.com/s2/favicons?sz=128&amp;domain=xcrawl.ai https://icons.duckduckgo.com/ip3/xcrawl.ai.ico"><span class="fo-letter" aria-hidden="true">X</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=xcrawl.ai" alt="XCrawl logo" fetchpriority="high" referrerpolicy="no-referrer"></div>
@@ -93,8 +93,7 @@
           <a href="https://www.xcrawl.ai/" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>Visit website</span><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <div class="fo-hero-right"><div class="fo-preview has-img"><div class="fo-preview-bar"><span class="fo-preview-mono" id="fo-preview-cap">XCrawl</span></div>
-        <img id="fo-preview-img" src="https://i.ibb.co/zHHgmMNH/Screenshot-20261119-215723-Chrome.jpg" alt="XCrawl — interface" fetchpriority="high"></div><div class="fo-thumbs"><button type="button" class="fo-thumb active" data-fo-thumb data-src="https://i.ibb.co/zHHgmMNH/Screenshot-20261119-215723-Chrome.jpg" data-cap="XCrawl" aria-label="Screenshot 1"><img src="https://i.ibb.co/zHHgmMNH/Screenshot-20261119-215723-Chrome.jpg" alt="" loading="lazy"></button><button type="button" class="fo-thumb" data-fo-thumb data-src="https://i.ibb.co/DDWLJv1j/scraper.webp" data-cap="XCrawl" aria-label="Screenshot 2"><img src="https://i.ibb.co/DDWLJv1j/scraper.webp" alt="" loading="lazy"></button><button type="button" class="fo-thumb" data-fo-thumb data-src="https://i.ibb.co/5WBx12WP/bg3-DYv-ECl9-E.webp" data-cap="XCrawl" aria-label="Screenshot 3"><img src="https://i.ibb.co/5WBx12WP/bg3-DYv-ECl9-E.webp" alt="" loading="lazy"></button><button type="button" class="fo-thumb" data-fo-thumb data-src="https://i.ibb.co/CszMsv8M/icon1.webp" data-cap="XCrawl" aria-label="Screenshot 4"><img src="https://i.ibb.co/CszMsv8M/icon1.webp" alt="" loading="lazy"></button><button type="button" class="fo-thumb" data-fo-thumb data-src="https://i.ibb.co/8gJ50wB2/bg2-CDg2-T84-H.webp" data-cap="XCrawl" aria-label="Screenshot 5"><img src="https://i.ibb.co/8gJ50wB2/bg2-CDg2-T84-H.webp" alt="" loading="lazy"></button></div><div class="fo-sponsor" hidden></div>
+      <div class="fo-hero-right" hidden><div class="fo-sponsor" hidden></div>
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "108-en";
@@ -103,6 +102,8 @@ const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
 const TXT = { fr: { sp: 'Sponsorisé', voir: 'Voir la fiche' }, en: { sp: 'Sponsored', voir: 'View listing' }, es: { sp: 'Patrocinado', voir: 'Ver la ficha' } }[LANG] || { sp: 'Sponsorisé', voir: 'Voir la fiche' };
 const zone = document.querySelector('.fo-sponsor');
+const heroRight = zone.closest('.fo-hero-right');
+const heroGrid = zone.closest('.fo-hero-grid');
 // Plan en direct : la fiche se met à jour dès qu'un outil passe à Featured, sans régénération
 (async () => {
   try {
@@ -186,6 +187,8 @@ function afficher() {
     liste = traduits.filter(Boolean);
     if (!liste.length) return;
     zone.hidden = false;
+    heroRight.hidden = false;
+    heroGrid.classList.remove('fo-hero-no-sponsor');
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
   } catch (e) { console.error('[sponsor hero]', e); }
@@ -247,7 +250,7 @@ function afficher() {
       <div class="tutorial-video"><div class="tutorial-video-inner">
         <iframe data-vid-frame data-src="https://www.youtube.com/embed/TsD4VDX2Fn0" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
       </div></div>
-    </div></div><script type="application/json" id="fo-videos">[{"id":"TsD4VDX2Fn0","titre":"XCrawl: 1 API, 5 Modules: Web Data for AI Agents Without the Infrastructure","duree":"5:36"}]</script><script>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"TsD4VDX2Fn0","titre":"XCrawl: 1 API, 5 Modules: Web Data for AI Agents Without the Infrastructure","duree":"5:36"},{"id":"HRNP70uSF5I","titre":"Intelligent AI Scraper Tool 🔥 | Xcrawl + Claude Code MCP Setup தமிழில்","duree":"7:33"}]</script><script>
   function toggleTutorial(id) {
     const item = document.getElementById(id);
     const isOpen = item.classList.contains('open');
@@ -335,15 +338,6 @@ function afficher() {
   setH(); addEventListener('resize', setH);
   var page=d.querySelector('[data-fo-id]'); var id=page?page.getAttribute('data-fo-id'):'';
   function ls(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null;}}
-
-  // Aperçu : miniatures
-  d.querySelectorAll('[data-fo-thumb]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var im=d.getElementById('fo-preview-img'), cap=d.getElementById('fo-preview-cap');
-      if(im) im.src=b.getAttribute('data-src'); if(cap) cap.textContent=b.getAttribute('data-cap');
-      d.querySelectorAll('[data-fo-thumb]').forEach(function(x){x.classList.remove('active');}); b.classList.add('active');
-    });
-  });
 
   // Onglets : surbrillance selon la section visible
   var links=[].slice.call(d.querySelectorAll('.fo-tab'));

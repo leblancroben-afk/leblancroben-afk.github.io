@@ -76,7 +76,7 @@
         <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="In your favorites" data-off="Add to favorites"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Add to favorites</span></button>
       </div>
     </div>
-    <div class="fo-hero-grid">
+    <div class="fo-hero-grid fo-hero-no-sponsor">
       <div class="fo-hero-left">
         <div class="fo-id">
           <div class="fo-logo" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=notion.so https://www.google.com/s2/favicons?sz=128&amp;domain=notion.so https://icons.duckduckgo.com/ip3/notion.so.ico"><span class="fo-letter" aria-hidden="true">N</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=notion.so" alt="Notion 3.0 AI logo" fetchpriority="high" referrerpolicy="no-referrer"></div>
@@ -91,7 +91,7 @@
           <a href="https://notion.so" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>Visit website</span><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <div class="fo-hero-right"><div class="fo-sponsor" hidden></div>
+      <div class="fo-hero-right" hidden><div class="fo-sponsor" hidden></div>
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "DNF4UOnanVLsIQJiKBkd-en";
@@ -100,6 +100,8 @@ const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
 const TXT = { fr: { sp: 'Sponsorisé', voir: 'Voir la fiche' }, en: { sp: 'Sponsored', voir: 'View listing' }, es: { sp: 'Patrocinado', voir: 'Ver la ficha' } }[LANG] || { sp: 'Sponsorisé', voir: 'Voir la fiche' };
 const zone = document.querySelector('.fo-sponsor');
+const heroRight = zone.closest('.fo-hero-right');
+const heroGrid = zone.closest('.fo-hero-grid');
 // Plan en direct : la fiche se met à jour dès qu'un outil passe à Featured, sans régénération
 (async () => {
   try {
@@ -183,6 +185,8 @@ function afficher() {
     liste = traduits.filter(Boolean);
     if (!liste.length) return;
     zone.hidden = false;
+    heroRight.hidden = false;
+    heroGrid.classList.remove('fo-hero-no-sponsor');
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
   } catch (e) { console.error('[sponsor hero]', e); }
@@ -225,7 +229,42 @@ function afficher() {
   <div class="fo-prompt-list"><div class="fo-prompt"><pre>Writes a 300-word meeting report from the following points: ... (text format)</pre><button type="button" class="fo-copy" data-copy="Writes a 300-word meeting report from the following points: ... (text format)" data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Generates an OKR tracking table for Q4 quarter with columns: Objective, Key result, Responsible (table format)</pre><button type="button" class="fo-copy" data-copy="Generates an OKR tracking table for Q4 quarter with columns: Objective, Key result, Responsible (table format)" data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Summarizes in 150 words the shared marketing strategy document (text format)</pre><button type="button" class="fo-copy" data-copy="Summarizes in 150 words the shared marketing strategy document (text format)" data-label="Copy" data-done="Copied">Copy</button></div></div>
 </section><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fo-copy');if(!b)return;var t=b.getAttribute('data-copy')||'';var label=b.getAttribute('data-label')||'';var done=b.getAttribute('data-done')||'';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent=done;setTimeout(function(){b.textContent=label;},1500);});}});</script>
       
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Video tutorials</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/R1cF4T4lgI4/mqdefault.jpg" alt="Introducing Notion 3.0: Agents" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>Introducing Notion 3.0: Agents</div><div class="tutorial-duration" data-vid-dur>1:30</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/R1cF4T4lgI4" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"R1cF4T4lgI4","titre":"Introducing Notion 3.0: Agents","duree":"1:30"},{"id":"g1XSdDiBPvE","titre":"Automate sales prospecting in Notion with AI (full workflow)","duree":"5:54"},{"id":"sJf4YFp6PQQ","titre":"Notion Agent Instructions (3 Ways To Use)","duree":"6:28"},{"id":"nUx2FMRuyGw","titre":"Notion 3.0 Full Tutorial: Beginner to Master (2026 Guide)","duree":"1:41:24"},{"id":"ofzHbyxkpVg","titre":"I knew AI + Notion would be good, but this... wow.","duree":"14:21"},{"id":"BB89ZtdPETM","titre":"13 Mind-Blowing Use Cases of Notion 3.0 Agents","duree":"16:15"},{"id":"Y5FvtQomPh8","titre":"Getting started with Notion AI","duree":"4:10"},{"id":"yasGTeAsV6s","titre":"Getting started with Notion Agent","duree":"4:05"},{"id":"gOfjC4WIPo0","titre":"How our CTO uses Notion AI for work","duree":"3:11"},{"id":"kXPLgh-TLnE","titre":"AI Meeting Notes","duree":"4:02"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>FAQ</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">How to access Conception AI?</button><div class="faq-a">Click on the circular icon at the bottom right of a page or choose AI from the sidebar. The assistant then appears in the same space as your notes.</div></div><div class="faq-item"><button class="faq-q">What are the limits of the free version?</button><div class="faq-a">Free and Plus plans offer a limited number of free AI responses each month, allowing you to test the basic features before switching to a paid plan.</div></div><div class="faq-item"><button class="faq-q">Which underlying model feeds Notion AI?</button><div class="faq-a">Notion AI uses advanced models such as GPT‐4 of OpenAI and Claude of Anthropic, adapted to the context of your workspace.</div></div><div class="faq-item"><button class="faq-q">Is it possible to use Notion AI on mobile?</button><div class="faq-a">Notion offers mobile apps for iOS and Android; IA assistant is available in the same way as on the web.</div></div><div class="faq-item"><button class="faq-q">How are credits managed?</button><div class="faq-a">AI responses consume Notion credits. Workspace administrators activate credits and can choose the model according to their needs.</div></div></div></section>
       
       
@@ -320,15 +359,6 @@ function afficher() {
   setH(); addEventListener('resize', setH);
   var page=d.querySelector('[data-fo-id]'); var id=page?page.getAttribute('data-fo-id'):'';
   function ls(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null;}}
-
-  // Aperçu : miniatures
-  d.querySelectorAll('[data-fo-thumb]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var im=d.getElementById('fo-preview-img'), cap=d.getElementById('fo-preview-cap');
-      if(im) im.src=b.getAttribute('data-src'); if(cap) cap.textContent=b.getAttribute('data-cap');
-      d.querySelectorAll('[data-fo-thumb]').forEach(function(x){x.classList.remove('active');}); b.classList.add('active');
-    });
-  });
 
   // Onglets : surbrillance selon la section visible
   var links=[].slice.call(d.querySelectorAll('.fo-tab'));

@@ -75,7 +75,7 @@
         <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="En tus favoritos" data-off="Añadir a favoritos"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Añadir a favoritos</span></button>
       </div>
     </div>
-    <div class="fo-hero-grid">
+    <div class="fo-hero-grid fo-hero-no-sponsor">
       <div class="fo-hero-left">
         <div class="fo-id">
           <div class="fo-logo" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=wordlift.io https://www.google.com/s2/favicons?sz=128&amp;domain=wordlift.io https://icons.duckduckgo.com/ip3/wordlift.io.ico"><span class="fo-letter" aria-hidden="true">W</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=wordlift.io" alt="WordLift logo" fetchpriority="high" referrerpolicy="no-referrer"></div>
@@ -90,7 +90,7 @@
           <a href="https://wordlift.io" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>Visitar el sitio</span><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <div class="fo-hero-right"><div class="fo-sponsor" hidden></div>
+      <div class="fo-hero-right" hidden><div class="fo-sponsor" hidden></div>
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "15-es";
@@ -99,6 +99,8 @@ const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
 const TXT = { fr: { sp: 'Sponsorisé', voir: 'Voir la fiche' }, en: { sp: 'Sponsored', voir: 'View listing' }, es: { sp: 'Patrocinado', voir: 'Ver la ficha' } }[LANG] || { sp: 'Sponsorisé', voir: 'Voir la fiche' };
 const zone = document.querySelector('.fo-sponsor');
+const heroRight = zone.closest('.fo-hero-right');
+const heroGrid = zone.closest('.fo-hero-grid');
 // Plan en direct : la fiche se met à jour dès qu'un outil passe à Featured, sans régénération
 (async () => {
   try {
@@ -182,6 +184,8 @@ function afficher() {
     liste = traduits.filter(Boolean);
     if (!liste.length) return;
     zone.hidden = false;
+    heroRight.hidden = false;
+    heroGrid.classList.remove('fo-hero-no-sponsor');
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
   } catch (e) { console.error('[sponsor hero]', e); }
@@ -252,17 +256,17 @@ function afficher() {
       
       
 <section class="fo-card" id="fo-alternatives"><div class="fo-card-head"><h3 class="fo-h3">Alternativas populares</h3><a class="fo-link" href="/#tools">Ver más</a></div>
-  <div class="fo-alt-grid"><a class="fo-alt-card" href="/tools/starter/es/marketmuse/">
+  <div class="fo-alt-grid"><a class="fo-alt-card" href="/tools/standard/es/bromeando/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=outranking.io https://www.google.com/s2/favicons?sz=128&amp;domain=outranking.io https://icons.duckduckgo.com/ip3/outranking.io.ico"><span class="fo-letter" aria-hidden="true">B</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=outranking.io" alt="Bromeando" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Bromeando</b>
+        <span class="fo-alt-desc">Outranking es un software de optimización SEO guiado por AI. Ayuda a planificar, escribir y estructurar contenidos altamente posicionados en los motores de…</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">De pago</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/starter/es/marketmuse/">
       <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=www.marketmuse.com https://www.google.com/s2/favicons?sz=128&amp;domain=marketmuse.com https://icons.duckduckgo.com/ip3/marketmuse.com.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.marketmuse.com" alt="MarketMuse" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
         <b>MarketMuse</b>
         <span class="fo-alt-desc">MarketMuse analiza todo el sitio para identificar lagunas de contenido en relación con los competidores y construir la autoridad temática. Genera reuniones…</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/starter/es/se-ranking/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=seranking.com https://www.google.com/s2/favicons?sz=128&amp;domain=seranking.com https://icons.duckduckgo.com/ip3/seranking.com.ico"><span class="fo-letter" aria-hidden="true">S</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=seranking.com" alt="SE Ranking" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>SE Ranking</b>
-        <span class="fo-alt-desc">SE Ranking es una plataforma SEO para rastrear posiciones, auditar un sitio, analizar backlinks, buscar palabras clave y crear informes de clientes.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
       </span></a><a class="fo-alt-card" href="/tools/standard/es/semrush/">
       <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=semrush.com https://www.google.com/s2/favicons?sz=128&amp;domain=semrush.com https://icons.duckduckgo.com/ip3/semrush.com.ico"><span class="fo-letter" aria-hidden="true">S</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=semrush.com" alt="Semrush" loading="lazy" referrerpolicy="no-referrer"></div>
@@ -270,17 +274,17 @@ function afficher() {
         <b>Semrush</b>
         <span class="fo-alt-desc">Semrush es una plataforma de visibilidad en línea que ayuda a analizar SEO, palabras clave, backlinks, concurso, contenido y campañas publicitarias.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/starter/es/se-ranking/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=seranking.com https://www.google.com/s2/favicons?sz=128&amp;domain=seranking.com https://icons.duckduckgo.com/ip3/seranking.com.ico"><span class="fo-letter" aria-hidden="true">S</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=seranking.com" alt="SE Ranking" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>SE Ranking</b>
+        <span class="fo-alt-desc">SE Ranking es una plataforma SEO para rastrear posiciones, auditar un sitio, analizar backlinks, buscar palabras clave y crear informes de clientes.</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
       </span></a><a class="fo-alt-card" href="/tools/standard/es/letterdrop/">
       <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=letterdrop.com https://www.google.com/s2/favicons?sz=128&amp;domain=letterdrop.com https://icons.duckduckgo.com/ip3/letterdrop.com.ico"><span class="fo-letter" aria-hidden="true">L</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=letterdrop.com" alt="Letterdrop" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
         <b>Letterdrop</b>
         <span class="fo-alt-desc">Letterdrop es una plataforma de marketing de contenidos IA y automatización SEO. Ayuda a los equipos B2B a crear, optimizar y publicar artículos más rápido.</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">De pago</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/es/bromeando/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=outranking.io https://www.google.com/s2/favicons?sz=128&amp;domain=outranking.io https://icons.duckduckgo.com/ip3/outranking.io.ico"><span class="fo-letter" aria-hidden="true">B</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=outranking.io" alt="Bromeando" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>Bromeando</b>
-        <span class="fo-alt-desc">Outranking es un software de optimización SEO guiado por AI. Ayuda a planificar, escribir y estructurar contenidos altamente posicionados en los motores de…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">De pago</span></span>
       </span></a><a class="fo-alt-card" href="/tools/standard/es/yoast-ai/">
       <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=yoast.com https://www.google.com/s2/favicons?sz=128&amp;domain=yoast.com https://icons.duckduckgo.com/ip3/yoast.com.ico"><span class="fo-letter" aria-hidden="true">Y</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=yoast.com" alt="Yoast AI" loading="lazy" referrerpolicy="no-referrer"></div>
@@ -323,15 +327,6 @@ function afficher() {
   setH(); addEventListener('resize', setH);
   var page=d.querySelector('[data-fo-id]'); var id=page?page.getAttribute('data-fo-id'):'';
   function ls(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null;}}
-
-  // Aperçu : miniatures
-  d.querySelectorAll('[data-fo-thumb]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var im=d.getElementById('fo-preview-img'), cap=d.getElementById('fo-preview-cap');
-      if(im) im.src=b.getAttribute('data-src'); if(cap) cap.textContent=b.getAttribute('data-cap');
-      d.querySelectorAll('[data-fo-thumb]').forEach(function(x){x.classList.remove('active');}); b.classList.add('active');
-    });
-  });
 
   // Onglets : surbrillance selon la section visible
   var links=[].slice.call(d.querySelectorAll('.fo-tab'));

@@ -76,7 +76,7 @@
         <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="En tus favoritos" data-off="Añadir a favoritos"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Añadir a favoritos</span></button>
       </div>
     </div>
-    <div class="fo-hero-grid">
+    <div class="fo-hero-grid fo-hero-no-sponsor">
       <div class="fo-hero-left">
         <div class="fo-id">
           <div class="fo-logo" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=mem.ai https://www.google.com/s2/favicons?sz=128&amp;domain=mem.ai https://icons.duckduckgo.com/ip3/mem.ai.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=mem.ai" alt="Mem AI logo" fetchpriority="high" referrerpolicy="no-referrer"></div>
@@ -91,7 +91,7 @@
           <a href="https://mem.ai⁠" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>Visitar el sitio</span><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <div class="fo-hero-right"><div class="fo-sponsor" hidden></div>
+      <div class="fo-hero-right" hidden><div class="fo-sponsor" hidden></div>
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "118-es";
@@ -100,6 +100,8 @@ const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
 const TXT = { fr: { sp: 'Sponsorisé', voir: 'Voir la fiche' }, en: { sp: 'Sponsored', voir: 'View listing' }, es: { sp: 'Patrocinado', voir: 'Ver la ficha' } }[LANG] || { sp: 'Sponsorisé', voir: 'Voir la fiche' };
 const zone = document.querySelector('.fo-sponsor');
+const heroRight = zone.closest('.fo-hero-right');
+const heroGrid = zone.closest('.fo-hero-grid');
 // Plan en direct : la fiche se met à jour dès qu'un outil passe à Featured, sans régénération
 (async () => {
   try {
@@ -183,6 +185,8 @@ function afficher() {
     liste = traduits.filter(Boolean);
     if (!liste.length) return;
     zone.hidden = false;
+    heroRight.hidden = false;
+    heroGrid.classList.remove('fo-hero-no-sponsor');
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
   } catch (e) { console.error('[sponsor hero]', e); }
@@ -237,23 +241,11 @@ function afficher() {
       
       
 <section class="fo-card" id="fo-alternatives"><div class="fo-card-head"><h3 class="fo-h3">Alternativas populares</h3><a class="fo-link" href="/#tools">Ver más</a></div>
-  <div class="fo-alt-grid"><a class="fo-alt-card" href="/tools/standard/es/meta-ai/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=meta.ai https://www.google.com/s2/favicons?sz=128&amp;domain=meta.ai https://icons.duckduckgo.com/ip3/meta.ai.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=meta.ai" alt="Meta AI" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="fo-alt-grid"><a class="fo-alt-card" href="/tools/standard/es/genspark/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=genspark.ai https://www.google.com/s2/favicons?sz=128&amp;domain=genspark.ai https://icons.duckduckgo.com/ip3/genspark.ai.ico"><span class="fo-letter" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=genspark.ai" alt="Genspark" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Meta AI</b>
-        <span class="fo-alt-desc">Meta AI es el asistente gratuito de Meta, accesible en meta.ai, como aplicación móvil y directamente en WhatsApp, Instagram, Messenger y Facebook. Desarrollado…</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/featured/es/kimi/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=kimi.moonshot.cn https://www.google.com/s2/favicons?sz=128&amp;domain=kimi.moonshot.cn https://icons.duckduckgo.com/ip3/kimi.moonshot.cn.ico"><span class="fo-letter" aria-hidden="true">K</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=kimi.moonshot.cn" alt="Kimi" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>Kimi</b>
-        <span class="fo-alt-desc">Asistente de conversación IA desarrollado por Moonshot AI, conocido por su capacidad de manejar volúmenes de texto muy largos (hasta 2 millones de caracteres).</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Gratis</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/es/perplexity-ai/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=perplexity.ai https://www.google.com/s2/favicons?sz=128&amp;domain=perplexity.ai https://icons.duckduckgo.com/ip3/perplexity.ai.ico"><span class="fo-letter" aria-hidden="true">P</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=perplexity.ai" alt="perplexity.ai" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>perplexity.ai</b>
-        <span class="fo-alt-desc">El motor de búsqueda dopa a AI que reemplaza a Google. Haga sus preguntas en lenguaje natural y obtenga respuestas sintetizadas, sourcing y verificables en…</span>
+        <b>Genspark</b>
+        <span class="fo-alt-desc">Genspark ofrece un espacio de trabajo IA completo con agentes, hojas, presentaciones y navegadores de agentes, alimentados por más de 70 modelos. Un plan…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
       </span></a><a class="fo-alt-card" href="/tools/standard/es/poe/">
       <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=poe.com https://www.google.com/s2/favicons?sz=128&amp;domain=poe.com https://icons.duckduckgo.com/ip3/poe.com.ico"><span class="fo-letter" aria-hidden="true">P</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=poe.com" alt="Poe" loading="lazy" referrerpolicy="no-referrer"></div>
@@ -261,17 +253,29 @@ function afficher() {
         <b>Poe</b>
         <span class="fo-alt-desc">Poe es una plataforma desarrollada por Quora para acceder e interactuar con varios modelos AI como ChatGPT, Claude y Gemini a través de una interfaz única.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/es/fathom/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=fathom.ai https://www.google.com/s2/favicons?sz=128&amp;domain=fathom.ai https://icons.duckduckgo.com/ip3/fathom.ai.ico"><span class="fo-letter" aria-hidden="true">F</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=fathom.ai" alt="Fathom" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/standard/es/meta-ai/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=meta.ai https://www.google.com/s2/favicons?sz=128&amp;domain=meta.ai https://icons.duckduckgo.com/ip3/meta.ai.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=meta.ai" alt="Meta AI" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Fathom</b>
-        <span class="fo-alt-desc">Fathom es un asistente de reuniones de IA que registra, transscribe y resume sus llamadas, y genera automáticamente acciones para seguir y puntos clave.</span>
+        <b>Meta AI</b>
+        <span class="fo-alt-desc">Meta AI es el asistente gratuito de Meta, accesible en meta.ai, como aplicación móvil y directamente en WhatsApp, Instagram, Messenger y Facebook. Desarrollado…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
       </span></a><a class="fo-alt-card" href="/tools/standard/es/ayigora/">
       <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=ayigora.com https://www.google.com/s2/favicons?sz=128&amp;domain=ayigora.com https://icons.duckduckgo.com/ip3/ayigora.com.ico"><span class="fo-letter" aria-hidden="true">A</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=ayigora.com" alt="Ayigora" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
         <b>Ayigora</b>
         <span class="fo-alt-desc">Ayigora es un chatbot de IA que ofrece caracteres filosóficos, un cuaderno sellado y una prueba gratuita de 7 días, luego una suscripción de €7.99/mes.</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/standard/es/merrai/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=merrai.co https://www.google.com/s2/favicons?sz=128&amp;domain=merrai.co https://icons.duckduckgo.com/ip3/merrai.co.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=merrai.co" alt="Merrai" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Merrai</b>
+        <span class="fo-alt-desc">Merrai es un sistema de inteligencia personal que captura, sincroniza e indexa el contexto de sus herramientas AI (ChatGPT, Claude, Notion, Slack, etc.) para…</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/standard/es/grok/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=grok.com https://www.google.com/s2/favicons?sz=128&amp;domain=grok.com https://icons.duckduckgo.com/ip3/grok.com.ico"><span class="fo-letter" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=grok.com" alt="Grok" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Grok</b>
+        <span class="fo-alt-desc">Grok es un asistente de inteligencia artificial desarrollado por xAI. Le permite hacer preguntas, buscar la Web y X en tiempo real, escribir textos, analizar…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
       </span></a></div><a class="fo-btn fo-btn-block" href="/#tools">Comparar alternativas</a></section>
     </aside>
@@ -312,15 +316,6 @@ function afficher() {
   setH(); addEventListener('resize', setH);
   var page=d.querySelector('[data-fo-id]'); var id=page?page.getAttribute('data-fo-id'):'';
   function ls(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null;}}
-
-  // Aperçu : miniatures
-  d.querySelectorAll('[data-fo-thumb]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var im=d.getElementById('fo-preview-img'), cap=d.getElementById('fo-preview-cap');
-      if(im) im.src=b.getAttribute('data-src'); if(cap) cap.textContent=b.getAttribute('data-cap');
-      d.querySelectorAll('[data-fo-thumb]').forEach(function(x){x.classList.remove('active');}); b.classList.add('active');
-    });
-  });
 
   // Onglets : surbrillance selon la section visible
   var links=[].slice.call(d.querySelectorAll('.fo-tab'));

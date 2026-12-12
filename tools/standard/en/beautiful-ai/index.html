@@ -76,7 +76,7 @@
         <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="In your favorites" data-off="Add to favorites"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Add to favorites</span></button>
       </div>
     </div>
-    <div class="fo-hero-grid">
+    <div class="fo-hero-grid fo-hero-no-sponsor">
       <div class="fo-hero-left">
         <div class="fo-id">
           <div class="fo-logo" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=beautiful.ai https://www.google.com/s2/favicons?sz=128&amp;domain=beautiful.ai https://icons.duckduckgo.com/ip3/beautiful.ai.ico"><span class="fo-letter" aria-hidden="true">B</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=beautiful.ai" alt="Beautiful.ai logo" fetchpriority="high" referrerpolicy="no-referrer"></div>
@@ -91,7 +91,7 @@
           <a href="https://beautiful.ai" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>Visit website</span><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <div class="fo-hero-right"><div class="fo-sponsor" hidden></div>
+      <div class="fo-hero-right" hidden><div class="fo-sponsor" hidden></div>
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "o66G7TBdYbenAQAChTQd-en";
@@ -100,6 +100,8 @@ const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
 const TXT = { fr: { sp: 'Sponsorisé', voir: 'Voir la fiche' }, en: { sp: 'Sponsored', voir: 'View listing' }, es: { sp: 'Patrocinado', voir: 'Ver la ficha' } }[LANG] || { sp: 'Sponsorisé', voir: 'Voir la fiche' };
 const zone = document.querySelector('.fo-sponsor');
+const heroRight = zone.closest('.fo-hero-right');
+const heroGrid = zone.closest('.fo-hero-grid');
 // Plan en direct : la fiche se met à jour dès qu'un outil passe à Featured, sans régénération
 (async () => {
   try {
@@ -183,6 +185,8 @@ function afficher() {
     liste = traduits.filter(Boolean);
     if (!liste.length) return;
     zone.hidden = false;
+    heroRight.hidden = false;
+    heroGrid.classList.remove('fo-hero-no-sponsor');
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
   } catch (e) { console.error('[sponsor hero]', e); }
@@ -225,7 +229,42 @@ function afficher() {
   <div class="fo-prompt-list"><div class="fo-prompt"><pre>Context: You are preparing a presentation of 10 slides for a product launch. Task: Generate the text of each slide, including a title, a subtitle and three key points. Format: Markdown with sections # Slide X.</pre><button type="button" class="fo-copy" data-copy="Context: You are preparing a presentation of 10 slides for a product launch. Task: Generate the text of each slide, including a title, a subtitle and three key points. Format: Markdown with sections # Slide X." data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Background: You have a 20-page PDF report on market trends. Task: Extract key data and create three interactive graphics ready to be inserted. Format: JSON describing type of graph, axes and data.</pre><button type="button" class="fo-copy" data-copy="Background: You have a 20-page PDF report on market trends. Task: Extract key data and create three interactive graphics ready to be inserted. Format: JSON describing type of graph, axes and data." data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Context: You must present your business to Francophone investors. Task: Write a slide introduction in French, including name, mission and key figures. Format: plain text, 150 words maximum.</pre><button type="button" class="fo-copy" data-copy="Context: You must present your business to Francophone investors. Task: Write a slide introduction in French, including name, mission and key figures. Format: plain text, 150 words maximum." data-label="Copy" data-done="Copied">Copy</button></div></div>
 </section><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fo-copy');if(!b)return;var t=b.getAttribute('data-copy')||'';var label=b.getAttribute('data-label')||'';var done=b.getAttribute('data-done')||'';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent=done;setTimeout(function(){b.textContent=label;},1500);});}});</script>
       
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Video tutorials</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/YiWrqmembVo/mqdefault.jpg" alt="Document to AI Presentation (Beautiful.ai 3.0 Tutorial)" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>Document to AI Presentation (Beautiful.ai 3.0 Tutorial)</div><div class="tutorial-duration" data-vid-dur>9:10</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/YiWrqmembVo" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"YiWrqmembVo","titre":"Document to AI Presentation (Beautiful.ai 3.0 Tutorial)","duree":"9:10"},{"id":"VHgsHvnNVIE","titre":"How to Use Beautiful.ai (Beginner Tutorial)","duree":"2:23"},{"id":"Q1DXOpBhepE","titre":"How to create a presentation in Beautiful.ai","duree":"2:11"},{"id":"LxUqF5hI-2E","titre":"Test de Beautiful.ai, pour des présentations à la mode Canva","duree":"13:42"},{"id":"O9iJA6aygFI","titre":"\"كيف تصمم عروض تقديمية احترافية في دقائق مع Beautiful.ai! 🎨💻\"","duree":"10:16"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>FAQ</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">What is the cost of a Pro subscription?</button><div class="faq-a">The Pro Plan costs $12 per month charged annually, with a free trial of 14 days. It includes unlimited generation of AI content, custom branding and access to image and icon libraries.</div></div><div class="faq-item"><button class="faq-q">Is there a free trial version?</button><div class="faq-a">Yes, Beautiful.ai offers a free 14 day trial that gives access to all the features of the Pro plan. No payment is required during the trial period, and the subscription may be cancelled at any time.</div></div><div class="faq-item"><button class="faq-q">Does the service support several languages?</button><div class="faq-a">The product allows to create presentations in more than 100 languages and offers a translation on the fly of slides. The main interface remains in English, but the generated content can be located.</div></div><div class="faq-item"><button class="faq-q">What are the collaboration options?</button><div class="faq-a">The Team plan (2-20 seats) offers collaborative real-time editing, version control, shared libraries and advanced permissions. Teams can work simultaneously on the same deck.</div></div><div class="faq-item"><button class="faq-q">Is there an offer for large companies?</button><div class="faq-a">Yes, the Enterprise plan is tailored and includes SSO, CCPA compliance, PCI, SOC 2 Type II and GDPR, as well as dedicated onboarding, priority support and audit controls. The rate is available upon request.</div></div></div></section>
       
       
@@ -306,15 +345,6 @@ function afficher() {
   setH(); addEventListener('resize', setH);
   var page=d.querySelector('[data-fo-id]'); var id=page?page.getAttribute('data-fo-id'):'';
   function ls(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null;}}
-
-  // Aperçu : miniatures
-  d.querySelectorAll('[data-fo-thumb]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var im=d.getElementById('fo-preview-img'), cap=d.getElementById('fo-preview-cap');
-      if(im) im.src=b.getAttribute('data-src'); if(cap) cap.textContent=b.getAttribute('data-cap');
-      d.querySelectorAll('[data-fo-thumb]').forEach(function(x){x.classList.remove('active');}); b.classList.add('active');
-    });
-  });
 
   // Onglets : surbrillance selon la section visible
   var links=[].slice.call(d.querySelectorAll('.fo-tab'));

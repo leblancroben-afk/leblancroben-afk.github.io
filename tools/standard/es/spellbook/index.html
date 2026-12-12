@@ -78,7 +78,7 @@
         <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="En tus favoritos" data-off="Añadir a favoritos"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Añadir a favoritos</span></button>
       </div>
     </div>
-    <div class="fo-hero-grid">
+    <div class="fo-hero-grid fo-hero-no-sponsor">
       <div class="fo-hero-left">
         <div class="fo-id">
           <div class="fo-logo" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=spellbook.com https://www.google.com/s2/favicons?sz=128&amp;domain=spellbook.com https://icons.duckduckgo.com/ip3/spellbook.com.ico"><span class="fo-letter" aria-hidden="true">S</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=spellbook.com" alt="Spellbook logo" fetchpriority="high" referrerpolicy="no-referrer"></div>
@@ -93,8 +93,7 @@
           <a href="https://spellbook.com" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>Visitar el sitio</span><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <div class="fo-hero-right"><div class="fo-preview has-img"><div class="fo-preview-bar"><span class="fo-preview-mono" id="fo-preview-cap">Spellbook</span></div>
-        <img id="fo-preview-img" src="https://i.ibb.co/fzgwCwrW/IMG-8fdfec0f-3d6d-4c22-8b89-6c026451db62.png" alt="Spellbook — interface" fetchpriority="high"></div><div class="fo-sponsor" hidden></div>
+      <div class="fo-hero-right" hidden><div class="fo-sponsor" hidden></div>
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "109-es";
@@ -103,6 +102,8 @@ const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
 const TXT = { fr: { sp: 'Sponsorisé', voir: 'Voir la fiche' }, en: { sp: 'Sponsored', voir: 'View listing' }, es: { sp: 'Patrocinado', voir: 'Ver la ficha' } }[LANG] || { sp: 'Sponsorisé', voir: 'Voir la fiche' };
 const zone = document.querySelector('.fo-sponsor');
+const heroRight = zone.closest('.fo-hero-right');
+const heroGrid = zone.closest('.fo-hero-grid');
 // Plan en direct : la fiche se met à jour dès qu'un outil passe à Featured, sans régénération
 (async () => {
   try {
@@ -186,6 +187,8 @@ function afficher() {
     liste = traduits.filter(Boolean);
     if (!liste.length) return;
     zone.hidden = false;
+    heroRight.hidden = false;
+    heroGrid.classList.remove('fo-hero-no-sponsor');
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
   } catch (e) { console.error('[sponsor hero]', e); }
@@ -228,6 +231,15 @@ function afficher() {
   <div class="fo-prompt-list"><div class="fo-prompt"><pre>Analiza este contrato y enumera riesgos, cláusulas faltantes y enmiendas recomendadas.</pre><button type="button" class="fo-copy" data-copy="Analiza este contrato y enumera riesgos, cláusulas faltantes y enmiendas recomendadas." data-label="Copiar" data-done="Copiado">Copiar</button></div><div class="fo-prompt"><pre>Establece una cláusula de confidencialidad para un acuerdo de prestación de servicios en la legislación de Quebec.</pre><button type="button" class="fo-copy" data-copy="Establece una cláusula de confidencialidad para un acuerdo de prestación de servicios en la legislación de Quebec." data-label="Copiar" data-done="Copiado">Copiar</button></div><div class="fo-prompt"><pre>Compara las condiciones de pago de este contrato con las prácticas normales del mercado.</pre><button type="button" class="fo-copy" data-copy="Compara las condiciones de pago de este contrato con las prácticas normales del mercado." data-label="Copiar" data-done="Copiado">Copiar</button></div><div class="fo-prompt"><pre>Preparar una lista de preguntas antes de firmar este acuerdo comercial.</pre><button type="button" class="fo-copy" data-copy="Preparar una lista de preguntas antes de firmar este acuerdo comercial." data-label="Copiar" data-done="Copiado">Copiar</button></div><div class="fo-prompt"><pre>Convierta esta hoja de plazo en un proyecto de contrato estructurado.</pre><button type="button" class="fo-copy" data-copy="Convierta esta hoja de plazo en un proyecto de contrato estructurado." data-label="Copiar" data-done="Copiado">Copiar</button></div></div>
 </section><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fo-copy');if(!b)return;var t=b.getAttribute('data-copy')||'';var label=b.getAttribute('data-label')||'';var done=b.getAttribute('data-done')||'';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent=done;setTimeout(function(){b.textContent=label;},1500);});}});</script>
       
+<section class="fo-card" id="fo-captures">
+  <div class="fo-card-head"><h2>Capturas de pantalla</h2></div>
+  <div class="fo-car" data-fo-car>
+    
+    <div class="fo-car-track" data-fo-track><figure class="fo-shot"><img src="https://i.ibb.co/fzgwCwrW/IMG-8fdfec0f-3d6d-4c22-8b89-6c026451db62.png" alt="Spellbook — 1" loading="lazy"></figure></div>
+    
+  </div>
+  
+</section>
       
       <section class="fo-card" id="fo-faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">¿Es libre Spellbook?</button><div class="faq-a">No. Spellbook ofrece una prueba gratuita de 7 días, luego precios personalizados según el número de usuarios y las necesidades del equipo.</div></div><div class="faq-item"><button class="faq-q">¿Spellbook trabaja en Word?</button><div class="faq-a">Sí. Spellbook se integra con Microsoft Word y Google Docs.</div></div><div class="faq-item"><button class="faq-q">¿Puede Spellbook escribir un contrato?</button><div class="faq-a">Sí. Puede generar cláusulas o contratos completos de una instrucción.</div></div><div class="faq-item"><button class="faq-q">¿Puede Spellbook revisar un contrato?</button><div class="faq-a">Sí. Analiza el documento, identifica riesgos y cláusulas perdidas, y luego propone líneas rojas.</div></div><div class="faq-item"><button class="faq-q">¿Apoya Spellbook francés?</button><div class="faq-a">Sí. Spellbook indica que apoya la revisión e intercambio en más de 140 idiomas.</div></div><div class="faq-item"><button class="faq-q">¿Necesitas ser abogado para usar Spellbook?</button><div class="faq-a">La herramienta está diseñada principalmente para abogados, bufetes de abogados y departamentos jurídicos, pero también puede utilizarse para equipos de gestión de contratos.</div></div></div></section>
       
@@ -318,15 +330,6 @@ function afficher() {
   setH(); addEventListener('resize', setH);
   var page=d.querySelector('[data-fo-id]'); var id=page?page.getAttribute('data-fo-id'):'';
   function ls(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null;}}
-
-  // Aperçu : miniatures
-  d.querySelectorAll('[data-fo-thumb]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var im=d.getElementById('fo-preview-img'), cap=d.getElementById('fo-preview-cap');
-      if(im) im.src=b.getAttribute('data-src'); if(cap) cap.textContent=b.getAttribute('data-cap');
-      d.querySelectorAll('[data-fo-thumb]').forEach(function(x){x.classList.remove('active');}); b.classList.add('active');
-    });
-  });
 
   // Onglets : surbrillance selon la section visible
   var links=[].slice.call(d.querySelectorAll('.fo-tab'));

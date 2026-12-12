@@ -60,7 +60,7 @@ let groqProchaineRequeteAutorisee = 0;
 
 const TIMEZONE_ALBEXIA = 'America/Port-au-Prince';
 // Plafond relevé pour le 4e test de découverte.
-const MAX_CANDIDATS_PAR_JOUR = 120;
+const MAX_CANDIDATS_PAR_JOUR = 150;
 const TAILLE_LOT_DECOUVERTE = 2;
 const MAX_ENRICHISSEMENTS_PAR_JOUR = 10;
 const MAX_FILE_AVANT_PAUSE_DECOUVERTE = 60;

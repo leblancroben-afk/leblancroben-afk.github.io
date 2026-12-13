@@ -19,7 +19,6 @@ Langue : français.
 - [Merrai](https://albexia.com/tools/standard/fr/merrai/): Merrai est un OS d'intelligence personnelle qui capture, synchronise et indexe le contexte de vos outils IA (ChatGPT, Claude, Notion, Slack, etc.) pour le rendre accessible partout où vous travaillez.
 - [Meta AI](https://albexia.com/tools/standard/fr/meta-ai/): Meta AI est l'assistant d'intelligence artificielle de Meta. Accessible sur le Web et dans les applications de l'entreprise, il permet de poser des questions, rechercher des informations, rédiger des textes, générer des images et échanger par la voix.
 - [Notion 3.0 AI](https://albexia.com/tools/standard/fr/notion-3-0-ai/): Notion AI, intégré à l’espace de travail Notion, propose chat, recherche contextuelle, aide à la rédaction et synthèse de réunions grâce à des modèles comme GPT‑4 et Claude.
-- [Opsh](https://albexia.com/tools/standard/fr/opsh/): Opsh est un shell opérateur qui permet de décrire une tâche opérationnelle, de sélectionner les hôtes cibles et d’exécuter les commandes via SSH avec approbation. Il s’installe via script, fonctionne sur Linux, macOS et Windows, et est distribué sous licence MIT.
 - [perplexity.ai](https://albexia.com/tools/standard/fr/perplexity-ai/): Le moteur de recherche dopé à l'IA qui remplace Google. Posez vos questions en langage naturel et obtenez des réponses synthétisées, sourcées et vérifiables en temps réel.
 - [Poe](https://albexia.com/tools/standard/fr/poe/): Poe est une plateforme développée par Quora permettant d'accéder et d'interagir avec divers modèles d'IA comme ChatGPT, Claude et Gemini via une interface unique.
 
@@ -60,7 +59,6 @@ Langue : français.
 
 - [DeepSwapAI](https://albexia.com/tools/standard/fr/deepswapai/): DeepSwapAI échange les visages sur photos, vidéos et GIF en ligne, avec traitement par lots, qualité HD, sans filigrane et sans abonnement.
 - [GetAIPhotoEditor](https://albexia.com/tools/standard/fr/getaiphotoeditor/): Éditez vos photos avec l'IA grâce à des instructions simples. Changez de fond, modifiez des vêtements et améliorez vos images avec crédits gratuits pour commencer, sans inscription.
-- [Kenerate AI](https://albexia.com/tools/standard/fr/kenerate-ai/): Kenerate AI est une plateforme web qui génère des images photoréalistes, des illustrations et des vecteurs à partir de texte ou d'images, en combinant plusieurs modèles IA comme GPT‑Image, Nano Banana ou FLUX.
 - [Looka](https://albexia.com/tools/standard/fr/looka/): Looka est un générateur de logos et de chartes graphiques propulsé par l'IA. Il crée des identités visuelles complètes à partir de vos préférences de style et de couleurs.
 - [Microsoft Designer](https://albexia.com/tools/standard/fr/microsoft-designer/): Microsoft Designer est une application de conception graphique assistée par l'intelligence artificielle. Elle permet de créer des visuels, des invitations et des publications à partir de descriptions textuelles.
 - [Midjourney](https://albexia.com/tools/featured/fr/midjourney/)
@@ -90,7 +88,6 @@ Langue : français.
 ## Productivité, études et traduction
 
 - [Droply](https://albexia.com/tools/standard/fr/droply/): Droply transforme un fichier, un PDF ou une page HTML créée par IA en lien partageable, sans serveur ni configuration technique.
-- [Embarko](https://albexia.com/tools/standard/fr/embarko/): Embarko propose un hébergement instantané pour les applications créées par IA, avec un plan gratuit offrant sites statiques illimités et une app dynamique, et des forfaits payants pour plus de domaines et de performances.
 - [Free Tulz](https://albexia.com/tools/standard/fr/free-tulz/): FreeTulz propose plus de 1000 outils en ligne gratuits couvrant PDF, calculs, finance, SEO, développement et plus, accessibles sans inscription.
 - [Frostbyte](https://albexia.com/tools/standard/fr/frostbyte/): Frostbyte est un tracker de projet SaaS destiné aux petites équipes. Il propose backlog, releases, votes publics, intégrations GitHub et Slack, et un agent MCP. Un plan gratuit pour 1 projet et 3 membres, puis des forfaits payants à tarif fixe.
 - [JiffyLang](https://albexia.com/tools/standard/fr/jiffylang/): JiffyLang traduit automatiquement les pages d’un site web grâce à l’IA, en conservant le HTML réel et les balises hreflang pour le SEO. Une clé de site suffit, aucune modification DNS n’est requise.
@@ -101,19 +98,16 @@ Langue : français.
 - [NotebookLM](https://albexia.com/tools/standard/fr/notebooklm/): NotebookLM est un assistant de recherche basé sur l'intelligence artificielle de Google. Il permet d'importer des documents, des PDF, des sites web et des vidéos YouTube pour obtenir des résumés, poser des questions et explorer les informations de ses sources.
 - [Otter.ai](https://albexia.com/tools/standard/fr/otter-ai/): Otter.ai est un assistant de transcription automatique basé sur l'IA. Il enregistre, transcrit et résume vos réunions et notes vocales en temps réel pour optimiser votre productivité.
 - [Pocket Invoice](https://albexia.com/tools/standard/fr/pocket-invoice/): Pocket Invoice est une solution SaaS de facturation en ligne totalement gratuite, offrant factures illimitées, factures récurrentes, gestion multi‑entreprises et signatures électroniques sans frais.
-- [Relecture](https://albexia.com/tools/standard/fr/relecture/): Relecture est un correcteur grammatical multilingue open source, développé en Rust. Fonctionne localement sous Linux et Windows, s’intègre à LibreOffice et OnlyOffice, et utilise le modèle Relecture‑V1‑2B basé sur Qwen3.5.
 - [Todoist AI](https://albexia.com/tools/featured/fr/todoist-ai/): Todoist AI est une extension intégrée à Todoist qui utilise l'intelligence artificielle pour reformuler, découper et planifier vos tâches quotidiennes efficacement.
 
 ## Programmation et création d'applications
 
-- [Amazon Q Developer](https://albexia.com/tools/standard/fr/amazon-q-developer/): Amazon Q Developer est un assistant IA intégré aux IDE comme VS Code, IntelliJ et Eclipse, qui génère du code, répond aux questions techniques et interroge les ressources AWS via le langage naturel, disponible en plusieurs langues.
 - [Bubble](https://albexia.com/tools/standard/fr/bubble/): Bubble est une plateforme no-code complète permettant d'imager, concevoir et déployer des applications web complexes et réactives sans écrire de code.
 - [Claude](https://albexia.com/tools/featured/fr/claude/)
 - [CoMemor](https://albexia.com/tools/standard/fr/comemor/): CoMemor est un serveur local qui mémorise les résolutions d’incidents d’IA dans votre dépôt. Chaque agent réutilise les corrections précédentes, réduisant les appels et les tokens consommés. Fonctionne via Node.js, sans télémetrie ni compte.
 - [Cursor](https://albexia.com/tools/standard/fr/cursor/): Éditeur de code intelligent basé sur VS Code. Cursor intègre l'intelligence artificielle pour générer, refactoriser et analyser votre codebase avec précision.
 - [FlutterFlow AI](https://albexia.com/tools/standard/fr/flutterflow-ai/): Créateur d’applications mobiles et web low-code avec IA pour générer des écrans, prototyper rapidement et déployer des agents.
 - [GitHub Copilot](https://albexia.com/tools/standard/fr/github-copilot/): GitHub Copilot est un assistant de programmation basé sur l'intelligence artificielle. Intégré aux éditeurs de code et à GitHub, il aide les développeurs à écrire du code, comprendre un projet, corriger des erreurs, générer des tests et automatiser certaines tâches de développement.
-- [Google AI Studio](https://albexia.com/tools/standard/fr/google-ai-studio/): Google AI Studio est une plateforme cloud qui permet de créer, tester et déployer des applications IA avec les modèles Gemini. Elle propose des agents de code, génération d’images, vidéo et audio, ainsi que des API REST et CLI. Un niveau gratuit est disponible, avec des options payantes selon la…
 - [Google Gemini Code Assist](https://albexia.com/tools/standard/fr/google-gemini-code-assist/): Gemini Code Assist, proposé par Google Cloud, utilise le modèle Gemini pour suggérer, compléter et corriger du code en temps réel, accélérant le développement d’applications.
 - [Hemmingway Cloud](https://albexia.com/tools/standard/fr/hemmingway-cloud/): Hemmingway Cloud propose une IA ultra‑rapide avec 1500 tokens/s, réponses en 0,1 s et un contexte de 250 k tokens, accessible via API et intégrations comme LangChain.
 - [Lovable](https://albexia.com/tools/standard/fr/lovable/): Lovable est un assistant IA de développement web qui génère et déploie des applications web complètes à partir de descriptions en langage naturel.

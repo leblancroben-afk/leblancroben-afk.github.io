@@ -153,7 +153,6 @@ const state = {
   blog:    [],
   gallery: [],
   langue:  detecterLangue(),
-  dataStatus: 'loading',
   activeToolCat:    'Tous',
   activeBlogCat:    'Tous',
   activeGalleryCat: 'Tous',
@@ -361,68 +360,7 @@ async function loadJSON(path) {
   return res.json();
 }
 
-async function retryDataRequest(request, attempts = 3) {
-  let lastError;
-  for (let attempt = 0; attempt < attempts; attempt++) {
-    try {
-      return await request();
-    } catch (err) {
-      lastError = err;
-      if (attempt < attempts - 1) {
-        await new Promise(resolve => setTimeout(resolve, 600 * (2 ** attempt)));
-      }
-    }
-  }
-  throw lastError;
-}
-
-let loadAllDataPromise = null;
-let dataRetryTimer = null;
-let dataRetryAttempt = 0;
-
 async function loadAllData() {
-  if (loadAllDataPromise) return loadAllDataPromise;
-  loadAllDataPromise = loadAllDataOnce();
-  try {
-    await loadAllDataPromise;
-    dataRetryAttempt = 0;
-    clearTimeout(dataRetryTimer);
-    dataRetryTimer = null;
-  } catch (err) {
-    console.warn('Chargement des données interrompu, nouvelle tentative programmée :', err);
-    state.dataStatus = 'loading';
-    const delay = Math.min(1000 * (2 ** dataRetryAttempt), 30000);
-    dataRetryAttempt++;
-    clearTimeout(dataRetryTimer);
-    dataRetryTimer = setTimeout(() => {
-      dataRetryTimer = null;
-      loadAllData();
-    }, delay);
-  } finally {
-    loadAllDataPromise = null;
-  }
-}
-
-window.retryLoadAllData = loadAllData;
-
-function showDataLoadingState() {
-  ['tools-grid', 'blog-list', 'gallery-grid', 'tools-cat-grid', 'home-cat-row',
-    'home-top-tools', 'home-latest-articles'].forEach(id => {
-    document.getElementById(id)?.setAttribute('aria-busy', 'true');
-  });
-}
-
-function clearDataLoadingState() {
-  ['tools-grid', 'blog-list', 'gallery-grid', 'tools-cat-grid', 'home-cat-row',
-    'home-top-tools', 'home-latest-articles'].forEach(id => {
-    document.getElementById(id)?.removeAttribute('aria-busy');
-  });
-}
-
-async function loadAllDataOnce() {
-  state.dataStatus = 'loading';
-  if (!state.tools.length) showDataLoadingState();
-
   // Pages catégorie statiques générées par gen-fiches.js : les outils de la
   // catégorie (une seule langue par page désormais — vraies URLs par langue,
   // voir categorie-template.js) sont déjà embarqués dans le HTML
@@ -443,12 +381,11 @@ async function loadAllDataOnce() {
       document.documentElement.lang = state.langue;
     }
     state.activeToolCat = (window.CATEGORY_TOOLS[0] && window.CATEGORY_TOOLS[0].category) || 'Tous';
-    state.dataStatus = 'loaded';
-    clearDataLoadingState();
     renderTools();
     return;
   }
 
+  try {
     // Outils, articles et galerie viennent tous de Firestore désormais
     // (mise à jour immédiate sans redéploiement ni fichier JSON à régénérer
     // manuellement). Les fiches/articles HTML individuels restent générés
@@ -456,17 +393,13 @@ async function loadAllDataOnce() {
     // (grille d'outils, liste blog, galerie) est toujours lu en direct.
     const { db, collection, getDocs, query, where } = await import('./firebase-config.js');
 
-    const results = await Promise.allSettled([
-      retryDataRequest(() => getDocs(collection(db, 'outils'))),
-      retryDataRequest(() => getDocs(collection(db, 'articles'))),
-      retryDataRequest(() => getDocs(collection(db, 'galerie'))),
-      retryDataRequest(() => getDocs(query(collection(db, 'articles_createurs'), where('statut', '==', 'publie')))),
-      retryDataRequest(() => getDocs(collection(db, 'categories'))),
+    const [toolsSnap, articlesSnap, gallerySnap, articlesCreateursSnap, categoriesSnap] = await Promise.all([
+      getDocs(collection(db, 'outils')).catch(() => ({ docs: [] })),
+      getDocs(collection(db, 'articles')).catch(() => ({ docs: [] })),
+      getDocs(collection(db, 'galerie')).catch(() => ({ docs: [] })),
+      getDocs(query(collection(db, 'articles_createurs'), where('statut', '==', 'publie'))).catch(() => ({ docs: [] })),
+      getDocs(collection(db, 'categories')).catch(() => ({ docs: [] })),
     ]);
-    const failedResult = results.find(result => result.status === 'rejected');
-    if (failedResult) throw failedResult.reason;
-    const [toolsSnap, articlesSnap, gallerySnap, articlesCreateursSnap, categoriesSnap] =
-      results.map(result => result.value);
 
     // Un outil encore en attente d'enrichissement IA est incomplet : jamais affiché.
     // Ne montre que les outils dont la fiche existe sur le site (évite les 404 pendant la génération).
@@ -514,27 +447,38 @@ async function loadAllDataOnce() {
     );
     const _AC = window.AlbexiaArticleCats;
     // Seuls les articles dont la page HTML existe sont affichés (voir articles/publies.json).
-    const pagesDisponibles = await retryDataRequest(chargerPagesArticles);
+    const pagesDisponibles = await chargerPagesArticles();
     state.blog = [...articlesSnap.docs.map(d => d.data()), ...articlesCreateurs]
       .filter(p => pagesDisponibles.has(`${p.langue || 'fr'}/${p.slug || slugify(p.title || '')}`))
       .map(p => _AC ? { ...p, category: _AC.normaliser(p.category) || p.category } : p);
-    state.dataStatus = 'loaded';
-    clearDataLoadingState();
     renderTools();
     renderBlog();
     renderGallery();
     renderHome();
     checkToolsParam();
+  } catch (err) {
+    console.error('Erreur chargement données:', err);
+    showError('tools-grid',   'Impossible de charger les outils.');
+    showError('blog-list',    'Impossible de charger les articles.');
+    showError('gallery-grid', 'Impossible de charger la galerie.');
+    showError('home-top-tools', 'Impossible de charger les outils.');
+    showError('home-latest-articles', 'Impossible de charger les articles.');
+  }
 }
 
 // Liste des pages d'articles réellement générées par gen-fiches.js
 // (articles/publies.json). Un article absent de cette liste n'est pas affiché :
 // sa page n'existe pas encore, il provoquerait un 404.
 async function chargerPagesArticles() {
-  const res = await fetch('/articles/publies.json', { cache: 'no-cache' });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const data = await res.json();
-  return new Set(Array.isArray(data.pages) ? data.pages : []);
+  try {
+    const res = await fetch('/articles/publies.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    return new Set(Array.isArray(data.pages) ? data.pages : []);
+  } catch (err) {
+    console.error('Index des articles indisponible :', err);
+    return new Set();
+  }
 }
 
 function filtrerParLangue(items) {
@@ -546,41 +490,13 @@ function filtrerParLangue(items) {
 // ═══════════════════════════════════════
 
 function showPage(pageId) {
-  if (pageId === 'profile') {
-    window.location.href = 'profil.html';
-    return;
-  }
-  const page = document.getElementById(pageId);
-  if (!page || !page.classList.contains('page')) return;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
-  page.classList.add('active');
+  document.getElementById(pageId).classList.add('active');
   const btn = document.querySelector(`.nav-link[data-page="${pageId}"]`);
   if (btn) btn.classList.add('active');
-  try {
-    localStorage.setItem('albexia:last-page', pageId);
-  } catch (err) {
-    console.warn('[navigation] Impossible de mémoriser la section :', err);
-  }
-  const url = new URL(window.location.href);
-  url.hash = pageId;
-  window.history.replaceState(null, '', url.toString());
   window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function restoreLastPage() {
-  const hashPage = window.location.hash.slice(1);
-  let storedPage = '';
-  try {
-    storedPage = localStorage.getItem('albexia:last-page') || '';
-  } catch (err) {
-    console.warn('[navigation] Impossible de lire la section mémorisée :', err);
-  }
-  const pageId = [hashPage, storedPage, 'home'].find(id => {
-    const page = document.getElementById(id);
-    return page && page.classList.contains('page');
-  });
-  if (pageId) showPage(pageId);
+  if (pageId === 'profile') window.location.href = 'profil.html';
 }
 
 // ═══════════════════════════════════════
@@ -617,8 +533,9 @@ function buildToolCard(t, direct = false) {
   const pageUrl = buildToolPageUrl(t);
   const plan = t.plan || (pageUrl ? 'gratuit' : null);
 
-  const iconHtml = t.favicon
-    ? `<img src="${t.favicon}" alt="${t.name}" class="tool-favicon"
+  const logoSecours = t.favicon || (() => { try { return 'https://www.google.com/s2/favicons?sz=64&domain=' + new URL(t.url).hostname; } catch (e) { return ''; } })();
+  const iconHtml = logoSecours
+    ? `<img src="${logoSecours}" alt="${t.name}" class="tool-favicon"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
            onload="this.nextElementSibling.style.display='none'">
        <span class="tool-ico-fallback" style="display:none">${t.emoji || '🤖'}</span>`
@@ -674,13 +591,11 @@ function buildToolCard(t, direct = false) {
           <div class="tool-name">${t.name || ''}</div>
           <div class="tool-cat">${catLabel(t.category, state.langue)}</div>
         </div>
-        <button class="fav-btn"
-          onclick="openCollectionPicker(event, ${toolJson})"
-          title="${window.t('idx.addToCollectionTitle', state.langue)}">♡</button>
+        ${likeBtnHtml(slug)}
       </div>
       <p class="tool-desc">${t.description || ''}</p>
       <div class="tool-foot">
-        <span class="price-tag price-${t.price || 'freemium'}">${priceLabel[t.price] || priceLabel.freemium}</span>
+        <span class="price-tag price-${t.price || 'freemium'}">${priceLabel[t.price] || priceLabel.freemium || ''}</span>
         <span class="tool-rating-badge" data-slug="${slug}"></span>
       </div>
       ${planBadge}
@@ -743,8 +658,6 @@ async function renderRatingsOnCards() {
 const PRICE_FIELD_MAP = { freemium: 'freemium', gratuit: 'free', payant: 'paid' };
 
 function renderTools() {
-  if (state.dataStatus !== 'loaded') return;
-
   const toolsLangue = filtrerParLangue(state.tools);
 
   // Grille de catégories partagée (identique à l'accueil)
@@ -942,6 +855,10 @@ function finalizeAndRenderTools(base) {
 
   // Ratings Firestore (badges visuels) après chaque rendu
   renderRatingsOnCards();
+  // « J'aime » : hydratation APRÈS injection (le rendu peut être asynchrone
+  // quand le tri par note/popularité attend les ratings — d'où l'ancien bug
+  // de compteurs toujours à 0)
+  hydrateToolLikes();
 }
 
 function buildPaginationHTML(current, totalPages, totalItems, shownStart, shownEnd, section, label) {
@@ -1172,6 +1089,7 @@ async function renderTopRated(topEl, tools, lang, empty) {
         <div class="home-top-head">
           <span class="home-top-ico" style="background:${col.bg}">${ico}</span>
           <span class="home-top-name">${escHtmlBlog(x.name)}</span>
+          ${likeBtnHtml(slugify(x.name) || String(x.id))}
         </div>
         <p class="home-top-desc">${escHtmlBlog(x.description)}</p>
         <div class="home-top-foot">
@@ -1180,6 +1098,8 @@ async function renderTopRated(topEl, tools, lang, empty) {
         </div>
       </a>`;
   }).join('') : empty;
+  // « J'aime » après injection des cartes
+  hydrateToolLikes();
 }
 
 // ─────────────────────────────────────────
@@ -1252,7 +1172,6 @@ function renderHome() {
   const topEl  = document.getElementById('home-top-tools');
   const artEl  = document.getElementById('home-latest-articles');
   if (!catRow && !topEl && !artEl) return; // page sans accueil (ex: page catégorie statique)
-  if (state.dataStatus !== 'loaded') return;
 
   const lang  = window.detecterLangue ? window.detecterLangue() : 'fr';
   const tools = filtrerParLangue(state.tools).filter(x => x.status !== 'offline' && x.status !== 'a_enrichir');
@@ -1275,17 +1194,15 @@ function renderHome() {
     };
   }
 
-  // Les mêmes pistes sponsorisées sont partagées entre l'accueil et les pages principales.
+  // Bandeau « Outils sponsorisés » : 2 lignes défilantes (plan featured)
   const spEl = document.getElementById('home-sponsors');
   if (spEl) {
     const sponsored = tools.filter(x => x.plan === 'featured');
     const row1 = document.getElementById('home-marquee-1');
     const row2 = document.getElementById('home-marquee-2');
     const pauseBtn = document.getElementById('home-sponsors-pause');
-    const pageSlots = document.querySelectorAll('[data-sponsored-slot]');
     if (!sponsored.length || !row1 || !row2) {
       spEl.hidden = true;
-      pageSlots.forEach(slot => { slot.hidden = true; });
     } else {
       const card = (x, clone) => {
         const col  = catColors[x.category] || { bg: 'rgba(255,255,255,0.08)' };
@@ -1299,6 +1216,7 @@ function renderHome() {
           <a class="home-sp-card" href="${escHtmlBlog(href)}"${ext}${clone ? ' aria-hidden="true" tabindex="-1"' : ''}>
             <span class="home-sp-ico" style="background:${col.bg}">${ico}</span>
             <span class="home-sp-txt"><strong>${escHtmlBlog(x.name)}</strong><small>${escHtmlBlog(catLabel(x.category))}</small></span>
+            ${clone ? '' : likeBtnHtml(slugify(x.name) || String(x.id))}
           </a>`;
       };
       // Boucle sans saccade : les deux moitiés de la piste sont identiques
@@ -1307,33 +1225,18 @@ function renderHome() {
       let copies = Math.max(4, Math.ceil(16 / n));
       if (copies % 2) copies++;
       const fill = list => Array.from({ length: copies }, (_, k) => list.map(x => card(x, k > 0)).join('')).join('');
-       const renderTrack = () => `
-  <div class="home-marquee"><div class="home-marquee-track">${fill(sponsored)}</div></div>
-  <div class="home-marquee"><div class="home-marquee-track reverse">${fill([...sponsored].reverse())}</div></div>`;
-       const dur = (copies / 2) * n * 5; // ~40 px/s
-      row1.style.setProperty('--marquee-dur', dur + 's');
-      row2.style.setProperty('--marquee-dur', dur + 's');
       row1.innerHTML = fill(sponsored);
       row2.innerHTML = fill([...sponsored].reverse());
+      hydrateToolLikes();
+      const dur = (copies / 2) * n * 5; // ~40 px/s
+      row1.style.setProperty('--marquee-dur', dur + 's');
+      row2.style.setProperty('--marquee-dur', dur + 's');
       spEl.hidden = false;
-      pageSlots.forEach(slot => {
-        slot.innerHTML = renderTrack();
-        slot.querySelectorAll('.home-marquee-track').forEach(track => {
-          track.style.setProperty('--marquee-dur', dur + 's');
-        });
-        slot.classList.toggle('is-paused', spEl.classList.contains('is-paused'));
-        slot.hidden = false;
-      });
       if (pauseBtn) {
         const setLabel = () => {
           pauseBtn.textContent = t(spEl.classList.contains('is-paused') ? 'home.play' : 'home.pause', lang);
         };
-        pauseBtn.onclick = () => {
-          const paused = !spEl.classList.contains('is-paused');
-          spEl.classList.toggle('is-paused', paused);
-          pageSlots.forEach(slot => slot.classList.toggle('is-paused', paused));
-          setLabel();
-        };
+        pauseBtn.onclick = () => { spEl.classList.toggle('is-paused'); setLabel(); };
         setLabel();
       }
     }
@@ -1551,7 +1454,6 @@ function readSearchFromURL() {
 // ═══════════════════════════════════════
 
 document.addEventListener('DOMContentLoaded', () => {
-  restoreLastPage();
 
   document.querySelectorAll('.nav-link').forEach(btn => {
     if (btn.dataset.page) btn.addEventListener('click', () => showPage(btn.dataset.page));
@@ -1591,14 +1493,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderNiches(state.langue);
   initNicheCarousel();
   initNewsletter();
-  window.addEventListener('online', () => {
-    if (state.dataStatus !== 'loaded') {
-      clearTimeout(dataRetryTimer);
-      dataRetryTimer = null;
-      dataRetryAttempt = 0;
-      loadAllData();
-    }
-  });
   readSearchFromURL();
   loadAllData();
 
@@ -1920,7 +1814,7 @@ function showQuizResults() {
             <div class="quiz-result-name">${t.name}</div>
             <div class="quiz-result-cat">${catLabel(t.category, state.langue)}</div>
           </div>
-          <span class="price-tag price-${t.price || 'freemium'}">${priceLabel[t.price] || priceLabel.freemium}</span>
+          <span class="price-tag price-${t.price || 'freemium'}">${priceLabel[t.price] || priceLabel.freemium || ''}</span>
         </div>
         <p class="quiz-result-desc">${t.description}</p>
         <div class="quiz-result-cta">${translateQuizViewSheet(state.langue)}</div>
@@ -2036,6 +1930,7 @@ function renderSpotlight(outils, fromArticle = false) {
   `;
   const toolsGrid = document.getElementById('tools-grid');
   if (toolsGrid) toolsGrid.insertAdjacentElement('beforebegin', panel);
+  hydrateToolLikes();
   showPage('tools');
   setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
 }
@@ -2052,6 +1947,17 @@ function closeSpotlight() {
 }
 
 window.closeSpotlight = closeSpotlight;
+
+// ── NAVIGATION DEPUIS LES PAGES SECONDAIRES ──
+(function() {
+  const hash = window.location.hash.replace('#', '');
+  const pages = ['tools', 'blog', 'gallery'];
+  if (pages.includes(hash) && document.getElementById(hash)) {
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof showPage === 'function') showPage(hash);
+    });
+  }
+})();
 
 // ═══════════════════════════════════════
 // COLLECTION PICKER — fallback
@@ -2093,7 +1999,7 @@ if (typeof window.openCollectionPicker === 'undefined') {
 
   function scPrice(t, lang) {
     const labels = PRICE_LABEL[lang] || PRICE_LABEL.fr;
-    return `<span class="price-tag price-${t.price || 'freemium'}">${labels[t.price] || labels.freemium}</span>`;
+    return `<span class="price-tag price-${t.price || 'freemium'}">${labels[t.price] || labels.freemium || ''}</span>`;
   }
 
   // Carte arrière : 4 outils (logo, nom, catégorie, prix)
@@ -2151,6 +2057,7 @@ if (typeof window.openCollectionPicker === 'undefined') {
         <div class="sc-front-head">
           ${scLogo(tool)}
           <div><b>${tool.name}</b><small>${catLabel(tool.category, lang)}</small></div>
+          ${likeBtnHtml(slugify(tool.name) || String(tool.id))}
         </div>
         <p class="sc-front-desc">${desc}${(tool.description || '').length > 140 ? '…' : ''}</p>
         <div class="sc-front-foot">${scPrice(tool, lang)}${note}</div>
@@ -2198,6 +2105,7 @@ if (typeof window.openCollectionPicker === 'undefined') {
     const stage = zone.querySelector('.showcase-stage');
     stage.classList.remove('is-loading');
     stage.innerHTML = comps.join('');
+    hydrateToolLikes();
     try { localStorage.setItem('albexia_hero_v1', stage.innerHTML); } catch (e) {}
 
     // Pastilles
@@ -2353,3 +2261,119 @@ document.addEventListener('DOMContentLoaded', () => {
     attendreOutils();
   };
 })();
+
+/* ════════════════════════════════════════════════════════════
+   « J'AIME » SUR LES OUTILS — SYSTÈME UNIFIÉ
+   ────────────────────────────────────────────────────────────
+   Source de vérité : Firestore `tool_likes/{slug}` (champ liked_by).
+   - Cache mémoire chargé une seule fois, ré-appliqué au DOM après
+     CHAQUE rendu de cartes (grille, top, sponsors, hero, spotlight).
+   - Le bouton est présent sur TOUTES les cartes d'outils d'index.html,
+     quelle que soit la section.
+   - Après un clic, le cache est mis à jour : tous les boutons portant
+     le même slug se synchronisent instantanément.
+   ════════════════════════════════════════════════════════════ */
+
+const _likesState = {
+  map: {},        // slug → [uid, …]
+  loaded: false,
+  loading: null,  // promesse de chargement en cours
+  uid: null,      // uid de l'utilisateur connecté (null sinon)
+};
+
+function setLikeBtn(btn, count, liked) {
+  btn.classList.toggle('liked', !!liked);
+  btn.firstChild.textContent = liked ? '♥ ' : '♡ ';
+  btn.querySelector('.like-count').textContent = count;
+}
+
+// Bouton « J'aime » réutilisable dans n'importe quelle carte d'outil
+function likeBtnHtml(slug) {
+  const label = window.t ? window.t('home.like.label', state.langue) : "J'aime";
+  return `<button class="like-btn" type="button" data-slug="${slug}"
+    onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)"
+    aria-label="${label}" title="${label}">♡ <span class="like-count">0</span></button>`;
+}
+
+// Charge la collection tool_likes une seule fois (puis sert le cache)
+async function refreshToolLikes() {
+  if (_likesState.loaded) return;
+  if (!_likesState.loading) {
+    _likesState.loading = (async () => {
+      const { db, collection, getDocs } = await import('./firebase-config.js');
+      const snap = await getDocs(collection(db, 'tool_likes'));
+      const map = {};
+      snap.forEach(d => { map[d.id] = d.data().liked_by || []; });
+      _likesState.map = map;
+      _likesState.loaded = true;
+    })().catch(e => {
+      _likesState.loading = null; // retry possible au prochain appel
+      console.warn('[likes] compteurs indisponibles :', e);
+    });
+  }
+  await _likesState.loading;
+}
+
+// Applique l'état des likes à tous les boutons présents dans le DOM
+function applyLikesToDOM() {
+  document.querySelectorAll('.like-btn[data-slug]').forEach(b => {
+    const likedBy = _likesState.map[b.dataset.slug] || [];
+    setLikeBtn(b, likedBy.length, !!(_likesState.uid && likedBy.includes(_likesState.uid)));
+  });
+}
+
+// À appeler APRÈS chaque injection de cartes dans le DOM
+async function hydrateToolLikes() {
+  await refreshToolLikes();
+  applyLikesToDOM();
+}
+
+window.toggleToolLike = async function (event, btn, retour = false) {
+  // Le bouton est dans une carte cliquable : on empêche la navigation vers la fiche
+  if (event) { event.preventDefault(); event.stopPropagation(); }
+  const slug = btn.dataset.slug;
+  if (!slug || btn.disabled) return;
+  btn.disabled = true;
+  try {
+    const { db, auth, doc, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove, onAuthStateChanged } = await import('./firebase-config.js');
+    // onAuthStateChanged se déclenche tout de suite avec l'état courant
+    const user = await new Promise(res => { const off = onAuthStateChanged(auth, u => { off(); res(u); }); });
+    const uid = user ? user.uid : null;
+    if (!uid) {
+      // Connexion dans la page (fenêtre Google), sans quitter la page
+      if (retour) { alert('Connexion impossible pour le moment. Réessayez.'); return; }
+      const { loginWithGoogle } = await import('./auth.js');
+      const res = await loginWithGoogle();
+      if (!res.ok) { alert(res.error || 'Connexion annulée.'); return; }
+      // Connecté : on poursuit le « J'aime » là où l'utilisateur était
+      btn.disabled = false;
+      return window.toggleToolLike(event, btn, true);
+    }
+    const ref = doc(db, 'tool_likes', slug);
+    const snap = await getDoc(ref);
+    const likedBy = snap.exists() ? (snap.data().liked_by || []) : [];
+    const dejaLike = likedBy.includes(uid);
+    if (!snap.exists()) await setDoc(ref, { liked_by: [uid] });
+    else await updateDoc(ref, { liked_by: dejaLike ? arrayRemove(uid) : arrayUnion(uid) });
+    // Mise à jour du cache → tous les boutons du même slug se synchronisent
+    _likesState.map[slug] = dejaLike ? likedBy.filter(u => u !== uid) : [...likedBy, uid];
+    applyLikesToDOM();
+  } catch (e) {
+    console.error('[likes] action impossible :', e);
+    if (window.t) alert(window.t('home.like.error', state.langue) + '\n(' + (e.code || e.message || e) + ')');
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+// Connexion / déconnexion : ré-applique l'état « liked » partout
+(async () => {
+  try {
+    const { auth, onAuthStateChanged } = await import('./firebase-config.js');
+    onAuthStateChanged(auth, u => {
+      _likesState.uid = u ? u.uid : null;
+      applyLikesToDOM();
+    });
+  } catch (e) { /* firebase indisponible : likes en lecture seule */ }
+})();
+

@@ -1,0 +1,33 @@
+
+name: Supprimer les outils découverts automatiquement
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmer_suppression:
+        description: "Confirmer la suppression définitive"
+        required: true
+        type: boolean
+        default: false
+
+jobs:
+  supprimer:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer Firebase Admin
+        run: npm install --no-save firebase-admin
+
+      - name: Exécuter le script
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          CONFIRMER_SUPPRESSION: ${{ inputs.confirmer_suppression }}
+        run: node supprimer-outils-decouverts.js

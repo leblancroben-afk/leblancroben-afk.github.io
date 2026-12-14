@@ -5302,3 +5302,168 @@ html, body { overflow-x: clip; }
 
 /* Bouton du menu (restauré depuis main) */
 .nav-menu-btn { color: var(--text); align-items: center; justify-content: center; padding: 0; }
+
+/* ═══ Bouton « J'aime » sur les cartes d'outils ═══ */
+.like-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: none; border: 1px solid var(--border); border-radius: 999px;
+  padding: 3px 9px; font-size: .8rem; color: var(--muted); cursor: pointer;
+  font-family: inherit; line-height: 1; transition: color .15s, border-color .15s, transform .15s;
+}
+.like-btn:hover { color: var(--accent); border-color: var(--accent); transform: scale(1.04); }
+.like-btn.liked { color: var(--accent); border-color: var(--accent); }
+.like-btn:disabled { opacity: .5; cursor: wait; }
+
+/* « J'aime » — présence dans toutes les sections de cartes d'outils */
+.home-top-head .like-btn,
+.sc-front-head .like-btn,
+.home-sp-card .like-btn { margin-left: auto; flex-shrink: 0; }
+
+/* Marquee sponsors : bouton compact pour ne pas casser la ligne */
+.home-sp-card .like-btn { padding: 2px 7px; font-size: .72rem; }
+
+/* Hero showcase : la carte avant est cliquable (le JS gère déjà stopPropagation) */
+.sc-front-head > div { min-width: 0; }
+
+/* ═══ Parcourir les catégories — cartes détaillées (accueil) ═══ */
+.home-cat-sub { margin: -4px 0 18px; font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+.home-cat-list { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 700px) { .home-cat-list { grid-template-columns: repeat(2, 1fr); } }
+.home-cat-card {
+  position: relative; display: flex; flex-direction: column; gap: 10px; text-align: left;
+  padding: 20px; background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius, 4px); cursor: pointer; color: var(--text);
+  font-family: var(--sans); transition: border-color .2s, transform .2s;
+}
+.home-cat-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+.home-cat-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.home-cat-card-icon {
+  width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); border-radius: var(--radius, 4px); color: var(--text);
+}
+.home-cat-card-icon svg, .home-cat-card-arrow svg { width: 22px; height: 22px; }
+.home-cat-card-count {
+  font-size: 12px; font-weight: 600; color: var(--text); padding: 4px 10px;
+  border: 1px solid var(--border); border-radius: 999px; white-space: nowrap;
+}
+.home-cat-card-name { font-family: var(--serif); font-weight: 700; font-size: 18px; line-height: 1.25; margin-top: 4px; }
+.home-cat-card-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+.home-cat-card-ex {
+  font-size: 13px; color: var(--text-muted); padding-top: 12px;
+  border-top: 1px solid var(--border); margin-top: 2px;
+}
+.home-cat-card-arrow { position: absolute; right: 20px; bottom: 16px; color: var(--text-muted); }
+.home-cat-card-ex { padding-right: 36px; }
+.home-cat-all {
+  display: block; width: 100%; margin-top: 16px; padding: 14px; text-align: center;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 999px;
+  color: var(--text); font-family: var(--sans); font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.home-cat-all:hover { border-color: var(--border-hover); }
+
+.home-cat-all[hidden] { display: none; }
+
+/* ═══ Derniers articles — mise en page magazine (accueil) ═══ */
+.home-mag { padding-top: 40px; }
+.home-mag-badge {
+  display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px;
+  font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent);
+  background: var(--bg2); border: 1px solid var(--border);
+}
+.home-mag-title { font-family: var(--serif); font-size: 30px; font-weight: 700; margin: 14px 0 8px; }
+.home-mag-sub { font-size: 15px; color: var(--text-muted); line-height: 1.6; margin: 0 0 18px; }
+.home-mag-filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px; scrollbar-width: none; }
+.home-mag-filters::-webkit-scrollbar { display: none; }
+.home-mag-filter {
+  flex: 0 0 auto; padding: 9px 16px; border-radius: 999px; background: var(--bg2);
+  border: 1px solid var(--border); color: var(--text); font-family: var(--sans);
+  font-size: 14px; cursor: pointer; white-space: nowrap;
+}
+.home-mag-filter.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+.home-mag-list { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 700px) { .home-mag-list { grid-template-columns: repeat(2, 1fr); } }
+.home-mag-featured, .home-mag-card {
+  display: block; background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius, 6px); overflow: hidden; color: var(--text); text-decoration: none;
+}
+.home-mag-featured { grid-column: 1 / -1; }
+.home-mag-thumb { position: relative; aspect-ratio: 16 / 10; background: var(--bg3); }
+.home-mag-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.home-mag-emoji { display: flex; height: 100%; align-items: center; justify-content: center; font-size: 56px; }
+.home-mag-chips { position: absolute; top: 14px; left: 14px; display: flex; gap: 8px; z-index: 1; }
+.home-mag-chip {
+  padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--bg); color: var(--text);
+}
+.home-mag-chip.hot { background: var(--accent); color: #fff; }
+.home-mag-body { padding: 20px; }
+.home-mag-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+.home-mag-body h3 { font-family: var(--serif); font-size: 20px; line-height: 1.3; margin: 0 0 10px; }
+.home-mag-featured .home-mag-body h3 { font-size: 24px; }
+.home-mag-body p { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin: 0 0 14px; }
+.home-mag-foot {
+  display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--text-muted);
+  padding-top: 14px; border-top: 1px solid var(--border);
+}
+.home-mag-more { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.home-mag-all {
+  display: block; width: 100%; margin-top: 22px; padding: 14px; text-align: center;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 999px;
+  color: var(--text); font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.home-mag-all:hover { border-color: var(--border-hover); }
+
+/* ═══ Outils les mieux notés — cartes détaillées (accueil) ═══ */
+.home-top-list { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.home-top-card {
+  position: relative; display: flex; flex-direction: column; gap: 12px; padding: 20px;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius, 6px);
+  color: var(--text);
+}
+.home-top-card.is-first { border-color: var(--accent-amber); }
+.home-top-rank {
+  position: absolute; top: -10px; left: -10px; width: 34px; height: 34px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+  background: var(--text); color: var(--bg);
+}
+.home-top-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.home-top-badge { padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+.home-top-badge.gold { background: linear-gradient(90deg, #f59e0b, #f97316); color: #fff; }
+.home-top-badge.ok { background: #e7f8ef; color: #15803d; }
+.home-top-cat { font-size: 13px; color: var(--text-muted); margin: 0; }
+.home-top-head { display: flex; align-items: center; gap: 14px; }
+.home-top-ico {
+  width: 56px; height: 56px; flex: 0 0 56px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); border-radius: 14px; font-size: 24px;
+}
+.home-top-ico img { width: 26px; height: 26px; object-fit: contain; }
+.home-top-title { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.home-top-name { font-family: var(--serif); font-weight: 700; font-size: 20px; line-height: 1.2; }
+.home-top-rating { font-size: 14px; color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.home-top-stars { color: var(--accent-amber); letter-spacing: 1px; }
+.home-top-rating small { color: var(--text-muted); }
+.home-top-desc { font-size: 15px; color: var(--text-muted); line-height: 1.6; margin: 0; }
+.home-top-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.home-top-tag {
+  padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--text);
+  border: 1px solid var(--border); background: var(--bg);
+}
+.home-top-actions { display: flex; gap: 10px; padding-top: 14px; border-top: 1px solid var(--border); }
+.home-top-try {
+  flex: 1; text-align: center; padding: 13px; border-radius: 999px; background: var(--text);
+  color: var(--bg); font-weight: 600; font-size: 15px; text-decoration: none;
+}
+.home-top-review {
+  padding: 13px 18px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border);
+  color: var(--text); font-weight: 600; font-size: 15px; text-decoration: none;
+}
+
+/* ═══ Section « mieux notés » : espacement et bloc d'invitation à noter ═══ */
+.home-top-block { margin-top: 72px; }
+.home-cat-block { margin-bottom: 72px; }
+.home-top-sub { font-size: 15px; color: var(--text-muted); line-height: 1.6; margin: -4px 0 20px; }
+.home-rate-cta { margin-top: 20px; }
+.home-rate-outer { background: #0f0d0e; border-radius: var(--radius, 6px); padding: 24px; }
+.home-rate-q { font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.3; margin: 0 0 20px; color: #fff; }
+.home-rate-inner { background: #1d191b; border-radius: var(--radius, 6px); padding: 20px; }
+.home-rate-inner p { margin: 0; color: #d6d3d1; font-size: 15px; line-height: 1.6; }

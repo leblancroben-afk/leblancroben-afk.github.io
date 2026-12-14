@@ -674,9 +674,7 @@ function buildToolCard(t, direct = false) {
           <div class="tool-name">${t.name || ''}</div>
           <div class="tool-cat">${catLabel(t.category, state.langue)}</div>
         </div>
-        <button class="fav-btn"
-          onclick="openCollectionPicker(event, ${toolJson})"
-          title="${window.t('idx.addToCollectionTitle', state.langue)}">♡</button>
+        ${likeBtnHtml(slug)}
       </div>
       <p class="tool-desc">${t.description || ''}</p>
       <div class="tool-foot">
@@ -938,6 +936,7 @@ function finalizeAndRenderTools(base) {
   const shownEnd = start + paged.length;
 
   document.getElementById('tools-grid').innerHTML = paged.map(t => buildToolCard(t)).join('');
+  hydrateToolLikes();
   setPaginationEl('tools-grid', buildPaginationHTML(state.toolsPage, totalPages, total, start + 1, shownEnd, 'tools', t('idx.toolsCountSuffix', (window.detecterLangue ? window.detecterLangue() : 'fr'))));
 
   // Ratings Firestore (badges visuels) après chaque rendu
@@ -1156,30 +1155,48 @@ async function renderTopRated(topEl, tools, lang, empty) {
     (Number(q.r.ratingAverage) - Number(p.r.ratingAverage)) ||
     (Number(q.r.ratingCount) - Number(p.r.ratingCount)) ||
     String(p.x.name).localeCompare(String(q.x.name)));
-  const best = avecAvis.slice(0, 4);
+  const best = avecAvis.slice(0, 3);
 
-  topEl.innerHTML = best.length ? best.map(({ x, r }) => {
+  topEl.innerHTML = best.length ? best.map(({ x, r }, i) => {
     const col  = catColors[x.category] || { bg: 'rgba(255,255,255,0.08)' };
     const href = buildToolPageUrl(x) || x.url || '#';
+    const tryHref = x.url || href;
     const note = Number(r.ratingAverage);
     const noteTxt = lang === 'fr' ? note.toFixed(1).replace('.', ',') : note.toFixed(1);
+    const full = Math.max(0, Math.min(5, Math.round(note)));
+    const stars = '★'.repeat(full) + '☆'.repeat(5 - full);
     const ico = x.favicon
       ? `<img src="${escHtmlBlog(x.favicon)}" alt="" class="tool-favicon" loading="lazy"
            onerror="this.replaceWith(document.createTextNode('${escHtmlBlog(x.emoji || '✨')}'))">`
       : escHtmlBlog(x.emoji || '✨');
+    const price = priceLabel[x.price] ? `<span class="home-top-tag">${priceLabel[x.price]}</span>` : '';
+    const badges = i === 0
+      ? `<div class="home-top-badges"><span class="home-top-badge gold">${escHtmlBlog(window.t('home.topBadgeCommunity', lang))}</span></div>`
+      : '';
+    const rank = i > 0 ? `<span class="home-top-rank">#${i + 1}</span>` : '';
+    const verified = window.t('home.topVerifiedReviews', lang).replace('{n}', Number(r.ratingCount));
     return `
-      <a class="home-top-card" href="${escHtmlBlog(href)}">
+      <article class="home-top-card${i === 0 ? ' is-first' : ''}">
+        ${rank}
+        ${badges}
+        <p class="home-top-cat">${escHtmlBlog(catLabel(x.category, lang))}</p>
         <div class="home-top-head">
           <span class="home-top-ico" style="background:${col.bg}">${ico}</span>
-          <span class="home-top-name">${escHtmlBlog(x.name)}</span>
+          <div class="home-top-title">
+            <span class="home-top-name">${escHtmlBlog(x.name)}</span>
+            <span class="home-top-rating"><span class="home-top-stars">${stars}</span> <b>${noteTxt}/5</b> <small>(${escHtmlBlog(verified)})</small></span>
+          </div>
+          ${likeBtnHtml(slugify(x.name) || String(x.id))}
         </div>
         <p class="home-top-desc">${escHtmlBlog(x.description)}</p>
-        <div class="home-top-foot">
-          ${priceLabel[x.price] ? `<span class="price-tag price-${escHtmlBlog(x.price)}">${priceLabel[x.price]}</span>` : ''}
-          <span class="home-top-note">★ ${noteTxt} <small>(${Number(r.ratingCount)})</small></span>
+        <div class="home-top-tags">${price}</div>
+        <div class="home-top-actions">
+          <a class="home-top-try" href="${escHtmlBlog(tryHref)}" target="_blank" rel="noopener">${escHtmlBlog(window.t('home.topTry', lang))} ↗</a>
+          <a class="home-top-review" href="${escHtmlBlog(href)}">${escHtmlBlog(window.t('home.topReviews', lang))}</a>
         </div>
-      </a>`;
+      </article>`;
   }).join('') : empty;
+  hydrateToolLikes();
 }
 
 // ─────────────────────────────────────────
@@ -1247,6 +1264,16 @@ function initNicheCarousel() {
   // Le swipe tactile est natif (overflow-x: auto + -webkit-overflow-scrolling)
 }
 
+// Icônes de catégorie de la section d'accueil (SVG de trait, sans emoji)
+const CAT_ICON_SVG = {
+  'audio-musique': '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  'programmation-et-creation-d-applications': '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+  'redaction-et-marketing': '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  'images-et-design': '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  'assistants-ia-et-recherche': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  'productivite-etudes-et-traduction': '<path d="M4 5h10M9 3v2M6 5c1 4 4 7 7 8"/><path d="m13 21 4-9 4 9M14.5 18h5"/>',
+  _default: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'
+};
 function renderHome() {
   const catRow = document.getElementById('home-cat-row');
   const topEl  = document.getElementById('home-top-tools');
@@ -1261,11 +1288,23 @@ function renderHome() {
   if (catRow) {
     const counts = new Map();
     tools.forEach(x => counts.set(x.category, (counts.get(x.category) || 0) + 1));
-    const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const all = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+    const top = all.slice(0, 6);
+    const catText = (c, field) => {
+      const key = field + '.' + window.categoryId(window.canonicalCategory(c));
+      const dict = window.UI_TRANSLATIONS || {};
+      return (dict[lang] && dict[lang][key]) || (dict.fr && dict.fr[key]) || '';
+    };
     catRow.innerHTML = top.length ? top.map(([c, n]) => `
       <button type="button" class="home-cat-card" data-cat="${escHtmlBlog(c)}">
+        <span class="home-cat-card-top">
+          <span class="home-cat-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${CAT_ICON_SVG[window.categoryId(window.canonicalCategory(c))] || CAT_ICON_SVG._default}</svg></span>
+          <span class="home-cat-card-count">${n} ${t('idx.toolsCountSuffix', lang)}</span>
+        </span>
         <span class="home-cat-card-name">${escHtmlBlog(catLabel(c, lang))}</span>
-        <span class="home-cat-card-count">${n} ${t('idx.toolsCountSuffix', lang)}</span>
+        <span class="home-cat-card-desc">${escHtmlBlog(catText(c, 'catdesc'))}</span>
+        <span class="home-cat-card-ex">${escHtmlBlog(catText(c, 'catex'))}</span>
+        <span class="home-cat-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </button>`).join('') : empty;
     catRow.onclick = ev => {
       const btn = ev.target.closest('[data-cat]');
@@ -1273,6 +1312,11 @@ function renderHome() {
       showPage('tools');
       setToolCat(btn.dataset.cat);
     };
+    const allBtn = document.getElementById('home-cat-all');
+    if (allBtn && all.length > 6) {
+      allBtn.hidden = false;
+      allBtn.textContent = t('home.catAllBtn', lang).replace('{n}', all.length);
+    }
   }
 
   // Les mêmes pistes sponsorisées sont partagées entre l'accueil et les pages principales.
@@ -1342,21 +1386,62 @@ function renderHome() {
   if (topEl) renderTopRated(topEl, tools, lang, empty);
 
   if (artEl) {
-    const posts = filtrerParLangue(state.blog).slice(0, 4);
-    artEl.innerHTML = posts.length ? posts.map(p => {
-      const img = p.og_image || p.image;
-      const thumb = img
-        ? `<img src="${img}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${p.emoji || '📝'}'))">`
-        : `<span>${p.emoji || '📝'}</span>`;
-      return `
-        <a class="home-art-card" href="${buildBlogPageUrl(p)}">
-          <div class="home-art-thumb">${thumb}</div>
-          <div class="home-art-body">
-            <div class="home-art-title">${p.title}</div>
-            <div class="home-art-meta">${window.AlbexiaArticleCats ? window.AlbexiaArticleCats.libelle(p.category, state.langue || 'fr') : p.category} · ${p.readTime}</div>
-          </div>
-        </a>`;
-    }).join('') : empty;
+    const AC2 = window.AlbexiaArticleCats;
+    const blogPosts = filtrerParLangue(state.blog);
+    const catKeys = AC2 ? ['Tous', ...AC2.liste().map(c => c.fr)]
+                        : ['Tous', ...new Set(blogPosts.map(p => p.category).filter(Boolean))];
+    const catName = c => AC2 ? AC2.libelle(c, lang) : c;
+    const artFilters = document.getElementById('home-art-filters');
+    const artDraw = () => {
+      const cur = state.homeArtCat || 'Tous';
+      if (artFilters) {
+        artFilters.innerHTML = catKeys.map(c => {
+          const label = c === 'Tous' ? t('blog.filterAll', lang) : catName(c);
+          return `<button type="button" class="home-mag-filter${c === cur ? ' active' : ''}" data-cat="${String(c).replace(/"/g, '&quot;')}">${label}</button>`;
+        }).join('');
+      }
+      const posts = blogPosts.filter(p => cur === 'Tous' || p.category === cur).slice(0, 4);
+      artEl.innerHTML = posts.length ? posts.map((p, i) => {
+        const img = p.og_image || p.image;
+        const thumb = img
+          ? `<img src="${img}" alt="" loading="lazy" onerror="this.style.display='none'">`
+          : `<span class="home-mag-emoji">${p.emoji || '📝'}</span>`;
+        const cat = AC2 ? AC2.libelle(p.category, lang) : p.category;
+        const url = buildBlogPageUrl(p);
+        if (i === 0) {
+          return `
+          <a class="home-mag-featured" href="${url}">
+            <div class="home-mag-thumb">${thumb}
+              <div class="home-mag-chips"><span class="home-mag-chip hot">${t('home.featured', lang)}</span><span class="home-mag-chip">${cat}</span></div>
+            </div>
+            <div class="home-mag-body">
+              <div class="home-mag-meta">⏱ ${p.readTime} ${t('idx.readTimeSuffix', lang)} · ${p.date || ''}</div>
+              <h3>${p.title}</h3>
+              <p>${p.excerpt || ''}</p>
+              <div class="home-mag-foot"><span>${p.author || ''}</span><span class="home-mag-more">${t('home.readArticle', lang)} →</span></div>
+            </div>
+          </a>`;
+        }
+        return `
+          <a class="home-mag-card" href="${url}">
+            <div class="home-mag-body">
+              <div class="home-mag-meta">⏱ ${p.readTime} ${t('idx.readTimeSuffix', lang)} · ${cat}</div>
+              <h3>${p.title}</h3>
+              <p>${p.excerpt || ''}</p>
+              <div class="home-mag-foot"><span>${cat}</span><span class="home-mag-more">${t('home.readMore', lang)} →</span></div>
+            </div>
+          </a>`;
+      }).join('') : empty;
+    };
+    if (artFilters) {
+      artFilters.onclick = ev => {
+        const b = ev.target.closest('[data-cat]');
+        if (!b) return;
+        state.homeArtCat = b.dataset.cat;
+        artDraw();
+      };
+    }
+    artDraw();
   }
 }
 window.renderHome = renderHome;
@@ -2052,16 +2137,6 @@ function closeSpotlight() {
 }
 
 window.closeSpotlight = closeSpotlight;
-
-// ═══════════════════════════════════════
-// COLLECTION PICKER — fallback
-// ═══════════════════════════════════════
-if (typeof window.openCollectionPicker === 'undefined') {
-  window.openCollectionPicker = function(event, tool) {
-    event.stopPropagation();
-    window.location.href = 'profil.html';
-  };
-}
 
 /* ═══ Hero showcase (fusionné depuis js/hero-showcase.js) ═══ */
 /* ═══════════════════════════════════════════════════════════

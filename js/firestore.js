@@ -1117,3 +1117,29 @@ export async function notifyToolChange(oldTool, newTool) {
 
   return { alerts: alertsCount, collections: collectionsCount };
 }
+
+/** Paiements et reçus du créateur connecté, du plus récent au plus ancien. */
+export async function getUserPaiements(uid) {
+  const q = query(collection(db, 'paiements'), where('uid', '==', uid));
+  const snap = await getDocs(q);
+  return snap.docs
+    .map(d => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+}
+
+/** Demandes d'upgrade adressées à cet e-mail (le créateur ne voit que les siennes). */
+export async function getDemandesUpgradeEmail(email) {
+  const q = query(collection(db, 'demandes_upgrade'), where('email_demandeur', '==', email));
+  const snap = await getDocs(q);
+  return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+/** Statistiques d'un outil sur les derniers jours (une entrée par jour). */
+export async function getStatsOutil(outilId, jours = 30) {
+  const snap = await getDocs(collection(db, 'stats_outils', String(outilId), 'jours'));
+  const limite = new Date(Date.now() - jours * 86400000).toISOString().slice(0, 10);
+  return snap.docs
+    .map(d => ({ jour: d.id, ...d.data() }))
+    .filter(x => x.jour >= limite)
+    .sort((a, b) => a.jour.localeCompare(b.jour));
+}

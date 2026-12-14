@@ -242,7 +242,42 @@ function afficher() {
   </div>
   
 </section>
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Tutoriels vidéo</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/I1JYWqkfaWg/mqdefault.jpg" alt="Create Your Workspace: Sign-Up to First Posts | Brandora Tutorial 01" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>Create Your Workspace: Sign-Up to First Posts | Brandora Tutorial 01</div><div class="tutorial-duration" data-vid-dur>2:46</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/I1JYWqkfaWg" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"I1JYWqkfaWg","titre":"Create Your Workspace: Sign-Up to First Posts | Brandora Tutorial 01","duree":"2:46"},{"id":"0uHLNSFExu4","titre":"Review & Approve Your Posts Before They Go Live | Brandora Tutorial 03","duree":"4:17"},{"id":"-WvyaN7ANwU","titre":"Plan Meta Ads with Cam, Your AI Ads Specialist | Brandora Tutorial 13","duree":"5:34"},{"id":"wd7162-nQ7A","titre":"Approve Your First Month and Put the Team to Work | Brandora Tutorial 04","duree":"1:58"},{"id":"OHEyt0So-h0","titre":"Your Results: Visits, Leads and Post Performance | Brandora Tutorial 12","duree":"3:39"},{"id":"MxRSdxNiI6I","titre":"Install the Brandora Pixel (Shopify or Any Website) | Brandora Tutorial 12B","duree":"2:24"},{"id":"eFJ7bg-zGmk","titre":"Workspace Settings: Team, Plan, Notifications, Analytics | Brandora Tutorial 14","duree":"3:08"},{"id":"UjVQWaPhOaQ","titre":"Ask Your AI Team for a Post, Get It Ready to Review | Brandora Tutorial 06","duree":"2:12"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>Questions fréquentes</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">À qui s'adresse Brandora AI ?</button><div class="faq-a">Brandora s'adresse principalement aux boutiques en ligne, aux marques e-commerce et aux agences qui souhaitent automatiser leur marketing.</div></div><div class="faq-item"><button class="faq-q">Comment fonctionne Brandora AI ?</button><div class="faq-a">La plateforme analyse le site de l'entreprise, construit un Brand Kit et coordonne plusieurs agents IA pour préparer les contenus et les campagnes marketing.</div></div><div class="faq-item"><button class="faq-q">Brandora peut-il créer des vidéos publicitaires ?</button><div class="faq-a">Oui. Brandora Studio propose des vidéos produits, des vidéos UGC avec présentateur et des créations avec contrôle du mouvement.</div></div><div class="faq-item"><button class="faq-q">Brandora peut-il lancer des campagnes publicitaires ?</button><div class="faq-a">Oui. Il peut préparer et lancer des campagnes sur un compte publicitaire Meta connecté, après validation des créations.</div></div></div></section>
       
       

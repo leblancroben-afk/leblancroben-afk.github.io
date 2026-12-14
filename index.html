@@ -218,14 +218,15 @@
     </div>
 
     <!-- Catégories -->
-    <div class="container home-block">
+    <div class="container home-block home-cat-block">
       <div class="home-block-head">
         <h2 data-i18n="home.catTitle">Parcourir les catégories</h2>
-        <a href="#" onclick="showPage('tools');return false;" data-i18n="home.seeAll">Voir tout</a>
       </div>
-      <div class="home-cat-row" id="home-cat-row">
+      <p class="home-cat-sub" data-i18n="home.catSub">Des outils IA rigoureusement testés, classés par domaine d'expertise.</p>
+      <div class="home-cat-list" id="home-cat-row">
         <div class="home-skel"></div><div class="home-skel"></div><div class="home-skel"></div>
       </div>
+      <button type="button" class="home-cat-all" id="home-cat-all" onclick="showPage('tools')" hidden></button>
     </div>
 
     <!-- ═══ SECTION ÉCOSYSTÈME ALBEXIA — 8 piliers en cartes enfondues ═══ -->
@@ -280,25 +281,33 @@
     </section>
 
     <!-- Outils les mieux notés -->
-    <div class="container home-block">
+    <div class="container home-block home-top-block">
       <div class="home-block-head">
         <h2 data-i18n="home.topTitle">Les outils les mieux notés</h2>
-        <a href="#" onclick="showPage('tools');return false;" data-i18n="home.allTools">Tous les outils</a>
       </div>
-      <div class="home-top-grid" id="home-top-tools">
-        <div class="home-skel tall"></div><div class="home-skel tall"></div><div class="home-skel tall"></div><div class="home-skel tall"></div>
+      <p class="home-top-sub" data-i18n="home.topSub">Le classement des intelligences artificielles les plus performantes selon les retours réels de la communauté</p>
+      <div class="home-top-list" id="home-top-tools">
+        <div class="home-skel tall"></div><div class="home-skel tall"></div><div class="home-skel tall"></div>
+      </div>
+      <div class="home-rate-cta">
+        <div class="home-rate-outer">
+          <h3 class="home-rate-q" data-i18n="home.rateQuestion">Vous utilisez l'un de ces outils au quotidien ?</h3>
+          <div class="home-rate-inner">
+            <p data-i18n="home.rateText">Pensez à laisser une note sur la fiche de votre outil préféré ! Chaque évaluation le fait grimper dans le classement et aide toute la communauté Albexia à découvrir les meilleures solutions IA du moment.</p>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- Derniers articles -->
-    <div class="container home-block">
-      <div class="home-block-head">
-        <h2 data-i18n="home.articlesTitle">Derniers articles</h2>
-        <a href="#" onclick="showPage('blog');return false;" data-i18n="home.allArticles">Tous les articles</a>
+    <div class="container home-block home-mag">
+      <h2 class="home-mag-title" data-i18n="home.articlesTitle">Derniers articles</h2>
+      <p class="home-mag-sub" data-i18n="home.articlesSub">Décryptages, comparatifs approfondis et tutoriels pas-à-pas.</p>
+      <div class="home-mag-filters" id="home-art-filters"></div>
+      <div class="home-mag-list" id="home-latest-articles">
+        <div class="home-skel tall"></div><div class="home-skel tall"></div>
       </div>
-      <div class="home-art-grid" id="home-latest-articles">
-        <div class="home-skel tall"></div><div class="home-skel tall"></div><div class="home-skel tall"></div><div class="home-skel tall"></div>
-      </div>
+      <button type="button" class="home-mag-all" onclick="showPage('blog')" data-i18n="home.exploreAll">Explorer tous les articles</button>
     </div>
     <!-- Niches professionnelles -->
     <div class="container home-block home-niches-block">
@@ -603,7 +612,6 @@
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 
-<script type="module" src="js/collections-picker.js"></script>
 <script type="module">
   import { auth, db, doc, getDoc, onAuthStateChanged }
     from './js/firebase-config.js';

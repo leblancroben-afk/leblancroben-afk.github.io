@@ -2428,3 +2428,107 @@ document.addEventListener('DOMContentLoaded', () => {
     attendreOutils();
   };
 })();
+
+// ═══ Cœurs « J'aime » (repris du dépôt de test) ═══
+const _likesState = {
+  map: {},        // slug → [uid, …]
+  loaded: false,
+  loading: null,  // promesse de chargement en cours
+  uid: null,      // uid de l'utilisateur connecté (null sinon)
+};
+
+function setLikeBtn(btn, count, liked) {
+  btn.classList.toggle('liked', !!liked);
+  btn.firstChild.textContent = liked ? '♥ ' : '♡ ';
+  btn.querySelector('.like-count').textContent = count;
+}
+
+// Bouton « J'aime » réutilisable dans n'importe quelle carte d'outil
+function likeBtnHtml(slug) {
+  const label = window.t ? window.t('home.like.label', state.langue) : "J'aime";
+  return `<button class="like-btn" type="button" data-slug="${slug}"
+    onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)"
+    aria-label="${label}" title="${label}">♡ <span class="like-count">0</span></button>`;
+}
+
+// Charge la collection tool_likes une seule fois (puis sert le cache)
+async function refreshToolLikes() {
+  if (_likesState.loaded) return;
+  if (!_likesState.loading) {
+    _likesState.loading = (async () => {
+      const { db, collection, getDocs } = await import('./firebase-config.js');
+      const snap = await getDocs(collection(db, 'tool_likes'));
+      const map = {};
+      snap.forEach(d => { map[d.id] = d.data().liked_by || []; });
+      _likesState.map = map;
+      _likesState.loaded = true;
+    })().catch(e => {
+      _likesState.loading = null; // retry possible au prochain appel
+      console.warn('[likes] compteurs indisponibles :', e);
+    });
+  }
+  await _likesState.loading;
+}
+
+// Applique l'état des likes à tous les boutons présents dans le DOM
+function applyLikesToDOM() {
+  document.querySelectorAll('.like-btn[data-slug]').forEach(b => {
+    const likedBy = _likesState.map[b.dataset.slug] || [];
+    setLikeBtn(b, likedBy.length, !!(_likesState.uid && likedBy.includes(_likesState.uid)));
+  });
+}
+
+// À appeler APRÈS chaque injection de cartes dans le DOM
+async function hydrateToolLikes() {
+  await refreshToolLikes();
+  applyLikesToDOM();
+}
+
+window.toggleToolLike = async function (event, btn, retour = false) {
+  // Le bouton est dans une carte cliquable : on empêche la navigation vers la fiche
+  if (event) { event.preventDefault(); event.stopPropagation(); }
+  const slug = btn.dataset.slug;
+  if (!slug || btn.disabled) return;
+  btn.disabled = true;
+  try {
+    const { db, auth, doc, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove, onAuthStateChanged } = await import('./firebase-config.js');
+    // onAuthStateChanged se déclenche tout de suite avec l'état courant
+    const user = await new Promise(res => { const off = onAuthStateChanged(auth, u => { off(); res(u); }); });
+    const uid = user ? user.uid : null;
+    if (!uid) {
+      // Connexion dans la page (fenêtre Google), sans quitter la page
+      if (retour) { alert('Connexion impossible pour le moment. Réessayez.'); return; }
+      const { loginWithGoogle } = await import('./auth.js');
+      const res = await loginWithGoogle();
+      if (!res.ok) { alert(res.error || 'Connexion annulée.'); return; }
+      // Connecté : on poursuit le « J'aime » là où l'utilisateur était
+      btn.disabled = false;
+      return window.toggleToolLike(event, btn, true);
+    }
+    const ref = doc(db, 'tool_likes', slug);
+    const snap = await getDoc(ref);
+    const likedBy = snap.exists() ? (snap.data().liked_by || []) : [];
+    const dejaLike = likedBy.includes(uid);
+    if (!snap.exists()) await setDoc(ref, { liked_by: [uid] });
+    else await updateDoc(ref, { liked_by: dejaLike ? arrayRemove(uid) : arrayUnion(uid) });
+    // Mise à jour du cache → tous les boutons du même slug se synchronisent
+    _likesState.map[slug] = dejaLike ? likedBy.filter(u => u !== uid) : [...likedBy, uid];
+    applyLikesToDOM();
+  } catch (e) {
+    console.error('[likes] action impossible :', e);
+    if (window.t) alert(window.t('home.like.error', state.langue) + '\n(' + (e.code || e.message || e) + ')');
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+// Connexion / déconnexion : ré-applique l'état « liked » partout
+(async () => {
+  try {
+    const { auth, onAuthStateChanged } = await import('./firebase-config.js');
+    onAuthStateChanged(auth, u => {
+      _likesState.uid = u ? u.uid : null;
+      applyLikesToDOM();
+    });
+  } catch (e) { /* firebase indisponible : likes en lecture seule */ }
+})();

@@ -1,0 +1,71 @@
+name: GA4 sur toutes les pages
+
+# Passe sur tout le site (fiches, catégories, articles, pages statiques)
+# après chaque workflow qui produit des pages, et chaque jour par sécurité.
+on:
+  workflow_run:
+    workflows:
+      - "Générer les fiches outils, articles, comparateur et niches"
+      - "Enrichissement IA des outils (nocturne)"
+      - "Attribution vidéos YouTube (nocturne)"
+      - "Vérification des liens (nocturne)"
+      - "Traduction fiches EN/ES (nocturne)"
+      - "Thème — correctifs ciblés (404, profil)"
+      - "Thème — régénérer css/themes.css"
+      - "Générer sitemap.xml et robots.txt"
+      - "Créer des niches en masse"
+      - "Générer le contenu IA des niches"
+      - "Générer le contenu enrichi du glossaire (Gemini)"
+      - "Auto-remplir une fiche outil (IA)"
+      - "Migration vidéothèque (tutoriels.json → Firestore)"
+    types: [completed]
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      simulation:
+        description: 'Simulation : compte les pages sans rien modifier (recommandé la première fois)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ga4-toutes-pages
+  cancel-in-progress: false
+
+jobs:
+  ga4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Ajouter la balise GA4 là où elle manque
+        env:
+          GA4_ID: ${{ vars.GA4_MEASUREMENT_ID }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.simulation }}" = "true" ]; then
+            node scripts/ajouter-ga4.js --dry-run
+          else
+            node scripts/ajouter-ga4.js
+          fi
+
+      - name: Publier si des pages ont changé
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.simulation) }}
+        run: |
+          git config user.name "ga4-bot"
+          git config user.email "ga4-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Toutes les pages ont déjà GA4."
+          else
+            git commit -m "GA4 : balise ajoutée aux nouvelles pages"
+            git push
+          fi

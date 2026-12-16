@@ -80,12 +80,15 @@ const consentJs = `/* Bannière de consentement + Google Analytics 4 (généré 
   // Même logique que detecterLangue() de i18n.js : langue de la page si elle est
   // statique, sinon choix du visiteur (albexia_langue), sinon langue du navigateur.
   function langueVisiteur() {
-    var r = document.documentElement;
-    if (r.hasAttribute('data-static-lang') && TEXTES[r.lang]) return r.lang;
+    // 1) Choix explicite du visiteur (menu de langue), comme l'interface.
     try {
       var saved = localStorage.getItem('albexia_langue');
       if (saved && TEXTES[saved]) return saved;
     } catch (e) {}
+    // 2) Page statique : sa langue déclarée.
+    var r = document.documentElement;
+    if (r.hasAttribute('data-static-lang') && TEXTES[r.lang]) return r.lang;
+    // 3) Langue du navigateur, sinon français.
     var nav = (navigator.language || 'fr').slice(0, 2).toLowerCase();
     return TEXTES[nav] ? nav : 'fr';
   }
@@ -113,6 +116,25 @@ const consentJs = `/* Bannière de consentement + Google Analytics 4 (généré 
     fond.querySelector('.ac-accepter').onclick = function () { fermer('accepte'); };
     fond.querySelector('.ac-refuser').onclick = function () { fermer('refuse'); };
   }
+
+  // Met à jour les textes du bandeau si le visiteur change de langue pendant qu'il est affiché.
+  function majTextes(code) {
+    var fond = document.getElementById('albexia-consent');
+    if (!fond) return;
+    var T = TEXTES[code] || TEXTES.fr;
+    fond.setAttribute('aria-label', T.titre);
+    fond.querySelector('h2').textContent = T.titre;
+    fond.querySelector('p').textContent = T.texte;
+    fond.querySelector('.ac-refuser').textContent = T.refuser;
+    fond.querySelector('.ac-accepter').textContent = T.accepter;
+  }
+
+  // On enchaîne sur le gestionnaire déjà défini par la page, sans le remplacer.
+  var precedentChangement = window.onLangueChange;
+  window.onLangueChange = function (code) {
+    if (typeof precedentChangement === 'function') precedentChangement(code);
+    majTextes(code);
+  };
 
   var choix = null;
   try { choix = localStorage.getItem(CLE); } catch (e) {}

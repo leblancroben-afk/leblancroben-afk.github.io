@@ -1915,20 +1915,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/adobe-firefly/tutoriels/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/en/ai-character-swap/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/ai-character-swap/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/ai-character-swap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/ai-character-swap/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/en/albert/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/albert/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/albert/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/albert/"/>
-  </url>
-  <url>
-    <loc>https://albexia.com/tools/standard/en/ask-pinterest/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/ask-pinterest/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/en/ask-pinterest/"/>
-  </url>
-  <url>
-    <loc>https://albexia.com/tools/standard/en/ayigora/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/ayigora/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/en/ayigora/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/en/beautiful-ai/</loc>
@@ -1940,6 +1936,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/brandora-ai/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/brandora-ai/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/brandora-ai/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/en/brandora-ai/tutoriels/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/brandora-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/brandora-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/brandora-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/brandora-ai/tutoriels/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/en/bubble/</loc>
@@ -2103,6 +2106,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/flutterflow-ai/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/flutterflow-ai/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/flutterflow-ai/tutoriels/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/en/free-ai-generator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/free-ai-generator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/free-ai-generator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/free-ai-generator/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/en/free-tulz/</loc>
@@ -2433,6 +2442,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/notebooklm/tutoriels/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/en/notfair/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/notfair/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/notfair/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/notfair/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/en/notion-3-0-ai/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/notion-3-0-ai/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/en/notion-3-0-ai/"/>
@@ -2465,9 +2480,6 @@
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/en/outranking/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/outranking/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/outranking/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/outranking/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/en/outranking/tutoriels/</loc>
@@ -2842,15 +2854,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/adobe-firefly/tutoriels/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/es/ai-character-swap/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/ai-character-swap/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/ai-character-swap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/ai-character-swap/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/es/albert/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/albert/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/albert/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/albert/"/>
-  </url>
-  <url>
-    <loc>https://albexia.com/tools/standard/es/ask-pinterest/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/ask-pinterest/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/es/ask-pinterest/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/es/beautiful-ai/</loc>
@@ -2864,10 +2877,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/brandora-ai/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/es/brandora-ai/tutoriels/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/brandora-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/brandora-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/brandora-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/brandora-ai/tutoriels/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/es/bromeando/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/bromeando/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/outranking/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/outranking/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/es/bromeando/tutoriels/</loc>
@@ -3038,6 +3055,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/flutterflow-ai/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/flutterflow-ai/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/flutterflow-ai/tutoriels/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/es/free-ai-generator/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/free-ai-generator/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/free-ai-generator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/free-ai-generator/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/es/free-tulz/</loc>
@@ -3374,6 +3397,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/notebooklm/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/notebooklm/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/notebooklm/tutoriels/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/es/notfair/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/notfair/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/notfair/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/notfair/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/es/notion-3-0-ai/</loc>
@@ -3760,6 +3789,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/adobe-firefly/tutoriels/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/fr/ai-character-swap/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/ai-character-swap/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/ai-character-swap/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/ai-character-swap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/ai-character-swap/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/fr/albert/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/albert/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/albert/"/>
@@ -3772,6 +3808,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/brandora-ai/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/brandora-ai/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/brandora-ai/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/fr/brandora-ai/tutoriels/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/brandora-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/brandora-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/brandora-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/brandora-ai/tutoriels/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/fr/bubble/</loc>
@@ -3912,6 +3955,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/flutterflow-ai/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/flutterflow-ai/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/flutterflow-ai/tutoriels/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/fr/free-ai-generator/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/free-ai-generator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/free-ai-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/free-ai-generator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/free-ai-generator/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/fr/freepik-ai/</loc>
@@ -4222,6 +4272,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/notebooklm/tutoriels/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/fr/notfair/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/notfair/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/notfair/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/notfair/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/notfair/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/fr/notion-ai/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/notion-ai/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/notion-ai/"/>
@@ -4248,13 +4305,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/otter-a/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/otter-a/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/otter-ai/tutoriels/"/>
-  </url>
-  <url>
-    <loc>https://albexia.com/tools/standard/fr/outranking/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/outranking/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/outranking/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/bromeando/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/outranking/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/fr/outranking/tutoriels/</loc>

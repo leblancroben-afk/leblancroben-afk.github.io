@@ -26,15 +26,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CoMemor","description":"CoMemor is a local server that memorizes the incident resolutions from the IA in your repository. Each agent reuses previous corrections, reducing the calls and tokens consumed. Works via Node.js, without telemetry or account.","url":"https://albexia.com/tools/standard/en/comemor/","inLanguage":"en","applicationCategory":"Programming & app building","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://albexia.com/"},{"@type":"ListItem","position":2,"name":"Programming & app building","item":"https://albexia.com/categorie/en/programmation-et-creation-d-applications/"},{"@type":"ListItem","position":3,"name":"CoMemor","item":"https://albexia.com/tools/standard/en/comemor/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does CoMemor work without sending data to a server?","acceptedAnswer":{"@type":"Answer","text":"CoMemor runs via the npx command on your desktop. All memories are stored in a .agent-memory directory in SQLite. No network calls are made, the MCP server only listens to 127.0.0.1, ensuring that the source code remains local."}},{"@type":"Question","name":"What prerequisites are required to install CoMemor?","acceptedAnswer":{"@type":"Answer","text":"Node.js version 22.5.0 or higher is required. The package installs with npx comemor and does not require any external databases. It works on Windows, macOS and Linux while Node is present."}},{"@type":"Question","name":"Is CoMemor really free?","acceptedAnswer":{"@type":"Answer","text":"The software is offered free of charge and no subscription is requested. Basic features, including shared memory and IDE integration, are fully free. Future cloud services could be paid, but they are not yet available."}},{"@type":"Question","name":"Can we use it with different IDEs?","acceptedAnswer":{"@type":"Answer","text":"Yes, CoMemor offers integration guides for Cursor, Claude Desktop, VS Code and Windsurf via MCP configuration files. Simply add a comem or entry to the .cursor/mcp.json file or the IDE configuration file."}},{"@type":"Question","name":"What technical limitations does the tool have?","acceptedAnswer":{"@type":"Answer","text":"The memory is stored locally, so it depends on available disk space. The model only works with MCP-enabled agents and does not handle languages outside JavaScript/Node. In addition, the current version is a prototype and is not yet commercially supported."}}]}</script>
-
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P2WB2VKQMH"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-P2WB2VKQMH');
-  </script>
+  <script src="/js/consent.js" defer></script>
 </head>
 <body>
 <nav>

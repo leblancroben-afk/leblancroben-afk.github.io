@@ -44,26 +44,21 @@ const consentJs = `/* Bannière de consentement + Google Analytics 4 (généré 
     var st = document.createElement('style');
     st.textContent =
       '#albexia-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;justify-content:center;' +
-      'padding:0 12px 12px;pointer-events:none;font-family:Inter,system-ui,sans-serif}' +
-      '#albexia-consent .ac-carte{pointer-events:auto;position:relative;width:100%;max-width:380px;box-sizing:border-box;' +
-      'margin-top:34px;padding:34px 20px 18px;background:#fff;color:#1a1a1a;border-radius:16px;' +
-      'box-shadow:0 2px 12px rgba(0,0,0,.12);text-align:center}' +
-      '#albexia-consent .ac-biscuit{position:absolute;top:-32px;left:50%;transform:translateX(-50%);width:64px;height:64px}' +
+      'padding:0 10px 10px;pointer-events:none;font-family:Inter,system-ui,sans-serif}' +
+      '#albexia-consent .ac-carte{pointer-events:auto;position:relative;width:100%;max-width:400px;box-sizing:border-box;' +
+      'margin-top:22px;padding:12px 14px;background:#fff;color:#1a1a1a;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.12)}' +
+      '#albexia-consent .ac-biscuit{position:absolute;top:-22px;right:14px;width:44px;height:44px}' +
+      '#albexia-consent h2{margin:0 0 2px;font-size:15px;font-weight:700;padding-right:54px}' +
+      '#albexia-consent p{margin:0 0 10px;font-size:13px;line-height:1.4;color:#555}' +
+      '#albexia-consent .ac-btns{display:flex;gap:8px}' +
+      '#albexia-consent button.ac-b{flex:1;padding:8px 0;border-radius:999px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;border:1.5px solid #1a1a1a}' +
+      '#albexia-consent .ac-accepter{background:#d6336c;border-color:#d6336c;color:#fff}' +
+      '#albexia-consent .ac-refuser{background:#fff;color:#1a1a1a}' +
       '#albexia-consent .ac-oeil{transform-box:fill-box;transform-origin:center;animation:ac-clin 4.5s infinite}' +
       '@keyframes ac-clin{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}' +
       '@media (prefers-reduced-motion: reduce){#albexia-consent .ac-oeil{animation:none}}' +
-      '#albexia-consent .ac-x{position:absolute;top:6px;right:8px;width:32px;height:32px;border:0;background:none;' +
-      'font-size:22px;line-height:1;color:#777;cursor:pointer}' +
-      '#albexia-consent h2{margin:0 0 8px;font-size:18px;font-weight:600}' +
-      '#albexia-consent h2 span{display:block;margin-top:2px;font-size:22px;font-weight:800;color:#d6336c;letter-spacing:.5px}' +
-      '#albexia-consent p{margin:0 0 16px;font-size:14px;line-height:1.5;color:#555}' +
-      '#albexia-consent .ac-btns{display:flex;gap:12px}' +
-      '#albexia-consent button.ac-b{flex:1;padding:11px 0;border-radius:999px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;border:2px solid #1a1a1a}' +
-      '#albexia-consent .ac-accepter{background:#d6336c;border-color:#d6336c;color:#fff}' +
-      '#albexia-consent .ac-refuser{background:#fff;color:#1a1a1a}' +
       '@media (prefers-color-scheme: dark){#albexia-consent .ac-carte{background:#1c1c1e;color:#f2f2f2}' +
-      '#albexia-consent h2{color:#f2f2f2}#albexia-consent p{color:#c8c8c8}#albexia-consent .ac-x{color:#aaa}' +
-      '#albexia-consent .ac-refuser{background:#1c1c1e;color:#f2f2f2;border-color:#f2f2f2}}';
+      '#albexia-consent p{color:#c8c8c8}#albexia-consent .ac-refuser{background:#1c1c1e;color:#f2f2f2;border-color:#f2f2f2}}';
     document.head.appendChild(st);
   }
 
@@ -77,23 +72,34 @@ const consentJs = `/* Bannière de consentement + Google Analytics 4 (généré 
     '</svg>';
 
   var TEXTES = {
-    fr: { t1: "Nous utilisons des", t2: "COOKIES", texte: "Albexia mesure sa fréquentation avec Google Analytics. Aucune donnée n'est envoyée sans votre accord.", refuser: "Refuser", accepter: "Accepter", fermer: "Fermer (équivaut à refuser)" },
-    en: { t1: "We use", t2: "COOKIES", texte: "Albexia measures its traffic with Google Analytics. No data is sent without your consent.", refuser: "Decline", accepter: "Accept", fermer: "Close (same as declining)" },
-    es: { t1: "Usamos", t2: "COOKIES", texte: "Albexia mide su audiencia con Google Analytics. Ningún dato se envía sin su consentimiento.", refuser: "Rechazar", accepter: "Aceptar", fermer: "Cerrar (equivale a rechazar)" }
+    fr: { titre: "Un petit cookie ?", texte: "Albexia mesure sa fréquentation avec Google Analytics. Rien de plus.", refuser: "Refuser", accepter: "Accepter" },
+    en: { titre: "A little cookie?", texte: "Albexia measures its traffic with Google Analytics. Nothing more.", refuser: "Decline", accepter: "Accept" },
+    es: { titre: "¿Una galletita?", texte: "Albexia mide su audiencia con Google Analytics. Nada más.", refuser: "Rechazar", accepter: "Aceptar" }
   };
+
+  // Même logique que detecterLangue() de i18n.js : langue de la page si elle est
+  // statique, sinon choix du visiteur (albexia_langue), sinon langue du navigateur.
+  function langueVisiteur() {
+    var r = document.documentElement;
+    if (r.hasAttribute('data-static-lang') && TEXTES[r.lang]) return r.lang;
+    try {
+      var saved = localStorage.getItem('albexia_langue');
+      if (saved && TEXTES[saved]) return saved;
+    } catch (e) {}
+    var nav = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+    return TEXTES[nav] ? nav : 'fr';
+  }
 
   function afficherBanniere() {
     styles();
-    var langue = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
-    var T = TEXTES[langue] || TEXTES.fr;
+    var T = TEXTES[langueVisiteur()] || TEXTES.fr;
     var fond = document.createElement('div');
     fond.id = 'albexia-consent';
     fond.setAttribute('role', 'dialog');
-    fond.setAttribute('aria-label', 'Cookies');
+    fond.setAttribute('aria-label', T.titre);
     fond.innerHTML =
       '<div class="ac-carte">' + BISCUIT +
-      '<button type="button" class="ac-x" aria-label="' + T.fermer + '">&times;</button>' +
-      '<h2>' + T.t1 + '<span>' + T.t2 + '</span></h2>' +
+      '<h2>' + T.titre + '</h2>' +
       '<p>' + T.texte + '</p>' +
       '<div class="ac-btns">' +
       '<button type="button" class="ac-b ac-refuser">' + T.refuser + '</button>' +
@@ -106,7 +112,6 @@ const consentJs = `/* Bannière de consentement + Google Analytics 4 (généré 
     }
     fond.querySelector('.ac-accepter').onclick = function () { fermer('accepte'); };
     fond.querySelector('.ac-refuser').onclick = function () { fermer('refuse'); };
-    fond.querySelector('.ac-x').onclick = function () { fermer('refuse'); };
   }
 
   var choix = null;

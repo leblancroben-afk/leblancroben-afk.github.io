@@ -217,8 +217,8 @@ function normaliserSousCategorie(valeur) {
 
 /** Compteurs outil (vue à l'ouverture, clic sur « Visiter le site »). Aucune donnée personnelle. */
 /** Bouton « J'aime » de la fiche : même document que les cartes (tool_likes/{slug}, champ liked_by). */
-function likeBlockHTML(R, nomOutil, libelle) {
-  const KEY = slugify(nomOutil) || '';
+function likeBlockHTML(R, cle, libelle) {
+  const KEY = cle || '';
   return `<button type="button" class="fo-pill fo-like" data-fo-like aria-pressed="false" disabled><span class="fo-like-h">♡</span> <span>${libelle}</span> <span class="fo-like-count">0</span></button>
 <script type="module">
 import { db, auth, doc, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove, onAuthStateChanged } from '${R}js/firebase-config.js';
@@ -491,7 +491,7 @@ function generateFiche(tool, allTools = [], deps) {
     <div class="fo-topbar">
       <div class="fo-actions-top">
         <button type="button" class="fo-pill" data-fo-share data-copied="${E(T.copied)}">${ic('share')}<span>${E(T.share)}</span></button>
-        ${likeBlockHTML(R, name, E(T.fav))}
+        ${likeBlockHTML(R, slugify(name) || String(tool.id), E(T.fav))}
       </div>
     </div>
     <div class="fo-hero-grid">

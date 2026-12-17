@@ -27,7 +27,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Magnus","description":"Magnus es un Chef de Cabinet de IA para fundadores, startups y PYMES. Mantiene a la vista los objetivos de la empresa y propone los siguientes pasos, escribe documentos (PDF, Word, Excel), se basa en las notas de la empresa para respuestas precisas, se conecta a Google, Slack, GitHub y Notion, y responde en voz alta a través de un avatar 3D. A partir de $29.99 al mes.","url":"https://albexia.com/tools/starter/es/magnus/","inLanguage":"es","applicationCategory":"Productividad, estudios y traducción"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://albexia.com/"},{"@type":"ListItem","position":2,"name":"Productividad, estudios y traducción","item":"https://albexia.com/categorie/es/productivite-etudes-et-traduction/"},{"@type":"ListItem","position":3,"name":"Magnus","item":"https://albexia.com/tools/starter/es/magnus/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué modelos IA Magnus utiliza?","acceptedAnswer":{"@type":"Answer","text":"Claude, OpenAI (GPT) y Grok – eliges el modelo desde la configuración."}},{"@type":"Question","name":"¿Puedo cancelar mi suscripción?","acceptedAnswer":{"@type":"Answer","text":"Sí, cancelación en cualquier momento, sin cargos ocultos."}}]}</script>
-  <script src="/js/consent.js" defer></script>
 </head>
 <body>
 <nav>
@@ -74,10 +73,53 @@
     <div class="fo-topbar">
       <div class="fo-actions-top">
         <button type="button" class="fo-pill" data-fo-share data-copied="Enlace copiado"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartir</span></button>
-        <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="En tus favoritos" data-off="Añadir a favoritos"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Añadir a favoritos</span></button>
+        <button type="button" class="fo-pill fo-like" data-fo-like aria-pressed="false" disabled><span class="fo-like-h">♡</span> <span>Me gusta</span> <span class="fo-like-count">0</span></button>
+<script type="module">
+import { db, auth, doc, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove, onAuthStateChanged } from '/js/firebase-config.js';
+const KEY = "magnus";
+const btn = document.querySelector('[data-fo-like]');
+const cnt = btn.querySelector('.fo-like-count');
+const coeur = btn.querySelector('.fo-like-h');
+let uid = null, likes = [];
+function paint() {
+  const on = !!(uid && likes.includes(uid));
+  btn.classList.toggle('liked', on);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  coeur.textContent = on ? '♥' : '♡';
+  cnt.textContent = likes.length;
+}
+async function charger() {
+  try {
+    const s = await getDoc(doc(db, 'tool_likes', KEY));
+    likes = s.exists() ? (s.data().liked_by || []) : [];
+  } catch (e) { console.warn('[likes]', e); }
+  btn.disabled = false;
+  paint();
+}
+onAuthStateChanged(auth, u => { uid = u ? u.uid : null; paint(); });
+charger();
+btn.addEventListener('click', async () => {
+  if (!uid) {
+    const { loginWithGoogle } = await import('/js/auth.js');
+    await loginWithGoogle();
+    return;
+  }
+  btn.disabled = true;
+  try {
+    const ref = doc(db, 'tool_likes', KEY);
+    const s = await getDoc(ref);
+    const dejaLike = likes.includes(uid);
+    if (!s.exists()) await setDoc(ref, { liked_by: [uid] });
+    else await updateDoc(ref, { liked_by: dejaLike ? arrayRemove(uid) : arrayUnion(uid) });
+    likes = dejaLike ? likes.filter(u => u !== uid) : [...likes, uid];
+    paint();
+  } catch (e) { console.error('[likes]', e); }
+  finally { btn.disabled = false; }
+});
+</script>
       </div>
     </div>
-    <div class="fo-hero-grid fo-hero-no-sponsor">
+    <div class="fo-hero-grid">
       <div class="fo-hero-left">
         <div class="fo-id">
           <div class="fo-logo" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=getmagnus.co https://www.google.com/s2/favicons?sz=128&amp;domain=getmagnus.co https://icons.duckduckgo.com/ip3/getmagnus.co.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=getmagnus.co" alt="Magnus logo" fetchpriority="high" referrerpolicy="no-referrer"></div>
@@ -92,10 +134,12 @@
           <a href="https://getmagnus.co" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>Visitar el sitio</span><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <div class="fo-hero-right" hidden><div class="fo-sponsor" hidden></div>
+      <div class="fo-hero-right"><div class="fo-sponsor"><div class="fo-sp-skel"></div></div>
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "34-es";
+const NOM_ACTUEL = "Magnus";
+const norm = function (x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
 // Identifiant de l'outil de base : la version FR (les versions EN/ES sont « ID-en » et « ID-es »)
 const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
@@ -121,9 +165,10 @@ const heroGrid = zone.closest('.fo-hero-grid');
     b.textContent = libelle;
   } catch (e) { console.error('[plan en direct]', e); }
 })();
-const DUREE = 15000;
+const DUREE = 30000;
 function carte(o) {
   const c = document.createElement('div');
+  c.className = 'fo-sp-card';
   c.style.cssText = 'border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;background:linear-gradient(135deg,#0b1020,#1b1b3a);color:#fff;display:flex;flex-direction:column;gap:10px';
   const haut = document.createElement('div');
   haut.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';
@@ -159,12 +204,19 @@ function carte(o) {
       lien.remove();
     })();
   }
+  const barre = document.createElement('div');
+  barre.className = 'fo-sp-bar';
+  barre.innerHTML = '<i></i>';
+  barre.firstChild.style.animationDuration = (DUREE / 1000) + 's';
+  c.append(barre);
   return c;
 }
 let liste = [], index = 0;
 function afficher() {
   if (!liste.length) return;
-  zone.replaceChildren(carte(liste[index]));
+  const nouvelle = carte(liste[index]);
+  nouvelle.classList.add('fo-sp-fade');
+  zone.replaceChildren(nouvelle);
   index = (index + 1) % liste.length;
 }
 (async () => {
@@ -183,14 +235,11 @@ function afficher() {
       } catch (e) { console.error('[sponsor traduction]', e); }
       return null;
     }));
-    liste = traduits.filter(Boolean);
-    if (!liste.length) return;
-    zone.hidden = false;
-    heroRight.hidden = false;
-    heroGrid.classList.remove('fo-hero-no-sponsor');
+    liste = traduits.filter(Boolean).filter(o => norm(o.name) !== norm(NOM_ACTUEL));
+    if (!liste.length) { heroRight.remove(); heroGrid.classList.add('fo-hero-no-sponsor'); return; }
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
-  } catch (e) { console.error('[sponsor hero]', e); }
+  } catch (e) { console.error('[sponsor hero]', e); heroRight.remove(); heroGrid.classList.add('fo-hero-no-sponsor'); }
 })();
 </script></div>
     </div>
@@ -233,35 +282,35 @@ function afficher() {
         <b>NotebookLM</b>
         <span class="fo-alt-desc">NotebookLM es un asistente de búsqueda basado en la inteligencia artificial de Google. Le permite importar documentos, PDFs, sitios web y videos de YouTube…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating"><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg> 4.5 <small>(2 opiniones)</small></span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/standard/es/mangatranslate/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=mangatranslate.com https://www.google.com/s2/favicons?sz=128&amp;domain=mangatranslate.com https://icons.duckduckgo.com/ip3/mangatranslate.com.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=mangatranslate.com" alt="MangaTranslate" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>MangaTranslate</b>
+        <span class="fo-alt-desc">MangaTranslate traduce mangas en francés desde imágenes o PDF, con reconocimiento de diálogos, borrado de texto y reintegración en burbujas.</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/standard/es/n8n/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=n8n.io https://www.google.com/s2/favicons?sz=128&amp;domain=n8n.io https://icons.duckduckgo.com/ip3/n8n.io.ico"><span class="fo-letter" aria-hidden="true">N</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=n8n.io" alt="n8n" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>n8n</b>
+        <span class="fo-alt-desc">n8n es una plataforma de automatización de flujo de trabajo flexible y extensible que puede conectar fácilmente aplicaciones e integrar agentes de inteligencia…</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/standard/es/droply/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=droply.so https://www.google.com/s2/favicons?sz=128&amp;domain=droply.so https://icons.duckduckgo.com/ip3/droply.so.ico"><span class="fo-letter" aria-hidden="true">D</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=droply.so" alt="Droply" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Droply</b>
+        <span class="fo-alt-desc">Transforma una página de archivo, PDF o HTML creada por IA en un enlace compartido, sin un servidor o configuración técnica.</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/featured/es/todoist-ai/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=todoist.com https://www.google.com/s2/favicons?sz=128&amp;domain=todoist.com https://icons.duckduckgo.com/ip3/todoist.com.ico"><span class="fo-letter" aria-hidden="true">T</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=todoist.com" alt="Todoist AI" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Todoist AI</b>
+        <span class="fo-alt-desc">Todoist AI es una extensión integrada a Todoist que utiliza inteligencia artificial para reformular, cortar y planificar sus tareas diarias de manera eficiente.</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
       </span></a><a class="fo-alt-card" href="/tools/featured/es/make/">
       <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=make.com https://www.google.com/s2/favicons?sz=128&amp;domain=make.com https://icons.duckduckgo.com/ip3/make.com.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=make.com" alt="Make" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
         <b>Make</b>
         <span class="fo-alt-desc">La plataforma de automatización visual sin código por excelencia. Conecta tus aplicaciones favoritas, manipula datos e integra inteligencia artificial para…</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/es/frostbyte/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=getfrostbyte.dev https://www.google.com/s2/favicons?sz=128&amp;domain=getfrostbyte.dev https://icons.duckduckgo.com/ip3/getfrostbyte.dev.ico"><span class="fo-letter" aria-hidden="true">F</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=getfrostbyte.dev" alt="Frostbyte" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>Frostbyte</b>
-        <span class="fo-alt-desc">Frostbyte es un rastreador de proyectos de SaaS para pequeños equipos. Ofrece atraso, liberaciones, votos públicos, integraciones GitHub y Slack, y un agente…</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/es/pocket-invoice/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=128&amp;domain=freedominvoice.com https://icons.duckduckgo.com/ip3/freedominvoice.com.ico"><span class="fo-letter" aria-hidden="true">P</span><img src="https://www.google.com/s2/favicons?sz=128&amp;domain=freedominvoice.com" alt="Pocket Invoice" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>Pocket Invoice</b>
-        <span class="fo-alt-desc">Pocket Invoice es una solución de facturación online SaaS totalmente gratuita, que ofrece facturas ilimitadas, facturas recurrentes, gestión multiempresaria y…</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Gratis</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/es/otter-a/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=otter.ai https://www.google.com/s2/favicons?sz=128&amp;domain=otter.ai https://icons.duckduckgo.com/ip3/otter.ai.ico"><span class="fo-letter" aria-hidden="true">O</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=otter.ai" alt="Otter. a" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>Otter. a</b>
-        <span class="fo-alt-desc">Otter.ai es un asistente de transcripción automática basado en AI. Registra, transscribe y resume sus reuniones y notas de voz en tiempo real para optimizar su…</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/es/jiffylang/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=jiffylang.com https://www.google.com/s2/favicons?sz=128&amp;domain=jiffylang.com https://icons.duckduckgo.com/ip3/jiffylang.com.ico"><span class="fo-letter" aria-hidden="true">J</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=jiffylang.com" alt="JiffyLang" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>JiffyLang</b>
-        <span class="fo-alt-desc">JiffyLang traduce automáticamente las páginas de un sitio web a través de la AI, manteniendo las etiquetas HTML y hreflang reales para el SEO. Una clave del…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
       </span></a></div><a class="fo-btn fo-btn-block" href="/#tools">Comparar alternativas</a></section>
     </aside>
@@ -331,17 +380,6 @@ function afficher() {
     (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){ lab.textContent=sh.getAttribute('data-copied'); setTimeout(function(){lab.textContent=old;},2000); }).catch(function(){});
   });
 
-  // Favoris (stockage local, par navigateur)
-  var fv=d.querySelector('[data-fo-fav]');
-  if(fv){
-    var list=[]; try{list=JSON.parse(ls('albexia_fiche_favoris')||'[]');}catch(e){}
-    function paint(on){ fv.setAttribute('aria-pressed',on); fv.querySelector('span').textContent=fv.getAttribute(on?'data-on':'data-off'); }
-    paint(list.indexOf(id)>-1);
-    fv.addEventListener('click',function(){
-      var i=list.indexOf(id); if(i>-1) list.splice(i,1); else list.push(id);
-      ls('albexia_fiche_favoris', JSON.stringify(list)); paint(i===-1);
-    });
-  }
 
   // Carrousel de captures
   d.querySelectorAll('[data-fo-car]').forEach(function(c){

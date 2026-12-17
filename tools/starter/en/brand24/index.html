@@ -27,7 +27,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Brand24","description":"Brand24 monitors in real time the mentions of your brand on social networks, forums, blogs and news sites. His feeling analysis with AI helps protect reputation and detect weak signals.","url":"https://albexia.com/tools/starter/en/brand24/","inLanguage":"en","applicationCategory":"Writing & marketing"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://albexia.com/"},{"@type":"ListItem","position":2,"name":"Writing & marketing","item":"https://albexia.com/categorie/en/redaction-et-marketing/"},{"@type":"ListItem","position":3,"name":"Brand24","item":"https://albexia.com/tools/starter/en/brand24/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Brand24 cover TikTok and Reddit?","acceptedAnswer":{"@type":"Answer","text":"Yes, coverage extends to the main social networks, forums and news sites according to the chosen plan."}},{"@type":"Question","name":"Is there a permanent free plan?","acceptedAnswer":{"@type":"Answer","text":"No, only a 14-day trial; the cheapest subscription starts from $199/month in annual billing."}}]}</script>
-  <script src="/js/consent.js" defer></script>
 </head>
 <body>
 <nav>
@@ -74,10 +73,53 @@
     <div class="fo-topbar">
       <div class="fo-actions-top">
         <button type="button" class="fo-pill" data-fo-share data-copied="Link copied"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
-        <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="In your favorites" data-off="Add to favorites"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Add to favorites</span></button>
+        <button type="button" class="fo-pill fo-like" data-fo-like aria-pressed="false" disabled><span class="fo-like-h">♡</span> <span>Like</span> <span class="fo-like-count">0</span></button>
+<script type="module">
+import { db, auth, doc, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove, onAuthStateChanged } from '/js/firebase-config.js';
+const KEY = "brand24";
+const btn = document.querySelector('[data-fo-like]');
+const cnt = btn.querySelector('.fo-like-count');
+const coeur = btn.querySelector('.fo-like-h');
+let uid = null, likes = [];
+function paint() {
+  const on = !!(uid && likes.includes(uid));
+  btn.classList.toggle('liked', on);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  coeur.textContent = on ? '♥' : '♡';
+  cnt.textContent = likes.length;
+}
+async function charger() {
+  try {
+    const s = await getDoc(doc(db, 'tool_likes', KEY));
+    likes = s.exists() ? (s.data().liked_by || []) : [];
+  } catch (e) { console.warn('[likes]', e); }
+  btn.disabled = false;
+  paint();
+}
+onAuthStateChanged(auth, u => { uid = u ? u.uid : null; paint(); });
+charger();
+btn.addEventListener('click', async () => {
+  if (!uid) {
+    const { loginWithGoogle } = await import('/js/auth.js');
+    await loginWithGoogle();
+    return;
+  }
+  btn.disabled = true;
+  try {
+    const ref = doc(db, 'tool_likes', KEY);
+    const s = await getDoc(ref);
+    const dejaLike = likes.includes(uid);
+    if (!s.exists()) await setDoc(ref, { liked_by: [uid] });
+    else await updateDoc(ref, { liked_by: dejaLike ? arrayRemove(uid) : arrayUnion(uid) });
+    likes = dejaLike ? likes.filter(u => u !== uid) : [...likes, uid];
+    paint();
+  } catch (e) { console.error('[likes]', e); }
+  finally { btn.disabled = false; }
+});
+</script>
       </div>
     </div>
-    <div class="fo-hero-grid fo-hero-no-sponsor">
+    <div class="fo-hero-grid">
       <div class="fo-hero-left">
         <div class="fo-id">
           <div class="fo-logo" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=brand24.com https://www.google.com/s2/favicons?sz=128&amp;domain=brand24.com https://icons.duckduckgo.com/ip3/brand24.com.ico"><span class="fo-letter" aria-hidden="true">B</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=brand24.com" alt="Brand24 logo" fetchpriority="high" referrerpolicy="no-referrer"></div>
@@ -92,10 +134,12 @@
           <a href="https://brand24.com" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>Visit website</span><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <div class="fo-hero-right" hidden><div class="fo-sponsor" hidden></div>
+      <div class="fo-hero-right"><div class="fo-sponsor"><div class="fo-sp-skel"></div></div>
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "9-en";
+const NOM_ACTUEL = "Brand24";
+const norm = function (x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
 // Identifiant de l'outil de base : la version FR (les versions EN/ES sont « ID-en » et « ID-es »)
 const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
@@ -121,9 +165,10 @@ const heroGrid = zone.closest('.fo-hero-grid');
     b.textContent = libelle;
   } catch (e) { console.error('[plan en direct]', e); }
 })();
-const DUREE = 15000;
+const DUREE = 30000;
 function carte(o) {
   const c = document.createElement('div');
+  c.className = 'fo-sp-card';
   c.style.cssText = 'border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;background:linear-gradient(135deg,#0b1020,#1b1b3a);color:#fff;display:flex;flex-direction:column;gap:10px';
   const haut = document.createElement('div');
   haut.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';
@@ -159,12 +204,19 @@ function carte(o) {
       lien.remove();
     })();
   }
+  const barre = document.createElement('div');
+  barre.className = 'fo-sp-bar';
+  barre.innerHTML = '<i></i>';
+  barre.firstChild.style.animationDuration = (DUREE / 1000) + 's';
+  c.append(barre);
   return c;
 }
 let liste = [], index = 0;
 function afficher() {
   if (!liste.length) return;
-  zone.replaceChildren(carte(liste[index]));
+  const nouvelle = carte(liste[index]);
+  nouvelle.classList.add('fo-sp-fade');
+  zone.replaceChildren(nouvelle);
   index = (index + 1) % liste.length;
 }
 (async () => {
@@ -183,14 +235,11 @@ function afficher() {
       } catch (e) { console.error('[sponsor traduction]', e); }
       return null;
     }));
-    liste = traduits.filter(Boolean);
-    if (!liste.length) return;
-    zone.hidden = false;
-    heroRight.hidden = false;
-    heroGrid.classList.remove('fo-hero-no-sponsor');
+    liste = traduits.filter(Boolean).filter(o => norm(o.name) !== norm(NOM_ACTUEL));
+    if (!liste.length) { heroRight.remove(); heroGrid.classList.add('fo-hero-no-sponsor'); return; }
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
-  } catch (e) { console.error('[sponsor hero]', e); }
+  } catch (e) { console.error('[sponsor hero]', e); heroRight.remove(); heroGrid.classList.add('fo-hero-no-sponsor'); }
 })();
 </script></div>
     </div>
@@ -262,42 +311,42 @@ function afficher() {
       
       
 <section class="fo-card" id="fo-alternatives"><div class="fo-card-head"><h3 class="fo-h3">Popular alternatives</h3><a class="fo-link" href="/#tools">See more</a></div>
-  <div class="fo-alt-grid"><a class="fo-alt-card" href="/tools/standard/en/phrasee/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=phrasee.co https://www.google.com/s2/favicons?sz=128&amp;domain=phrasee.co https://icons.duckduckgo.com/ip3/phrasee.co.ico"><span class="fo-letter" aria-hidden="true">P</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=phrasee.co" alt="Phrasee" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="fo-alt-grid"><a class="fo-alt-card" href="/tools/starter/en/opinly/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=opinly.ai https://www.google.com/s2/favicons?sz=128&amp;domain=opinly.ai https://icons.duckduckgo.com/ip3/opinly.ai.ico"><span class="fo-letter" aria-hidden="true">O</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=opinly.ai" alt="Opinly" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Phrasee</b>
-        <span class="fo-alt-desc">Phrasee generates and optimizes marketing microcopy (e-mail objects, push notifications) based on cognitive neurosciences. AI respects brand voice while…</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Paid</span></span>
+        <b>Opinly</b>
+        <span class="fo-alt-desc">Opinly is a SEO automation and competitive intelligence platform assisted by IA. It helps to track keywords, backlinks, pages and competitor performance, and…</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/starter/en/gumloop/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=www.gumloop.com https://www.google.com/s2/favicons?sz=128&amp;domain=gumloop.com https://icons.duckduckgo.com/ip3/gumloop.com.ico"><span class="fo-letter" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.gumloop.com" alt="Gumloop" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Gumloop</b>
+        <span class="fo-alt-desc">Gumloop is a no-code automation platform powered by AI. It allows to create complex agent workflows by drag-and-drop, without writing code.</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
       </span></a><a class="fo-alt-card" href="/tools/standard/en/brandora-ai/">
       <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=brandora.ai https://www.google.com/s2/favicons?sz=128&amp;domain=brandora.ai https://icons.duckduckgo.com/ip3/brandora.ai.ico"><span class="fo-letter" aria-hidden="true">B</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=brandora.ai" alt="Brandora AI" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
         <b>Brandora AI</b>
         <span class="fo-alt-desc">Brandora AI is a marketing automation platform that uses a team of specialized AI agents to plan, create, publish and analyze a company's content. In…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Paid</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/starter/en/opinly/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=opinly.ai https://www.google.com/s2/favicons?sz=128&amp;domain=opinly.ai https://icons.duckduckgo.com/ip3/opinly.ai.ico"><span class="fo-letter" aria-hidden="true">O</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=opinly.ai" alt="Opinly" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/standard/en/phrasee/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=phrasee.co https://www.google.com/s2/favicons?sz=128&amp;domain=phrasee.co https://icons.duckduckgo.com/ip3/phrasee.co.ico"><span class="fo-letter" aria-hidden="true">P</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=phrasee.co" alt="Phrasee" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Opinly</b>
-        <span class="fo-alt-desc">Opinly is a SEO automation and competitive intelligence platform assisted by IA. It helps to track keywords, backlinks, pages and competitor performance, and…</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/starter/en/adcreative-ai/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=www.adcreative.ai https://www.google.com/s2/favicons?sz=128&amp;domain=adcreative.ai https://icons.duckduckgo.com/ip3/adcreative.ai.ico"><span class="fo-letter" aria-hidden="true">A</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.adcreative.ai" alt="AdCreative.ai" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>AdCreative.ai</b>
-        <span class="fo-alt-desc">AdCreative.ai generates banners and visual advertising optimized for conversion from your brand data. More than 4.2 million users rely on its algorithms…</span>
+        <b>Phrasee</b>
+        <span class="fo-alt-desc">Phrasee generates and optimizes marketing microcopy (e-mail objects, push notifications) based on cognitive neurosciences. AI respects brand voice while…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Paid</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/en/similarclip/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=128&amp;domain=similarclip.com https://icons.duckduckgo.com/ip3/similarclip.com.ico"><span class="fo-letter" aria-hidden="true">S</span><img src="https://www.google.com/s2/favicons?sz=128&amp;domain=similarclip.com" alt="SimilarClip" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/standard/en/notfair/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=notfair.co https://www.google.com/s2/favicons?sz=128&amp;domain=notfair.co https://icons.duckduckgo.com/ip3/notfair.co.ico"><span class="fo-letter" aria-hidden="true">N</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=notfair.co" alt="NotFair" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>SimilarClip</b>
-        <span class="fo-alt-desc">SimilarClip is an IA platform that automatically creates YouTube videos: it generates script, visuals, narration and publishes the video according to a defined…</span>
+        <b>NotFair</b>
+        <span class="fo-alt-desc">Connect Claude, ChatGPT and other IA assistants to your advertising, analytics and marketing platforms with a hosted MCP server. Analyze your campaigns,…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/en/income-scout/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=revenuescout.ai https://www.google.com/s2/favicons?sz=128&amp;domain=revenuescout.ai https://icons.duckduckgo.com/ip3/revenuescout.ai.ico"><span class="fo-letter" aria-hidden="true">I</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=revenuescout.ai" alt="Income Scout" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/standard/en/albert/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=albert.ai https://www.google.com/s2/favicons?sz=128&amp;domain=albert.ai https://icons.duckduckgo.com/ip3/albert.ai.ico"><span class="fo-letter" aria-hidden="true">A</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=albert.ai" alt="Albert" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Income Scout</b>
-        <span class="fo-alt-desc">Revenue Scout is looking for public conversations on social media to identify people who may need a company's products or services. It describes opportunities…</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
+        <b>Albert</b>
+        <span class="fo-alt-desc">Albert is an independent AI that manages and optimizes cross-channel advertising campaigns (research, social, programmatic). Purchased by Zoomd in 2022, the…</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Paid</span></span>
       </span></a></div><a class="fo-btn fo-btn-block" href="/#tools">Compare alternatives</a></section>
     </aside>
   </div>
@@ -366,17 +415,6 @@ function afficher() {
     (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){ lab.textContent=sh.getAttribute('data-copied'); setTimeout(function(){lab.textContent=old;},2000); }).catch(function(){});
   });
 
-  // Favoris (stockage local, par navigateur)
-  var fv=d.querySelector('[data-fo-fav]');
-  if(fv){
-    var list=[]; try{list=JSON.parse(ls('albexia_fiche_favoris')||'[]');}catch(e){}
-    function paint(on){ fv.setAttribute('aria-pressed',on); fv.querySelector('span').textContent=fv.getAttribute(on?'data-on':'data-off'); }
-    paint(list.indexOf(id)>-1);
-    fv.addEventListener('click',function(){
-      var i=list.indexOf(id); if(i>-1) list.splice(i,1); else list.push(id);
-      ls('albexia_fiche_favoris', JSON.stringify(list)); paint(i===-1);
-    });
-  }
 
   // Carrousel de captures
   d.querySelectorAll('[data-fo-car]').forEach(function(c){

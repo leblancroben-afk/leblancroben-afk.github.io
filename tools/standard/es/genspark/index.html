@@ -27,7 +27,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Genspark","description":"Genspark ofrece un espacio de trabajo IA completo con agentes, hojas, presentaciones y navegadores de agentes, alimentados por más de 70 modelos. Un plan gratuito y varias ofertas pagadas dependiendo del volumen de créditos y almacenamiento.","url":"https://albexia.com/tools/standard/es/genspark/","inLanguage":"es","applicationCategory":"Asistentes de IA e investigación","offers":[{"@type":"Offer","name":"Equipo","price":"35","priceCurrency":"USD","description":"/ asiento/mes"},{"@type":"Offer","name":"Más","price":"24.99","priceCurrency":"USD","description":"mes"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://albexia.com/"},{"@type":"ListItem","position":2,"name":"Asistentes de IA e investigación","item":"https://albexia.com/categorie/es/assistants-ia-et-recherche/"},{"@type":"ListItem","position":3,"name":"Genspark","item":"https://albexia.com/tools/standard/es/genspark/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuál es el nivel de versión gratuita del modelo?","acceptedAnswer":{"@type":"Answer","text":"El plan Free ofrece 100 créditos al día y acceso limitado a una selección de modelos de IA, así como a la entrada de voz de Speakly (4.000 palabras/semana)."}},{"@type":"Question","name":"¿Cómo se cobran los planes Team and Enterprise?","acceptedAnswer":{"@type":"Answer","text":"El equipo ofrece $35-40 USD por asiento al mes, facturación mensual o anual a través de tarjeta de crédito. Enterprise está disponible con opciones de piscina de crédito y soporte dedicado."}},{"@type":"Question","name":"¿Puedo usar creaciones para fines comerciales?","acceptedAnswer":{"@type":"Answer","text":"Sí, los planes Plus, Pro, Team y Enterprise permiten el uso comercial de todo el contenido generado. El Plan Libre no lo permite."}},{"@type":"Question","name":"¿Qué integraciones hay disponibles?","acceptedAnswer":{"@type":"Answer","text":"Genspark integra más de 70 modelos a través de conectores nativos, ofrece un CLI y admite API de terceros para automatizar flujos de trabajo."}},{"@type":"Question","name":"¿Hay un período de prueba para planes pagados?","acceptedAnswer":{"@type":"Answer","text":"Un juicio gratuito del Plan Libre está disponible sin límite de tiempo. Los planes de pago son accesibles inmediatamente después de la suscripción, sin un período de prueba separado."}}]}</script>
-  <script src="/js/consent.js" defer></script>
 </head>
 <body>
 <nav>
@@ -74,10 +73,53 @@
     <div class="fo-topbar">
       <div class="fo-actions-top">
         <button type="button" class="fo-pill" data-fo-share data-copied="Enlace copiado"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartir</span></button>
-        <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="En tus favoritos" data-off="Añadir a favoritos"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Añadir a favoritos</span></button>
+        <button type="button" class="fo-pill fo-like" data-fo-like aria-pressed="false" disabled><span class="fo-like-h">♡</span> <span>Me gusta</span> <span class="fo-like-count">0</span></button>
+<script type="module">
+import { db, auth, doc, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove, onAuthStateChanged } from '/js/firebase-config.js';
+const KEY = "genspark";
+const btn = document.querySelector('[data-fo-like]');
+const cnt = btn.querySelector('.fo-like-count');
+const coeur = btn.querySelector('.fo-like-h');
+let uid = null, likes = [];
+function paint() {
+  const on = !!(uid && likes.includes(uid));
+  btn.classList.toggle('liked', on);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  coeur.textContent = on ? '♥' : '♡';
+  cnt.textContent = likes.length;
+}
+async function charger() {
+  try {
+    const s = await getDoc(doc(db, 'tool_likes', KEY));
+    likes = s.exists() ? (s.data().liked_by || []) : [];
+  } catch (e) { console.warn('[likes]', e); }
+  btn.disabled = false;
+  paint();
+}
+onAuthStateChanged(auth, u => { uid = u ? u.uid : null; paint(); });
+charger();
+btn.addEventListener('click', async () => {
+  if (!uid) {
+    const { loginWithGoogle } = await import('/js/auth.js');
+    await loginWithGoogle();
+    return;
+  }
+  btn.disabled = true;
+  try {
+    const ref = doc(db, 'tool_likes', KEY);
+    const s = await getDoc(ref);
+    const dejaLike = likes.includes(uid);
+    if (!s.exists()) await setDoc(ref, { liked_by: [uid] });
+    else await updateDoc(ref, { liked_by: dejaLike ? arrayRemove(uid) : arrayUnion(uid) });
+    likes = dejaLike ? likes.filter(u => u !== uid) : [...likes, uid];
+    paint();
+  } catch (e) { console.error('[likes]', e); }
+  finally { btn.disabled = false; }
+});
+</script>
       </div>
     </div>
-    <div class="fo-hero-grid fo-hero-no-sponsor">
+    <div class="fo-hero-grid">
       <div class="fo-hero-left">
         <div class="fo-id">
           <div class="fo-logo" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=genspark.ai https://www.google.com/s2/favicons?sz=128&amp;domain=genspark.ai https://icons.duckduckgo.com/ip3/genspark.ai.ico"><span class="fo-letter" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=genspark.ai" alt="Genspark logo" fetchpriority="high" referrerpolicy="no-referrer"></div>
@@ -92,10 +134,12 @@
           <a href="https://www.genspark.ai⁠" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>Visitar el sitio</span><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <div class="fo-hero-right" hidden><div class="fo-sponsor" hidden></div>
+      <div class="fo-hero-right"><div class="fo-sponsor"><div class="fo-sp-skel"></div></div>
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "119-es";
+const NOM_ACTUEL = "Genspark";
+const norm = function (x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
 // Identifiant de l'outil de base : la version FR (les versions EN/ES sont « ID-en » et « ID-es »)
 const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
@@ -121,9 +165,10 @@ const heroGrid = zone.closest('.fo-hero-grid');
     b.textContent = libelle;
   } catch (e) { console.error('[plan en direct]', e); }
 })();
-const DUREE = 15000;
+const DUREE = 30000;
 function carte(o) {
   const c = document.createElement('div');
+  c.className = 'fo-sp-card';
   c.style.cssText = 'border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;background:linear-gradient(135deg,#0b1020,#1b1b3a);color:#fff;display:flex;flex-direction:column;gap:10px';
   const haut = document.createElement('div');
   haut.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';
@@ -159,12 +204,19 @@ function carte(o) {
       lien.remove();
     })();
   }
+  const barre = document.createElement('div');
+  barre.className = 'fo-sp-bar';
+  barre.innerHTML = '<i></i>';
+  barre.firstChild.style.animationDuration = (DUREE / 1000) + 's';
+  c.append(barre);
   return c;
 }
 let liste = [], index = 0;
 function afficher() {
   if (!liste.length) return;
-  zone.replaceChildren(carte(liste[index]));
+  const nouvelle = carte(liste[index]);
+  nouvelle.classList.add('fo-sp-fade');
+  zone.replaceChildren(nouvelle);
   index = (index + 1) % liste.length;
 }
 (async () => {
@@ -183,14 +235,11 @@ function afficher() {
       } catch (e) { console.error('[sponsor traduction]', e); }
       return null;
     }));
-    liste = traduits.filter(Boolean);
-    if (!liste.length) return;
-    zone.hidden = false;
-    heroRight.hidden = false;
-    heroGrid.classList.remove('fo-hero-no-sponsor');
+    liste = traduits.filter(Boolean).filter(o => norm(o.name) !== norm(NOM_ACTUEL));
+    if (!liste.length) { heroRight.remove(); heroGrid.classList.add('fo-hero-no-sponsor'); return; }
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
-  } catch (e) { console.error('[sponsor hero]', e); }
+  } catch (e) { console.error('[sponsor hero]', e); heroRight.remove(); heroGrid.classList.add('fo-hero-no-sponsor'); }
 })();
 </script></div>
     </div>
@@ -289,41 +338,41 @@ function afficher() {
       
       
 <section class="fo-card" id="fo-alternatives"><div class="fo-card-head"><h3 class="fo-h3">Alternativas populares</h3><a class="fo-link" href="/#tools">Ver más</a></div>
-  <div class="fo-alt-grid"><a class="fo-alt-card" href="/tools/standard/es/notion-3-0-ai/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=notion.so https://www.google.com/s2/favicons?sz=128&amp;domain=notion.so https://icons.duckduckgo.com/ip3/notion.so.ico"><span class="fo-letter" aria-hidden="true">N</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=notion.so" alt="Notion 3.0 AI" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="fo-alt-grid"><a class="fo-alt-card" href="/tools/standard/es/meta-ai/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?domain=meta.ai&amp;sz=128 https://www.google.com/s2/favicons?sz=128&amp;domain=meta.ai https://icons.duckduckgo.com/ip3/meta.ai.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?domain=meta.ai&amp;sz=128" alt="Meta AI" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Notion 3.0 AI</b>
-        <span class="fo-alt-desc">Notion AI, integrado en el espacio de trabajo Notion, ofrece chat, investigación contextual, ayuda a escribir y síntesis de reuniones usando modelos como GPT‐4…</span>
+        <b>Meta AI</b>
+        <span class="fo-alt-desc">Meta AI es el asistente de inteligencia artificial de Meta. Disponible en la Web y en las aplicaciones de la empresa, permite hacer preguntas, buscar…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/es/glean-work-ai/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=128&amp;domain=glean.com https://icons.duckduckgo.com/ip3/glean.com.ico"><span class="fo-letter" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?sz=128&amp;domain=glean.com" alt="Glean Work AI" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/standard/es/perplexity-ai/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=perplexity.ai https://www.google.com/s2/favicons?sz=128&amp;domain=perplexity.ai https://icons.duckduckgo.com/ip3/perplexity.ai.ico"><span class="fo-letter" aria-hidden="true">P</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=perplexity.ai" alt="perplexity.ai" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Glean Work AI</b>
-        <span class="fo-alt-desc">Glean ofrece una plataforma AI basada en la empresa que centraliza los conocimientos, datos y acciones del equipo con un asistente contextual, búsquedas…</span>
+        <b>perplexity.ai</b>
+        <span class="fo-alt-desc">El motor de búsqueda dopa a AI que reemplaza a Google. Haga sus preguntas en lenguaje natural y obtenga respuestas sintetizadas, sourcing y verificables en…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/es/merrai/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=merrai.co https://www.google.com/s2/favicons?sz=128&amp;domain=merrai.co https://icons.duckduckgo.com/ip3/merrai.co.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=merrai.co" alt="Merrai" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/featured/es/kimi/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=kimi.moonshot.cn https://www.google.com/s2/favicons?sz=128&amp;domain=kimi.moonshot.cn https://icons.duckduckgo.com/ip3/kimi.moonshot.cn.ico"><span class="fo-letter" aria-hidden="true">K</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=kimi.moonshot.cn" alt="Kimi" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Merrai</b>
-        <span class="fo-alt-desc">Merrai es un sistema de inteligencia personal que captura, sincroniza e indexa el contexto de sus herramientas AI (ChatGPT, Claude, Notion, Slack, etc.) para…</span>
+        <b>Kimi</b>
+        <span class="fo-alt-desc">Asistente de conversación IA desarrollado por Moonshot AI, conocido por su capacidad de manejar volúmenes de texto muy largos (hasta 2 millones de caracteres).</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Gratis</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/standard/es/poe/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=poe.com https://www.google.com/s2/favicons?sz=128&amp;domain=poe.com https://icons.duckduckgo.com/ip3/poe.com.ico"><span class="fo-letter" aria-hidden="true">P</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=poe.com" alt="Poe" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Poe</b>
+        <span class="fo-alt-desc">Poe es una plataforma desarrollada por Quora para acceder e interactuar con varios modelos AI como ChatGPT, Claude y Gemini a través de una interfaz única.</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/standard/es/grok/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=grok.com https://www.google.com/s2/favicons?sz=128&amp;domain=grok.com https://icons.duckduckgo.com/ip3/grok.com.ico"><span class="fo-letter" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=grok.com" alt="Grok" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Grok</b>
+        <span class="fo-alt-desc">Grok es un asistente de inteligencia artificial desarrollado por xAI. Le permite hacer preguntas, buscar la Web y X en tiempo real, escribir textos, analizar…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
       </span></a><a class="fo-alt-card" href="/tools/standard/es/fathom/">
       <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=fathom.ai https://www.google.com/s2/favicons?sz=128&amp;domain=fathom.ai https://icons.duckduckgo.com/ip3/fathom.ai.ico"><span class="fo-letter" aria-hidden="true">F</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=fathom.ai" alt="Fathom" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
         <b>Fathom</b>
         <span class="fo-alt-desc">Fathom es un asistente de reuniones de IA que registra, transscribe y resume sus llamadas, y genera automáticamente acciones para seguir y puntos clave.</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/es/meta-ai/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?domain=meta.ai&amp;sz=128 https://www.google.com/s2/favicons?sz=128&amp;domain=meta.ai https://icons.duckduckgo.com/ip3/meta.ai.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?domain=meta.ai&amp;sz=128" alt="Meta AI" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>Meta AI</b>
-        <span class="fo-alt-desc">Meta AI es el asistente de inteligencia artificial de Meta. Disponible en la Web y en las aplicaciones de la empresa, permite hacer preguntas, buscar…</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/es/poe/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=poe.com https://www.google.com/s2/favicons?sz=128&amp;domain=poe.com https://icons.duckduckgo.com/ip3/poe.com.ico"><span class="fo-letter" aria-hidden="true">P</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=poe.com" alt="Poe" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>Poe</b>
-        <span class="fo-alt-desc">Poe es una plataforma desarrollada por Quora para acceder e interactuar con varios modelos AI como ChatGPT, Claude y Gemini a través de una interfaz única.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Sin valorar</span><span class="fo-alt-price">Freemium</span></span>
       </span></a></div><a class="fo-btn fo-btn-block" href="/#tools">Comparar alternativas</a></section>
     </aside>
@@ -393,17 +442,6 @@ function afficher() {
     (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){ lab.textContent=sh.getAttribute('data-copied'); setTimeout(function(){lab.textContent=old;},2000); }).catch(function(){});
   });
 
-  // Favoris (stockage local, par navigateur)
-  var fv=d.querySelector('[data-fo-fav]');
-  if(fv){
-    var list=[]; try{list=JSON.parse(ls('albexia_fiche_favoris')||'[]');}catch(e){}
-    function paint(on){ fv.setAttribute('aria-pressed',on); fv.querySelector('span').textContent=fv.getAttribute(on?'data-on':'data-off'); }
-    paint(list.indexOf(id)>-1);
-    fv.addEventListener('click',function(){
-      var i=list.indexOf(id); if(i>-1) list.splice(i,1); else list.push(id);
-      ls('albexia_fiche_favoris', JSON.stringify(list)); paint(i===-1);
-    });
-  }
 
   // Carrousel de captures
   d.querySelectorAll('[data-fo-car]').forEach(function(c){

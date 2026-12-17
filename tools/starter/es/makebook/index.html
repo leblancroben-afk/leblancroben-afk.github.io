@@ -29,7 +29,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Makebook","description":"Makebook es una plataforma de inteligencia artificial que transforma una idea en un ebook estructurado y listo para ser publicado. Acompaña a los autores del plan a la escritura de los capítulos, luego al diseño de la cubierta y exportación PDF y EPUB.","url":"https://albexia.com/tools/starter/es/makebook/","inLanguage":"es","applicationCategory":"Texto","offers":[{"@type":"Offer","name":"Gratis","price":"0","priceCurrency":"EUR","description":"gratis"},{"@type":"Offer","name":"Starter","price":"10","priceCurrency":"EUR","description":"meses"},{"@type":"Offer","name":"Pro","price":"39","priceCurrency":"EUR","description":"meses"},{"@type":"Offer","name":"Organismo","price":"99","priceCurrency":"EUR","description":"meses"}],"dateModified":"2026-12-16"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://albexia.com/"},{"@type":"ListItem","position":2,"name":"Texto","item":"https://albexia.com/categorie/es/texte/"},{"@type":"ListItem","position":3,"name":"Makebook","item":"https://albexia.com/tools/starter/es/makebook/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Está libre Makebook?","acceptedAnswer":{"@type":"Answer","text":"Sí. Makebook le permite comenzar gratis y ofrece 100 créditos para el registro. Sin embargo, descargar archivos PDF y EPUB requiere una primera compra."}},{"@type":"Question","name":"¿Qué podemos crear con Makebook?","acceptedAnswer":{"@type":"Answer","text":"La plataforma te permite crear libros electrónicos, guías prácticos, novelas y libros para colorear."}},{"@type":"Question","name":"¿Puede Makebook escribir un libro completo?","acceptedAnswer":{"@type":"Answer","text":"Sí. Prepara un plan, luego escribe el libro capítulo por capítulo con la posibilidad de modificar los textos."}},{"@type":"Question","name":"¿Podemos modificar los textos generados?","acceptedAnswer":{"@type":"Answer","text":"Sí. El autor puede solicitar cambios en estilo, longitud y contenido directamente en el espacio de escritura."}},{"@type":"Question","name":"¿Podemos vender los libros creados con Makebook?","acceptedAnswer":{"@type":"Answer","text":"Sí. La plataforma prepara archivos y elementos de publicación para Amazon KDP, Gumroad y Payhip."}},{"@type":"Question","name":"¿Los derechos de los libros pertenecen al usuario?","acceptedAnswer":{"@type":"Answer","text":"Dependiendo de las condiciones de venta, el usuario conserva los derechos de explotar, reproducir y vender los libros electrónicos generados."}}]}</script>
-  <script src="/js/consent.js" defer></script>
 </head>
 <body>
 <nav>
@@ -76,10 +75,53 @@
     <div class="fo-topbar">
       <div class="fo-actions-top">
         <button type="button" class="fo-pill" data-fo-share data-copied="Enlace copiado"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartir</span></button>
-        <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="En tus favoritos" data-off="Añadir a favoritos"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Añadir a favoritos</span></button>
+        <button type="button" class="fo-pill fo-like" data-fo-like aria-pressed="false" disabled><span class="fo-like-h">♡</span> <span>Me gusta</span> <span class="fo-like-count">0</span></button>
+<script type="module">
+import { db, auth, doc, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove, onAuthStateChanged } from '/js/firebase-config.js';
+const KEY = "makebook";
+const btn = document.querySelector('[data-fo-like]');
+const cnt = btn.querySelector('.fo-like-count');
+const coeur = btn.querySelector('.fo-like-h');
+let uid = null, likes = [];
+function paint() {
+  const on = !!(uid && likes.includes(uid));
+  btn.classList.toggle('liked', on);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  coeur.textContent = on ? '♥' : '♡';
+  cnt.textContent = likes.length;
+}
+async function charger() {
+  try {
+    const s = await getDoc(doc(db, 'tool_likes', KEY));
+    likes = s.exists() ? (s.data().liked_by || []) : [];
+  } catch (e) { console.warn('[likes]', e); }
+  btn.disabled = false;
+  paint();
+}
+onAuthStateChanged(auth, u => { uid = u ? u.uid : null; paint(); });
+charger();
+btn.addEventListener('click', async () => {
+  if (!uid) {
+    const { loginWithGoogle } = await import('/js/auth.js');
+    await loginWithGoogle();
+    return;
+  }
+  btn.disabled = true;
+  try {
+    const ref = doc(db, 'tool_likes', KEY);
+    const s = await getDoc(ref);
+    const dejaLike = likes.includes(uid);
+    if (!s.exists()) await setDoc(ref, { liked_by: [uid] });
+    else await updateDoc(ref, { liked_by: dejaLike ? arrayRemove(uid) : arrayUnion(uid) });
+    likes = dejaLike ? likes.filter(u => u !== uid) : [...likes, uid];
+    paint();
+  } catch (e) { console.error('[likes]', e); }
+  finally { btn.disabled = false; }
+});
+</script>
       </div>
     </div>
-    <div class="fo-hero-grid fo-hero-no-sponsor">
+    <div class="fo-hero-grid">
       <div class="fo-hero-left">
         <div class="fo-id">
           <div class="fo-logo" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=makebook.fr https://www.google.com/s2/favicons?sz=128&amp;domain=makebook.fr https://icons.duckduckgo.com/ip3/makebook.fr.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=makebook.fr" alt="Makebook logo" fetchpriority="high" referrerpolicy="no-referrer"></div>
@@ -94,10 +136,12 @@
           <a href="https://www.makebook.fr/?via=dTf2QI2" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>Visitar el sitio</span><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <div class="fo-hero-right" hidden><div class="fo-sponsor" hidden></div>
+      <div class="fo-hero-right"><div class="fo-sponsor"><div class="fo-sp-skel"></div></div>
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "132-es";
+const NOM_ACTUEL = "Makebook";
+const norm = function (x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
 // Identifiant de l'outil de base : la version FR (les versions EN/ES sont « ID-en » et « ID-es »)
 const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
@@ -123,9 +167,10 @@ const heroGrid = zone.closest('.fo-hero-grid');
     b.textContent = libelle;
   } catch (e) { console.error('[plan en direct]', e); }
 })();
-const DUREE = 15000;
+const DUREE = 30000;
 function carte(o) {
   const c = document.createElement('div');
+  c.className = 'fo-sp-card';
   c.style.cssText = 'border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;background:linear-gradient(135deg,#0b1020,#1b1b3a);color:#fff;display:flex;flex-direction:column;gap:10px';
   const haut = document.createElement('div');
   haut.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';
@@ -161,12 +206,19 @@ function carte(o) {
       lien.remove();
     })();
   }
+  const barre = document.createElement('div');
+  barre.className = 'fo-sp-bar';
+  barre.innerHTML = '<i></i>';
+  barre.firstChild.style.animationDuration = (DUREE / 1000) + 's';
+  c.append(barre);
   return c;
 }
 let liste = [], index = 0;
 function afficher() {
   if (!liste.length) return;
-  zone.replaceChildren(carte(liste[index]));
+  const nouvelle = carte(liste[index]);
+  nouvelle.classList.add('fo-sp-fade');
+  zone.replaceChildren(nouvelle);
   index = (index + 1) % liste.length;
 }
 (async () => {
@@ -185,14 +237,11 @@ function afficher() {
       } catch (e) { console.error('[sponsor traduction]', e); }
       return null;
     }));
-    liste = traduits.filter(Boolean);
-    if (!liste.length) return;
-    zone.hidden = false;
-    heroRight.hidden = false;
-    heroGrid.classList.remove('fo-hero-no-sponsor');
+    liste = traduits.filter(Boolean).filter(o => norm(o.name) !== norm(NOM_ACTUEL));
+    if (!liste.length) { heroRight.remove(); heroGrid.classList.add('fo-hero-no-sponsor'); return; }
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
-  } catch (e) { console.error('[sponsor hero]', e); }
+  } catch (e) { console.error('[sponsor hero]', e); heroRight.remove(); heroGrid.classList.add('fo-hero-no-sponsor'); }
 })();
 </script></div>
     </div>
@@ -369,17 +418,6 @@ function afficher() {
     (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){ lab.textContent=sh.getAttribute('data-copied'); setTimeout(function(){lab.textContent=old;},2000); }).catch(function(){});
   });
 
-  // Favoris (stockage local, par navigateur)
-  var fv=d.querySelector('[data-fo-fav]');
-  if(fv){
-    var list=[]; try{list=JSON.parse(ls('albexia_fiche_favoris')||'[]');}catch(e){}
-    function paint(on){ fv.setAttribute('aria-pressed',on); fv.querySelector('span').textContent=fv.getAttribute(on?'data-on':'data-off'); }
-    paint(list.indexOf(id)>-1);
-    fv.addEventListener('click',function(){
-      var i=list.indexOf(id); if(i>-1) list.splice(i,1); else list.push(id);
-      ls('albexia_fiche_favoris', JSON.stringify(list)); paint(i===-1);
-    });
-  }
 
   // Carrousel de captures
   d.querySelectorAll('[data-fo-car]').forEach(function(c){

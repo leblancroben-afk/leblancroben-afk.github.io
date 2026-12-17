@@ -29,7 +29,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Droply","description":"Droply transforms a file, PDF or HTML page created by IA into a shared link, without a server or technical configuration.","url":"https://albexia.com/tools/standard/en/droply/","inLanguage":"en","applicationCategory":"Productivity, study & translation","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Starter","price":"5","priceCurrency":"USD","description":"/ month"},{"@type":"Offer","name":"More","price":"12","priceCurrency":"USD","description":"/ month"},{"@type":"Offer","name":"Pro","price":"25","priceCurrency":"USD","description":"/ month"}],"dateModified":"2026-11-30"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://albexia.com/"},{"@type":"ListItem","position":2,"name":"Productivity, study & translation","item":"https://albexia.com/categorie/en/productivite-etudes-et-traduction/"},{"@type":"ListItem","position":3,"name":"Droply","item":"https://albexia.com/tools/standard/en/droply/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Droply?","acceptedAnswer":{"@type":"Answer","text":"Droply is an instant hosting platform that turns static files and web pages into shared links."}},{"@type":"Question","name":"Is Droply free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The free plan keeps 1 project online without expiration, with 10 MB of storage and 5,000 visits per month."}},{"@type":"Question","name":"Does Droply offer a free trial?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each offer includes a 7-day trial; A card is requested, but no payment is made if the subscription is cancelled before the end of the trial."}},{"@type":"Question","name":"What types of files can be hosted?","acceptedAnswer":{"@type":"Answer","text":"HTML pages, ZIP files of static sites, PDF, images and videos."}},{"@type":"Question","name":"Does Droply offer an API?","acceptedAnswer":{"@type":"Answer","text":"Yes. The API allows you to create, update and track projects, as well as connect custom domains. It is included in Plus, Pro, Max and Agency offers."}},{"@type":"Question","name":"Can we use Droply with Claude or ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Yes. Droply offers an MCP connector compatible with Claude, ChatGPT, Cursor and other AI tools."}}]}</script>
-  <script src="/js/consent.js" defer></script>
 </head>
 <body>
 <nav>
@@ -76,10 +75,53 @@
     <div class="fo-topbar">
       <div class="fo-actions-top">
         <button type="button" class="fo-pill" data-fo-share data-copied="Link copied"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
-        <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="In your favorites" data-off="Add to favorites"><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Add to favorites</span></button>
+        <button type="button" class="fo-pill fo-like" data-fo-like aria-pressed="false" disabled><span class="fo-like-h">♡</span> <span>Like</span> <span class="fo-like-count">0</span></button>
+<script type="module">
+import { db, auth, doc, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove, onAuthStateChanged } from '/js/firebase-config.js';
+const KEY = "droply";
+const btn = document.querySelector('[data-fo-like]');
+const cnt = btn.querySelector('.fo-like-count');
+const coeur = btn.querySelector('.fo-like-h');
+let uid = null, likes = [];
+function paint() {
+  const on = !!(uid && likes.includes(uid));
+  btn.classList.toggle('liked', on);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  coeur.textContent = on ? '♥' : '♡';
+  cnt.textContent = likes.length;
+}
+async function charger() {
+  try {
+    const s = await getDoc(doc(db, 'tool_likes', KEY));
+    likes = s.exists() ? (s.data().liked_by || []) : [];
+  } catch (e) { console.warn('[likes]', e); }
+  btn.disabled = false;
+  paint();
+}
+onAuthStateChanged(auth, u => { uid = u ? u.uid : null; paint(); });
+charger();
+btn.addEventListener('click', async () => {
+  if (!uid) {
+    const { loginWithGoogle } = await import('/js/auth.js');
+    await loginWithGoogle();
+    return;
+  }
+  btn.disabled = true;
+  try {
+    const ref = doc(db, 'tool_likes', KEY);
+    const s = await getDoc(ref);
+    const dejaLike = likes.includes(uid);
+    if (!s.exists()) await setDoc(ref, { liked_by: [uid] });
+    else await updateDoc(ref, { liked_by: dejaLike ? arrayRemove(uid) : arrayUnion(uid) });
+    likes = dejaLike ? likes.filter(u => u !== uid) : [...likes, uid];
+    paint();
+  } catch (e) { console.error('[likes]', e); }
+  finally { btn.disabled = false; }
+});
+</script>
       </div>
     </div>
-    <div class="fo-hero-grid fo-hero-no-sponsor">
+    <div class="fo-hero-grid">
       <div class="fo-hero-left">
         <div class="fo-id">
           <div class="fo-logo" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=droply.so https://www.google.com/s2/favicons?sz=128&amp;domain=droply.so https://icons.duckduckgo.com/ip3/droply.so.ico"><span class="fo-letter" aria-hidden="true">D</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=droply.so" alt="Droply logo" fetchpriority="high" referrerpolicy="no-referrer"></div>
@@ -94,10 +136,12 @@
           <a href="https://droply.so/?via=QLlbbLZ" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>Visit website</span><svg class="fo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <div class="fo-hero-right" hidden><div class="fo-sponsor" hidden></div>
+      <div class="fo-hero-right"><div class="fo-sponsor"><div class="fo-sp-skel"></div></div>
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '/js/firebase-config.js';
 const ID = "116-en";
+const NOM_ACTUEL = "Droply";
+const norm = function (x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
 // Identifiant de l'outil de base : la version FR (les versions EN/ES sont « ID-en » et « ID-es »)
 const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
@@ -123,9 +167,10 @@ const heroGrid = zone.closest('.fo-hero-grid');
     b.textContent = libelle;
   } catch (e) { console.error('[plan en direct]', e); }
 })();
-const DUREE = 15000;
+const DUREE = 30000;
 function carte(o) {
   const c = document.createElement('div');
+  c.className = 'fo-sp-card';
   c.style.cssText = 'border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;background:linear-gradient(135deg,#0b1020,#1b1b3a);color:#fff;display:flex;flex-direction:column;gap:10px';
   const haut = document.createElement('div');
   haut.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';
@@ -161,12 +206,19 @@ function carte(o) {
       lien.remove();
     })();
   }
+  const barre = document.createElement('div');
+  barre.className = 'fo-sp-bar';
+  barre.innerHTML = '<i></i>';
+  barre.firstChild.style.animationDuration = (DUREE / 1000) + 's';
+  c.append(barre);
   return c;
 }
 let liste = [], index = 0;
 function afficher() {
   if (!liste.length) return;
-  zone.replaceChildren(carte(liste[index]));
+  const nouvelle = carte(liste[index]);
+  nouvelle.classList.add('fo-sp-fade');
+  zone.replaceChildren(nouvelle);
   index = (index + 1) % liste.length;
 }
 (async () => {
@@ -185,14 +237,11 @@ function afficher() {
       } catch (e) { console.error('[sponsor traduction]', e); }
       return null;
     }));
-    liste = traduits.filter(Boolean);
-    if (!liste.length) return;
-    zone.hidden = false;
-    heroRight.hidden = false;
-    heroGrid.classList.remove('fo-hero-no-sponsor');
+    liste = traduits.filter(Boolean).filter(o => norm(o.name) !== norm(NOM_ACTUEL));
+    if (!liste.length) { heroRight.remove(); heroGrid.classList.add('fo-hero-no-sponsor'); return; }
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
-  } catch (e) { console.error('[sponsor hero]', e); }
+  } catch (e) { console.error('[sponsor hero]', e); heroRight.remove(); heroGrid.classList.add('fo-hero-no-sponsor'); }
 })();
 </script></div>
     </div>
@@ -309,11 +358,11 @@ function afficher() {
         <b>NotebookLM</b>
         <span class="fo-alt-desc">NotebookLM is a search assistant based on Google's artificial intelligence. It allows you to import documents, PDFs, websites and YouTube videos to get…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating"><svg class="fo-ico fo-ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg> 4.5 <small>(2 reviews)</small></span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/en/frostbyte/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=getfrostbyte.dev https://www.google.com/s2/favicons?sz=128&amp;domain=getfrostbyte.dev https://icons.duckduckgo.com/ip3/getfrostbyte.dev.ico"><span class="fo-letter" aria-hidden="true">F</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=getfrostbyte.dev" alt="Frostbyte" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/featured/en/todoist-ai/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=todoist.com https://www.google.com/s2/favicons?sz=128&amp;domain=todoist.com https://icons.duckduckgo.com/ip3/todoist.com.ico"><span class="fo-letter" aria-hidden="true">T</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=todoist.com" alt="Todoist AI" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Frostbyte</b>
-        <span class="fo-alt-desc">Frostbyte is a SaaS project tracker for small teams. It offers backlog, releases, public votes, GitHub and Slack integrations, and an MCP agent. A free plan…</span>
+        <b>Todoist AI</b>
+        <span class="fo-alt-desc">Todoist AI is an integrated extension to Todoist that uses artificial intelligence to reformulate, cut and plan your daily tasks efficiently.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
       </span></a><a class="fo-alt-card" href="/tools/featured/en/make/">
       <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=make.com https://www.google.com/s2/favicons?sz=128&amp;domain=make.com https://icons.duckduckgo.com/ip3/make.com.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=make.com" alt="Make" loading="lazy" referrerpolicy="no-referrer"></div>
@@ -321,24 +370,24 @@ function afficher() {
         <b>Make</b>
         <span class="fo-alt-desc">The visual no-code automation platform par excellence. Connect your favorite apps, manipulate data and integrate AI to create powerful workflows.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/en/pocket-invoice/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=128&amp;domain=freedominvoice.com https://icons.duckduckgo.com/ip3/freedominvoice.com.ico"><span class="fo-letter" aria-hidden="true">P</span><img src="https://www.google.com/s2/favicons?sz=128&amp;domain=freedominvoice.com" alt="Pocket Invoice" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/standard/en/mangatranslate/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=mangatranslate.com https://www.google.com/s2/favicons?sz=128&amp;domain=mangatranslate.com https://icons.duckduckgo.com/ip3/mangatranslate.com.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=mangatranslate.com" alt="MangaTranslate" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>Pocket Invoice</b>
-        <span class="fo-alt-desc">Pocket Invoice is a completely free SaaS online billing solution, offering unlimited invoices, recurring invoices, multi-company management and free electronic…</span>
-        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Free</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/en/jiffylang/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=jiffylang.com https://www.google.com/s2/favicons?sz=128&amp;domain=jiffylang.com https://icons.duckduckgo.com/ip3/jiffylang.com.ico"><span class="fo-letter" aria-hidden="true">J</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=jiffylang.com" alt="JiffyLang" loading="lazy" referrerpolicy="no-referrer"></div>
-      <span class="fo-alt-body">
-        <b>JiffyLang</b>
-        <span class="fo-alt-desc">JiffyLang automatically translates the pages of a website through the AI, keeping the actual HTML and hreflang tags for the SEO. A site key is enough, no DNS…</span>
+        <b>MangaTranslate</b>
+        <span class="fo-alt-desc">MangaTranslate translates mangas into French from images or PDF, with recognition of dialogues, erasure of text and reintegration into bubbles.</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
-      </span></a><a class="fo-alt-card" href="/tools/standard/en/n8n/">
-      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=n8n.io https://www.google.com/s2/favicons?sz=128&amp;domain=n8n.io https://icons.duckduckgo.com/ip3/n8n.io.ico"><span class="fo-letter" aria-hidden="true">N</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=n8n.io" alt="n8n" loading="lazy" referrerpolicy="no-referrer"></div>
+      </span></a><a class="fo-alt-card" href="/tools/standard/en/otter-a/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=otter.ai https://www.google.com/s2/favicons?sz=128&amp;domain=otter.ai https://icons.duckduckgo.com/ip3/otter.ai.ico"><span class="fo-letter" aria-hidden="true">O</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=otter.ai" alt="Otter. a" loading="lazy" referrerpolicy="no-referrer"></div>
       <span class="fo-alt-body">
-        <b>n8n</b>
-        <span class="fo-alt-desc">n8n is a flexible and extensible workflow automation platform that can easily connect applications and integrate AI agents.</span>
+        <b>Otter. a</b>
+        <span class="fo-alt-desc">Otter.ai is an automatic transcription assistant based on AI. It records, transcribes and summarizes your meetings and voice notes in real time to optimize…</span>
         <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Freemium</span></span>
+      </span></a><a class="fo-alt-card" href="/tools/starter/en/magnus/">
+      <div class="fo-logo fo-logo-mini" data-fo-logo data-srcs="https://www.google.com/s2/favicons?sz=64&amp;domain=getmagnus.co https://www.google.com/s2/favicons?sz=128&amp;domain=getmagnus.co https://icons.duckduckgo.com/ip3/getmagnus.co.ico"><span class="fo-letter" aria-hidden="true">M</span><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=getmagnus.co" alt="Magnus" loading="lazy" referrerpolicy="no-referrer"></div>
+      <span class="fo-alt-body">
+        <b>Magnus</b>
+        <span class="fo-alt-desc">Magnus is an IA Chef de Cabinet for founders, startups and SMEs. It keeps the company's objectives in sight and proposes the next steps, writes documents (PDF,…</span>
+        <span class="fo-alt-meta"><span class="fo-alt-rating fo-alt-none">Not rated yet</span><span class="fo-alt-price">Paid</span></span>
       </span></a></div><a class="fo-btn fo-btn-block" href="/#tools">Compare alternatives</a></section>
     </aside>
   </div>
@@ -407,17 +456,6 @@ function afficher() {
     (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){ lab.textContent=sh.getAttribute('data-copied'); setTimeout(function(){lab.textContent=old;},2000); }).catch(function(){});
   });
 
-  // Favoris (stockage local, par navigateur)
-  var fv=d.querySelector('[data-fo-fav]');
-  if(fv){
-    var list=[]; try{list=JSON.parse(ls('albexia_fiche_favoris')||'[]');}catch(e){}
-    function paint(on){ fv.setAttribute('aria-pressed',on); fv.querySelector('span').textContent=fv.getAttribute(on?'data-on':'data-off'); }
-    paint(list.indexOf(id)>-1);
-    fv.addEventListener('click',function(){
-      var i=list.indexOf(id); if(i>-1) list.splice(i,1); else list.push(id);
-      ls('albexia_fiche_favoris', JSON.stringify(list)); paint(i===-1);
-    });
-  }
 
   // Carrousel de captures
   d.querySelectorAll('[data-fo-car]').forEach(function(c){

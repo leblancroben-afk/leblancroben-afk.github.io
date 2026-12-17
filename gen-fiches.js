@@ -45,7 +45,7 @@ const STATE_PATH = '.gen-state.json';
 
 // Change cette valeur quand le gabarit des pages change (header, footer, nav…)
 // pour forcer la régénération de toutes les pages.
-const TEMPLATE_VERSION = 'layout-v6'; // v20 : captures uniquement dans la section dédiée des fiches outil
+const TEMPLATE_VERSION = 'layout-v'; // v20 : captures uniquement dans la section dédiée des fiches outil
 
 function loadState() {
   try {

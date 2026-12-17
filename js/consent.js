@@ -60,12 +60,15 @@
   // Même logique que detecterLangue() de i18n.js : langue de la page si elle est
   // statique, sinon choix du visiteur (albexia_langue), sinon langue du navigateur.
   function langueVisiteur() {
-    var r = document.documentElement;
-    if (r.hasAttribute('data-static-lang') && TEXTES[r.lang]) return r.lang;
+    // 1) Choix explicite du visiteur (menu de langue), comme l'interface.
     try {
       var saved = localStorage.getItem('albexia_langue');
       if (saved && TEXTES[saved]) return saved;
     } catch (e) {}
+    // 2) Page statique : sa langue déclarée.
+    var r = document.documentElement;
+    if (r.hasAttribute('data-static-lang') && TEXTES[r.lang]) return r.lang;
+    // 3) Langue du navigateur, sinon français.
     var nav = (navigator.language || 'fr').slice(0, 2).toLowerCase();
     return TEXTES[nav] ? nav : 'fr';
   }
@@ -92,6 +95,27 @@
     }
     fond.querySelector('.ac-accepter').onclick = function () { fermer('accepte'); };
     fond.querySelector('.ac-refuser').onclick = function () { fermer('refuse'); };
+
+    // Le site enregistre chaque changement de langue dans albexia_langue :
+    // on surveille cette valeur tant que le bandeau est affiché.
+    var courante = langueVisiteur();
+    var surveillance = setInterval(function () {
+      if (!document.getElementById('albexia-consent')) { clearInterval(surveillance); return; }
+      var nouvelle = langueVisiteur();
+      if (nouvelle !== courante) { courante = nouvelle; majTextes(nouvelle); }
+    }, 400);
+  }
+
+  // Met à jour les textes du bandeau si le visiteur change de langue pendant qu'il est affiché.
+  function majTextes(code) {
+    var fond = document.getElementById('albexia-consent');
+    if (!fond) return;
+    var T = TEXTES[code] || TEXTES.fr;
+    fond.setAttribute('aria-label', T.titre);
+    fond.querySelector('h2').textContent = T.titre;
+    fond.querySelector('p').textContent = T.texte;
+    fond.querySelector('.ac-refuser').textContent = T.refuser;
+    fond.querySelector('.ac-accepter').textContent = T.accepter;
   }
 
   var choix = null;

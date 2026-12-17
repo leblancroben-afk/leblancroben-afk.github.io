@@ -51,7 +51,7 @@ const FAVICON = 'https://albexia.com/assets/logo-512.png';
 // ── Textes (FR / EN / ES) ──
 const L = {
   fr: {
-    home: 'Accueil', share: 'Partager', fav: 'Ajouter aux favoris', favOn: 'Dans vos favoris', copied: 'Lien copié',
+    home: 'Accueil', share: 'Partager', fav: "J'aime", favOn: "J'aime", copied: 'Lien copié',
     verified: 'Vérifié', partner: 'Partenaire Albexia', recommended: 'Recommandé', newTool: 'Nouveau',
     visit: 'Visiter le site', compare: 'Comparer', seePricing: 'Voir tous les tarifs',
     tabs: { presentation: 'Présentation', features: 'Fonctionnalités', pricing: 'Tarifs', reviews: 'Avis', alternatives: 'Alternatives', integrations: 'Intégrations', api: 'API', updates: 'Mises à jour' },
@@ -68,7 +68,7 @@ const L = {
     previewHint: "Aperçu de l'outil", shotsAlt: 'Capture',
   },
   en: {
-    home: 'Home', share: 'Share', fav: 'Add to favorites', favOn: 'In your favorites', copied: 'Link copied',
+    home: 'Home', share: 'Share', fav: 'Like', favOn: 'Like', copied: 'Link copied',
     verified: 'Verified', partner: 'Albexia Partner', recommended: 'Recommended', newTool: 'New',
     visit: 'Visit website', compare: 'Compare', seePricing: 'See all pricing',
     tabs: { presentation: 'Overview', features: 'Features', pricing: 'Pricing', reviews: 'Reviews', alternatives: 'Alternatives', integrations: 'Integrations', api: 'API', updates: 'Updates' },
@@ -85,7 +85,7 @@ const L = {
     previewHint: 'Tool preview', shotsAlt: 'Screenshot',
   },
   es: {
-    home: 'Inicio', share: 'Compartir', fav: 'Añadir a favoritos', favOn: 'En tus favoritos', copied: 'Enlace copiado',
+    home: 'Inicio', share: 'Compartir', fav: 'Me gusta', favOn: 'Me gusta', copied: 'Enlace copiado',
     verified: 'Verificado', partner: 'Socio Albexia', recommended: 'Recomendado', newTool: 'Nuevo',
     visit: 'Visitar el sitio', compare: 'Comparar', seePricing: 'Ver todos los precios',
     tabs: { presentation: 'Presentación', features: 'Funcionalidades', pricing: 'Precios', reviews: 'Reseñas', alternatives: 'Alternativas', integrations: 'Integraciones', api: 'API', updates: 'Novedades' },
@@ -216,13 +216,64 @@ function normaliserSousCategorie(valeur) {
 }
 
 /** Compteurs outil (vue à l'ouverture, clic sur « Visiter le site »). Aucune donnée personnelle. */
+/** Bouton « J'aime » de la fiche : même document que les cartes (tool_likes/{slug}, champ liked_by). */
+function likeBlockHTML(R, nomOutil, libelle) {
+  const KEY = slugify(nomOutil) || '';
+  return `<button type="button" class="fo-pill fo-like" data-fo-like aria-pressed="false" disabled><span class="fo-like-h">♡</span> <span>${libelle}</span> <span class="fo-like-count">0</span></button>
+<script type="module">
+import { db, auth, doc, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove, onAuthStateChanged } from '${R}js/firebase-config.js';
+const KEY = ${JSON.stringify(KEY)};
+const btn = document.querySelector('[data-fo-like]');
+const cnt = btn.querySelector('.fo-like-count');
+const coeur = btn.querySelector('.fo-like-h');
+let uid = null, likes = [];
+function paint() {
+  const on = !!(uid && likes.includes(uid));
+  btn.classList.toggle('liked', on);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  coeur.textContent = on ? '♥' : '♡';
+  cnt.textContent = likes.length;
+}
+async function charger() {
+  try {
+    const s = await getDoc(doc(db, 'tool_likes', KEY));
+    likes = s.exists() ? (s.data().liked_by || []) : [];
+  } catch (e) { console.warn('[likes]', e); }
+  btn.disabled = false;
+  paint();
+}
+onAuthStateChanged(auth, u => { uid = u ? u.uid : null; paint(); });
+charger();
+btn.addEventListener('click', async () => {
+  if (!uid) {
+    const { loginWithGoogle } = await import('${R}js/auth.js');
+    await loginWithGoogle();
+    return;
+  }
+  btn.disabled = true;
+  try {
+    const ref = doc(db, 'tool_likes', KEY);
+    const s = await getDoc(ref);
+    const dejaLike = likes.includes(uid);
+    if (!s.exists()) await setDoc(ref, { liked_by: [uid] });
+    else await updateDoc(ref, { liked_by: dejaLike ? arrayRemove(uid) : arrayUnion(uid) });
+    likes = dejaLike ? likes.filter(u => u !== uid) : [...likes, uid];
+    paint();
+  } catch (e) { console.error('[likes]', e); }
+  finally { btn.disabled = false; }
+});
+</script>`;
+}
+
 /** Espace « Sponsorisé / Favorisé par l'admin » dans le hero : outils dont boost_jusquau est future.
  *  Rotation toutes les 15 secondes. Masqué tant qu'aucun outil n'est boosté. */
-function sponsorBlockHTML(R, toolId) {
-  return `<div class="fo-sponsor" hidden></div>
+function sponsorBlockHTML(R, toolId, toolName) {
+  return `<div class="fo-sponsor"><div class="fo-sp-skel"></div></div>
 <script type="module">
 import { db, collection, getDocs, query, where, doc, getDoc } from '${R}js/firebase-config.js';
 const ID = ${JSON.stringify(String(toolId))};
+const NOM_ACTUEL = ${JSON.stringify(String(toolName || ''))};
+const norm = function (x) { return String(x || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
 // Identifiant de l'outil de base : la version FR (les versions EN/ES sont « ID-en » et « ID-es »)
 const BASE = ID.replace(/-(en|es)$/, '');
 const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
@@ -248,9 +299,10 @@ const heroGrid = zone.closest('.fo-hero-grid');
     b.textContent = libelle;
   } catch (e) { console.error('[plan en direct]', e); }
 })();
-const DUREE = 15000;
+const DUREE = 30000;
 function carte(o) {
   const c = document.createElement('div');
+  c.className = 'fo-sp-card';
   c.style.cssText = 'border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;background:linear-gradient(135deg,#0b1020,#1b1b3a);color:#fff;display:flex;flex-direction:column;gap:10px';
   const haut = document.createElement('div');
   haut.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';
@@ -286,12 +338,19 @@ function carte(o) {
       lien.remove();
     })();
   }
+  const barre = document.createElement('div');
+  barre.className = 'fo-sp-bar';
+  barre.innerHTML = '<i></i>';
+  barre.firstChild.style.animationDuration = (DUREE / 1000) + 's';
+  c.append(barre);
   return c;
 }
 let liste = [], index = 0;
 function afficher() {
   if (!liste.length) return;
-  zone.replaceChildren(carte(liste[index]));
+  const nouvelle = carte(liste[index]);
+  nouvelle.classList.add('fo-sp-fade');
+  zone.replaceChildren(nouvelle);
   index = (index + 1) % liste.length;
 }
 (async () => {
@@ -310,14 +369,11 @@ function afficher() {
       } catch (e) { console.error('[sponsor traduction]', e); }
       return null;
     }));
-    liste = traduits.filter(Boolean);
-    if (!liste.length) return;
-    zone.hidden = false;
-    heroRight.hidden = false;
-    heroGrid.classList.remove('fo-hero-no-sponsor');
+    liste = traduits.filter(Boolean).filter(o => norm(o.name) !== norm(NOM_ACTUEL));
+    if (!liste.length) { heroRight.remove(); heroGrid.classList.add('fo-hero-no-sponsor'); return; }
     afficher();
     if (liste.length > 1) setInterval(afficher, DUREE);
-  } catch (e) { console.error('[sponsor hero]', e); }
+  } catch (e) { console.error('[sponsor hero]', e); heroRight.remove(); heroGrid.classList.add('fo-hero-no-sponsor'); }
 })();
 </script>`;
 }
@@ -435,10 +491,10 @@ function generateFiche(tool, allTools = [], deps) {
     <div class="fo-topbar">
       <div class="fo-actions-top">
         <button type="button" class="fo-pill" data-fo-share data-copied="${E(T.copied)}">${ic('share')}<span>${E(T.share)}</span></button>
-        <button type="button" class="fo-pill" data-fo-fav aria-pressed="false" data-on="${E(T.favOn)}" data-off="${E(T.fav)}">${ic('heart')}<span>${E(T.fav)}</span></button>
+        ${likeBlockHTML(R, name, E(T.fav))}
       </div>
     </div>
-    <div class="fo-hero-grid fo-hero-no-sponsor">
+    <div class="fo-hero-grid">
       <div class="fo-hero-left">
         <div class="fo-id">
           ${logoBox('fo-logo', name.charAt(0).toUpperCase(), logoSources(tool.favicon, hostOf(url), 128), `${name} logo`, true)}
@@ -453,7 +509,7 @@ function generateFiche(tool, allTools = [], deps) {
           <a href="${E(url)}" target="_blank" rel="noopener" class="fo-btn fo-btn-primary"><span>${E(T.visit)}</span>${ic('ext')}</a>
         </div>
       </div>
-      <div class="fo-hero-right" hidden>${sponsorBlockHTML(R, tool.id)}</div>
+      <div class="fo-hero-right">${sponsorBlockHTML(R, tool.id, tool.name)}</div>
     </div>
   </div>
 </header>`;
@@ -762,17 +818,6 @@ function generateFiche(tool, allTools = [], deps) {
     (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){ lab.textContent=sh.getAttribute('data-copied'); setTimeout(function(){lab.textContent=old;},2000); }).catch(function(){});
   });
 
-  // Favoris (stockage local, par navigateur)
-  var fv=d.querySelector('[data-fo-fav]');
-  if(fv){
-    var list=[]; try{list=JSON.parse(ls('albexia_fiche_favoris')||'[]');}catch(e){}
-    function paint(on){ fv.setAttribute('aria-pressed',on); fv.querySelector('span').textContent=fv.getAttribute(on?'data-on':'data-off'); }
-    paint(list.indexOf(id)>-1);
-    fv.addEventListener('click',function(){
-      var i=list.indexOf(id); if(i>-1) list.splice(i,1); else list.push(id);
-      ls('albexia_fiche_favoris', JSON.stringify(list)); paint(i===-1);
-    });
-  }
 
   // Carrousel de captures
   d.querySelectorAll('[data-fo-car]').forEach(function(c){

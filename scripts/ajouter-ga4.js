@@ -115,6 +115,15 @@ const consentJs = `/* Bannière de consentement + Google Analytics 4 (généré 
     }
     fond.querySelector('.ac-accepter').onclick = function () { fermer('accepte'); };
     fond.querySelector('.ac-refuser').onclick = function () { fermer('refuse'); };
+
+    // Le site enregistre chaque changement de langue dans albexia_langue :
+    // on surveille cette valeur tant que le bandeau est affiché.
+    var courante = langueVisiteur();
+    var surveillance = setInterval(function () {
+      if (!document.getElementById('albexia-consent')) { clearInterval(surveillance); return; }
+      var nouvelle = langueVisiteur();
+      if (nouvelle !== courante) { courante = nouvelle; majTextes(nouvelle); }
+    }, 400);
   }
 
   // Met à jour les textes du bandeau si le visiteur change de langue pendant qu'il est affiché.
@@ -128,13 +137,6 @@ const consentJs = `/* Bannière de consentement + Google Analytics 4 (généré 
     fond.querySelector('.ac-refuser').textContent = T.refuser;
     fond.querySelector('.ac-accepter').textContent = T.accepter;
   }
-
-  // On enchaîne sur le gestionnaire déjà défini par la page, sans le remplacer.
-  var precedentChangement = window.onLangueChange;
-  window.onLangueChange = function (code) {
-    if (typeof precedentChangement === 'function') precedentChangement(code);
-    majTextes(code);
-  };
 
   var choix = null;
   try { choix = localStorage.getItem(CLE); } catch (e) {}

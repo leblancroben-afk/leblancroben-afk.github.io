@@ -2103,13 +2103,14 @@
   async function loadSoumissionsRejetees() {
     const box = document.getElementById('soumissions-rejetees');
     const badge = document.getElementById('rejetees-count-badge');
+    if (!box) return;
     box.innerHTML = '<p style="color:var(--text-dim);font-size:13px;">Chargement…</p>';
     try {
       const snap = await getDocs(query(collection(db, 'soumissions'), where('status', '==', 'rejected')));
       const items = [];
       snap.forEach(d => items.push({ id: d.id, ...d.data() }));
       items.sort((a, b) => dateRejet(b) - dateRejet(a));
-      badge.textContent = items.length ? `(${items.length})` : '';
+      if (badge) badge.textContent = items.length ? `(${items.length})` : '';
       if (!items.length) {
         box.innerHTML = '<p style="color:var(--text-dim);font-size:13px;">Aucune soumission rejetée.</p>';
         return;
@@ -2133,8 +2134,9 @@
         btn.addEventListener('click', () => supprimerSoumissionRejetee(btn.dataset.supprimerRejetee));
       });
     } catch (err) {
+      console.error('[Soumissions rejetées]', err);
       box.innerHTML = '';
-      showMsg('warn-soumissions', 'ok-soumissions', 'warn', 'Erreur de chargement : ' + err.message);
+      showMsg('warn-soumissions', 'ok-soumissions', 'warn', 'Erreur (rejetées) : ' + err.message + ' — ' + (err.stack || '').split('\n')[1]);
     }
   }
 
@@ -2149,12 +2151,12 @@
     }
   }
 
-  document.getElementById('toggle-rejetees').addEventListener('click', () => {
+  document.getElementById('toggle-rejetees')?.addEventListener('click', () => {
     const box = document.getElementById('soumissions-rejetees');
     const toggle = document.getElementById('toggle-rejetees');
     const ouvert = box.style.display === 'none';
     box.style.display = ouvert ? 'block' : 'none';
-    toggle.textContent = toggle.textContent.replace(/^[+-]/, ouvert ? '−' : '+');
+    if (toggle) toggle.textContent = toggle.textContent.replace(/^[+-]/, ouvert ? '−' : '+');
     if (ouvert) loadSoumissionsRejetees();
   });
 

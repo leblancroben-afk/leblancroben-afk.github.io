@@ -739,13 +739,18 @@ async function initialiserModuleAccueil() {
   const zoneErr = document.getElementById('zone-login-erreur');
   const zoneTurnstile = document.getElementById('zone-turnstile');
   const btnSend = document.getElementById('btnContinue');
-  const lang = () => (window.detecterLangue ? window.detecterLangue() : 'fr');
+  const lang = () => { const l = document.documentElement.lang; return ['fr','en','es'].includes(l) ? l : (window.detecterLangue ? window.detecterLangue() : 'fr'); };
   const tt = k => (window.t ? window.t(k, lang()) : k);
 
   let tierChoisi = null;
   let tierEnAttente = null;
   let turnstileToken = window.__turnstileTok || null;
   window.onTurnstileOk = function (token) { turnstileToken = token; window.__turnstileTok = token; };
+  function reinitialiserCaptcha() {
+    turnstileToken = null;
+    window.__turnstileTok = null;
+    if (window.turnstile) { try { window.turnstile.reset(); } catch (e) {} }
+  }
 
   function ouvrirModal(tier) {
     tierChoisi = tier;
@@ -836,6 +841,7 @@ async function initialiserModuleAccueil() {
       btnSend.disabled = false;
       return;
     }
+    reinitialiserCaptcha();
     try {
       const res = await fetch('https://albexia-paiement.leblancroben.workers.dev/soumettre-gratuit', {
         method: 'POST',
@@ -851,7 +857,7 @@ async function initialiserModuleAccueil() {
           <p style="color:var(--text-muted);">${tt('soum.successText')}</p>
           <button type="button" class="btn btn-primary" id="btnDoneClose">OK</button>
         </div>`;
-      document.getElementById('btnDoneClose').addEventListener('click', fermerModal);
+      document.getElementById('btnDoneClose').addEventListener('click', () => location.reload());
       btnSend.style.display = 'none';
       document.getElementById('btnCancel').style.display = 'none';
     } catch (err) {
@@ -870,13 +876,15 @@ async function initialiserModuleAccueil() {
     }
     if (!turnstileToken && window.turnstile) turnstileToken = window.turnstile.getResponse() || null;
     if (!turnstileToken) { alert(tt('sm.alertCaptcha')); return; }
+    const jetonPaiement = turnstileToken;
+    reinitialiserCaptcha();
     btnSend.disabled = true;
     try {
       const idToken = await window._firebaseUser.getIdToken();
       const res = await fetch(WORKER_SOUMISSION_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${idToken}` },
-        body: JSON.stringify({ ...ramasserDonnees(tier), turnstile_token: turnstileToken,
+        body: JSON.stringify({ ...ramasserDonnees(tier), turnstile_token: jetonPaiement,
           return_url: window.location.origin + window.location.pathname }),
       });
       const data = await res.json();

@@ -1023,13 +1023,14 @@ if (langSwitch && langCurrent) {
   }
 
   async function soumettre(tier, btn) {
-    const langue = window.detecterLangue ? window.detecterLangue() : 'fr';
+    const langue = langueCourante();
     const original = btn ? btn.textContent : '';
     const token = turnstileToken || (window.turnstile ? window.turnstile.getResponse() : null);
     if (!token) {
       alert(t('sm.alertCaptcha', langue));
       return;
     }
+    reinitialiserCaptcha();
     document.querySelectorAll('#plans-cards-container .btn-plan').forEach(b => b.disabled = true);
     if (btn) btn.textContent = t('soum.sendingBtn', langue);
 
@@ -1046,7 +1047,9 @@ if (langSwitch && langCurrent) {
           <div style="font-size:3rem;margin-bottom:1rem;">✅</div>
           <h3 style="color:var(--accent2);margin-bottom:.5rem;">${t('soum.successTitle', langue)}</h3>
           <p style="color:var(--text-muted);">${t('soum.successText', langue)}</p>
+          <button type="button" class="btn btn-primary" id="btnSuccesOk" style="margin-top:16px">OK</button>
         </div>`;
+      document.getElementById('btnSuccesOk').addEventListener('click', () => location.reload());
     } catch (err) {
       document.querySelectorAll('#plans-cards-container .btn-plan').forEach(b => b.disabled = false);
       if (btn) btn.textContent = original;
@@ -1061,6 +1064,15 @@ if (langSwitch && langCurrent) {
   const WORKER_SOUMISSION_URL = 'https://albexia-paiement.leblancroben.workers.dev/soumettre-payant';
   let turnstileToken = window.__turnstileTok || null;
   window.onTurnstileOk = function(token) { turnstileToken = token; window.__turnstileTok = token; };
+  function langueCourante() {
+    const l = document.documentElement.lang;
+    return ['fr','en','es'].includes(l) ? l : (window.detecterLangue ? window.detecterLangue() : 'fr');
+  }
+  function reinitialiserCaptcha() {
+    turnstileToken = null;
+    window.__turnstileTok = null;
+    if (window.turnstile) { try { window.turnstile.reset(); } catch (e) {} }
+  }
 
   async function payerSoumission(tier, btn) {
     if (!PLANS_PAYANTS_OUVERTS && (tier === 'starter' || tier === 'featured')) {
@@ -1070,13 +1082,15 @@ if (langSwitch && langCurrent) {
     const original = btn ? btn.textContent : '';
     document.querySelectorAll('#plans-cards-container .btn-plan').forEach(b => b.disabled = true);
     if (btn) btn.textContent = '…';
+    const jetonPaiement = turnstileToken;
+    reinitialiserCaptcha();
     try {
       const donnees = ramasserDonnees(tier);
       const idToken = await window._firebaseUser.getIdToken();
       const res = await fetch(WORKER_SOUMISSION_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${idToken}` },
-        body: JSON.stringify({ ...donnees, turnstile_token: turnstileToken }),
+        body: JSON.stringify({ ...donnees, turnstile_token: jetonPaiement }),
       });
       const data = await res.json();
       if (!res.ok || !data.checkout_url) {

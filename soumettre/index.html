@@ -727,7 +727,7 @@
     </div>
 
     <div class="turnstile-zone" style="display:flex;justify-content:center;margin:12px 0;">
-      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGFvyQqT8dICX8zc" data-callback="onTurnstileOk" data-theme="light"></div>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGFvyQqT8dICX8zc" data-action="soumission" data-callback="onTurnstileOk" data-theme="light"></div>
     </div>
     <div id="plans-cards-container">
       <p style="text-align:center;color:var(--text-muted);padding:2rem 0; position:relative; z-index:1;" data-i18n="soum.loadingPlans">Chargement des formules…</p>
@@ -994,6 +994,18 @@ if (langSwitch && langCurrent) {
   document.addEventListener('langchange', chargerCategoriesFormulaire);
 
   // Données envoyées : uniquement les champs conservés à l'étape 1
+  /* Champ piège (honeypot) : invisible pour les humains, rempli par les bots */
+  function injecterChampPiege() {
+    const email = document.getElementById('tool-email');
+    if (!email || document.getElementById('hp-contact-secondaire')) return;
+    const wrap = document.createElement('div');
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.style.cssText = 'position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;';
+    wrap.innerHTML = '<label>Ne pas remplir <input type="text" id="hp-contact-secondaire" name="contact_secondaire" tabindex="-1" autocomplete="off"></label>';
+    email.parentElement.appendChild(wrap);
+  }
+  injecterChampPiege();
+
   function ramasserDonnees(tier) {
     return {
       nom_outil:     document.getElementById('tool-name').value.trim(),
@@ -1003,6 +1015,7 @@ if (langSwitch && langCurrent) {
       email_contact: document.getElementById('tool-email').value.trim(),
       modele_prix:   document.getElementById('tool-prix').value,
       tier_demande:  tier,
+      contact_secondaire: document.getElementById('hp-contact-secondaire')?.value || '',
       uid: window._firebaseUser?.uid || null,
       status: 'pending',
       created_at: serverTimestamp()
@@ -1012,11 +1025,22 @@ if (langSwitch && langCurrent) {
   async function soumettre(tier, btn) {
     const langue = window.detecterLangue ? window.detecterLangue() : 'fr';
     const original = btn ? btn.textContent : '';
+    const token = turnstileToken || (window.turnstile ? window.turnstile.getResponse() : null);
+    if (!token) {
+      alert(t('sm.alertCaptcha', langue));
+      return;
+    }
     document.querySelectorAll('#plans-cards-container .btn-plan').forEach(b => b.disabled = true);
     if (btn) btn.textContent = t('soum.sendingBtn', langue);
 
     try {
-      await addDoc(collection(db, 'soumissions'), ramasserDonnees(tier));
+      const res = await fetch('https://albexia-paiement.leblancroben.workers.dev/soumettre-gratuit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...ramasserDonnees(tier), turnstile_token: token }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Erreur');
       panel2.innerHTML = `
         <div style="text-align:center;padding:2rem 0; position:relative; z-index:1;">
           <div style="font-size:3rem;margin-bottom:1rem;">✅</div>

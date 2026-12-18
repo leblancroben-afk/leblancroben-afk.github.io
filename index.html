@@ -395,7 +395,7 @@
             <p id="zone-login-erreur" style="display:none;color:#c2392b"></p>
           </div>
           <div id="zone-turnstile" style="display:none;justify-content:center;margin:12px 0">
-            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGFvyQqT8dICX8zc" data-callback="onTurnstileOk" data-theme="light"></div>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGFvyQqT8dICX8zc" data-action="soumission" data-callback="onTurnstileOk" data-theme="light"></div>
           </div>
         </div>
         <div class="actions">
@@ -752,7 +752,7 @@ async function initialiserModuleAccueil() {
     const payant = tier === 'starter' || tier === 'featured';
     document.getElementById('modal-tier').textContent = { starter: 'Starter', featured: 'Featured' }[tier] || tt('home.form.free');
     zoneLogin.style.display = payant && !window._firebaseUser ? 'block' : 'none';
-    zoneTurnstile.style.display = payant ? 'flex' : 'none';
+    zoneTurnstile.style.display = 'flex';
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -800,6 +800,18 @@ async function initialiserModuleAccueil() {
   chargerCategoriesFormulaire();
   document.addEventListener('langchange', chargerCategoriesFormulaire);
 
+  /* Champ piège (honeypot) : invisible pour les humains, rempli par les bots */
+  function injecterChampPiege() {
+    const email = document.getElementById('tool-email');
+    if (!email || document.getElementById('hp-contact-secondaire')) return;
+    const wrap = document.createElement('div');
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.style.cssText = 'position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;';
+    wrap.innerHTML = '<label>Ne pas remplir <input type="text" id="hp-contact-secondaire" name="contact_secondaire" tabindex="-1" autocomplete="off"></label>';
+    email.parentElement.appendChild(wrap);
+  }
+  injecterChampPiege();
+
   function ramasserDonnees(tier) {
     return {
       nom_outil:     document.getElementById('tool-name').value.trim(),
@@ -809,6 +821,7 @@ async function initialiserModuleAccueil() {
       email_contact: document.getElementById('tool-email').value.trim(),
       modele_prix:   document.getElementById('tool-prix').value,
       tier_demande:  tier,
+      contact_secondaire: document.getElementById('hp-contact-secondaire')?.value || '',
       uid: window._firebaseUser?.uid || null,
       status: 'pending',
       created_at: serverTimestamp()
@@ -817,8 +830,20 @@ async function initialiserModuleAccueil() {
 
   async function soumettre(tier) {
     btnSend.disabled = true;
+    const token = turnstileToken || (window.turnstile ? window.turnstile.getResponse() : null);
+    if (!token) {
+      alert(tt('sm.alertCaptcha'));
+      btnSend.disabled = false;
+      return;
+    }
     try {
-      await addDoc(collection(db, 'soumissions'), ramasserDonnees(tier));
+      const res = await fetch('https://albexia-paiement.leblancroben.workers.dev/soumettre-gratuit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...ramasserDonnees(tier), turnstile_token: token }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Erreur');
       modalBody.innerHTML = `
         <div class="modal-success">
           <div style="font-size:3rem;margin-bottom:1rem;">✅</div>

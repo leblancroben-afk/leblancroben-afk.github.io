@@ -833,6 +833,46 @@ async function initialiserModuleAccueil() {
     };
   }
 
+  const TXT_RENVOI = {
+    fr: { btn: 'Renvoyer le lien', attente: (n) => `Renvoyer le lien dans ${n} s`, envoye: 'Lien renvoyé. Pensez à vérifier les spams.', erreur: 'Impossible de renvoyer le lien pour le moment.' },
+    en: { btn: 'Resend the link', attente: (n) => `Resend the link in ${n}s`, envoye: 'Link sent again. Check your spam folder.', erreur: 'Could not resend the link right now.' },
+    es: { btn: 'Reenviar el enlace', attente: (n) => `Reenviar el enlace en ${n} s`, envoye: 'Enlace reenviado. Revisa también el spam.', erreur: 'No se pudo reenviar el enlace en este momento.' }
+  };
+  function ajouterBoutonRenvoi(conteneur, soumissionId, langue) {
+    const L = TXT_RENVOI[langue] || TXT_RENVOI.fr;
+    const bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'btn';
+    bouton.style.marginTop = '14px';
+    const info = document.createElement('div');
+    info.style.cssText = 'font-size:13px;margin-top:8px;color:var(--text-muted);';
+    conteneur.appendChild(bouton);
+    conteneur.appendChild(info);
+    let restant = 0;
+    let minuteur = null;
+    const majBouton = () => {
+      if (restant > 0) { bouton.disabled = true; bouton.textContent = L.attente(restant); }
+      else { bouton.disabled = false; bouton.textContent = L.btn; }
+    };
+    const demarrer = (sec) => {
+      restant = sec; majBouton();
+      clearInterval(minuteur);
+      minuteur = setInterval(() => { restant--; majBouton(); if (restant <= 0) clearInterval(minuteur); }, 1000);
+    };
+    bouton.addEventListener('click', async () => {
+      bouton.disabled = true;
+      try {
+        const res = await fetch('https://albexia-paiement.leblancroben.workers.dev/renvoyer-confirmation', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ soumission_id: soumissionId }),
+        });
+        const data = await res.json();
+        if (res.ok) { info.textContent = L.envoye; demarrer(30); }
+        else { info.textContent = data.error || L.erreur; demarrer(data.attente || 30); }
+      } catch (e) { info.textContent = L.erreur; demarrer(30); }
+    });
+    demarrer(30);
+  }
   async function soumettre(tier) {
     btnSend.disabled = true;
     const token = turnstileToken || (window.turnstile ? window.turnstile.getResponse() : null);
@@ -846,7 +886,7 @@ async function initialiserModuleAccueil() {
       const res = await fetch('https://albexia-paiement.leblancroben.workers.dev/soumettre-gratuit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...ramasserDonnees(tier), turnstile_token: token }),
+        body: JSON.stringify({ ...ramasserDonnees(tier), turnstile_token: token, langue: lang() }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Erreur');
@@ -854,10 +894,11 @@ async function initialiserModuleAccueil() {
         <div class="modal-success">
           <div style="font-size:3rem;margin-bottom:1rem;">✅</div>
           <h3 style="color:var(--accent2);margin-bottom:.5rem;">${tt('soum.successTitle')}</h3>
-          <p style="color:var(--text-muted);">${tt('soum.successText')}</p>
+          <p style="color:#8a4b00;background:#fff4e0;border:1px solid #f0c77a;border-radius:8px;padding:12px;margin-top:12px;font-weight:600;">${({fr:'Vérifiez votre boîte e-mail (et les spams) : un lien de confirmation vient de vous être envoyé. Cliquez dessus pour valider votre soumission. Sans cette confirmation, votre outil ne sera pas examiné.',en:'Check your inbox (and spam): a confirmation link has just been sent to you. Click it to validate your submission. Without this confirmation, your tool will not be reviewed.',es:'Revisa tu bandeja de entrada (y el spam): acabamos de enviarte un enlace de confirmación. Haz clic para validar tu envío. Sin esta confirmación, tu herramienta no será revisada.'})[lang()] || ''}</p>
           <button type="button" class="btn btn-primary" id="btnDoneClose">OK</button>
         </div>`;
       document.getElementById('btnDoneClose').addEventListener('click', () => location.reload());
+      if (data.soumission_id) ajouterBoutonRenvoi(modalBody.querySelector('.modal-success'), data.soumission_id, lang());
       btnSend.style.display = 'none';
       document.getElementById('btnCancel').style.display = 'none';
     } catch (err) {

@@ -864,7 +864,7 @@ async function initialiserModuleAccueil() {
       try {
         const res = await fetch('https://albexia-paiement.leblancroben.workers.dev/renvoyer-confirmation', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ soumission_id: soumissionId }),
+          body: JSON.stringify({ soumission_id: soumissionId, langue: langue }),
         });
         const data = await res.json();
         if (res.ok) { info.textContent = L.envoye; demarrer(30); }

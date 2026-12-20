@@ -7,6 +7,9 @@ on:
         description: "Forcer même si le sitemap perd plus de 50 % de ses URLs"
         type: boolean
         default: false
+  schedule:
+    # Chaque jour à 6h UTC, après les chaînes nocturnes (23h–0h UTC)
+    - cron: '0 6 * * *'
   push:
     branches: [main]
     paths:
@@ -19,7 +22,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: sitemap
+  group: albexia-push-main
   cancel-in-progress: false
 
 permissions:
@@ -27,7 +30,7 @@ permissions:
 
 jobs:
   sitemap:
-    # Après gen-fiches : seulement si celui-ci a réussi
+    # Après gen-fiches : seulement si celui-ci a réussi (les autres déclencheurs passent toujours)
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:

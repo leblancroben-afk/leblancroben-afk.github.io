@@ -32,7 +32,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ga4-toutes-pages
+  group: albexia-push-main
   cancel-in-progress: false
 
 jobs:
@@ -67,5 +67,6 @@ jobs:
             echo "Toutes les pages ont déjà GA4."
           else
             git commit -m "GA4 : balise ajoutée aux nouvelles pages"
+            git pull --rebase origin main
             git push
           fi

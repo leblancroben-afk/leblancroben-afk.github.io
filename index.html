@@ -395,7 +395,7 @@
             <p id="zone-login-erreur" style="display:none;color:#c2392b"></p>
           </div>
           <div id="zone-turnstile" style="display:none;justify-content:center;margin:12px 0">
-            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGFvyQqT8dICX8zc" data-action="soumission" data-callback="onTurnstileOk" data-theme="light"></div>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGFvyQqT8dICX8zc" data-action="soumission" data-appearance="always" data-callback="onTurnstileOk" data-theme="light"></div>
           </div>
         </div>
         <div class="actions">
@@ -741,6 +741,7 @@ async function initialiserModuleAccueil() {
   const btnSend = document.getElementById('btnContinue');
   const lang = () => { const l = document.documentElement.lang; return ['fr','en','es'].includes(l) ? l : (window.detecterLangue ? window.detecterLangue() : 'fr'); };
   const tt = k => (window.t ? window.t(k, lang()) : k);
+  initValidationChamps(btnSend, lang);
 
   let tierChoisi = null;
   let tierEnAttente = null;
@@ -873,6 +874,55 @@ async function initialiserModuleAccueil() {
     });
     demarrer(30);
   }
+  /* Validation champ par champ : rouge à la sortie du champ, bouton actif seulement si tout est valide */
+  function initValidationChamps(bouton, langueFn) {
+    const WORKER_VALIDATION = 'https://albexia-paiement.leblancroben.workers.dev/valider-champ';
+    const champs = [
+      { id: 'tool-url',   champ: 'url_outil' },
+      { id: 'tool-name',  champ: 'nom_outil' },
+      { id: 'tool-cat',   champ: 'categorie' },
+      { id: 'tool-prix',  champ: 'modele_prix' },
+      { id: 'tool-desc',  champ: 'description' },
+      { id: 'tool-email', champ: 'email_contact' },
+    ];
+    const etat = {};
+    const majBouton = () => {
+      if (bouton) bouton.disabled = !champs.every(c => etat[c.id] === 'ok');
+    };
+    champs.forEach(({ id, champ }) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const msg = document.createElement('div');
+      msg.style.cssText = 'color:#d93025;font-size:13px;margin-top:4px;display:none;';
+      el.insertAdjacentElement('afterend', msg);
+      const verifier = async () => {
+        let r = { ok: true };
+        try {
+          const res = await fetch(WORKER_VALIDATION, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ champ, valeur: el.value, langue: langueFn() }),
+          });
+          r = await res.json();
+        } catch (e) { r = { ok: true }; } // hors ligne : le serveur vérifiera à l'envoi
+        if (r.ok) {
+          etat[id] = 'ok';
+          el.style.borderColor = '';
+          msg.style.display = 'none';
+        } else {
+          etat[id] = 'erreur';
+          el.style.borderColor = '#d93025';
+          msg.textContent = r.error;
+          msg.style.display = 'block';
+        }
+        majBouton();
+      };
+      el.addEventListener('blur', verifier);
+      if (el.tagName === 'SELECT') el.addEventListener('change', verifier);
+    });
+    majBouton();
+  }
+
   async function soumettre(tier) {
     btnSend.disabled = true;
     const token = turnstileToken || (window.turnstile ? window.turnstile.getResponse() : null);

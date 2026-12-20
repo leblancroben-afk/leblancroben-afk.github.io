@@ -27,7 +27,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AI Character Swap","description":"Replace one or two characters in a short video from reference photos. AI recreates their complete appearance while maintaining the movement, framing and original soundtrack.","url":"https://albexia.com/tools/standard/en/ai-character-swap/","inLanguage":"en","applicationCategory":"Video & animation","offers":[{"@type":"Offer","name":"Starter","price":"11.99","priceCurrency":"USD","description":"months"},{"@type":"Offer","name":"Creator","price":"19.99","priceCurrency":"USD","description":"months"},{"@type":"Offer","name":"Pro","price":"49.99","priceCurrency":"USD","description":"months"},{"@type":"Offer","name":"Studio","price":"99.99","priceCurrency":"USD","description":"months"}],"dateModified":"2026-12-15"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://albexia.com/"},{"@type":"ListItem","position":2,"name":"Video & animation","item":"https://albexia.com/categorie/en/video-et-animation/"},{"@type":"ListItem","position":3,"name":"AI Character Swap","item":"https://albexia.com/tools/standard/en/ai-character-swap/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is AI Character Swap?","acceptedAnswer":{"@type":"Answer","text":"It is an AI tool that completely replaces one or two characters in a short video from reference photos."}},{"@type":"Question","name":"Can we replace two people at a time?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is possible to use a photo for each character, without any additional cost compared to replacing a single person."}},{"@type":"Question","name":"Is the original sound preserved?","acceptedAnswer":{"@type":"Answer","text":"Yes. The soundtrack of the source video is automatically reinstated to the result."}},{"@type":"Question","name":"Which videos can we import?","acceptedAnswer":{"@type":"Answer","text":"MP4, MOV and WebM formats are accepted. The final sequence must last a maximum of 15 seconds."}},{"@type":"Question","name":"How much does service cost?","acceptedAnswer":{"@type":"Answer","text":"One-time packages start at $3.99 for 2 credits. Monthly and annual subscriptions are also available."}},{"@type":"Question","name":"Do the purchased credits expire?","acceptedAnswer":{"@type":"Answer","text":"The credits from the one-time packages do not expire. Subscription credits are linked to their billing period and are not carried forward."}}]}</script>
-  <script src="/js/consent.js" defer></script>
 </head>
 <body>
 <nav>
@@ -276,7 +275,42 @@ function afficher() {
 </section>
       
       
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Video tutorials</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/woCP1Q_Htwo/mqdefault.jpg" alt="Wan 2.2 Animate: FREE AI Character Swap &amp; Lip-sync | ComfyUI Tutorial" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>Wan 2.2 Animate: FREE AI Character Swap &amp; Lip-sync | ComfyUI Tutorial</div><div class="tutorial-duration" data-vid-dur>10:27</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/woCP1Q_Htwo" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"woCP1Q_Htwo","titre":"Wan 2.2 Animate: FREE AI Character Swap & Lip-sync | ComfyUI Tutorial","duree":"10:27"},{"id":"ngBIJsjU8Kg","titre":"How to Swap Characters in Any Video with AI","duree":"4:30"},{"id":"bHvhYD1bZ8w","titre":"Swap Characters In Video (AI Tutorial) 🤖","duree":"3:56"},{"id":"Ni46QTLhnjo","titre":"How to Swap ANY Character in Viral AI Videos (Full Tutorial)","duree":"5:32"},{"id":"KwtII9AF8_c","titre":"How To Create UNCENSORED AI Character Swaps For ANY Video","duree":"8:05"},{"id":"KTov7unRa5E","titre":"Viggle Remake: Swap Any Character in Your Videos (Free & Local)","duree":"8:40"},{"id":"dT55XcSCqxc","titre":"How to Swap Anyone Into Any Video With AI (Higgsfield Genjutsu)","duree":"12:26"},{"id":"K3qbHtV_LJE","titre":"AI Character Swap in 2 Minutes: New Cast, Same Video (FREE)","duree":"3:43"},{"id":"r4P3hpoA1Is","titre":"MiniMax H3: Swap Any Character in Your Videos Using AI | FREE ComfyUI Tutorial","duree":"8:50"},{"id":"F7lILizZ0lw","titre":"Replace ANY Person in Your Videos with AI! (It's Scary Good)","duree":"12:03"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>FAQ</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">What is AI Character Swap?</button><div class="faq-a">It is an AI tool that completely replaces one or two characters in a short video from reference photos.</div></div><div class="faq-item"><button class="faq-q">Can we replace two people at a time?</button><div class="faq-a">Yes. It is possible to use a photo for each character, without any additional cost compared to replacing a single person.</div></div><div class="faq-item"><button class="faq-q">Is the original sound preserved?</button><div class="faq-a">Yes. The soundtrack of the source video is automatically reinstated to the result.</div></div><div class="faq-item"><button class="faq-q">Which videos can we import?</button><div class="faq-a">MP4, MOV and WebM formats are accepted. The final sequence must last a maximum of 15 seconds.</div></div><div class="faq-item"><button class="faq-q">How much does service cost?</button><div class="faq-a">One-time packages start at $3.99 for 2 credits. Monthly and annual subscriptions are also available.</div></div><div class="faq-item"><button class="faq-q">Do the purchased credits expire?</button><div class="faq-a">The credits from the one-time packages do not expire. Subscription credits are linked to their billing period and are not carried forward.</div></div></div></section>
       
       

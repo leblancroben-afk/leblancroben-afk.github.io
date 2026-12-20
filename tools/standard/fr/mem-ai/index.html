@@ -29,7 +29,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mem AI","description":"Mem est une application de notes augmentée par l’IA qui crée, recherche et organise automatiquement vos mémos, propose un API/MCP et propose un plan gratuit ainsi qu’un abonnement payant Mem X à 10 $/mois.","url":"https://albexia.com/tools/standard/fr/mem-ai/","inLanguage":"fr","applicationCategory":"Assistants IA et recherche"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://albexia.com/"},{"@type":"ListItem","position":2,"name":"Assistants IA et recherche","item":"https://albexia.com/categorie/fr/assistants-ia-et-recherche/"},{"@type":"ListItem","position":3,"name":"Mem AI","item":"https://albexia.com/tools/standard/fr/mem-ai/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Comment accéder à la version gratuite ?","acceptedAnswer":{"@type":"Answer","text":"Inscrivez‑vous sur mem.ai, choisissez le plan gratuit et bénéficiez de création, édition, recherche illimitée et 5 GB de stockage. Aucun paiement n’est requis."}},{"@type":"Question","name":"Quelles sont les limites du plan gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Le plan gratuit offre 5 GB de stockage, pièces jointes jusqu’à 25 MB et aucune fonctionnalité d’organisation avancée IA réservée aux plans payants."}},{"@type":"Question","name":"Comment fonctionne le plan Mem X ?","acceptedAnswer":{"@type":"Answer","text":"Mem X, à 10 $/mois, active l’organisation auto‑IA, des suggestions contextuelles et des capacités d’intégration avancées. Le paiement se fait mensuellement ou annuellement avec remise."}},{"@type":"Question","name":"Puis‑je intégrer Mem à d’autres IA comme ChatGPT ?","acceptedAnswer":{"@type":"Answer","text":"Oui, grâce au protocole MCP, vous pouvez connecter Mem à des modèles comme Claude ou ChatGPT, permettant à ces IA de lire et écrire dans votre espace de notes."}},{"@type":"Question","name":"Existe‑t‑il une API publique ?","acceptedAnswer":{"@type":"Answer","text":"Une API REST est disponible, documentée sur help.mem.ai. Elle permet de créer, lire, rechercher et gérer les collections de notes via des requêtes HTTP."}}]}</script>
-  <script src="/js/consent.js" defer></script>
 </head>
 <body>
 <nav>
@@ -282,7 +281,42 @@ function afficher() {
   <div class="fo-prompt-list"><div class="fo-prompt"><pre>Contexte : vous avez un compte Mem avec l’API activée.</pre><button type="button" class="fo-copy" data-copy="Contexte : vous avez un compte Mem avec l’API activée." data-label="Copier" data-done="Copié">Copier</button></div><div class="fo-prompt"><pre>Tâche : créer une note résumant les points clés d’un article.</pre><button type="button" class="fo-copy" data-copy="Tâche : créer une note résumant les points clés d’un article." data-label="Copier" data-done="Copié">Copier</button></div><div class="fo-prompt"><pre>Format : JSON contenant title, summary, tags.</pre><button type="button" class="fo-copy" data-copy="Format : JSON contenant title, summary, tags." data-label="Copier" data-done="Copié">Copier</button></div><div class="fo-prompt"><pre>Contraintes : moins de 200 mots, inclure le lien source.</pre><button type="button" class="fo-copy" data-copy="Contraintes : moins de 200 mots, inclure le lien source." data-label="Copier" data-done="Copié">Copier</button></div><div class="fo-prompt"><pre>Contexte : vous utilisez le protocole MCP avec Claude.</pre><button type="button" class="fo-copy" data-copy="Contexte : vous utilisez le protocole MCP avec Claude." data-label="Copier" data-done="Copié">Copier</button></div></div>
 </section><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fo-copy');if(!b)return;var t=b.getAttribute('data-copy')||'';var label=b.getAttribute('data-label')||'';var done=b.getAttribute('data-done')||'';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent=done;setTimeout(function(){b.textContent=label;},1500);});}});</script>
       
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Tutoriels vidéo</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/ip2wTWLXH3w/mqdefault.jpg" alt="Mem AI Tutorial 2026: Build Your AI-Powered Second Brain for Notes, Tasks &amp; Research" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>Mem AI Tutorial 2026: Build Your AI-Powered Second Brain for Notes, Tasks &amp; Research</div><div class="tutorial-duration" data-vid-dur>1:32</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/ip2wTWLXH3w" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"ip2wTWLXH3w","titre":"Mem AI Tutorial 2026: Build Your AI-Powered Second Brain for Notes, Tasks & Research","duree":"1:32"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>Questions fréquentes</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">Comment accéder à la version gratuite ?</button><div class="faq-a">Inscrivez‑vous sur mem.ai, choisissez le plan gratuit et bénéficiez de création, édition, recherche illimitée et 5 GB de stockage. Aucun paiement n’est requis.</div></div><div class="faq-item"><button class="faq-q">Quelles sont les limites du plan gratuit ?</button><div class="faq-a">Le plan gratuit offre 5 GB de stockage, pièces jointes jusqu’à 25 MB et aucune fonctionnalité d’organisation avancée IA réservée aux plans payants.</div></div><div class="faq-item"><button class="faq-q">Comment fonctionne le plan Mem X ?</button><div class="faq-a">Mem X, à 10 $/mois, active l’organisation auto‑IA, des suggestions contextuelles et des capacités d’intégration avancées. Le paiement se fait mensuellement ou annuellement avec remise.</div></div><div class="faq-item"><button class="faq-q">Puis‑je intégrer Mem à d’autres IA comme ChatGPT ?</button><div class="faq-a">Oui, grâce au protocole MCP, vous pouvez connecter Mem à des modèles comme Claude ou ChatGPT, permettant à ces IA de lire et écrire dans votre espace de notes.</div></div><div class="faq-item"><button class="faq-q">Existe‑t‑il une API publique ?</button><div class="faq-a">Une API REST est disponible, documentée sur help.mem.ai. Elle permet de créer, lire, rechercher et gérer les collections de notes via des requêtes HTTP.</div></div></div></section>
       
       

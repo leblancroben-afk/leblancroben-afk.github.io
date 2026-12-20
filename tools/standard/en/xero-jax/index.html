@@ -27,7 +27,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Xero (JAX)","description":"Online accounting software for SMEs: billing, bank reconciliation, receipt capture and IA JAX assistant for routine tasks.","url":"https://albexia.com/tools/standard/en/xero-jax/","inLanguage":"en","applicationCategory":"Finance","offers":[{"@type":"Offer","name":"Early","price":"27","priceCurrency":"USD","description":"/ month"},{"@type":"Offer","name":"Growing","price":"59","priceCurrency":"USD","description":"/ month"},{"@type":"Offer","name":"Established","price":"97","priceCurrency":"USD","description":"/ month"}],"dateModified":"2026-12-19"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://albexia.com/"},{"@type":"ListItem","position":2,"name":"Finance","item":"https://albexia.com/categorie/en/finance/"},{"@type":"ListItem","position":3,"name":"Xero (JAX)","item":"https://albexia.com/tools/standard/en/xero-jax/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Xero offer a free trial?","acceptedAnswer":{"@type":"Answer","text":"Yeah, a month at $0 on any plan."}},{"@type":"Question","name":"What is JAX doing?","acceptedAnswer":{"@type":"Answer","text":"He's Xero's IA Assistant: he manages routine tasks and instantly answers questions about your finances."}},{"@type":"Question","name":"Is the bank reconciliation automatic?","acceptedAnswer":{"@type":"Answer","text":"Yes in Growing and Established. In Early, this is an option included with AI Automation."}}]}</script>
-  <script src="/js/consent.js" defer></script>
 </head>
 <body>
 <nav>
@@ -280,7 +279,42 @@ function afficher() {
   <div class="fo-prompt-list"><div class="fo-prompt"><pre>What is my current cash balance and which customer bills are late?</pre><button type="button" class="fo-copy" data-copy="What is my current cash balance and which customer bills are late?" data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Summarize last month's expenditures by category</pre><button type="button" class="fo-copy" data-copy="Summarize last month's expenditures by category" data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Which supplier invoices expire this week?</pre><button type="button" class="fo-copy" data-copy="Which supplier invoices expire this week?" data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Which customers have unpaid invoices for more than 30 days?</pre><button type="button" class="fo-copy" data-copy="Which customers have unpaid invoices for more than 30 days?" data-label="Copy" data-done="Copied">Copy</button></div><div class="fo-prompt"><pre>Compare my turnover this quarter with the previous</pre><button type="button" class="fo-copy" data-copy="Compare my turnover this quarter with the previous" data-label="Copy" data-done="Copied">Copy</button></div></div>
 </section><script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fo-copy');if(!b)return;var t=b.getAttribute('data-copy')||'';var label=b.getAttribute('data-label')||'';var done=b.getAttribute('data-done')||'';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent=done;setTimeout(function(){b.textContent=label;},1500);});}});</script>
       
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Video tutorials</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/uMv-6YaZ_-s/mqdefault.jpg" alt="Automate invoices in Xero using JAX" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>Automate invoices in Xero using JAX</div><div class="tutorial-duration" data-vid-dur>2:21</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/uMv-6YaZ_-s" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"uMv-6YaZ_-s","titre":"Automate invoices in Xero using JAX","duree":"2:21"},{"id":"VYEFRdCfjpM","titre":"How to get help in Xero using JAX: A step-by-step guide","duree":"1:43"},{"id":"rpW1Dz_um_Y","titre":"How to check what you're owed in Xero using JAX","duree":"2:09"},{"id":"gYRmt_DqhjE","titre":"Xero data insights made easy: Unlock key financial information with JAX","duree":"2:34"},{"id":"etxb4s1vsiQ","titre":"How to create a quote in Xero using JAX","duree":"1:39"},{"id":"uOBCDsxw-kc","titre":"AI for Bookkeeping: 6 Use Cases with Xero's AI, JAX (AI Accounting)","duree":"9:49"},{"id":"VihA76x6efA","titre":"What is JAX? | JAX Overview & How to Use JAX with Xero | Beginner Tutorial #xero #jax #xerotutorial","duree":"4:06"},{"id":"ls72gHMmvEI","titre":"How to get help in Xero using JAX (Full 2026 Guide)","duree":"1:56"},{"id":"8PMkzGgV5e0","titre":"Learn 80% of XERO in Under 20 Minutes","duree":"18:10"},{"id":"_DOscTfywAA","titre":"Learn Xero in 11 Minutes (Beginner Tutorial 2026)","duree":"11:29"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>FAQ</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">Does Xero offer a free trial?</button><div class="faq-a">Yeah, a month at $0 on any plan.</div></div><div class="faq-item"><button class="faq-q">What is JAX doing?</button><div class="faq-a">He's Xero's IA Assistant: he manages routine tasks and instantly answers questions about your finances.</div></div><div class="faq-item"><button class="faq-q">Is the bank reconciliation automatic?</button><div class="faq-a">Yes in Growing and Established. In Early, this is an option included with AI Automation.</div></div></div></section>
       
       

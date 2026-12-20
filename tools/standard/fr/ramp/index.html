@@ -29,7 +29,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ramp","description":"Plateforme de gestion des dépenses avec cartes corporate, comptes fournisseurs et IA qui code les transactions, rapproche les comptes et synchronise l'ERP.","url":"https://albexia.com/tools/standard/fr/ramp/","inLanguage":"fr","applicationCategory":"Finance","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"/ mois / utilisateur"},{"@type":"Offer","name":"Plus","price":"15","priceCurrency":"USD","description":"/ mois / utilisateur"}],"dateModified":"2026-12-19"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://albexia.com/"},{"@type":"ListItem","position":2,"name":"Finance","item":"https://albexia.com/categorie/fr/finance/"},{"@type":"ListItem","position":3,"name":"Ramp","item":"https://albexia.com/tools/standard/fr/ramp/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ramp est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, l'offre Free est à 0 $/mois/utilisateur. Plus coûte 15 $/mois/utilisateur, plus des frais de plateforme."}},{"@type":"Question","name":"Avec quels logiciels comptables Ramp fonctionne-t-il ?","acceptedAnswer":{"@type":"Answer","text":"QuickBooks Online et Xero en Free. NetSuite, Sage Intacct, Acumatica et Dynamics 365 Business Central en Plus."}},{"@type":"Question","name":"Qui a fondé Ramp ?","acceptedAnswer":{"@type":"Answer","text":"Eric Glyman, Karim Atiyeh et Gene Lee, en mars 2019."}}]}</script>
-  <script src="/js/consent.js" defer></script>
 </head>
 <body>
 <nav>
@@ -274,7 +273,42 @@ function afficher() {
       
       
       
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Tutoriels vidéo</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/yazRO0jRTag/mqdefault.jpg" alt="Meet Ramp: A smart finance operations platform that saves you time and money" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>Meet Ramp: A smart finance operations platform that saves you time and money</div><div class="tutorial-duration" data-vid-dur>2:39</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/yazRO0jRTag" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"yazRO0jRTag","titre":"Meet Ramp: A smart finance operations platform that saves you time and money","duree":"2:39"},{"id":"6Yp_FpNY4Qc","titre":"Ramp Bill Pay Product Overview","duree":"3:49"},{"id":"bKFbAiDRvb8","titre":"Getting started in Ramp (for admins)","duree":"3:02"},{"id":"k8lQER8Pzc4","titre":"Ramp Financial Software Newbie Tutorial/Demo + Review","duree":"8:22"},{"id":"X13FJAmBDlk","titre":"How to Use Ramp - Beginners Guide 2022","duree":"11:16"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>Questions fréquentes</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">Ramp est-il gratuit ?</button><div class="faq-a">Oui, l'offre Free est à 0 $/mois/utilisateur. Plus coûte 15 $/mois/utilisateur, plus des frais de plateforme.</div></div><div class="faq-item"><button class="faq-q">Avec quels logiciels comptables Ramp fonctionne-t-il ?</button><div class="faq-a">QuickBooks Online et Xero en Free. NetSuite, Sage Intacct, Acumatica et Dynamics 365 Business Central en Plus.</div></div><div class="faq-item"><button class="faq-q">Qui a fondé Ramp ?</button><div class="faq-a">Eric Glyman, Karim Atiyeh et Gene Lee, en mars 2019.</div></div></div></section>
       
       

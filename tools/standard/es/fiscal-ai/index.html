@@ -27,7 +27,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fiscal.ai","description":"Plataforma de datos financieros para la investigación de acciones: Terminal, API de datos y conectores MCP para herramientas AI, con datos verificados rastreables a la fuente.","url":"https://albexia.com/tools/standard/es/fiscal-ai/","inLanguage":"es","applicationCategory":"Finance","offers":[{"@type":"Offer","name":"Pro","price":"39","priceCurrency":"USD","description":"/ mes"},{"@type":"Offer","name":"Max","price":"79","priceCurrency":"USD","description":"/ mes"},{"@type":"Offer","name":"MCP","price":"79","priceCurrency":"USD","description":"/ mes"}],"dateModified":"2026-12-19"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://albexia.com/"},{"@type":"ListItem","position":2,"name":"Finance","item":"https://albexia.com/categorie/es/finance/"},{"@type":"ListItem","position":3,"name":"Fiscal.ai","item":"https://albexia.com/tools/standard/es/fiscal-ai/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Impuestos. ¿Ofreció un juicio gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí, 7 días incluidos en el registro para Terminal y MCP."}},{"@type":"Question","name":"¿Qué productos ofrece Tax.ai?","acceptedAnswer":{"@type":"Answer","text":"Un terminal de búsqueda, los conectores API de datos y MCP."}},{"@type":"Question","name":"¿Qué áreas cubre la API?","acceptedAnswer":{"@type":"Answer","text":"Estados Unidos, Canadá, ADR, Reino Unido y Unión Europea."}}]}</script>
-  <script src="/js/consent.js" defer></script>
 </head>
 <body>
 <nav>
@@ -276,7 +275,42 @@ function afficher() {
 </section>
       
       
-      
+      <section class="fo-card" id="fo-tutoriels"><h2>Tutoriales en vídeo</h2><div class="tutorials-list"><div class="tutorial-item" id="fo-video-jour">
+      <div class="tutorial-header" onclick="toggleTutorial('fo-video-jour')">
+        <div class="tutorial-thumb"><img data-vid-img src="https://img.youtube.com/vi/HI-mYpq0EyM/mqdefault.jpg" alt="Fiscal.ai Tutorial: Learn Fiscal.ai in Less Than 12 Minutes" loading="lazy">
+          <div class="tutorial-thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="tutorial-meta"><div class="tutorial-title" data-vid-title>Fiscal.ai Tutorial: Learn Fiscal.ai in Less Than 12 Minutes</div><div class="tutorial-duration" data-vid-dur>11:59</div></div>
+        <button class="tutorial-toggle">▾</button>
+      </div>
+      <div class="tutorial-video"><div class="tutorial-video-inner">
+        <iframe data-vid-frame data-src="https://www.youtube.com/embed/HI-mYpq0EyM" frameborder="0" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;display:block;"></iframe>
+      </div></div>
+    </div></div><script type="application/json" id="fo-videos">[{"id":"HI-mYpq0EyM","titre":"Fiscal.ai Tutorial: Learn Fiscal.ai in Less Than 12 Minutes","duree":"11:59"},{"id":"QY-AuBYnGoY","titre":"How to Use Fiscal.ai | Platform Tutorial","duree":"12:59"},{"id":"yxdBTBajeVY","titre":"Fiscal.ai Terminal Tutorial: How to Use Fiscal.ai","duree":"15:14"},{"id":"dG0R12fwSmU","titre":"How to USE Fiscal.ai for Beginners","duree":"12:10"},{"id":"UXYSiAY047E","titre":"Fiscal.ai 2026 Review: Worth $84? (Analyzing $MSFT)","duree":"11:59"},{"id":"a0XBnGv6DRQ","titre":"Fiscal.ai Charting Tutorial","duree":"9:18"},{"id":"ktCoc7Eg6_0","titre":"Fiscal.ai Dashboard Tutorial","duree":"8:46"},{"id":"yXz3ryyA0Qk","titre":"Fiscal.ai Screener Tutorial","duree":"4:16"},{"id":"ils0_m1QCEw","titre":"Fiscal.ai DCF Tutorial","duree":"4:08"},{"id":"3CBti_NAtp8","titre":"Présentation Fiscal.ai (Finchat) - Trouver et Analyser les actions 📊- Journal d'un investisseur ep7","duree":"22:12"}]</script><script>
+  function toggleTutorial(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.tutorial-item.open').forEach(el => {
+      if (el.id !== id) { el.classList.remove('open'); const f = el.querySelector('iframe'); if (f) f.src=''; }
+    });
+    if (isOpen) { item.classList.remove('open'); const f = item.querySelector('iframe'); if (f) f.src=''; }
+    else { item.classList.add('open'); const f = item.querySelector('iframe[data-src]'); if (f && !f.src) f.src=f.dataset.src; }
+  }
+</script><script>
+(function(){
+  var box=document.getElementById('fo-video-jour'), src=document.getElementById('fo-videos');
+  if(!box||!src) return;
+  var list=[]; try{ list=JSON.parse(src.textContent)||[]; }catch(e){ return; }
+  if(!list.length) return;
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var get=function(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return +parts[i].value; } return 0; };
+  var jour=Math.floor(Date.UTC(get('year'),get('month')-1,get('day'))/86400000);
+  var v=list[((jour%list.length)+list.length)%list.length];
+  var img=box.querySelector('[data-vid-img]');
+  img.src='https://img.youtube.com/vi/'+v.id+'/mqdefault.jpg'; img.alt=v.titre;
+  box.querySelector('[data-vid-title]').textContent=v.titre;
+  box.querySelector('[data-vid-dur]').textContent=v.duree;
+  box.querySelector('[data-vid-frame]').setAttribute('data-src','https://www.youtube.com/embed/'+v.id);
+})();</script></section>
       <section class="fo-card" id="fo-faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><div class="faq-item"><button class="faq-q">Impuestos. ¿Ofreció un juicio gratis?</button><div class="faq-a">Sí, 7 días incluidos en el registro para Terminal y MCP.</div></div><div class="faq-item"><button class="faq-q">¿Qué productos ofrece Tax.ai?</button><div class="faq-a">Un terminal de búsqueda, los conectores API de datos y MCP.</div></div><div class="faq-item"><button class="faq-q">¿Qué áreas cubre la API?</button><div class="faq-a">Estados Unidos, Canadá, ADR, Reino Unido y Unión Europea.</div></div></div></section>
       
 <section class="fo-card" id="fo-api"><h2>API</h2>

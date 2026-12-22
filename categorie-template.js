@@ -559,52 +559,164 @@ function genererCategoriesPopulaires(autresCategories, langue, hubUrl) {
 // Page hub /categorie/{langue}/ — liste TOUTES les catégories de cette
 // langue. Statique, pas de dépendance à app.js (juste un filtre de
 // recherche client très simple, sans framework).
+// Tronque à max caractères, coupé à la fin d'un mot, avec « … ».
+function tronquerDescription(texte, max) {
+  const t = (texte || '').trim();
+  if (t.length <= max) return t;
+  const coupe = t.slice(0, max);
+  const dernierEspace = coupe.lastIndexOf(' ');
+  const base = dernierEspace > 0 ? coupe.slice(0, dernierEspace) : coupe;
+  return base.replace(/[\s,;:.]+$/, '') + '…';
+}
+
+// ─── Textes fixes de la page hub (FR / EN / ES) ───
+const HUB_TXT = {
+  fr: {
+    eyebrow: "L'univers des outils d'intelligence artificielle",
+    h1: "Chaque domaine a ses propres possibilités.",
+    lead: "De la création artistique au développement informatique, de la recherche à la finance, découvrez les domaines dans lesquels l'intelligence artificielle transforme les façons de travailler, de créer et d'imaginer. Explorez les catégories Albexia et trouvez votre prochain outil.",
+    ctaCats: "Explorer les catégories ↓", ctaTools: "Voir les outils ↗",
+    heroLabel: "Créer. Explorer. Innover.",
+    statTools: "Outils référencés", statCats: "Catégories disponibles", statLangs: "Langues de découverte",
+    repEyebrow: "Le répertoire Albexia", repTitle: "Toutes les catégories",
+    repLead: "Parcourez les différents domaines et découvrez les solutions qui correspondent à vos activités.",
+    domains: "domaines à explorer", outil: "outil", outils: "outils",
+    discEyebrow: "Continuer la découverte", discTitle: "Plus qu'un simple répertoire.",
+    discLead: "Albexia rassemble également des ressources pour apprendre, comparer et découvrir les applications de l'intelligence artificielle.",
+    res: [
+      ["Tutoriels", "Apprenez à utiliser les outils et découvrez leurs possibilités à travers des guides pratiques.", "/tutoriels/"],
+      ["Glossaire IA", "Comprenez les notions, les concepts et le vocabulaire de l'intelligence artificielle.", "/glossaire/"],
+      ["Blog Albexia", "Retrouvez des analyses, des découvertes et des comparatifs consacrés à l'IA.", "/blog/"],
+    ],
+    stepsEyebrow: "Bien commencer", stepsTitle: "Comment explorer Albexia ?",
+    steps: [
+      ["Identifiez votre besoin", "Choisissez un domaine correspondant à votre activité ou à votre projet."],
+      ["Découvrez les solutions", "Parcourez les fiches détaillées pour comprendre les fonctionnalités et les usages."],
+      ["Faites votre choix", "Utilisez les informations et les comparatifs pour mieux orienter votre sélection."],
+    ],
+    famEyebrow: "Un écosystème en évolution",
+    famTitle: "L'intelligence artificielle ouvre de nouveaux horizons.",
+    famText: "Les outils IA ne répondent pas tous aux mêmes besoins. Certains accompagnent les créateurs, d'autres facilitent le travail des développeurs, des chercheurs ou des entreprises. Organiser ces solutions par domaine permet de mieux comprendre leurs usages et de découvrir des possibilités parfois méconnues.",
+    famCta: "Explorer les comparatifs ↗",
+    finEyebrow: "Votre prochaine découverte commence ici",
+    finTitle: "Explorez les possibilités de l'IA.",
+    finText: "Des centaines de possibilités à découvrir, un univers de solutions à explorer. Trouvez votre prochain outil avec Albexia.",
+    finCta: "Explorer tous les outils ↗",
+  },
+  en: {
+    eyebrow: "The world of artificial intelligence tools",
+    h1: "Every field has its own possibilities.",
+    lead: "From artistic creation to software development, from research to finance, discover the fields where artificial intelligence changes the way we work, create and imagine. Explore Albexia's categories and find your next tool.",
+    ctaCats: "Explore the categories ↓", ctaTools: "See the tools ↗",
+    heroLabel: "Create. Explore. Innovate.",
+    statTools: "Tools listed", statCats: "Available categories", statLangs: "Discovery languages",
+    repEyebrow: "The Albexia directory", repTitle: "All categories",
+    repLead: "Browse the different fields and discover the solutions that match your activities.",
+    domains: "fields to explore", outil: "tool", outils: "tools",
+    discEyebrow: "Keep exploring", discTitle: "More than a simple directory.",
+    discLead: "Albexia also offers resources to learn, compare and discover artificial intelligence applications.",
+    res: [
+      ["Tutorials", "Learn how to use the tools and discover what they can do through practical guides.", "/tutoriels/"],
+      ["AI glossary", "Understand the key notions, concepts and vocabulary of artificial intelligence.", "/glossaire/"],
+      ["Albexia blog", "Read analyses, discoveries and comparisons about AI.", "/blog/"],
+    ],
+    stepsEyebrow: "Getting started", stepsTitle: "How to explore Albexia?",
+    steps: [
+      ["Define your need", "Choose a field that matches your activity or your project."],
+      ["Discover the solutions", "Read the detailed pages to understand features and uses."],
+      ["Make your choice", "Use the information and comparisons to guide your selection."],
+    ],
+    famEyebrow: "An evolving ecosystem",
+    famTitle: "Artificial intelligence opens new horizons.",
+    famText: "AI tools do not all meet the same needs. Some support creators, others help developers, researchers or companies. Organising these solutions by field helps you understand their uses and discover possibilities that are sometimes overlooked.",
+    famCta: "Explore the comparisons ↗",
+    finEyebrow: "Your next discovery starts here",
+    finTitle: "Explore what AI can do.",
+    finText: "Hundreds of possibilities to discover, a whole universe of solutions to explore. Find your next tool with Albexia.",
+    finCta: "Explore all the tools ↗",
+  },
+  es: {
+    eyebrow: "El universo de las herramientas de inteligencia artificial",
+    h1: "Cada campo tiene sus propias posibilidades.",
+    lead: "Desde la creación artística hasta el desarrollo informático, desde la investigación hasta las finanzas, descubre los campos en los que la inteligencia artificial transforma la forma de trabajar, crear e imaginar. Explora las categorías de Albexia y encuentra tu próxima herramienta.",
+    ctaCats: "Explorar las categorías ↓", ctaTools: "Ver las herramientas ↗",
+    heroLabel: "Crear. Explorar. Innovar.",
+    statTools: "Herramientas listadas", statCats: "Categorías disponibles", statLangs: "Idiomas de descubrimiento",
+    repEyebrow: "El directorio de Albexia", repTitle: "Todas las categorías",
+    repLead: "Recorre los distintos campos y descubre las soluciones que se adaptan a tus actividades.",
+    domains: "campos por explorar", outil: "herramienta", outils: "herramientas",
+    discEyebrow: "Sigue descubriendo", discTitle: "Más que un simple directorio.",
+    discLead: "Albexia también reúne recursos para aprender, comparar y descubrir las aplicaciones de la inteligencia artificial.",
+    res: [
+      ["Tutoriales", "Aprende a usar las herramientas y descubre sus posibilidades con guías prácticas.", "/tutoriels/"],
+      ["Glosario IA", "Comprende las nociones, los conceptos y el vocabulario de la inteligencia artificial.", "/glossaire/"],
+      ["Blog de Albexia", "Encuentra análisis, descubrimientos y comparativas sobre la IA.", "/blog/"],
+    ],
+    stepsEyebrow: "Para empezar", stepsTitle: "¿Cómo explorar Albexia?",
+    steps: [
+      ["Identifica tu necesidad", "Elige un campo que corresponda a tu actividad o a tu proyecto."],
+      ["Descubre las soluciones", "Lee las fichas detalladas para entender las funciones y los usos."],
+      ["Toma tu decisión", "Usa la información y las comparativas para orientar tu selección."],
+    ],
+    famEyebrow: "Un ecosistema en evolución",
+    famTitle: "La inteligencia artificial abre nuevos horizontes.",
+    famText: "Las herramientas de IA no responden todas a las mismas necesidades. Algunas acompañan a los creadores, otras facilitan el trabajo de los desarrolladores, los investigadores o las empresas. Organizar estas soluciones por campo permite entender mejor sus usos y descubrir posibilidades a veces desconocidas.",
+    famCta: "Explorar las comparativas ↗",
+    finEyebrow: "Tu próximo descubrimiento empieza aquí",
+    finTitle: "Explora las posibilidades de la IA.",
+    finText: "Cientos de posibilidades por descubrir, un universo de soluciones por explorar. Encuentra tu próxima herramienta con Albexia.",
+    finCta: "Explorar todas las herramientas ↗",
+  },
+};
+
+// Images du prototype (chemins Unsplash, à migrer plus tard sur le domaine Albexia).
+const HUB_IMG = {
+  heroMain: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85",
+  heroTop:  "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=600&q=85",
+  heroBot:  "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=600&q=85",
+  res: [
+    "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80",
+  ],
+  fam:   "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85",
+  final: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1500&q=85",
+};
+
 function genererPageHub(langue, categories, helpers) {
   const { navHTML, footerHTML, seoHeadTags, sharedJS, R, SITE_ORIGIN, escHtml } = helpers;
-  const tri = [...categories].sort((a, b) => b.count - a.count);
+  const T = HUB_TXT[langue] || HUB_TXT.fr;
+  // Une carte n'apparaît que si la catégorie a une description dans cette langue.
+  const tri = categories
+    .filter(c => (libelleCategorie(c.name, langue).desc || '').trim() !== '')
+    .sort((a, b) => b.count - a.count);
   const total = tri.reduce((s, c) => s + c.count, 0);
+  const N = tri.length;
+  const pad = n => String(n).padStart(2, '0');
 
-  // Moyenne pondérée par le nombre d'outils de chaque catégorie — vraie
-  // donnée calculée depuis t.note, pas un chiffre décoratif.
-  const catsAvecNote = tri.filter(c => c.noteMoyenne !== null);
-  const noteGlobale = catsAvecNote.length
-    ? catsAvecNote.reduce((s, c) => s + c.noteMoyenne * c.count, 0) / catsAvecNote.reduce((s, c) => s + c.count, 0)
-    : null;
-
-  const titre = { fr: 'Toutes les catégories', en: 'All categories', es: 'Todas las categorías' }[langue] || 'Toutes les catégories';
   const hubSeo = helpers.hubSeo || {};
-  const titreTag = hubSeo['meta_title_' + langue] || `${titre} — Albexia (${total} outils IA)`;
-
-  const sousTitre = {
-    fr: "Explorez toutes nos catégories d'outils IA",
-    en: 'Browse all our AI tool categories',
-    es: 'Explora todas nuestras categorías de herramientas de IA',
-  }[langue] || '';
-  const searchPh = {
-    fr: 'Rechercher une catégorie...', en: 'Search a category...', es: 'Buscar una categoría...',
-  }[langue] || 'Rechercher une catégorie...';
-  const statToolsLabel = { fr: 'Outils au total', en: 'Total tools', es: 'Herramientas en total' }[langue] || 'Outils au total';
-  const statCatsLabel  = { fr: 'Catégories', en: 'Categories', es: 'Categorías' }[langue] || 'Catégories';
-  const statRatingLabel = { fr: 'Note moyenne', en: 'Average rating', es: 'Valoración media' }[langue] || 'Note moyenne';
-  const popularLabel = { fr: 'Catégories populaires', en: 'Popular categories', es: 'Categorías populares' }[langue] || 'Catégories populaires';
-
-  const descTagDefaut = `${sousTitre} — ${total} outils IA classés dans ${tri.length} catégories.`;
-  const descTag = hubSeo['meta_desc_' + langue] || descTagDefaut;
+  const titreTag = hubSeo['meta_title_' + langue] || `${T.repTitle} — Albexia (${total} outils IA)`;
+  const descTag = hubSeo['meta_desc_' + langue] || `${T.repLead} — ${total} outils IA dans ${N} catégories.`;
   const langueUrls = {};
-  // Le hub existe pour chaque langue ayant ≥1 catégorie — on ne peut pas
-  // savoir ici lesquelles sans info supplémentaire, donc pas de hreflang
-  // multi-langue pour le hub (juste canonical) pour rester simple et honnête.
   langueUrls[langue] = `${SITE_ORIGIN}/categorie/${langue}/`;
   const { canonicalUrl } = seoHeadTags(langue, langueUrls);
 
-  const tuiles = tri.map(c => {
-    const meta = CATEGORY_META[c.name] || CATEGORY_META._default;
+  const cartes = tri.map((c, i) => {
     const i18n = libelleCategorie(c.name, langue);
-    return `<a class="hub-cat-tile" href="/categorie/${langue}/${c.slug}/" data-name="${escHtml(i18n.name.toLowerCase())}">
-      <span class="hub-cat-name">${escHtml(i18n.name)}</span>
-      <span class="hub-cat-count">${c.count} ${u('tools', langue)}</span>
-    </a>`;
+    return `<a class="hub-card" href="/categorie/${langue}/${c.slug}/">
+        <div class="hub-card-num">${pad(i + 1)} / ${pad(N)}</div>
+        <div class="hub-card-body">
+          <h3>${escHtml(i18n.name)}</h3>
+          <p>${escHtml(tronquerDescription(i18n.desc, 300))}</p>
+        </div>
+        <div class="hub-card-foot"><span><strong>${c.count}</strong> ${c.count > 1 ? T.outils : T.outil}</span><span class="hub-arrow">↗</span></div>
+      </a>`;
   }).join('');
+
+  const etapes = T.steps.map((st, i) => `
+      <article class="hub-step"><div class="hub-step-num">${pad(i + 1)}</div><h3>${escHtml(st[0])}</h3><p>${escHtml(st[1])}</p></article>`).join('');
+  const ressources = T.res.map((r, i) => `
+      <a class="hub-explore-card" href="${r[2]}"><img loading="lazy" src="${HUB_IMG.res[i]}" alt=""><div><h3>${escHtml(r[0])}</h3><p>${escHtml(r[1])}</p></div></a>`).join('');
 
   return `<!DOCTYPE html>
 <html lang="${langue}" data-static-lang>
@@ -617,61 +729,97 @@ function genererPageHub(langue, categories, helpers) {
 <link rel="canonical" href="${canonicalUrl}">
 <link rel="stylesheet" href="${R}css/style.css">
 <link rel="stylesheet" href="${R}css/categorie.css">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${R}css/hub-categories.css">
   <link rel="stylesheet" href="${R}css/themes.css">
 </head>
 <body>
 
 ${navHTML(langue)}
 
-<main class="cat-page">
-  <div class="container">
-    <div class="hub-header">
-      <h1>${escHtml(titre)}</h1>
-      <p>${escHtml(sousTitre)}</p>
-    </div>
+<main class="hub-page">
 
-    <div class="search-wrap">
-      <span class="search-icon">⌕</span>
-      <input class="search-input" id="hub-search" type="text" placeholder="${escHtml(searchPh)}" autocomplete="off">
-    </div>
-
-    <div class="hub-stats-bar">
-      <div class="cat-stat">
-        <span class="cat-stat-ico">▦</span>
-        <div><strong>${total}</strong><span>${statToolsLabel}</span></div>
+  <section class="hub-hero">
+    <div class="hub-wrap hub-hero-layout">
+      <div>
+        <div class="hub-eyebrow">${escHtml(T.eyebrow)}</div>
+        <h1>${escHtml(T.h1)}</h1>
+        <p class="hub-hero-copy">${escHtml(T.lead)}</p>
+        <div class="hub-actions">
+          <a href="#categories" class="hub-btn-dark">${escHtml(T.ctaCats)}</a>
+          <a href="/index.html#tools" class="hub-btn-light">${escHtml(T.ctaTools)}</a>
+        </div>
       </div>
-      <div class="cat-stat">
-        <span class="cat-stat-ico">☰</span>
-        <div><strong>${tri.length}</strong><span>${statCatsLabel}</span></div>
+      <div class="hub-gallery">
+        <div class="hub-gallery-main">
+          <img src="${HUB_IMG.heroMain}" alt="">
+          <div class="hub-gallery-label">${escHtml(T.heroLabel)}</div>
+        </div>
+        <img src="${HUB_IMG.heroTop}" alt="">
+        <img src="${HUB_IMG.heroBot}" alt="">
       </div>
-      ${noteGlobale !== null ? `
-      <div class="cat-stat">
-        <span class="cat-stat-ico">✦</span>
-        <div><strong>${noteGlobale.toFixed(1)}</strong><span>${statRatingLabel}</span></div>
-      </div>` : ''}
+    </div>
+  </section>
+
+  <div class="hub-wrap">
+
+    <div class="hub-stats">
+      <div class="hub-stat"><strong>${total}</strong><span>${T.statTools}</span></div>
+      <div class="hub-stat"><strong>${N}</strong><span>${T.statCats}</span></div>
+      <div class="hub-stat"><strong>03</strong><span>${T.statLangs}</span></div>
     </div>
 
-    <h2 class="hub-section-title">${popularLabel}</h2>
-    <div class="hub-grid" id="hub-grid">
-      ${tuiles}
-    </div>
+    <section id="categories" class="hub-section">
+      <div class="hub-section-head">
+        <div>
+          <div class="hub-eyebrow">${escHtml(T.repEyebrow)}</div>
+          <h2>${escHtml(T.repTitle)}</h2>
+          <p>${escHtml(T.repLead)}</p>
+        </div>
+        <div class="hub-note">${N} ${escHtml(T.domains)}</div>
+      </div>
+      <div class="hub-grid">${cartes}</div>
+    </section>
+
+    <section class="hub-fam">
+      <div class="hub-fam-img"><img loading="lazy" src="${HUB_IMG.fam}" alt=""></div>
+      <div class="hub-fam-body">
+        <div class="hub-eyebrow">${escHtml(T.famEyebrow)}</div>
+        <h2>${escHtml(T.famTitle)}</h2>
+        <p>${escHtml(T.famText)}</p>
+        <a class="hub-btn-dark" href="/comparateur/">${escHtml(T.famCta)}</a>
+      </div>
+    </section>
+
+    <section class="hub-explore">
+      <div class="hub-eyebrow">${escHtml(T.discEyebrow)}</div>
+      <h2>${escHtml(T.discTitle)}</h2>
+      <p class="hub-explore-lead">${escHtml(T.discLead)}</p>
+      <div class="hub-explore-grid">${ressources}
+      </div>
+    </section>
+
+    <section class="hub-steps">
+      <div class="hub-eyebrow">${escHtml(T.stepsEyebrow)}</div>
+      <h2>${escHtml(T.stepsTitle)}</h2>
+      <div class="hub-steps-grid">${etapes}
+      </div>
+    </section>
+
+    <section class="hub-final">
+      <img loading="lazy" src="${HUB_IMG.final}" alt="">
+      <div class="hub-final-inner">
+        <div class="hub-eyebrow">${escHtml(T.finEyebrow)}</div>
+        <h2>${escHtml(T.finTitle)}</h2>
+        <p>${escHtml(T.finText)}</p>
+        <a href="/index.html#tools">${escHtml(T.finCta)}</a>
+      </div>
+    </section>
+
   </div>
 </main>
 
 ${footerHTML(langue)}
 ${sharedJS ? sharedJS() : ''}
-<script>
-  const input = document.getElementById('hub-search');
-  if (input) {
-    input.addEventListener('input', () => {
-      const q = input.value.trim().toLowerCase();
-      document.querySelectorAll('#hub-grid .hub-cat-tile').forEach(tile => {
-        tile.style.display = tile.dataset.name.includes(q) ? '' : 'none';
-      });
-    });
-  }
-</script>
 </body>
 </html>`;
 }

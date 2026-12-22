@@ -110,3 +110,6 @@
 
 /* Coins des cartes : pilotés par --radius (:root de style.css) */
 .cat-hero, .cat-stat, .pop-cat-tile, .hub-cat-tile { border-radius: var(--radius); }
+
+/* Description de chaque carte du hub (300 caractères max) */
+.hub-cat-desc { margin:8px 0 12px; font-size:13px; line-height:1.6; color:var(--muted, #77746c); }

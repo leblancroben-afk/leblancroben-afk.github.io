@@ -161,6 +161,7 @@ const state = {
   minRating:   0,         // 0-5 (via le menu étoiles)
   apiOnly:     false,
   trialOnly:   false,
+  typeFilter:  'tous',   // 'tous' | 'guide' | 'apercu'
   toolsSort:   'popularite', // 'popularite' | 'note' | 'nom'
   ratingsCache: new Map(),   // slug -> { ratingAverage, ratingCount }, alimenté au fil des tris/filtres
   searchQuery: '',
@@ -470,7 +471,7 @@ async function loadAllDataOnce() {
 
     // Un outil encore en attente d'enrichissement IA est incomplet : jamais affiché.
     // Ne montre que les outils dont la fiche existe sur le site (évite les 404 pendant la génération).
-    state.tools   = normaliserCategories(toolsSnap.docs.map(d => d.data()).filter(t => t.status !== 'a_enrichir' && t.fiche_generee === true));
+    state.tools   = normaliserCategories(toolsSnap.docs.map(d => d.data()).filter(t => t.status !== 'a_enrichir' && (t.fiche_generee === true || (t.generer_fiche === false && t.carte_publiee === true))));
     state.gallery = gallerySnap.docs.map(d => d.data());
 
     // Articles créateurs (revendication + rédaction) — champs reconstruits
@@ -628,11 +629,12 @@ function buildToolCard(t, direct = false) {
   // checkToolsParam → renderSpotlight). L'article a déjà convaincu — on
   // saute la fiche et on envoie directement vers le site officiel de l'outil.
   // direct=false (défaut) : comportement habituel, fiche → site officiel.
+  // Aperçu rapide (pas de fiche) : carte non cliquable.
   const cardAction = (direct && t.url)
     ? `onclick="window.open('${t.url}','_blank')"`
     : pageUrl
       ? `onclick="window.location.href='${pageUrl}'"`
-      : `onclick="window.open('${t.url}','_blank')"`;
+      : '';
 
   let planBadge = '';
   let cardClass = 'tool-card';
@@ -646,9 +648,9 @@ function buildToolCard(t, direct = false) {
   }
 
   const BADGE_LABELS = {
-    fr: { direct: 'Aller sur le site officiel →', guide: 'Guide complet →' },
-    en: { direct: 'Go to official website →',     guide: 'Full guide →' },
-    es: { direct: 'Ir al sitio oficial →',         guide: 'Guía completa →' },
+    fr: { direct: 'Aller sur le site officiel →', guide: 'Guide complet →', apercu: 'Aperçu rapide', essayer: "Essayer l'outil ↗" },
+    en: { direct: 'Go to official website →',     guide: 'Full guide →', apercu: 'Quick preview', essayer: 'Try the tool ↗' },
+    es: { direct: 'Ir al sitio oficial →',         guide: 'Guía completa →', apercu: 'Vista rápida', essayer: 'Probar la herramienta ↗' },
   };
   const badgeT9n = BADGE_LABELS[state.langue] || BADGE_LABELS.fr;
 
@@ -656,7 +658,12 @@ function buildToolCard(t, direct = false) {
     planBadge = `<span class="tool-plan-badge tool-plan-badge-direct">${badgeT9n.direct}</span>`;
   } else if (pageUrl) {
     planBadge = `<span class="tool-plan-badge tool-plan-badge-gratuit">${badgeT9n.guide}</span>`;
+  } else {
+    planBadge = `<span class="tool-plan-badge tool-plan-badge-gratuit">${badgeT9n.apercu}</span>`;
   }
+  const tryBtnHtml = t.url
+    ? `<a class="tool-try-btn" href="${t.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${badgeT9n.essayer}</a>`
+    : '';
 
   const toolJson = JSON.stringify(t)
     .replace(/\\/g, '\\\\')
@@ -682,6 +689,7 @@ function buildToolCard(t, direct = false) {
         <span class="tool-rating-badge" data-slug="${slug}"></span>
       </div>
       ${planBadge}
+      ${tryBtnHtml}
     </article>`;
 }
 window.buildToolCard = buildToolCard;
@@ -765,6 +773,8 @@ function renderTools() {
 
   if (state.apiOnly)   base = base.filter(t => t.api === true);
   if (state.trialOnly) base = base.filter(t => t.essaiGratuit === true);
+  if (state.typeFilter === 'guide')  base = base.filter(t => !!buildToolPageUrl(t));
+  if (state.typeFilter === 'apercu') base = base.filter(t => !buildToolPageUrl(t));
 
   renderSecondaryFilters();
 
@@ -851,6 +861,10 @@ function renderSecondaryFilters() {
         ${hasApiField ? `onclick="toggleApiOnly()"` : `title="${t('idx.apiFieldMissing', langue)}"`}>${t('idx.apiAvailable', langue)}</button>
       <button class="filter${state.trialOnly ? ' active' : ''}${hasTrialField ? '' : ' filter-disabled'}"
         ${hasTrialField ? `onclick="toggleTrialOnly()"` : `title="${t('idx.trialFieldMissing', langue)}"`}>${t('soum.labelEssai', langue)}</button>
+      ${[['guide','Guide complet','Guía completa','Full guide'],['apercu','Aperçu rapide','Vista rápida','Quick preview']].map(([val,fr,es,en]) => {
+        const lbl = langue === 'es' ? es : langue === 'en' ? en : fr;
+        return `<button class="filter${state.typeFilter === val ? ' active' : ''}" onclick="setTypeFilter('${val}')">${lbl}</button>`;
+      }).join('')}
       <button class="filter filter-reset" onclick="resetToolFilters()">${t('idx.resetFilters', langue)}</button>
     </div>
     <div class="tool-sort-row">
@@ -874,7 +888,14 @@ window.toggleApiOnly = toggleApiOnly;
 window.toggleTrialOnly = toggleTrialOnly;
 window.setToolsSort = setToolsSort;
 
+function setTypeFilter(val) {
+  state.typeFilter = state.typeFilter === val ? 'tous' : val;
+  state.toolsPage = 1;
+  renderTools();
+}
+
 function resetToolFilters() {
+  state.typeFilter = 'tous';
   state.priceFilter = 'tous';
   state.minRating   = 0;
   state.apiOnly     = false;

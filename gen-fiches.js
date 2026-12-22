@@ -4195,6 +4195,27 @@ async function main() {
   console.log(`  tools/starter/{langue}/{slug}/`);
   console.log(`  tools/standard/{langue}/{slug}/`);
 
+  // ─── FLAG carte_publiee : outils « Aperçu rapide » (sans fiche) ───
+  // Vrai seulement pour un outil sans fiche (generer_fiche=false) qui a un nom et un lien officiel.
+  // Ainsi la carte n'apparaît qu'après un passage du workflow, jamais avant.
+  {
+    const cartes = [];
+    for (const d of docsOutils) {
+      const o = d.data();
+      const voulu = o.generer_fiche === false && !!o.name && !!o.url;
+      if (o.carte_publiee !== voulu) cartes.push([d.id, voulu]);
+    }
+    for (let i = 0; i < cartes.length; i += 400) {
+      const batch = db.batch();
+      for (const [id, v] of cartes.slice(i, i + 400)) {
+        batch.set(db.collection('outils').doc(String(id)), { carte_publiee: v }, { merge: true });
+      }
+      try { await batch.commit(); }
+      catch (err) { console.error('⚠️ Erreur flag carte_publiee :', err.message); }
+    }
+    console.log(`✓ carte_publiee mis à jour pour ${cartes.length} outil(s).`);
+  }
+
   // ─── FLAG fiche_generee SUR LES OUTILS ───
   // Écrit uniquement les changements (pas de timestamp : évite de modifier le hash à chaque run).
   if (outilsAvecFiche.size > 0) {

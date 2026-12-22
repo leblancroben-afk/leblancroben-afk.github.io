@@ -1927,6 +1927,19 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/featured/fr/writesonic/tutoriels/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/en/ace-studio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/ace-studio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/ace-studio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/ace-studio/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/en/ace-studio/tutoriels/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/ace-studio/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/ace-studio/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/ace-studio/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/ace-studio/tutoriels/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/en/adobe-firefly/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/adobe-firefly/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/adobe-firefly/"/>
@@ -1957,6 +1970,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/albert/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/albert/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/albert/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/en/boomy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/boomy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/boomy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/boomy/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/en/brandora-ai/</loc>
@@ -2254,6 +2273,19 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/kira-systems/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/kira-systems/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/kira-systems/tutoriels/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/en/kits-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/kits-ai/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/kits-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/kits-ai/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/en/kits-ai/tutoriels/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/kits-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/kits-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/kits-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/kits-ai/tutoriels/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/en/kling-ai/</loc>
@@ -2603,6 +2635,19 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/semrush/tutoriels/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/en/smart-eq-4/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/smart-eq-4/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/smart-eq-4/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/smart-eq-4/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/en/smart-eq-4/tutoriels/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/smart-eq-4/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/smart-eq-4/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/smart-eq-4/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/smart-eq-4/tutoriels/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/en/socialecho/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/socialecho/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/socialecho/"/>
@@ -2843,6 +2888,19 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/zed/tutoriels/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/es/ace-studio/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/ace-studio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/ace-studio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/ace-studio/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/es/ace-studio/tutoriels/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/ace-studio/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/ace-studio/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/ace-studio/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/ace-studio/tutoriels/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/es/adobe-firefly/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/adobe-firefly/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/adobe-firefly/"/>
@@ -2873,6 +2931,12 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/albert/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/albert/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/albert/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/es/boomy/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/boomy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/boomy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/boomy/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/es/brandora-ai/</loc>
@@ -3180,6 +3244,19 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/kira-systems/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/kira-systems/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/kira-systems/tutoriels/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/es/kits-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/kits-ai/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/kits-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/kits-ai/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/es/kits-ai/tutoriels/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/kits-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/kits-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/kits-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/kits-ai/tutoriels/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/es/kling-ai/</loc>
@@ -3532,6 +3609,19 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/semrush/tutoriels/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/es/smart-eq-4/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/smart-eq-4/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/smart-eq-4/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/smart-eq-4/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/es/smart-eq-4/tutoriels/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/smart-eq-4/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/smart-eq-4/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/smart-eq-4/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/smart-eq-4/tutoriels/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/es/socialecho/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/socialecho/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/socialecho/"/>
@@ -3759,6 +3849,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/zed/tutoriels/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/fr/ace-studio/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/ace-studio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/ace-studio/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/ace-studio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/ace-studio/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/fr/ace-studio/tutoriels/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/ace-studio/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/ace-studio/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/ace-studio/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/ace-studio/tutoriels/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/fr/adobe-firefly/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/adobe-firefly/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/adobe-firefly/"/>
@@ -3792,6 +3896,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/albert/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/albert/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/albert/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/fr/boomy/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/boomy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/boomy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/boomy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/boomy/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/fr/brandora-ai/</loc>
@@ -4093,6 +4204,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/kira-systems/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/kira-systems/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/kira-systems/tutoriels/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/fr/kits-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/kits-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/kits-ai/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/kits-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/kits-ai/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/fr/kits-ai/tutoriels/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/kits-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/kits-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/kits-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/kits-ai/tutoriels/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/fr/kling-ai/</loc>
@@ -4485,6 +4610,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/semrush/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/semrush/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/semrush/tutoriels/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/fr/smart-eq-4/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/smart-eq-4/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/smart-eq-4/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/smart-eq-4/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/smart-eq-4/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/fr/smart-eq-4/tutoriels/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/smart-eq-4/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/smart-eq-4/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/smart-eq-4/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/smart-eq-4/tutoriels/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/fr/socialecho/</loc>

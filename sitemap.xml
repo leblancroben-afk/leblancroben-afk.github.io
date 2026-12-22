@@ -2518,6 +2518,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/phrasee/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/en/pictory/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/pictory/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/pictory/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/pictory/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/en/pika/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/pika/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/pika/"/>
@@ -3490,6 +3496,12 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/phrasee/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/phrasee/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/phrasee/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/es/pictory/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/pictory/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/pictory/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/pictory/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/es/pika/</loc>
@@ -4477,6 +4489,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/phrasee/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/phrasee/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/phrasee/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/fr/pictory/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/pictory/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/pictory/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/pictory/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/pictory/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/fr/pika/</loc>

@@ -45,10 +45,6 @@ Langue : français.
 - [Leonardo AI](https://albexia.com/tools/standard/fr/leonardo-ai/): Leonardo AI est une plateforme de génération d'images et d'actifs visuels par intelligence artificielle, offrant des modèles personnalisables et un contrôle précis pour les créateurs.
 - [Recraft](https://albexia.com/tools/standard/fr/recraft/): Recraft est un outil de génération d'images et d'illustrations vectorielles par IA. Il permet de créer et modifier des visuels, logos et éléments 3D sur un canvas infini.
 
-## Développement
-
-- [XCrawl](https://albexia.com/tools/standard/fr/xcrawl/): XCrawl est une API de web scraping prête pour l’IA : elle extrait les données de pages et de recherches web en Markdown, JSON, HTML ou captures d’écran, pour les agents IA, RAG et automatisations.
-
 ## Finance
 
 - [Fiscal.ai](https://albexia.com/tools/standard/fr/fiscal-ai/): Plateforme de données financières pour la recherche sur les actions : Terminal, API de données et connecteurs MCP pour les outils IA, avec données vérifiées et traçables jusqu'à la source.
@@ -107,6 +103,7 @@ Langue : français.
 - [Supabase AI](https://albexia.com/tools/standard/fr/supabase-ai/): Assistant et intégrations IA pour connecter des agents de code à une base Supabase, avec MCP, instructions réutilisables et plugins.
 - [v0](https://albexia.com/tools/standard/fr/v0/): v0 est un outil d'intelligence artificielle développé par Vercel qui génère du code d'interface utilisateur en React et Tailwind CSS à partir de descriptions textuelles.
 - [Windsurf](https://albexia.com/tools/standard/fr/windsurf/): Windsurf est un IDE alimenté par l'IA développé par Codeium, intégrant des agents intelligents pour faciliter le codage et l'analyse de projets.
+- [XCrawl](https://albexia.com/tools/standard/fr/xcrawl/): XCrawl est une API de web scraping prête pour l’IA : elle extrait les données de pages et de recherches web en Markdown, JSON, HTML ou captures d’écran, pour les agents IA, RAG et automatisations.
 - [Zed](https://albexia.com/tools/standard/fr/zed/): Zed est un éditeur de code open source haute performance développé en Rust. Il intègre des outils de collaboration en temps réel et un assistant IA.
 
 ## Rédaction et marketing

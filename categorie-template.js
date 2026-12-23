@@ -72,100 +72,6 @@ const CATEGORY_META = {
   _default:        { icon: '✨', color: '#6c63ff' },
 };
 
-// Le SLUG reste toujours derive du nom francais canonique, quelle que
-// soit la langue de la page (/categorie/en/juridique/, pas /categorie/en/legal/).
-// Ca evite d'avoir a maintenir un slug par langue en plus du nom par langue,
-// et garde la correspondance slug <-> categorie triviale a retrouver.
-//
-// Nom affiche + description, eux, sont traduits. Traductions redigees par
-// Claude — a relire/ajuster, ce ne sont pas des donnees extraites de Firestore.
-const CATEGORY_I18N = {
-  Juridique: {
-    fr: { name: 'Juridique', desc: "Outils IA pour la recherche juridique, l'analyse de contrats et la conformité." },
-    en: { name: 'Legal',     desc: "AI tools for legal research, contract analysis and compliance." },
-    es: { name: 'Legal',     desc: "Herramientas de IA para investigación jurídica, análisis de contratos y cumplimiento normativo." },
-  },
-  Marketing: {
-    fr: { name: 'Marketing', desc: "Outils IA pour automatiser vos campagnes et personnaliser vos contenus marketing." },
-    en: { name: 'Marketing', desc: "AI tools to automate your campaigns and personalize your marketing content." },
-    es: { name: 'Marketing', desc: "Herramientas de IA para automatizar tus campañas y personalizar tu contenido de marketing." },
-  },
-  SEO: {
-    fr: { name: 'SEO', desc: "Découvrez les meilleurs outils d'intelligence artificielle pour améliorer votre référencement, analyser vos mots-clés, optimiser votre contenu et booster votre visibilité sur les moteurs de recherche." },
-    en: { name: 'SEO', desc: "Discover the best AI tools to improve your search rankings, analyze keywords, optimize your content and boost your visibility on search engines." },
-    es: { name: 'SEO', desc: "Descubre las mejores herramientas de IA para mejorar tu posicionamiento, analizar palabras clave, optimizar tu contenido e impulsar tu visibilidad en los motores de búsqueda." },
-  },
-  Contenu: {
-    fr: { name: 'Contenu', desc: "Outils IA pour générer et éditer du texte, des visuels et des vidéos." },
-    en: { name: 'Content', desc: "AI tools to generate and edit text, visuals and videos." },
-    es: { name: 'Contenido', desc: "Herramientas de IA para generar y editar texto, imágenes y vídeos." },
-  },
-  Code: {
-    fr: { name: 'Code', desc: "Outils IA pour écrire, corriger et accélérer le développement logiciel." },
-    en: { name: 'Code', desc: "AI tools to write, fix and speed up software development." },
-    es: { name: 'Código', desc: "Herramientas de IA para escribir, corregir y acelerar el desarrollo de software." },
-  },
-  'Design 3D': {
-    fr: { name: 'Design 3D', desc: "Outils IA pour créer des visuels, modèles et rendus 3D." },
-    en: { name: '3D Design', desc: "AI tools to create 3D visuals, models and renders." },
-    es: { name: 'Diseño 3D', desc: "Herramientas de IA para crear visuales, modelos y renders 3D." },
-  },
-  Automatisation: {
-    fr: { name: 'Automatisation', desc: "Outils IA pour connecter vos applications et automatiser vos workflows." },
-    en: { name: 'Automation', desc: "AI tools to connect your apps and automate your workflows." },
-    es: { name: 'Automatización', desc: "Herramientas de IA para conectar tus aplicaciones y automatizar tus flujos de trabajo." },
-  },
-  Recherche: {
-    fr: { name: 'Recherche', desc: "Outils IA pour explorer, synthétiser et vérifier l'information." },
-    en: { name: 'Research', desc: "AI tools to explore, summarize and verify information." },
-    es: { name: 'Investigación', desc: "Herramientas de IA para explorar, resumir y verificar información." },
-  },
-  Vidéo: {
-    fr: { name: 'Vidéo', desc: "Outils IA pour générer, monter et éditer des vidéos." },
-    en: { name: 'Video', desc: "AI tools to generate, edit and produce videos." },
-    es: { name: 'Vídeo', desc: "Herramientas de IA para generar, montar y editar vídeos." },
-  },
-  Productivité: {
-    fr: { name: 'Productivité', desc: "Outils IA pour gagner du temps sur vos tâches quotidiennes." },
-    en: { name: 'Productivity', desc: "AI tools to save time on your everyday tasks." },
-    es: { name: 'Productividad', desc: "Herramientas de IA para ahorrar tiempo en tus tareas diarias." },
-  },
-  'Audio & Musique': {
-    fr: { name: 'Audio & Musique', desc: "Outils IA pour la voix, la synthèse vocale, la transcription et la création musicale." },
-    en: { name: 'Audio & Music', desc: "AI tools for voice, speech synthesis, transcription and music creation." },
-    es: { name: 'Audio y música', desc: "Herramientas de IA para voz, síntesis de voz, transcripción y creación musical." },
-  },
-  'Assistants IA et recherche': {
-    fr: { name: 'Assistants IA et recherche', desc: "Assistants IA et outils pour explorer, synthétiser et vérifier l'information." },
-    en: { name: 'AI assistants & research', desc: "AI assistants and tools to explore, summarize and verify information." },
-    es: { name: 'Asistentes de IA e investigación', desc: "Asistentes de IA y herramientas para explorar, resumir y verificar información." },
-  },
-  'Vidéo et animation': {
-    fr: { name: 'Vidéo et animation', desc: "Outils IA pour générer, monter, animer et éditer des vidéos." },
-    en: { name: 'Video & animation', desc: "AI tools to generate, edit, animate and produce videos." },
-    es: { name: 'Vídeo y animación', desc: "Herramientas de IA para generar, montar, animar y editar vídeos." },
-  },
-  'Images et design': {
-    fr: { name: 'Images et design', desc: "Outils IA pour créer des images, des visuels, des designs et des rendus 3D." },
-    en: { name: 'Images & design', desc: "AI tools to create images, visuals, designs and 3D renders." },
-    es: { name: 'Imágenes y diseño', desc: "Herramientas de IA para crear imágenes, diseños, visuales y renders 3D." },
-  },
-  'Rédaction et marketing': {
-    fr: { name: 'Rédaction et marketing', desc: "Outils IA pour rédiger, optimiser vos contenus et automatiser vos campagnes marketing." },
-    en: { name: 'Writing & marketing', desc: "AI tools to write, optimize your content and automate your marketing campaigns." },
-    es: { name: 'Redacción y marketing', desc: "Herramientas de IA para redactar, optimizar tu contenido y automatizar tus campañas de marketing." },
-  },
-  "Programmation et création d'applications": {
-    fr: { name: "Programmation et création d'applications", desc: "Outils IA pour écrire, corriger du code et créer des applications plus vite." },
-    en: { name: 'Programming & app building', desc: "AI tools to write and fix code and build applications faster." },
-    es: { name: 'Programación y creación de aplicaciones', desc: "Herramientas de IA para escribir y corregir código y crear aplicaciones más rápido." },
-  },
-  'Productivité, études et traduction': {
-    fr: { name: 'Productivité, études et traduction', desc: "Outils IA pour gagner du temps, étudier, apprendre et traduire." },
-    en: { name: 'Productivity, study & translation', desc: "AI tools to save time, study, learn and translate." },
-    es: { name: 'Productividad, estudios y traducción', desc: "Herramientas de IA para ahorrar tiempo, estudiar, aprender y traducir." },
-  },
-};
 
 // Noms traduits de TOUTES les catégories (clé = slug de la valeur t.category en base,
 // donc insensible à la casse et aux accents). Sert uniquement à l'AFFICHAGE :
@@ -209,9 +115,9 @@ const CATEGORY_NAMES = {
 };
 
 // Nom d'une catégorie dans la langue de la page. FR = valeur de la base, inchangée.
-// Ordre : CATEGORY_I18N (nom exact) → CATEGORY_NAMES (slug) → valeur brute.
+// Ordre : libellé Firestore → CATEGORY_NAMES (slug) → valeur brute.
 // Libellés FR/EN/ES saisis dans l'admin (collection « categories »), fournis par gen-fiches.js
-// via helpers.libellesFirestore. Prioritaires sur CATEGORY_I18N.
+// via helpers.libellesFirestore.
 let LIBELLES_FIRESTORE = {};
 
 function categoryName(cat, langue) {
@@ -219,8 +125,6 @@ function categoryName(cat, langue) {
   if (!raw || !langue || langue === 'fr') return raw;
   const saisi = LIBELLES_FIRESTORE[raw] && LIBELLES_FIRESTORE[raw][langue];
   if (saisi && saisi.name) return saisi.name;
-  const e = CATEGORY_I18N[raw] && CATEGORY_I18N[raw][langue];
-  if (e && e.name) return e.name;
   const n = CATEGORY_NAMES[slugifyFallback(raw)];
   return (n && n[langue]) || raw;
 }
@@ -572,98 +476,92 @@ function tronquerDescription(texte, max) {
 // ─── Textes fixes de la page hub (FR / EN / ES) ───
 const HUB_TXT = {
   fr: {
-    eyebrow: "L'univers des outils d'intelligence artificielle",
-    h1: "Chaque domaine a ses propres possibilités.",
+    h1: "Chaque domaine a ses propres possibilités",
     lead: "De la création artistique au développement informatique, de la recherche à la finance, découvrez les domaines dans lesquels l'intelligence artificielle transforme les façons de travailler, de créer et d'imaginer. Explorez les catégories Albexia et trouvez votre prochain outil.",
     ctaCats: "Explorer les catégories ↓", ctaTools: "Voir les outils ↗",
-    heroLabel: "Créer. Explorer. Innover.",
+    heroLabel: "Créer, explorer, innover",
     statTools: "Outils référencés", statCats: "Catégories disponibles", statLangs: "Langues de découverte",
-    repEyebrow: "Le répertoire Albexia", repTitle: "Toutes les catégories",
+    repTitle: "Toutes les catégories",
     repLead: "Parcourez les différents domaines et découvrez les solutions qui correspondent à vos activités.",
     domains: "domaines à explorer", outil: "outil", outils: "outils",
-    discEyebrow: "Continuer la découverte", discTitle: "Plus qu'un simple répertoire.",
+    discTitle: "Continuer la découverte",
     discLead: "Albexia rassemble également des ressources pour apprendre, comparer et découvrir les applications de l'intelligence artificielle.",
     res: [
       ["Tutoriels", "Apprenez à utiliser les outils et découvrez leurs possibilités à travers des guides pratiques.", "/tutoriels/"],
       ["Glossaire IA", "Comprenez les notions, les concepts et le vocabulaire de l'intelligence artificielle.", "/glossaire/"],
       ["Blog Albexia", "Retrouvez des analyses, des découvertes et des comparatifs consacrés à l'IA.", "/blog/"],
     ],
-    stepsEyebrow: "Bien commencer", stepsTitle: "Comment explorer Albexia ?",
+    stepsTitle: "Comment explorer Albexia ?",
     steps: [
       ["Identifiez votre besoin", "Choisissez un domaine correspondant à votre activité ou à votre projet."],
       ["Découvrez les solutions", "Parcourez les fiches détaillées pour comprendre les fonctionnalités et les usages."],
       ["Faites votre choix", "Utilisez les informations et les comparatifs pour mieux orienter votre sélection."],
     ],
     famEyebrow: "Un écosystème en évolution",
-    famTitle: "L'intelligence artificielle ouvre de nouveaux horizons.",
+    famTitle: "L'intelligence artificielle ouvre de nouveaux horizons",
     famText: "Les outils IA ne répondent pas tous aux mêmes besoins. Certains accompagnent les créateurs, d'autres facilitent le travail des développeurs, des chercheurs ou des entreprises. Organiser ces solutions par domaine permet de mieux comprendre leurs usages et de découvrir des possibilités parfois méconnues.",
     famCta: "Explorer les comparatifs ↗",
-    finEyebrow: "Votre prochaine découverte commence ici",
-    finTitle: "Explorez les possibilités de l'IA.",
+    finTitle: "Votre prochaine découverte commence ici",
     finText: "Des centaines de possibilités à découvrir, un univers de solutions à explorer. Trouvez votre prochain outil avec Albexia.",
     finCta: "Explorer tous les outils ↗",
   },
   en: {
-    eyebrow: "The world of artificial intelligence tools",
-    h1: "Every field has its own possibilities.",
+    h1: "Every field has its own possibilities",
     lead: "From artistic creation to software development, from research to finance, discover the fields where artificial intelligence changes the way we work, create and imagine. Explore Albexia's categories and find your next tool.",
     ctaCats: "Explore the categories ↓", ctaTools: "See the tools ↗",
-    heroLabel: "Create. Explore. Innovate.",
+    heroLabel: "Create, explore, innovate",
     statTools: "Tools listed", statCats: "Available categories", statLangs: "Discovery languages",
-    repEyebrow: "The Albexia directory", repTitle: "All categories",
+    repTitle: "All categories",
     repLead: "Browse the different fields and discover the solutions that match your activities.",
     domains: "fields to explore", outil: "tool", outils: "tools",
-    discEyebrow: "Keep exploring", discTitle: "More than a simple directory.",
+    discTitle: "Keep exploring",
     discLead: "Albexia also offers resources to learn, compare and discover artificial intelligence applications.",
     res: [
       ["Tutorials", "Learn how to use the tools and discover what they can do through practical guides.", "/tutoriels/"],
       ["AI glossary", "Understand the key notions, concepts and vocabulary of artificial intelligence.", "/glossaire/"],
       ["Albexia blog", "Read analyses, discoveries and comparisons about AI.", "/blog/"],
     ],
-    stepsEyebrow: "Getting started", stepsTitle: "How to explore Albexia?",
+    stepsTitle: "How to explore Albexia?",
     steps: [
       ["Define your need", "Choose a field that matches your activity or your project."],
       ["Discover the solutions", "Read the detailed pages to understand features and uses."],
       ["Make your choice", "Use the information and comparisons to guide your selection."],
     ],
     famEyebrow: "An evolving ecosystem",
-    famTitle: "Artificial intelligence opens new horizons.",
+    famTitle: "Artificial intelligence opens new horizons",
     famText: "AI tools do not all meet the same needs. Some support creators, others help developers, researchers or companies. Organising these solutions by field helps you understand their uses and discover possibilities that are sometimes overlooked.",
     famCta: "Explore the comparisons ↗",
-    finEyebrow: "Your next discovery starts here",
-    finTitle: "Explore what AI can do.",
+    finTitle: "Your next discovery starts here",
     finText: "Hundreds of possibilities to discover, a whole universe of solutions to explore. Find your next tool with Albexia.",
     finCta: "Explore all the tools ↗",
   },
   es: {
-    eyebrow: "El universo de las herramientas de inteligencia artificial",
-    h1: "Cada campo tiene sus propias posibilidades.",
+    h1: "Cada campo tiene sus propias posibilidades",
     lead: "Desde la creación artística hasta el desarrollo informático, desde la investigación hasta las finanzas, descubre los campos en los que la inteligencia artificial transforma la forma de trabajar, crear e imaginar. Explora las categorías de Albexia y encuentra tu próxima herramienta.",
     ctaCats: "Explorar las categorías ↓", ctaTools: "Ver las herramientas ↗",
-    heroLabel: "Crear. Explorar. Innovar.",
+    heroLabel: "Crear, explorar, innovar",
     statTools: "Herramientas listadas", statCats: "Categorías disponibles", statLangs: "Idiomas de descubrimiento",
-    repEyebrow: "El directorio de Albexia", repTitle: "Todas las categorías",
+    repTitle: "Todas las categorías",
     repLead: "Recorre los distintos campos y descubre las soluciones que se adaptan a tus actividades.",
     domains: "campos por explorar", outil: "herramienta", outils: "herramientas",
-    discEyebrow: "Sigue descubriendo", discTitle: "Más que un simple directorio.",
+    discTitle: "Sigue descubriendo",
     discLead: "Albexia también reúne recursos para aprender, comparar y descubrir las aplicaciones de la inteligencia artificial.",
     res: [
       ["Tutoriales", "Aprende a usar las herramientas y descubre sus posibilidades con guías prácticas.", "/tutoriels/"],
       ["Glosario IA", "Comprende las nociones, los conceptos y el vocabulario de la inteligencia artificial.", "/glossaire/"],
       ["Blog de Albexia", "Encuentra análisis, descubrimientos y comparativas sobre la IA.", "/blog/"],
     ],
-    stepsEyebrow: "Para empezar", stepsTitle: "¿Cómo explorar Albexia?",
+    stepsTitle: "¿Cómo explorar Albexia?",
     steps: [
       ["Identifica tu necesidad", "Elige un campo que corresponda a tu actividad o a tu proyecto."],
       ["Descubre las soluciones", "Lee las fichas detalladas para entender las funciones y los usos."],
       ["Toma tu decisión", "Usa la información y las comparativas para orientar tu selección."],
     ],
     famEyebrow: "Un ecosistema en evolución",
-    famTitle: "La inteligencia artificial abre nuevos horizontes.",
+    famTitle: "La inteligencia artificial abre nuevos horizontes",
     famText: "Las herramientas de IA no responden todas a las mismas necesidades. Algunas acompañan a los creadores, otras facilitan el trabajo de los desarrolladores, los investigadores o las empresas. Organizar estas soluciones por campo permite entender mejor sus usos y descubrir posibilidades a veces desconocidas.",
     famCta: "Explorar las comparativas ↗",
-    finEyebrow: "Tu próximo descubrimiento empieza aquí",
-    finTitle: "Explora las posibilidades de la IA.",
+    finTitle: "Tu próximo descubrimiento empieza aquí",
     finText: "Cientos de posibilidades por descubrir, un universo de soluciones por explorar. Encuentra tu próxima herramienta con Albexia.",
     finCta: "Explorar todas las herramientas ↗",
   },
@@ -690,8 +588,10 @@ function genererPageHub(langue, categories, helpers) {
   const tri = categories
     .filter(c => (libelleCategorie(c.name, langue).desc || '').trim() !== '')
     .sort((a, b) => b.count - a.count);
-  const total = tri.reduce((s, c) => s + c.count, 0);
+  // Chiffres réels : toutes les catégories traduites dans cette langue (avec leurs outils).
+  const total = categories.reduce((s, c) => s + c.count, 0);
   const N = tri.length;
+  const NTotal = categories.length;
   const pad = n => String(n).padStart(2, '0');
 
   const hubSeo = helpers.hubSeo || {};
@@ -741,7 +641,6 @@ ${navHTML(langue)}
   <section class="hub-hero">
     <div class="hub-wrap hub-hero-layout">
       <div>
-        <div class="hub-eyebrow">${escHtml(T.eyebrow)}</div>
         <h1>${escHtml(T.h1)}</h1>
         <p class="hub-hero-copy">${escHtml(T.lead)}</p>
         <div class="hub-actions">
@@ -764,18 +663,17 @@ ${navHTML(langue)}
 
     <div class="hub-stats">
       <div class="hub-stat"><strong>${total}</strong><span>${T.statTools}</span></div>
-      <div class="hub-stat"><strong>${N}</strong><span>${T.statCats}</span></div>
+      <div class="hub-stat"><strong>${NTotal}</strong><span>${T.statCats}</span></div>
       <div class="hub-stat"><strong>03</strong><span>${T.statLangs}</span></div>
     </div>
 
     <section id="categories" class="hub-section">
       <div class="hub-section-head">
         <div>
-          <div class="hub-eyebrow">${escHtml(T.repEyebrow)}</div>
           <h2>${escHtml(T.repTitle)}</h2>
           <p>${escHtml(T.repLead)}</p>
         </div>
-        <div class="hub-note">${N} ${escHtml(T.domains)}</div>
+        <div class="hub-note">${NTotal} ${escHtml(T.domains)}</div>
       </div>
       <div class="hub-grid">${cartes}</div>
     </section>
@@ -786,12 +684,10 @@ ${navHTML(langue)}
         <div class="hub-eyebrow">${escHtml(T.famEyebrow)}</div>
         <h2>${escHtml(T.famTitle)}</h2>
         <p>${escHtml(T.famText)}</p>
-        <a class="hub-btn-dark" href="/comparateur/">${escHtml(T.famCta)}</a>
       </div>
     </section>
 
     <section class="hub-explore">
-      <div class="hub-eyebrow">${escHtml(T.discEyebrow)}</div>
       <h2>${escHtml(T.discTitle)}</h2>
       <p class="hub-explore-lead">${escHtml(T.discLead)}</p>
       <div class="hub-explore-grid">${ressources}
@@ -799,7 +695,6 @@ ${navHTML(langue)}
     </section>
 
     <section class="hub-steps">
-      <div class="hub-eyebrow">${escHtml(T.stepsEyebrow)}</div>
       <h2>${escHtml(T.stepsTitle)}</h2>
       <div class="hub-steps-grid">${etapes}
       </div>
@@ -808,7 +703,6 @@ ${navHTML(langue)}
     <section class="hub-final">
       <img loading="lazy" src="${HUB_IMG.final}" alt="">
       <div class="hub-final-inner">
-        <div class="hub-eyebrow">${escHtml(T.finEyebrow)}</div>
         <h2>${escHtml(T.finTitle)}</h2>
         <p>${escHtml(T.finText)}</p>
         <a href="/index.html#tools">${escHtml(T.finCta)}</a>
@@ -860,5 +754,4 @@ module.exports = {
   genererPagesCategories,
   genererPageCategorie,
   CATEGORY_META,
-  CATEGORY_I18N,
 };

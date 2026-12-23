@@ -420,13 +420,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/programmation-et-creation-d-applications/"/>
   </url>
   <url>
-    <loc>https://albexia.com/categorie/en/redaction-et-marketing/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/redaction-et-marketing/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/redaction-et-marketing/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/redaction-et-marketing/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/redaction-et-marketing/"/>
-  </url>
-  <url>
     <loc>https://albexia.com/categorie/en/seo/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/seo/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/seo/"/>
@@ -446,6 +439,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/video-and-animation/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/video-y-animacion/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/video-et-animation/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/categorie/en/writing-and-marketing/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/redaction-et-marketing/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/writing-and-marketing/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/redaccion-y-marketing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/redaction-et-marketing/"/>
   </url>
   <url>
     <loc>https://albexia.com/categorie/es/</loc>
@@ -548,10 +548,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/programmation-et-creation-d-applications/"/>
   </url>
   <url>
-    <loc>https://albexia.com/categorie/es/redaction-et-marketing/</loc>
+    <loc>https://albexia.com/categorie/es/redaccion-y-marketing/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/redaction-et-marketing/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/redaction-et-marketing/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/redaction-et-marketing/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/writing-and-marketing/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/redaccion-y-marketing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/redaction-et-marketing/"/>
   </url>
   <url>
@@ -670,6 +670,8 @@
   <url>
     <loc>https://albexia.com/categorie/fr/redaction-et-marketing/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/redaction-et-marketing/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/writing-and-marketing/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/redaccion-y-marketing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/redaction-et-marketing/"/>
   </url>
   <url>

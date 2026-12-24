@@ -311,6 +311,16 @@ const BLOC_TXT = {
   en: { label: 'Thematic guide', faq: 'FAQ', faqTitre: 'Frequently asked questions', voir: 'See the frequently asked questions ↓', signature: 'Albexia thematic guide' },
   es: { label: 'Guía temática', faq: 'FAQ', faqTitre: 'Preguntas frecuentes', voir: 'Ver las preguntas frecuentes ↓', signature: 'Guía temática de Albexia' },
 };
+// Une ligne vide dans le texte saisi = nouveau paragraphe. Les retours simples restent dans le même paragraphe.
+function paragraphesHTML(texte, escHtml) {
+  return String(texte || '')
+    .split(/\n\s*\n/)
+    .map(p => p.replace(/\s*\n\s*/g, ' ').trim())
+    .filter(Boolean)
+    .map(p => `<p>${escHtml(p)}</p>`)
+    .join('');
+}
+
 function blocEditorialCategorie(li, langue, escHtml) {
   const T = BLOC_TXT[langue] || BLOC_TXT.fr;
   const g = li && li.guide;
@@ -321,10 +331,9 @@ function blocEditorialCategorie(li, langue, escHtml) {
 
   const guideHTML = (guideOk && sections.length) ? `
     <article class="acc-guide">
-      <p class="acc-guide-label">${escHtml(T.label)}</p>
       <h2>${escHtml(g.titre)}</h2>
-      ${g.intro ? `<p class="acc-introduction">${escHtml(g.intro)}</p>` : ''}
-      ${sections.map(x => `<section><h3>${escHtml(x.titre)}</h3><p>${escHtml(x.texte)}</p></section>`).join('')}
+      ${g.intro ? `<div class="acc-introduction">${paragraphesHTML(g.intro, escHtml)}</div>` : ''}
+      ${sections.map(x => `<section><h3>${escHtml(x.titre)}</h3>${paragraphesHTML(x.texte, escHtml)}</section>`).join('')}
       <div class="acc-guide-meta">
         <span>${escHtml(T.signature)}</span>
         ${faqItems.length ? `<a href="#faq-categorie">${escHtml(T.voir)}</a>` : ''}
@@ -334,11 +343,10 @@ function blocEditorialCategorie(li, langue, escHtml) {
   const faqHTML = faqItems.length ? `
     <section class="acc-faq" id="faq-categorie">
       <div class="acc-faq-heading">
-        <p class="acc-guide-label">${escHtml(T.faq)}</p>
         <h2>${escHtml(T.faqTitre)}</h2>
       </div>
       <div class="acc-faq-list">
-        ${faqItems.map(x => `<details class="acc-faq-item"><summary><span>${escHtml(x.question)}</span><span class="acc-faq-toggle"></span></summary><div class="acc-faq-answer"><p>${escHtml(x.reponse)}</p></div></details>`).join('')}
+        ${faqItems.map(x => `<details class="acc-faq-item"><summary><span>${escHtml(x.question)}</span><span class="acc-faq-toggle"></span></summary><div class="acc-faq-answer">${paragraphesHTML(x.reponse, escHtml)}</div></details>`).join('')}
       </div>
     </section>` : '';
 

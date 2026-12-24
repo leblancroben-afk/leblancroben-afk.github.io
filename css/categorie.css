@@ -113,3 +113,21 @@
 
 /* Description de chaque carte du hub (300 caractères max) */
 .hub-cat-desc { margin:8px 0 12px; font-size:13px; line-height:1.6; color:var(--muted, #77746c); }
+
+/* Bloc éditorial de catégorie (guide + FAQ) — affiché seulement si rempli dans l'admin */
+.acc-editorial { max-width: 860px; margin: 60px auto; padding: 0 20px; line-height: 1.8; }
+.acc-guide-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; opacity: .7; margin: 0 0 10px; }
+.acc-editorial h2 { font-size: 30px; line-height: 1.25; margin: 0 0 18px; font-weight: normal; }
+.acc-editorial h3 { font-size: 20px; margin: 30px 0 10px; font-weight: normal; }
+.acc-introduction { font-size: 16px; margin-bottom: 10px; }
+.acc-guide-meta { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 30px; font-size: 13px; opacity: .8; }
+.acc-faq { margin-top: 50px; }
+.acc-faq-list { margin-top: 18px; }
+.acc-faq-item { border-top: 1px solid currentColor; padding: 4px 0; }
+.acc-faq-item:last-child { border-bottom: 1px solid currentColor; }
+.acc-faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; font-size: 16px; }
+.acc-faq-item summary::-webkit-details-marker { display: none; }
+.acc-faq-toggle::before { content: "+"; font-size: 20px; }
+.acc-faq-item[open] .acc-faq-toggle::before { content: "−"; }
+.acc-faq-answer { padding: 0 0 16px; font-size: 14px; opacity: .85; }
+.acc-faq-answer p { margin: 0; }

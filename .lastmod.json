@@ -1,0 +1,3234 @@
+{
+  "index.html": {
+    "hash": "9edbbef1231329b369533b997e543c7f73f887fa4e4c89bf2b3ef3b676e4e6d4",
+    "date": "2026-12-19"
+  },
+  "hub.html": {
+    "hash": "8c4c4fdb682628959c486e08af4006b3aa773ac2c062f44af59380e4c7e8ddfb",
+    "date": "2026-10-10"
+  },
+  "soumettre/index.html": {
+    "hash": "6f778877a8c079ef76303230e9cef1fcb0813d24bfe98006c0d857006356ab59",
+    "date": "2026-12-19"
+  },
+  "contact.html": {
+    "hash": "7136c3019141620ec8411e5fd6e2aaa9bf5923fe218bdd51cd04833e91996c39",
+    "date": "2026-11-24"
+  },
+  "mentions-legales.html": {
+    "hash": "9a68159ff0b4f57523e8e69dfd675eb45fb42ac30f1fb84b694cc1ef21f279fb",
+    "date": "2026-11-24"
+  },
+  "politique-confidentialite.html": {
+    "hash": "eb83ed9c5d0f82e1e25a6bfd0073bd19b3cbc59c2a6680154b74d8702676201f",
+    "date": "2026-11-24"
+  },
+  "tools/featured/en/aiva/index.html": {
+    "hash": "debdbc5fcb15eab57c5d1b162382fa99040e748c0ca75bb90bfd30a5bc6adbac",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/aiva/tutoriels/index.html": {
+    "hash": "75738a95eac20b56b0fee2f5e322121a56c40161b91f408efc8f9e40f4d7f5c4",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/canva/index.html": {
+    "hash": "6501fca56ffb8ed6ae2d5c41170048dd1cfb66b9ff7bc75a65eed98ec87d87e9",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/canva/tutoriels/index.html": {
+    "hash": "fee0d60e8744635071f392c3523efef60aa979de18dc25bce287b1c334d00698",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/chatgpt/index.html": {
+    "hash": "22cde2a74f5d6e1047e14cc0119c7a5cb9d17a526f1e37a7e660172a79790792",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/chatgpt/tutoriels/index.html": {
+    "hash": "f68544ba159f748045432b18b37afc5c215ed01d2da9db6e223625dc183acedd",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/claude/index.html": {
+    "hash": "f2abc66f47f19f45f6fd74d69eff3986d66a2f4fd65fa968d11a1b5888d958a7",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/claude/tutoriels/index.html": {
+    "hash": "9a42aeb1e4e9e14a231532ffe6278cd03515fdbca9f516ed84438ae023f23fa6",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/elevenlabs/index.html": {
+    "hash": "189921d5700683a60d4de09f2419ce564001433c0293be81ea4dc549a5601530",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/elevenlabs/tutoriels/index.html": {
+    "hash": "3cc94bed99759a114725b1d8223e913c5597c289028e3ea4f60331bd917549e8",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/gamma/index.html": {
+    "hash": "4578358691d9c3990533c7a432b5a8b0b908a97f796679953bf45d914f4c18e4",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/gamma/tutoriels/index.html": {
+    "hash": "05a55a56aad55d1bbc2d9942b7e53041547997ae332a8163f6add2019cbe7475",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/gemini/tutoriels/index.html": {
+    "hash": "d307098464cfed7670e799c43ede768287099b3c7b6484b9d051a25c6374eb11",
+    "date": "2026-12-24"
+  },
+  "tools/featured/en/grammarly/index.html": {
+    "hash": "63d2d3af82802f34c70d240bb3985ce5c262de81da0b5e545e5a32b537eb705c",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/grammarly/tutoriels/index.html": {
+    "hash": "4609d713fe276db52281b0f30c9d8f3e333b3e05c923603c2bebafd451db7eaf",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/jasper/index.html": {
+    "hash": "17edc670c9b0e5885464b01b322da6fd3dd21ad86c9ace9e843e25bf96f4071d",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/jasper/tutoriels/index.html": {
+    "hash": "cb10a7445c76fbb151a37f2c95af88db019d9804bec41ce5a0d0dc048aa60989",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/kimi/index.html": {
+    "hash": "2c495abb60982630d05e6ca112cb55cf13803fd8e84849700729de70dcb1a0e4",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/kimi/tutoriels/index.html": {
+    "hash": "96e414e9c84ee3e8524832467e5fd47873c05c1fbff2e5dec1ed7d5bde1bdaee",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/make/index.html": {
+    "hash": "2543fbb3d5b358f3db4aa8317b1fdf82b9a17c5ecc4bad451270726e0193c60b",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/make/tutoriels/index.html": {
+    "hash": "c99845f2e41e26be69f4e4d6ad0981031de7a47d244f55c8630531580fe50175",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/midday/index.html": {
+    "hash": "890e8a40e628351acc66463031719886309bd751ca258af995a962c44f6ed0b3",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/midday/tutoriels/index.html": {
+    "hash": "cd6474e7971bb645f4fcf07ee6d2330a9b1c7b060dfae66222bb42690758533f",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/months/index.html": {
+    "hash": "82d433fd7ec29c89deff9878f09f80c589ef7b4ad4f8f6d58145dec467696fbd",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/months/tutoriels/index.html": {
+    "hash": "77cc8158529474571b9a24659e171136d233e5df7e2acdd31f0762d5a2f0c4f9",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/murf-ai/index.html": {
+    "hash": "5fec6eb7c5b946eabeb6737cc422b6ad7ba49ff5af5b0d9e1aa9c6ec1a8ea4f3",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/murf-ai/tutoriels/index.html": {
+    "hash": "7765b33c3d22f5bf3a92494132e101c0f8842ca06abde9d67a337a57c436c1d1",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/soundful/index.html": {
+    "hash": "a02605029f1f2db1c1daa4068b57fa94e5627bde5ae84ff8f2a2d582fcf31880",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/soundful/tutoriels/index.html": {
+    "hash": "cb0d10c3cf8d5a89cd546d1b282c6b13566cb83c96bc61822dfcc40a29fe12cf",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/todoist-ai/index.html": {
+    "hash": "fbd8206b4a45400aef3f3ebf317882054140ea358362db33f2c1874d871515d6",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/todoist-ai/tutoriels/index.html": {
+    "hash": "848648d76da0c1c5858670be34b1aecaa418487fbeff07619703ab92c70a83d2",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/writesonic/index.html": {
+    "hash": "439638d22a181f80efe0e3cfe904c26b3f8917c3e41fb05cf52e90ae6e92401f",
+    "date": "2026-12-22"
+  },
+  "tools/featured/en/writesonic/tutoriels/index.html": {
+    "hash": "81c8772af2811d9cdc19d3d61644c57467451fc0b20c6f4b8acbdd9a34eed743",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/aiva/index.html": {
+    "hash": "0c6b8f3a9c70185840295b29656a6f31b2861b0e4ac5c32153cd5a0245c07984",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/aiva/tutoriels/index.html": {
+    "hash": "1549cfd18597e7101fd8d327cfc9c6f29c91cbb1b8d38b9002e06b147eeff6ab",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/canva/index.html": {
+    "hash": "74eabbc51ffb3b8b06fc9ba8281bde84e1cad57826c656463813abfb43b334ec",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/canva/tutoriels/index.html": {
+    "hash": "9c7781068ef3c90c5c4a56ebfc67c1dcacf59766022361784f762ec63cd9da03",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/chatgpt/index.html": {
+    "hash": "152afc7163c86bc3851f33075f0b5dc91cba6cf6938125109caf7d3a0afa5305",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/chatgpt/tutoriels/index.html": {
+    "hash": "f5fc02057c1d7cf6421887437ce99afeec1631417aefa72c39b8d2b6410d96e4",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/claude/index.html": {
+    "hash": "5002e0a9dd3d9325cb5fe38ffc8df8f55094070b14a5a92a4c23defa01a706d7",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/claude/tutoriels/index.html": {
+    "hash": "ce1a83c8429c4fab7d06d940ec4cf7338dd1f35f6d292cccd6deff708e38df45",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/elevenlabs/index.html": {
+    "hash": "c121d05744cdfc36d882b46edfb6eac8cc36c2965b6bc28a9c43b7ae83d570d5",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/elevenlabs/tutoriels/index.html": {
+    "hash": "562a6cc0a3a5d56ec9a2a3f2d21ed8889752ec4ed6b5b88aaffcb4cb91ceebd5",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/gamma/index.html": {
+    "hash": "6a0039dd31aa88b158e0244c3f3a08b6dd75dad4751ae404979106989e9e9489",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/gamma/tutoriels/index.html": {
+    "hash": "4a04b4765436de372c8d6c0553a12019b22f3ccae8ac7214bc27b62a7a802530",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/gemini/tutoriels/index.html": {
+    "hash": "40ecf11a0ee38068c1e26ef31e032c8cbfddec649ed5629509df0900848a6f86",
+    "date": "2026-12-24"
+  },
+  "tools/featured/es/grammarly/index.html": {
+    "hash": "aaa9ad3dc7f65a2481d9895b67a2b4517ca3764af8ac1231f2487b3874b86702",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/grammarly/tutoriels/index.html": {
+    "hash": "64650072e94f26ba7e7d9d6eb016c4ac0f1d8bf4222060bc37518d7660c3274f",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/jasper/index.html": {
+    "hash": "6d17926d4c9d2de9b1b84eb660ac4e26ab4da367e2ec76d7a03b687dd9165e74",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/jasper/tutoriels/index.html": {
+    "hash": "82b6d9d371304ba8c50707b6adbae0f62c90b3b76cb720f5b16360e00fe0355b",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/kimi/index.html": {
+    "hash": "a1423726dcddcfab9dc071dc3be31674424686d2710e44c77d3aaa94f5a9ac21",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/kimi/tutoriels/index.html": {
+    "hash": "b11932b3a6dac2b9520edb914284f7a7fdfe4c5f4502442b39e1b28f6b950d99",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/make/index.html": {
+    "hash": "24b2983afe3bdec6600c4db3d3b556ec844ce1f0f1302a151cc1f845f749a11b",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/make/tutoriels/index.html": {
+    "hash": "6c0911cbfb6c686494bcf24198a6efee1adf69b389b00b25deea86105abe3347",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/medio-dia/index.html": {
+    "hash": "7c538ab801c4e93a80c38adfe2a1a383dddd9dd97fd095225f2162cbf861b03a",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/medio-dia/tutoriels/index.html": {
+    "hash": "d369e2773a89f4d47b9eba2c4d7eea7f579a4b9d3b115779be71f2163365f06a",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/meses/index.html": {
+    "hash": "0fd1bb6aeb365ff76240b5515ea47ce4d01084c2178e462cc756351d5a7783c2",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/meses/tutoriels/index.html": {
+    "hash": "a6698d360bc32b28530a627a5bfd3d6771edbc260dcb1cb9ffbb1b2de8748047",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/murf-ai/index.html": {
+    "hash": "6340dc27564bd174b1ee7fd52dec9f25900b108d9874bbc82b5ceaa53ea63834",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/murf-ai/tutoriels/index.html": {
+    "hash": "fbdf4bc695d94ee380a22d0ea71d4fee7c27d3a0e8bbcaaae1fe1af3a0540c82",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/sonido/index.html": {
+    "hash": "47afaf2d8e2b35b0afa8c5259f9efe46f90b0928336ea071bd0a78df7bbae70b",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/sonido/tutoriels/index.html": {
+    "hash": "b5a3f153c40978b359c00f9e801605a80f5368925e3d3c1a2c74934a43f7aa7c",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/todoist-ai/index.html": {
+    "hash": "d4eb214531448f1872a5f42c0f069c5f023736750bd85959ea58755d63931b94",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/todoist-ai/tutoriels/index.html": {
+    "hash": "48a1f8f5dffcf2fc64818744148515211ecedc7fe40c163214255d22ba366e4a",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/writesonic/index.html": {
+    "hash": "3233d4d1864c92079ba4da26a0854d84e6267ba7e8fdc3b937e3799cd2c63e7f",
+    "date": "2026-12-22"
+  },
+  "tools/featured/es/writesonic/tutoriels/index.html": {
+    "hash": "898d07eb664484ec720a4eacc7ebc5133d6d7a6e3ecbef65687560a88ca8ecef",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/aiva/index.html": {
+    "hash": "fcec5be0c23398f910b1406a6b67e59f37b440c747dd531f84396fb9c40de29b",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/aiva/tutoriels/index.html": {
+    "hash": "635b191afea9db15077bbecf224e0241cde05a45b823b6123386eba20f0bc899",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/canva/index.html": {
+    "hash": "04e905596fff744c32c6a7a5a5f391e5bcd2863128a6d29bf96ffb00be38679d",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/canva/tutoriels/index.html": {
+    "hash": "ca698be68f5736149c2dd9850f47a1ab8fd3e87db1ec784ee3112c0ef445b9a2",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/chatgpt/index.html": {
+    "hash": "5e9d550ad0dff2f50c50fbf0b196873e28fb2809d8e884eeb11f0d7cd7f02729",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/chatgpt/tutoriels/index.html": {
+    "hash": "df0a835be8e38e329f3e1a60961a9f1ec964dbfc0f855622aaab98dfb854af48",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/claude/index.html": {
+    "hash": "931d54c9cd3e5ec11dd1370ed0a8b9f0da7f5c4a5d3dbb771a0b290905bf7ebe",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/claude/tutoriels/index.html": {
+    "hash": "3c0014a2e57968da7a1202a3bd27ecb9cc6850330bbab3f926b6739b6a65e856",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/decktopus/index.html": {
+    "hash": "7052f956d45a1ebfa7217f37a4b283d7e7422d652c195d4aea9a8ccd4f3fd93e",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/decktopus/tutoriels/index.html": {
+    "hash": "cdd8afbdfe41c5f464ce9f1ad977b356b117acd119e5b42b6da2fed7b0bd27a1",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/elevenlabs/index.html": {
+    "hash": "1c576a25c3af6befdfc99f111c9bbfbec0dab8eaa2a0b8d93ad277ebc26fc23d",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/elevenlabs/tutoriels/index.html": {
+    "hash": "819f4ea9d5cae29b83503b21492e7bc79b601d29b9c4f8eab5982796a5a55c6f",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/gamma/index.html": {
+    "hash": "632b1b5af80623f15f2621c5a94ecfc50044271ceabcf650ca0301b9048360be",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/gamma/tutoriels/index.html": {
+    "hash": "cd4e28829bcb4310d3ff842449f2841fec0e72a920d1c65ffb186ad627d788d5",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/gemini-ai/tutoriels/index.html": {
+    "hash": "1d795b197975c55c01a12f14a65ff9e5e969e49a904f31675f1b99f545cdff11",
+    "date": "2026-12-24"
+  },
+  "tools/featured/fr/grammarly/index.html": {
+    "hash": "e5d6f632994d33488fb31a6e1c57ed7aa9c9c24b85ed6c8b87bbc49482cfba0d",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/grammarly/tutoriels/index.html": {
+    "hash": "78a1c3fda7c42aeb0ace7ca8829d1660c1e15a1b2d6269a02b7367a69b28c7e8",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/jasper/index.html": {
+    "hash": "df490878458012908abda956e73ab8819b8489829a004d8745e10704bf35d2fc",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/jasper/tutoriels/index.html": {
+    "hash": "d4c64dc6d30956444ca0fadd268aea284e2a85d4b2014ea35678e4d9feb65016",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/kimi/index.html": {
+    "hash": "9e3475aac33ccbf43332be7547a1f04f1193d3dbcdb062ca6bd3e3fe134ca201",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/kimi/tutoriels/index.html": {
+    "hash": "38e721ae7249180c342aa4942d603053482043781f2ae123b30d997dae895ffe",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/make/index.html": {
+    "hash": "53bafd39d79546c2c24cf2cab020bf03ebd4fcd11445cb2c994645d3e46b6663",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/make/tutoriels/index.html": {
+    "hash": "926fb68444a0c304707d393f862660364c63b5356f17d24f0947c49e77377cb5",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/makebook/index.html": {
+    "hash": "09e8cb63017642a656019657e33b34e7a9061815ef915a5376691bc377bd460d",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/midjourney/index.html": {
+    "hash": "f7c854d14a59d0089a89362b639f4d297a1653d2f4b69ecb223714c72fce93e2",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/midjourney/tutoriels/index.html": {
+    "hash": "0ccddba1501a0a3a7301cd87421fdeea5f3682e0355abceb3834a8f56a39acf9",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/moises/index.html": {
+    "hash": "22af1d7eef174b9feb03c2e3804384df56007955007e7a76a3fea8081140cbf7",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/moises/tutoriels/index.html": {
+    "hash": "0cb6ee844bc5be5e260cd1738fc96db5c0391fd428d6902d9b20632acd7c4b94",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/murf-ai/index.html": {
+    "hash": "af89ab86f10ce9e17e702dc0ebaeea2e96edd9f22b1ffe28f181821884aec26a",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/murf-ai/tutoriels/index.html": {
+    "hash": "e2f95d856da67b15105906573a6656ab95a0f376969952adae86a489f2cc34d8",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/reelforge-ai/index.html": {
+    "hash": "540ce73aab7e8a1d33568c8382be88e19798dcad2fe73b805726b202696a2637",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/reelforge-ai/tutoriels/index.html": {
+    "hash": "697a78104030926484370b34d620fac1b47665f413f121f432cf2ed7670ce5c6",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/soundful/index.html": {
+    "hash": "71a8a132054ccb067ba36d456a972a23dc7420d9eceedb6db5c67bc97a6ba87c",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/soundful/tutoriels/index.html": {
+    "hash": "bd9b701e4b6743508e773db96cb52e5acc4c3b732e82f4020e3d2d881c567b58",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/todoist-ai/index.html": {
+    "hash": "68ac42c01ffdb4f4ad65b4615eb64497d1a57f50d0166897f193559b5e88582b",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/todoist-ai/tutoriels/index.html": {
+    "hash": "6b0ce1b9c7ac9bfeb1b167302e0f70cb0931aabaf8adf2ac85640a227db92614",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/writesonic/index.html": {
+    "hash": "faa4231aeabde4a5f66a9337b9a25c1457e321271c950fc72f3aa59919f983da",
+    "date": "2026-12-22"
+  },
+  "tools/featured/fr/writesonic/tutoriels/index.html": {
+    "hash": "c34843024ed16be0c18838dfa26b35b0605b89735fec30003ca5c76587d00957",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/ace-studio/index.html": {
+    "hash": "544284700f5556c5394cdc6f964d96a7f31e591fa79676d8a42a49647ac27255",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/ace-studio/tutoriels/index.html": {
+    "hash": "5c0aad655e167ef14df7a609d0def78ad76a3ecb78e28fae8b7a394323675a7e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/adobe-firefly/index.html": {
+    "hash": "0f4c8b280889339b8a91db4e8ef0aac36e76edf3278281c79f90a1911b8e7324",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/adobe-firefly/tutoriels/index.html": {
+    "hash": "898c45786e56a14d8d7672d569f4be64b1f4cad9e0228f0b38da9c99e8dc7166",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/ai-character-swap/index.html": {
+    "hash": "2de478feb337e194abfa2a454d6764f21b56c5b7ada10b52664f8a11bd8ebea9",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/ai-character-swap/tutoriels/index.html": {
+    "hash": "f51f00b83e3822190041d2ac535e55fad4a235974589187e819608633f9d1810",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/albert/index.html": {
+    "hash": "2e4fded03a6a99a4e17069176fa3e55e01abf578eaee0a035beb2236eeb46102",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/boomy/index.html": {
+    "hash": "2deedf085b67a62b70ee2631a7428a35221e1502f2ec48b23e91f378fd062266",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/brandora-ai/index.html": {
+    "hash": "ad05ed66fc1b9b93bb81743b9c928075501c9336f0923cad275322f29f350ecc",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/brandora-ai/tutoriels/index.html": {
+    "hash": "17659a0ef22f3e680e6b28ccb1f4aecd9e6d755cbd9cab62a8d759e142d75dbf",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/bubble/index.html": {
+    "hash": "1afcf98389338f9c3683121eda29f9dbfdf92abcb12cdaddbcf7a8953eece56d",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/bubble/tutoriels/index.html": {
+    "hash": "6ba4026595c62afd895e90de1657ba2d2fd5dd3a62bca6fbb41b367c35b21ba0",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/cleanvoice/index.html": {
+    "hash": "77b01df823073a0e0b021242522228817864115be65bbd6080417c92a57e26de",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/cleanvoice/tutoriels/index.html": {
+    "hash": "2e10d5976a7456da9687f201fc008d8b93aeaccc8c42628b45f4a298505eefc0",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/cursor/index.html": {
+    "hash": "7a15c15ee39673efcbef6cc9f91ec8206bc6a67f70b19f695b14af7c1021740f",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/cursor/tutoriels/index.html": {
+    "hash": "58d31914697a4d6dcb887685e3cd66f4cbb484776a9168910a2640c9aa0262fb",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/decktopus/index.html": {
+    "hash": "e7faebcff24f351f3805b146de858e6518c485e62eee043b10d298ee99238dc4",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/decktopus/tutoriels/index.html": {
+    "hash": "207198aa834e3dc67a0137ea3242a5749798783ae37852f20eeb5741bcd19fbb",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/deepl-write/index.html": {
+    "hash": "e81fa2d18fefbe73a5d3569bf9da5c59bf4ff5a74a6afe7f4d3f71adaba339a1",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/deepl-write/tutoriels/index.html": {
+    "hash": "7cdbd1e8bb2a7154af056dab09e0701367718d6b13d3e8064ec2159410053230",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/deepseek/index.html": {
+    "hash": "7e7ecca5dbbac82a587d21b6bd34d2c8cb153b1746067de99605d15324a8e219",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/deepseek/tutoriels/index.html": {
+    "hash": "3fde9bdd069f4ad5a7f8d62f61fdc525016e7e65d1058b57f83e870206e5941f",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/deepswapai/index.html": {
+    "hash": "adbe20d6b217ab1ab2c074c24dea075a281eb8a5b9cf4de21fb6ae8d1a2150f8",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/deepswapai/tutoriels/index.html": {
+    "hash": "c565f03a024a7333f603a0dee3162cb93c525655abfdf2127348e75188761b8a",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/droply/index.html": {
+    "hash": "5ba2ddd7a5e2a424cccd9d34b699e63b5bcdb85369d38ecdfc02f7fce37d717c",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/droply/tutoriels/index.html": {
+    "hash": "501b31b027ca0c10ab12ee2b60bc218239929c2b1d291f440af26e3975c3f7d8",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/face-swap-ai/index.html": {
+    "hash": "6518616bb0c2984bcfdeb9324733470e99eb547a1b0a731500a68e8d4a20a3e2",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/fathom/index.html": {
+    "hash": "44f4b2a336b1d01f7d0ca74f68a4b15b471293ddf847b31f33f209ccd4b69c16",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/fathom/tutoriels/index.html": {
+    "hash": "eefc59fe5e772636d8303593e165879b96dfb979b1e2b871c0f188f13e4ba725",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/finevoice-ai/index.html": {
+    "hash": "cf3bb5e236410f3085890c26b8ae44760f104c09c48985864d12594a6a2f55e9",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/finevoice-ai/tutoriels/index.html": {
+    "hash": "9e0c2b60037e92e42148c8b8dc57ef83aeb9d3c22c6916978f0d36813c641b15",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/fiscal-ai/index.html": {
+    "hash": "1d7ac4dbcf277fcd7b1168b4a635e87393012055dee3e71198c6f5cd815c999e",
+    "date": "2026-12-24"
+  },
+  "tools/standard/en/fiscal-ai/tutoriels/index.html": {
+    "hash": "185a586ef2745c74919c96952dc4621f25fc4b63dcb403523acc5c16153fafc1",
+    "date": "2026-12-24"
+  },
+  "tools/standard/en/flutterflow-ai/index.html": {
+    "hash": "3a8ef9cefcf7ca6cee676b833c4e26c27bb1e9cce56cad81bbc5d2c66ebdabe5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/flutterflow-ai/tutoriels/index.html": {
+    "hash": "219aa0919c44ce8b58fe92eef86474af648424ce078e297fdf43666d510d9d71",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/free-ai-generator/index.html": {
+    "hash": "6b6601238b493d34cf3c75fd12439dae5922fc729ccf42d81e18baaa3feeabb2",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/freepik-ai/index.html": {
+    "hash": "169dbbae10b655cf9ca5330baf8cfc377b07eaa091406a24a8313a8553b17846",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/freepik-ai/tutoriels/index.html": {
+    "hash": "d10ec39fc3c93466b401a78c98a4d969d69d372acc49425ccb03092b7451329e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/genspark/index.html": {
+    "hash": "98b70f725a2cd027435e04a2ec8d3a1a2a7fb36e5770784241b93825ef9fe7e5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/genspark/tutoriels/index.html": {
+    "hash": "bdc1f7fae8580bda5430fb4db977b2166b6307dc400f731690c34b84301483d0",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/getaiphotoeditor/index.html": {
+    "hash": "46c9cda74cccee68b5920f7a9e2c16347b680491958d1bbf9b7b888f9268a6b1",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/github-copilot/index.html": {
+    "hash": "bba228bb1cada8ec8af322822152b6843eadc47b193f8582262f836110859100",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/github-copilot/tutoriels/index.html": {
+    "hash": "81e93d14212e37755b70157938bfa8c3c9d4eb9883350475e2f92f03924549aa",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/google-veo/index.html": {
+    "hash": "647cd8bc2b14866f99d46e9126b2b36c4ca555ee2ac9f14b008f06e8ca2575d4",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/google-veo/tutoriels/index.html": {
+    "hash": "8c8a47fb58887c231e024ddfd5dfadb21f7230f32d35b46ec7b432dc9a259a68",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/grok/index.html": {
+    "hash": "f1df2fccb6cdaed7ad1bfb9b4fa972a37af76b918f5bc32d61b068ef17e38d82",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/grok/tutoriels/index.html": {
+    "hash": "3aebcc123ee76904443061a17ac96017853d3f85db9c7fbf581bd920bb0b7bc7",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/ideogram/index.html": {
+    "hash": "829f13c262a768811441af3cee3a657801978c2b5f9d14d5912e93ea22112bf4",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/ideogram/tutoriels/index.html": {
+    "hash": "f0e1d0baacc65e5fb052b133fa90ee56e2c5549bd564b33dcce792cd599870e4",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/income-scout/index.html": {
+    "hash": "9d350d5b1379cd37145580e8877a765e958f00874f4aff8da99755534b51a3a5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/izotope-rx/index.html": {
+    "hash": "25e166fce4ce1281f0109e9af58cb2bcf76c8a3890f9759ba3c483377e228182",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/izotope-rx/tutoriels/index.html": {
+    "hash": "75dcf20855fc9c74322bd43bcfcc9b43c078213b282b01dbb2db42007845245b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/kira-systems/index.html": {
+    "hash": "99e794444a324d7594d0d565cdbd4aad70481cb39496f94257f4eee1603f0f26",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/kira-systems/tutoriels/index.html": {
+    "hash": "491fe83c828bc5b1667e56735024512bfb84bb3131e07f57149897ce30278494",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/kits-ai/index.html": {
+    "hash": "92519534455781938ba1673ce4ce7d0628db315c95312cb2fcebec5245dbdb67",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/kits-ai/tutoriels/index.html": {
+    "hash": "d7aedcdf88d401a94118d503553cbf5848a2f610f3f9909117331cdf165063da",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/kling-ai/index.html": {
+    "hash": "b1e332ee5d38226f7e23032bd68967d3e9ef5954958918a21d8eb44025ad85fa",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/kling-ai/tutoriels/index.html": {
+    "hash": "1d1f964588948521b4967facab9e1c273951828d9e9f82a26ca837f34bd6437c",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/lander/index.html": {
+    "hash": "2087a4916b3480d811378e3fa5e951c3c9fbc32012c20bca63a94807d24eb3c4",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/lander/tutoriels/index.html": {
+    "hash": "4af890652586236407bbd642231f9e58d5ad791208119423721756aba048f300",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/leonardo-ai/index.html": {
+    "hash": "b5b552ada32045aea8522f8bbe5a4771d6bd8b7d27ea9b03fb1b07de4907ae53",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/leonardo-ai/tutoriels/index.html": {
+    "hash": "746952c43cf87c202c70d0083e9be466a02ae38ee35e0fca667df69bce364eff",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/letterdrop/index.html": {
+    "hash": "f6c739b4de1a091b79950629f80324f1ddbd302daf5b03c2ed2d2374dbd8a627",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/letterdrop/tutoriels/index.html": {
+    "hash": "ed43a80460cf832651b72ea2ce6fe754c38b81f63117c0e75bdaea07b3588a6b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/looka/index.html": {
+    "hash": "7b0e8bb0a87da92b701d495c734a31e92e3504f0e55316a548cb59a70adfd5ee",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/looka/tutoriels/index.html": {
+    "hash": "7e181ce06f516bcc4d198913686092697770d12bb0d00fc04860923188e2e197",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/mangatranslate/index.html": {
+    "hash": "1ec7323959df583a32c9a2d6bba3b3e48d201a15b19cb31eaec034bf7b6cd1db",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/mangatranslate/tutoriels/index.html": {
+    "hash": "a0275317c93fa015c2e678df7639720b2e8e3c4660b941b8e869bda500c881d1",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/mem-ai/index.html": {
+    "hash": "af50c32c0244e1538f4ae2c01f6494652b455c84ab933bae7dea976359a9ff8d",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/mem-ai/tutoriels/index.html": {
+    "hash": "0776bf5ba4213ef1dbfb0c4fc91d738874d5e9c44391a9eff2a30a5307daa1dd",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/meta-ai/index.html": {
+    "hash": "42e6e62c6ebb76281e84456cdbcf942ef7609db10ae99e2955e31413d6fdb9b5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/meta-ai/tutoriels/index.html": {
+    "hash": "83f6504065050a4e797eb3a42f7e366fa292576c356e5a7ac8752d94f77e7a27",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/microsoft-designer/index.html": {
+    "hash": "82cabc9b81f1e61877284d94df1407c0a0ca310139e701343d058c816a46fd13",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/microsoft-designer/tutoriels/index.html": {
+    "hash": "ec324ab44eb49ba7edd45693d6f38c1a551545b356f60829f8242c189f625ca0",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/mutiny/index.html": {
+    "hash": "fc4827f4adcf90ebfd09fc8e27ec717f77a6d28f7af1c3b3fb95c29aa19b0431",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/mutiny/tutoriels/index.html": {
+    "hash": "90da571d2c6be1af1fb87740e4f71c8b92841d4a1c050b96f774490288b873ee",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/n8n/index.html": {
+    "hash": "e262a23aaf9fb412b1053202a8581db9860c3d754238fe851001f7b02aee0f43",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/n8n/tutoriels/index.html": {
+    "hash": "25bb3b2c47070be5337392cf0e77584c41e788a3d6a647d144eb5be527d79051",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/nano-image-ai-camera-angle/index.html": {
+    "hash": "6d803ab29ec15cfc4c2ae233e0d749c5fca1efb778a271f1d961c076b3b79100",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/nano-image-ai-camera-angle/tutoriels/index.html": {
+    "hash": "969f43047c0e76120f8a80098890074cf4d4638e223d50a74bbe310644848db9",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/notebooklm/index.html": {
+    "hash": "5d9a96b97eb493220e10b43d356649f68e44f1be21c69ac720e28a20d33a1439",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/notebooklm/tutoriels/index.html": {
+    "hash": "45ab4f808cd6e3ef4801eb4c2fb3862712947d725cd1e5ee1a3a1ec9f0917efb",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/notfair/index.html": {
+    "hash": "e0e2f669aaa67c870e4852d0fbf36df4d2e3da7d36a7c082f43320afa3d83afb",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/notion-ai/index.html": {
+    "hash": "4e547c710cb16e5ee03f7b800e94fa9a2678cde8a1ea3b1885cf490da6aeec69",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/notion-ai/tutoriels/index.html": {
+    "hash": "f63df8258072dd3185898b73c1781932e47b516e35cb52e8837f71e13feb5c6e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/otter-a/index.html": {
+    "hash": "c70224abe648085dea203af5ad1da34673ca2700b0d2272b73d7600a9510d7ab",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/otter-a/tutoriels/index.html": {
+    "hash": "e9742922467addb5d467b05b89d2091693ea22858705021aa2cde8a4f5e39fea",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/outranking/index.html": {
+    "hash": "32d6cbbb0639efb498466b09bf2e95985da1ffe277a7854d6c1bf21010d81c7b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/outranking/tutoriels/index.html": {
+    "hash": "0c50714fa1069f7675740a08e183b9c772f442f95e81cbab4db57f7eaa00cc84",
+    "date": "2026-12-24"
+  },
+  "tools/standard/en/perplexity-ai/index.html": {
+    "hash": "b69fa8e489187f67d067bb6444fff08770cfb797c38bcd3f0fb940c67a8a1be6",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/perplexity-ai/tutoriels/index.html": {
+    "hash": "689ce6bff96c03f66f15cd1a16fea05cd3404e3ef3b3e6ac2dea6e0b0e5ecc5a",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/phrasee/index.html": {
+    "hash": "bc7a0927c756c20cd94279d9bc0cfefd15301e897323e10c7ec2a1c007549bac",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/pika/index.html": {
+    "hash": "bf51be2f4aefd39e8408dd68e17c537cd7a2944f4a5fba10b5feffdd848dc364",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/pika/tutoriels/index.html": {
+    "hash": "b7b4155f9433f726e11bee978722ed7ce097dc2196438f9679de16361a33ad67",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/playground-ai/index.html": {
+    "hash": "d5de2f2e94fbaa7b64bcaee7736ed7e5f4fcf5c5be66ba0ffbbed0affa0630c7",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/playground-ai/tutoriels/index.html": {
+    "hash": "902a2fcddb9b4bd5429f497e9941c6d82fdab94cf724cbf8fffa07c25447ff9f",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/poe/index.html": {
+    "hash": "49f73672bcd16cff4c0357312cb3715c5f6095f14363a74ec0bdeee8d8fc95e9",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/poe/tutoriels/index.html": {
+    "hash": "78ed2bc9540d62265c1a47e4d59de3942ccc61558af70ccac692836ea7e492b1",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/quillbot/index.html": {
+    "hash": "b07df77fe3022b1cc011b82bac5fc75191d6c1f05d981a1fd9407a0fff50475b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/quillbot/tutoriels/index.html": {
+    "hash": "76599f652c724e992d81123bda4a80b061bec616f58e6cde541a98391ba4dd21",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/ramp/index.html": {
+    "hash": "26cdf9bf0d45f4fce47432202dae28aa7f74be86271bf9cdd1e1e937d819b0cb",
+    "date": "2026-12-24"
+  },
+  "tools/standard/en/ramp/tutoriels/index.html": {
+    "hash": "ee832694115e65dd84891ccdb861bbef255d786448673b4a5c7e86c12e47eb9c",
+    "date": "2026-12-24"
+  },
+  "tools/standard/en/recraft/index.html": {
+    "hash": "c5013b8e34965882300787cc970bda8bfc71b977e5d175d747c0d98c250ab4d2",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/recraft/tutoriels/index.html": {
+    "hash": "b791fcd21a4760da210f80c2586ed75de858cea95a249b6cf8ea0e6ee1e97e42",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/runway/index.html": {
+    "hash": "f5fc0fd5111e0894d8a68db5ea6234968218a2f99b71f69b04003a095c534f1d",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/runway/tutoriels/index.html": {
+    "hash": "26435b8880d36c0a811a6bb83d02ffb9ae03af7ff30cf54ef91625cce519be82",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/rytr/index.html": {
+    "hash": "a976433c4b583119d980319b486bff849f818046f26574f9f10d64a54dc786d3",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/rytr/tutoriels/index.html": {
+    "hash": "da638d9819c0118d33e009cdac7e93e8f4c15f5220efd1a8bdff05e7d0c4e420",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/semrush/index.html": {
+    "hash": "9b40a606738a9c3fb45f6065cb8282de324e219cb734d7bad5a5a0906240ab3a",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/semrush/tutoriels/index.html": {
+    "hash": "0ff9a3e6a0ebca7c9f28fc74120ae21183fab9f9eb1380735b007db15ea638b3",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/smart-eq-4/index.html": {
+    "hash": "d4ce52b72e6c1ec969e51045465a5d49e855ccc4b38b5d0dff74f892d56012cb",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/smart-eq-4/tutoriels/index.html": {
+    "hash": "027743078090d8f571a0dffd2cb64de4602a3c74cf08d0f7cefe951eccda2150",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/socialecho/index.html": {
+    "hash": "a28c3d4a12dca30a57ec9187858a953cb7978ce70eb0f3030c153e931adc5941",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/socialecho/tutoriels/index.html": {
+    "hash": "a128e3f204bd0b11c87d6090ba24f93ea824d0111452084ed222f50279b6a414",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/soundraw/index.html": {
+    "hash": "7fc3fca0a82cb71d915dd3e102faa2ca15c29b7b4ae5ef0d0b4c9cb47983f605",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/soundraw/tutoriels/index.html": {
+    "hash": "544cd59e86d9e66d2ab5fcafa8f1f9efc09e08b3f4eaf219a852a4e15ef13b0e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/sourcegraph-cody/index.html": {
+    "hash": "5973a985b08cfbc27f1c8ec3a0b124af9b6398eb4faa9ccf5b34fa28a6f2f997",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/sourcegraph-cody/tutoriels/index.html": {
+    "hash": "7ba3a41069b53001b94ac57c99e3a9234c68c4f5e183b2a6f21b7145d8a8bb8a",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/spellbook/index.html": {
+    "hash": "51697402996ba5c8cb486ea71600ff0f6ff60e5b34bea12d19f97901477eff22",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/suno/index.html": {
+    "hash": "f5674df6c265c6f4601c6d69497f546646da26ed0632580a8f6551886f409cc9",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/suno/tutoriels/index.html": {
+    "hash": "2cedd7b72359a9cbef046840be78e2086db8e88aa77f6d6754f7bf6f51113b65",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/supabase-ai/index.html": {
+    "hash": "5a6da66a22fd7ab277be9b582250777f0d667ef1c664eaf3f2cf1e5c85a04309",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/supabase-ai/tutoriels/index.html": {
+    "hash": "935366905c08336c512bee2aff21f4b70d030a648141487492f99a3c93f7c47e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/tome/tutoriels/index.html": {
+    "hash": "b0be745659797995ed703475751a3639c70982f5de701d17d5bc96acafa4b67a",
+    "date": "2026-12-24"
+  },
+  "tools/standard/en/udio/index.html": {
+    "hash": "7efb478b9f3aa0dcfbe7281dde274a9d8325ec7b6e47c0d207fef1ac28658cae",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/udio/tutoriels/index.html": {
+    "hash": "c1556eac691fbd08a648c995a4aebaa7beb024c7e8ebb7067a9b9ce591a9ccce",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/uizard/index.html": {
+    "hash": "a1b3a82c245de429756571e386faf15fbfc9b9148784b9b3fec25c063b4f2dea",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/uizard/tutoriels/index.html": {
+    "hash": "163a7291275596d6e9b5797d7895baf42f66778daa48460c686bc6c52e3582f2",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/v0/index.html": {
+    "hash": "5cf40b2ed506b8f8c107f600c81b065963b2e776918824473bc9f5d99dc86d10",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/v0/tutoriels/index.html": {
+    "hash": "e6db2829a774469863e70196d2fa28186098e64f43b127ce08b9a07cd51a2068",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/viggle/index.html": {
+    "hash": "032caef7c3c70941be5c69d177e0ff0394b7a8433395c655e51dab73fb902f37",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/viggle/tutoriels/index.html": {
+    "hash": "5d3a0bf3b62c9d20daa7dd3f3801484ded8d75146681dd23cac65d1b415ed41b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/vistacreate/index.html": {
+    "hash": "8ab8db3f72a987b42d3921f82f3c5a9a14b5c9039aee37734042f6e520bbd1d4",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/vistacreate/tutoriels/index.html": {
+    "hash": "db09ec167ff229c46839d627d191f85c601291be14bde349fce67ecc85a79ca1",
+    "date": "2026-12-23"
+  },
+  "tools/standard/en/voicetestlab/index.html": {
+    "hash": "c61ca2a8133721dd34f714483796eb95be146667c828b40d2ec1fe2864d34063",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/washable/index.html": {
+    "hash": "12da2a7684ad6081de37d15e37fdaa9cbdd8fbf4dfac6003d80248741de59f05",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/washable/tutoriels/index.html": {
+    "hash": "6b767d7f321354ffa29d15be1b5c5af080b1d526f217090a9adc48418bec881e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/windsurf/index.html": {
+    "hash": "d13d6b6afb0d0de53750ce1bad99cc438778a011f3577eec90573e09b2b92c52",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/windsurf/tutoriels/index.html": {
+    "hash": "2fd2b528c204544c83349570675916259c2d623dd8b900052d520e9bee674177",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/wordlift/index.html": {
+    "hash": "c83b0f7ea88b480828c92727b42d5225ddcee1e96e466576d4f66149629a2c1e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/wordlift/tutoriels/index.html": {
+    "hash": "d6ed3764a88a9a83e6a01648ac2a273b4b74f87aa1d4e820ef58e17195462496",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/xcrawl/index.html": {
+    "hash": "0c3e2201a75bb56b643bc92c0eb1f97313f8b4a4e1a62bca99342b8ebd379b18",
+    "date": "2026-12-23"
+  },
+  "tools/standard/en/xcrawl/tutoriels/index.html": {
+    "hash": "f666f0378e76c303f99588434fad30f8f2f4b0af614535d67956b331979dbe1f",
+    "date": "2026-12-24"
+  },
+  "tools/standard/en/xero-jax/index.html": {
+    "hash": "8a1851a1471a252b6cd313c1c105d31b185c6dab621eb95dde91a7733d8675bc",
+    "date": "2026-12-24"
+  },
+  "tools/standard/en/xero-jax/tutoriels/index.html": {
+    "hash": "1a4ec9b6a2f8ffe617384111a60354bae48d15c352246b274660b4802071dc21",
+    "date": "2026-12-24"
+  },
+  "tools/standard/en/yoast-ai/index.html": {
+    "hash": "9fde5f3a9bd9fa240f3174b19e39fbf5b31432904b99217f5dfb00937911614d",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/yoast-ai/tutoriels/index.html": {
+    "hash": "8bf0a94e059ecc9c91ac1bd3b5f14b397af35bce2e6a901068de56ec0978d253",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/zed/index.html": {
+    "hash": "3b8efd5d64bae871924f4ba8e85a2f2dad2dc7455d4dbf115ddc5699c38e0ecf",
+    "date": "2026-12-22"
+  },
+  "tools/standard/en/zed/tutoriels/index.html": {
+    "hash": "3e2419d8e69b13a454d34add21f16fc76cbd45e5b10bc178874ca6ba3f854270",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/ace-studio/index.html": {
+    "hash": "9f49e39092ddd854f5ff82a5012332205408d9dfbaf92c599efbe25fe51a9f07",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/ace-studio/tutoriels/index.html": {
+    "hash": "55d3d26d3daf3497926ef3d5f29fa2eb68fd7e9c65e9cbfef073f0f6d7f4541a",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/adobe-firefly/index.html": {
+    "hash": "37a9f4557b08c3140d795ca59b7871878250df55bd88143b73271c6d1d8558fa",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/adobe-firefly/tutoriels/index.html": {
+    "hash": "0a81d0c11ae70a066124083900dc1f6bcf71c132d22bf72b1c5a85f61fbb9927",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/ai-character-swap/index.html": {
+    "hash": "e089c9ec7629da2e36b0f42c25de60a468ba37043da4d53b7733fb6aabbd116e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/ai-character-swap/tutoriels/index.html": {
+    "hash": "be13ebabde62dc56031198921a379797fb59ca49770ff7dd7970079eb7cf8920",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/albert/index.html": {
+    "hash": "fd31b33474ac58a0e91b43db4e1de057a37c45c69f5bf8ddcd496e580b70668e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/boomy/index.html": {
+    "hash": "da0af6ba906f540d18a487e819811f7eab544689bc4eb6d65c6afff1ae47f03e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/brandora-ai/index.html": {
+    "hash": "61fef9bd426f6737da061fa6eefbe59453e32053bdd2afbc1bd3c380fc7d7431",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/brandora-ai/tutoriels/index.html": {
+    "hash": "6c5bb50d72cf31f92dddf0a85b516f220b3beb8162b40468e7306381c486461d",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/bromeando/index.html": {
+    "hash": "32e2000dc16013ad44f34a03181aad3f94b786cb1a60e183bddfa608d937b051",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/bromeando/tutoriels/index.html": {
+    "hash": "6fe2e29e03f73fb92b1f6043c36e9c49c4bd84b562a3a1bdc00bba46ef9b3ef6",
+    "date": "2026-12-24"
+  },
+  "tools/standard/es/bubble/index.html": {
+    "hash": "87c325ac1707dc34234d2b4c184f6b81c3373cb3c976f6863ba31d02665f9ce3",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/bubble/tutoriels/index.html": {
+    "hash": "c13bc51c8b84e3514d48ba776e21b438de09b518e44165c8e738b3f16ff2c2dd",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/cleanvoice/index.html": {
+    "hash": "4e565be878f3dc2fc341edf42822b0f1fae0a4eae19b2e4a6ca5a582c68195ec",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/cleanvoice/tutoriels/index.html": {
+    "hash": "e16982672685ece48cc8a3c519cb4c6fec1d1d30bcb0daf206d22424a7ada13d",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/cursor/index.html": {
+    "hash": "b4c12f979c376a4076e3e94ed3c17be8f7378e92dd9e630343b3bea747776f83",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/cursor/tutoriels/index.html": {
+    "hash": "ce4d6ee810bf26e68d31c35a379d2eebed62623a87e6582dc6f4147499802ccf",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/decktopus/index.html": {
+    "hash": "f0e44dfe4441c1c16015a60d4f5b9e0bfce3014dfd1e8c93549cc12ed6694fc4",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/decktopus/tutoriels/index.html": {
+    "hash": "2ba3d68b068f17dc44f50c033ae34d6379f2adb3894a8aa15580c8009919de56",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/deepl-write/index.html": {
+    "hash": "f1797e693552e49c120b09002b82823e6ef905808081cd5a7103596dce2f77be",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/deepl-write/tutoriels/index.html": {
+    "hash": "9e92a9063b2c843fa620480aaab05964f804fbce9edb0021b537c13a33f73a5f",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/deepseek/index.html": {
+    "hash": "3357046caa65a90e0ae8ff67c3675aa7bfc23d7ced616971e911cd4e23148131",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/deepseek/tutoriels/index.html": {
+    "hash": "423d5943a3488059c8bfb631f8b5e91ed568475b35c8af07294cb53e42fdf22c",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/deepswapai/index.html": {
+    "hash": "4a4a92a125dfd2f147d985b1b09d0370bade64545964f4829cfacad4c76dc389",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/deepswapai/tutoriels/index.html": {
+    "hash": "2da2adea2b34268074396254fb996f6b7a09356091c7ffa5782045e99ffed294",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/droply/index.html": {
+    "hash": "054360faec4232386dbc42cd8fc68ab1d0acc88667f6cda37828db8d70bedcf3",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/droply/tutoriels/index.html": {
+    "hash": "917945171518e3b6c890dab5f29054a0edb94e318113d3662633fdfad68fc055",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/face-swap-ai/index.html": {
+    "hash": "1e9bfc89e8904238e9f8d698aa5d21720eb360caaf77d5702e62488e3483ffda",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/fathom/index.html": {
+    "hash": "8f403450c9fe0d9cd9ac9b348ffba6f6e1f6832cc1ef4146b7b83481b8776cd6",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/fathom/tutoriels/index.html": {
+    "hash": "7ac425a9e373f2b6e4d5e5d9eed8d38dd2f92813f88117478bacb3e54a651d9c",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/finevoice-ai/index.html": {
+    "hash": "189a78a2db173fd09ca588ad49ea30a1e9502d4867388016e9b39d907659c8ae",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/finevoice-ai/tutoriels/index.html": {
+    "hash": "5d8e55cedde2cd5187e3e6492ad11b68081187dd82acf948435b0f9043250f5e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/fiscal-ai/index.html": {
+    "hash": "3903f2335619fd7f306802a712ceb56bd5a996c48c3d3ab639c24c94175db5d8",
+    "date": "2026-12-24"
+  },
+  "tools/standard/es/fiscal-ai/tutoriels/index.html": {
+    "hash": "0a5b97d170773885012ebdad171c62c0c574900fb6515af61ab9698809825bc9",
+    "date": "2026-12-24"
+  },
+  "tools/standard/es/flutterflow-ai/index.html": {
+    "hash": "cf7a650e3d448ab9e72f230a8421fda07c9fc97d1af2473dcb25846f1a2d620d",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/flutterflow-ai/tutoriels/index.html": {
+    "hash": "e71b61696578b8a8bae05a5afd7ba6afc74be13eadca06386bd156d1d41d8582",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/free-ai-generator/index.html": {
+    "hash": "3c0e04b7189a54dc393cb93cccd46c82c376bfb6b9130df6104711d610774396",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/freepik-ai/index.html": {
+    "hash": "15b5ef971aac3a8535886c2d05f16c7eeb4d69bc2ce2793d5ed5f9f215b40603",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/freepik-ai/tutoriels/index.html": {
+    "hash": "9d494c2cb88ce399182cc1ff7c8c9c91b9dc139c3203eebaa271b29491bc325c",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/genspark/index.html": {
+    "hash": "0afce7dda868c8ece729a8b95853ff0214bc38a923fcb1b1938c6b4a57201130",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/genspark/tutoriels/index.html": {
+    "hash": "51e2e459ff43f9cf2e713aadfc9c4402bfd9681af793f381f7b6e2d8e75f9b34",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/getaiphotoeditor/index.html": {
+    "hash": "e725b38855db8b85bd60978f2b005949f5f6aa3a9c2f060fb97e7f61a89d1c48",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/github-copilot/index.html": {
+    "hash": "61a445eaee0f4a787e0d359d2b0a9e3f41214e5a7e990e4cf605911c1532da1d",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/github-copilot/tutoriels/index.html": {
+    "hash": "1b1f819bfb14c31314cc9d1e4de58b0fc05bad31385e381d1e2af1acd8e8d9e5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/google-veo/index.html": {
+    "hash": "b6fd7d8a361a70ea7df8da4c577a2b73af18bc435f18b6f7cc939e5cd905b6e7",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/google-veo/tutoriels/index.html": {
+    "hash": "680bac7ce05ddba2511bfcc58611826b918c13adce1effbbd46be8811f68ed9f",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/grok/index.html": {
+    "hash": "0ad0b951d99cdedba739e1af22383909ac2f471c8e6d218a7451ec7e80e3d9d0",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/grok/tutoriels/index.html": {
+    "hash": "781c1d5609ca149492ef2961d4629b8eac459337287fda1e8a78f38745be99bd",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/ideograma/index.html": {
+    "hash": "249cc5e2763b8b94addc60ced94db64eda06038eec03f742936dd02125939b72",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/ideograma/tutoriels/index.html": {
+    "hash": "098cdd7430d28393e928bc633c22417264ef93fb8e6ebd146ba2f5c8edbff7de",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/ingresos-scout/index.html": {
+    "hash": "cf8e474deeffa63e55a9644222a874cabfc87a3fc44fa2bf96cc2ad2718293fe",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/izotope-rx/index.html": {
+    "hash": "afda2b435d36924e7f13adedc95d593af74cacc37e0c0e5087187ddafd9ccdbf",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/izotope-rx/tutoriels/index.html": {
+    "hash": "05a0a478a3e9ab22606fa6252c31a0af5d03a3b9f8d07832487de01323aa9211",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/kira-systems/index.html": {
+    "hash": "9462680918ad6aae36e8ad1dff6a48e935d305dc4c529567990e68f16da0e3e4",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/kira-systems/tutoriels/index.html": {
+    "hash": "40a3c98d551f9bfa6b583db4473be837d3b31bd805cc4dbbdae3459e14dba0d0",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/kits-ai/index.html": {
+    "hash": "23c795a485f3c6c6b95e321974d55bdc10f19aa71597985521e696e12c381a40",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/kits-ai/tutoriels/index.html": {
+    "hash": "a56e8d35e7c11fddebc254f70d0492ca7685e07684768508eba6f552d52f4e10",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/kling-ai/index.html": {
+    "hash": "570b3c88cd1031a2d19bf1252cc8fe5af4ecd4aee0606bf15f1984db3878d118",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/kling-ai/tutoriels/index.html": {
+    "hash": "65a11b93564654265cde337b36b8c9cede523d3962220ec952ff8eaed95d403f",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/lander/index.html": {
+    "hash": "32ca36313def41be99f773c790e50d7db9605865373f6d13a0dfacc4295b3442",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/lander/tutoriels/index.html": {
+    "hash": "54853082962eacd4df675ef0a8bb5f53b4e46fe6cb0a6c72d543f64a36edc657",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/lavadero/index.html": {
+    "hash": "91305bdff6171f26c7d848ec33d66fcac024aeb50a22fd6a6a543d971e71a892",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/lavadero/tutoriels/index.html": {
+    "hash": "c7c42cee08e90963c6aabfc65bdd071cafd9dd1eda91f17d43c3b2d06c356d9b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/leonardo-ai/index.html": {
+    "hash": "7ffe9c2586b3985c02d669561fbea884dad16d056e642ff4a79199a0dd2ad1e2",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/leonardo-ai/tutoriels/index.html": {
+    "hash": "a8f36d5ff8e34131c497bbc9b10fd630196d42e7e771268f849d67190a34ab29",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/letterdrop/index.html": {
+    "hash": "10a13dfcb6f2a67543b92709fd1d4457dfdc0198f0cb64e202fee3db085a9a84",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/letterdrop/tutoriels/index.html": {
+    "hash": "0e0555ef8c01b793d5cb174bc1bbba3fe9de06ef7af530b455f6be89b5e1e477",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/mangatranslate/index.html": {
+    "hash": "ca009e458794b4673c028008e8deae53d5d7974c4fd17274da0ede21da5146d0",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/mangatranslate/tutoriels/index.html": {
+    "hash": "9f8388fdf91520977eb60233e9c776c9f1014e6fd6da4ae5cfe1fbb748d1a0f2",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/mem-ai/index.html": {
+    "hash": "1275e47b04e2c6b894f68f478c15d88f67c6a98a51945ea210a7471478e229ea",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/mem-ai/tutoriels/index.html": {
+    "hash": "85d19088698e8c0f42a13bfb51155f8ff96a9d0c66c848844e35f27bac50a4a9",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/meta-ai/index.html": {
+    "hash": "b24394845ec6ba81de16c52189104589b37b71f22b2465f3e7375f2a7dae5ad9",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/meta-ai/tutoriels/index.html": {
+    "hash": "a5865b44d64117b3402d5aee3eeb1134f700fd436b7b4e11348d4fa310c36ad5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/microsoft-designer/index.html": {
+    "hash": "79a5d379b5f66faf9b77dd86e7493c19dc978bba9c81790b5f8350d327bab4e4",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/microsoft-designer/tutoriels/index.html": {
+    "hash": "532495d085fe4636d73cbccce243fdfb4f972033711fd1d67a9fa1cb58fb8851",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/mira/index.html": {
+    "hash": "ed17cbf9f9d6726fe8ae65985fa22710d46a90bae5a58449491ac6c772a7f7a3",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/mira/tutoriels/index.html": {
+    "hash": "3cef1fd1c76667cba61b677db3c29e4b9d5ed93923145e1b4bb3e51033e2e1a0",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/mutiny/index.html": {
+    "hash": "70d11c3bbc6f07db1ccb7364bb8851c799969d3ff3c85303e8e519076105abe5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/mutiny/tutoriels/index.html": {
+    "hash": "e6d0a907696753510c426a3b8ceb02cdcdb4b405b1e389d2c67260e24d65d5f9",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/n8n/index.html": {
+    "hash": "1e7b1f5b06353205ea928d69bb0286746dd42fbd47ac00e0cf5f0d347f88956b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/n8n/tutoriels/index.html": {
+    "hash": "6c7172e9c0c89de997f2ba719a7e0644b44208d82281470c9c9fdbd77445b8a0",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/nano-image-ai-camera-angle/index.html": {
+    "hash": "f6bdf06575469b6e002ebc1a57c922e10e099bd1c9016a7ba7789dc7b92cab97",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/nano-image-ai-camera-angle/tutoriels/index.html": {
+    "hash": "8ca5dd10cfca674a85ce3f910ccfda70852b0ef7c6631c42122abd9a05a0d3ca",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/notebooklm/index.html": {
+    "hash": "3c320c933c3fb9b0d1b271b0e7557dac0a187f31cc32226b746aeb5573ab578c",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/notebooklm/tutoriels/index.html": {
+    "hash": "18d9e4d50c093a146e95a043e6e4f17b170d9c2eede54c28ef9893655f5f0c40",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/notfair/index.html": {
+    "hash": "4d1d12c6d999c3c78ff61b5d0b4eabbecb05789a05ecf655df918359eb5ac63e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/notion-ai/index.html": {
+    "hash": "9069c5120e8f5387fa94cb9cac31f44c7ef7485f72ef0cd93614832219ba973d",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/notion-ai/tutoriels/index.html": {
+    "hash": "4e1e196fa2c7329542ba7920526037d30fdd2702d68ee638dccd8b789006b8ae",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/otter-a/index.html": {
+    "hash": "9c8abacefebf4d46f0fb64b5340edbb10829d12d1c57bbc9a0e61b3b25776b72",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/otter-a/tutoriels/index.html": {
+    "hash": "7a9fa2a26ca721dfaa9cf53434ba687d1bbe00122e30219aff2c3062dd5f8976",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/perplexity-ai/index.html": {
+    "hash": "12afc46b49cc8c962a7ee0bfacab48d69552d694a4ca4ed62727cc5325971636",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/perplexity-ai/tutoriels/index.html": {
+    "hash": "3f7c7df018ce8f4299a714f966ae3f03029fc9abb2a2a7051a0bde00ca8461b5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/phrasee/index.html": {
+    "hash": "782fcda30af88993452093acedd3979f80cb1ae2e1f4b7196d27c0f8173770d3",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/pika/index.html": {
+    "hash": "09bd4c8fd66c64b12bc8a9bebe0099e8fa193162e50add5442f80b7214a77936",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/pika/tutoriels/index.html": {
+    "hash": "a3c6e5b3cbdb2f61c0e7e7bb950bcc3a91bab575d5b6540267b0b5a59a661779",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/playground-ai/index.html": {
+    "hash": "00acdd7c269766811cfe9aaed11d3d46016dd4671948e9692719551386a8286f",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/playground-ai/tutoriels/index.html": {
+    "hash": "235efc11854e16e74265138a62f968b87bb41abe69f380beb405a9271cc37a80",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/poe/index.html": {
+    "hash": "6f6491a6a81a8aefc9807dcf19386d42ce9ac9c9e5b5e1d9cf174f2645d1e799",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/poe/tutoriels/index.html": {
+    "hash": "bf3e76d18d3cbbabb3449fea9b3d926e76e863d68ecba66a0d2506287fdab8a1",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/quillbot/index.html": {
+    "hash": "4e3cb7eb468c949b4df090a73d52fffbb1a1ee13ab65b8584ad7910ec94fa580",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/quillbot/tutoriels/index.html": {
+    "hash": "12157f89987b09cc3d4214acdf68eab91d06f9244b05f7631edbdd4fde7a26d3",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/ramp/index.html": {
+    "hash": "a57e05b38ce3c78677e4dedc96bbf9a7acbc2a61e25468cdc750e3a52869de31",
+    "date": "2026-12-24"
+  },
+  "tools/standard/es/ramp/tutoriels/index.html": {
+    "hash": "5a6ae2ffc6ca0485102b90cad2fabfa8f45e2ff22e6c0beef43b044363feb5b9",
+    "date": "2026-12-24"
+  },
+  "tools/standard/es/recraft/index.html": {
+    "hash": "bdcd0ca80ff0178c52910d02dafd216faae3a15937a3fe1c68c5fe4f1f696d34",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/recraft/tutoriels/index.html": {
+    "hash": "a4198e2b00c3ce7cf0c282be2f462ef038703eae34e15c45eaf9daed682ed8ae",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/runway/index.html": {
+    "hash": "d1d897fcbc77eea2558c036fa728d56f7c0230aa0d277c58d326a6e328e8e510",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/runway/tutoriels/index.html": {
+    "hash": "7d71a4cf2f51c60b94abc72a8810c863d70f772028f1448a201a2f8e3721cf84",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/rytr/index.html": {
+    "hash": "3e25e6cb1e2f2cbf3b0b701a8d0509c2bd6c001e5cef4a9cc84f7265efecf3e9",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/rytr/tutoriels/index.html": {
+    "hash": "a1e4589c1b3f806440cf8f237d04d54ef95ebb4918a2b30e18c2187384fa1308",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/semrush/index.html": {
+    "hash": "843cba6ed0c36e1bbf9323fb08accf664e52bf8cc4dfd81d020388155c2a26de",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/semrush/tutoriels/index.html": {
+    "hash": "52f25a6d22442c9a2484eb2f3f2e367e9e4c987f975ae29cef86cc3424a366ea",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/smart-eq-4/index.html": {
+    "hash": "fddedc2134631939855129c51912807c2c9760cceb980a3b2cdac899a8242597",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/smart-eq-4/tutoriels/index.html": {
+    "hash": "8e4c16c2e662586771952ac4f16c70868bace28a0638a4146f46b852b1c9fd88",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/socialecho/index.html": {
+    "hash": "49d2bc703fee6e9c68f80c165ebf173abc23a4bfa17378eb5f81e8437ab0a1c2",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/socialecho/tutoriels/index.html": {
+    "hash": "ba5e213b2e86d51f26de05c23955015356e8cc09436ff7f9f571a5137ee22ef4",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/soundraw/index.html": {
+    "hash": "d356d1ccf8f374ebd56ffeb51e2dd872d9f5a1bcd302fdc0d4a2f8f1c354836a",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/soundraw/tutoriels/index.html": {
+    "hash": "16ecb7480ef5d7392a37d40019fff0c10bf050018460fe77142eb630276a593a",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/sourcegraph-cody/index.html": {
+    "hash": "2d87e782b8d869287b3d83fbd69998d71874bd8c8108d038fe69be277da63976",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/sourcegraph-cody/tutoriels/index.html": {
+    "hash": "bee77015e8b3a45691a18ae78dc8c42e101ea8ab710655019dfed24ed90deb14",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/spellbook/index.html": {
+    "hash": "01bb9a1e7fd3b11a6e79b75ab1450c720c3b2d95900c57fd25e5cca5be60bfcb",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/suno/index.html": {
+    "hash": "fc9fa3cd7ff10a9aa465a3f1ad2295a1004e8e5ff1f5020b550f949e9211c08e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/suno/tutoriels/index.html": {
+    "hash": "b878faa6735eb66a00931ec2356cc50d8d0b76222571cf267710898f69caee5d",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/supabase-ai/index.html": {
+    "hash": "3acceff374b2df5cabc522cf796658fdd6d6e31101567462b5e6746a93deb1ac",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/supabase-ai/tutoriels/index.html": {
+    "hash": "b40b4bcab7291db8df76119e62c9c1603887776e23193ac1b8a73e3a6dd71b07",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/tome/tutoriels/index.html": {
+    "hash": "2a540c8cc45e31d6d44fb54da05d5444570d5249485ed57f8729c6f2a6a9eae5",
+    "date": "2026-12-24"
+  },
+  "tools/standard/es/udio/index.html": {
+    "hash": "64b749926a8390123f1a70dc1465854053442a4c71db2bb1623c0944ebd526bc",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/udio/tutoriels/index.html": {
+    "hash": "94fe013ca8502aa8511206cb7dc6db63c0e66d3101265ec1521666be054040f4",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/uizard/index.html": {
+    "hash": "45464131d7da4debb5f2685f953a4c24434e013e4ca364dafc97231bb336f6eb",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/uizard/tutoriels/index.html": {
+    "hash": "175effe867d61e57a21e6ca4f641fbc562b9e31d4737f5dca74b18ffe652cec4",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/v0/index.html": {
+    "hash": "eb2800dc130d28decb0c00bc9e97ea987e8344ae7c5e9236300ff7defe7a94e8",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/v0/tutoriels/index.html": {
+    "hash": "1682e0e8b2f7f3ba3ad8657098cef6647f75bcc4f8d7303832bf9c941f6b6d36",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/viggle/index.html": {
+    "hash": "535a18dcccd0ca350d3099d5ba81b41e77f8bcfd0d583ba1dac24b2813133ce7",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/viggle/tutoriels/index.html": {
+    "hash": "99d0a49f1c7e1c0066d90bb243dd0c92416e90bf1c821e1afcc5bf93806bc50c",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/vistacreate/index.html": {
+    "hash": "f820db03f72ca8f5dfa081087ca57c9047898d322b0f2e22d7a061d4c1fce790",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/vistacreate/tutoriels/index.html": {
+    "hash": "fbd066fced027970cd9473d02ec5e8b0060192a3e50f170ad9a9615fcae054cf",
+    "date": "2026-12-23"
+  },
+  "tools/standard/es/voicetestlab/index.html": {
+    "hash": "b45e3eb6768f5aa1dd00ea23ada3ff789c5e26acac633a4864d65238de066cf2",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/windsurf/index.html": {
+    "hash": "ebcd60ccf62aed6cbae216bfe03ec2a086ce55755e91ee98839ef0d9e5918321",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/windsurf/tutoriels/index.html": {
+    "hash": "150a3c07a291bd377997be49785f6141d04620d19d33523e10fd269064554cce",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/wordlift/index.html": {
+    "hash": "8fc4e6ee3984b05a5ad8267ea626abaeb3784ba104237a0ada075a22184511c6",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/wordlift/tutoriels/index.html": {
+    "hash": "34afe0ae9c387bbc8c971cc3694af01ee36fbace52369e560caad905518df6cf",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/xcrawl/index.html": {
+    "hash": "7f5c3bd8bc46522175d1f5a43be1c1b2cc49cd0d4655edbbb0a8551fdbd460df",
+    "date": "2026-12-23"
+  },
+  "tools/standard/es/xcrawl/tutoriels/index.html": {
+    "hash": "e0a5b160e182d196b6b0003e84ce387e491ac5e903fd8ac2001e5812fd65ae0e",
+    "date": "2026-12-24"
+  },
+  "tools/standard/es/xero-jax/index.html": {
+    "hash": "09abf3d4ea9dd529942b1a3d1fd8b80def19456600a5354b75518bd3c7a29f9e",
+    "date": "2026-12-24"
+  },
+  "tools/standard/es/xero-jax/tutoriels/index.html": {
+    "hash": "23247519a235f1c2e8efb5f97557809a2f22fcad3ad4df91804b8486af67c0d1",
+    "date": "2026-12-24"
+  },
+  "tools/standard/es/yoast-ai/index.html": {
+    "hash": "956812ed9eec470040e7bc21e08b38842e5f2185272a843663bc3a5e387480aa",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/yoast-ai/tutoriels/index.html": {
+    "hash": "f991282c1431087a3ce4f74c3ed7c018602921ed94eedf4b36deec5117bd900f",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/zed/index.html": {
+    "hash": "6ddacecde7596b2efa4ac978ec6883450d3b161591d4386b6a75828b2b9d7d3b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/es/zed/tutoriels/index.html": {
+    "hash": "ee2dc3844fe71e0bdce71164b965584153503c3efc92a69f90c5863329043a35",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/ace-studio/index.html": {
+    "hash": "f3aaf83cd949d1aa6fc4d7e23c7189220a6a18805afecc0ff77b5d2c60aea701",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/ace-studio/tutoriels/index.html": {
+    "hash": "3494ac5cf8aa3e40735722ee621dcecf5e959d677a5fe64c6dc3cb713ddd6cd0",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/adobe-firefly/index.html": {
+    "hash": "893e1f0f82dc09f6ea5e7dddf78ba82d4d5d2c40688184da844bada5a270c9af",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/adobe-firefly/tutoriels/index.html": {
+    "hash": "d688ea00d61cee6d5e289309cf26bea2d3a8f9c891b8ccba67fba85413529405",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/ai-character-swap/index.html": {
+    "hash": "57db10b3474538bd20d937e65c7dbc2b1d0e804b516d265320505e8d41b1f2d3",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/ai-character-swap/tutoriels/index.html": {
+    "hash": "f24a76472dbb068581f4257698d013b1960ed45e63546ffd442490f4614ed22c",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/albert/index.html": {
+    "hash": "8214ceaaceede2e40003e40d7b4c7a3f7fe57138225c7ff022e57ffba0401373",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/boomy/index.html": {
+    "hash": "b674462366e8cf590c325d3d2a1dc8047850e88c6fcfdb4de803544e7a711218",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/brandora-ai/index.html": {
+    "hash": "390328871471ad09eab583e80539770b0e3d080f0fd0372232187babd633760c",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/brandora-ai/tutoriels/index.html": {
+    "hash": "1b0f1602f86d4468ef98d395bd97a4ea094ce3304aa9bf56f2b907d12ad7c328",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/bubble/index.html": {
+    "hash": "2142ff0aa01079fbd5a01bc914134fc6619bffa54a5e0174ada470634a444058",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/bubble/tutoriels/index.html": {
+    "hash": "b643c422db9f5d4ce997f702c1ef6797a6d165ae948db07627987c5aee72888f",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/cleanvoice/index.html": {
+    "hash": "8defe2ebd2ce3fbab1490f933ede6f759a080652836c7070b2d41324e4778e7d",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/cleanvoice/tutoriels/index.html": {
+    "hash": "e493d9ccf8d6bdc1a95054666292c3abd4c71ed531e546788bf9c522b783d2a6",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/cursor/index.html": {
+    "hash": "0fd809a8a4b70114911ed444ec623b46d99a80b2928671974e7efc28b3520b34",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/cursor/tutoriels/index.html": {
+    "hash": "03bf2d7a5466f924af70d682fc155761213ca21cd19f86b0b00b63a1391ab319",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/deepl-write/index.html": {
+    "hash": "01961dca0859f8733aedcc79614dd2ad08d33ae47abfec3da7793bf84bd27063",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/deepl-write/tutoriels/index.html": {
+    "hash": "ef89a720d4f83816ba117e2c900e2e56b3a32b6a34cda1b2f2697d34ea34e636",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/deepseek/index.html": {
+    "hash": "2b3688e25bf88e8772f1f994ee190f522467a0b4bef0c3a616a442c3fd10e2f1",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/deepseek/tutoriels/index.html": {
+    "hash": "fa1af017a3d48abc916440fd9e42f6ee8e254ab280c10be14979ed50d8f4009a",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/deepswapai/index.html": {
+    "hash": "4283400a7aca952cdf9e6a96f07766e2c6ec6e5bd776add0f706d18b7f4ba18b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/deepswapai/tutoriels/index.html": {
+    "hash": "c020f4c03a1e018a64d22bfaafdcdc616d689a80f4c2a1da792ddb8115a966eb",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/droply/index.html": {
+    "hash": "d5b639c18710fd523fe92bcbe362d96a45d563db05b519173c20c8f84b5e634e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/droply/tutoriels/index.html": {
+    "hash": "f1edbe6d64a89fe3e96e48f60dde48efa6b5f9d9fc61252328ad73440e25b973",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/face-swap-ai/index.html": {
+    "hash": "5101d7f9f7c445d332b99cc6c00090c04c489f69df0d0e46ae9738ebab386af5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/fathom/index.html": {
+    "hash": "5cd9ead789408b097ca075f86809c7efbc6088916c6dc53c7a91a88216cdc630",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/fathom/tutoriels/index.html": {
+    "hash": "4158132d7df279fc65ac6b2b446da02406de12759dd59a8d7b040ad84e7b3ef5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/finevoice-ai/index.html": {
+    "hash": "dce6c2afbec0286b58349fcbdd7efd74cf6d7cdc0ff27161221c084ab8638ed5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/finevoice-ai/tutoriels/index.html": {
+    "hash": "7e26615414f89443becb43962fed08180b670144e65af53b63ab34ad6d39660a",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/fiscal-ai/index.html": {
+    "hash": "14310c9a09194dd71e84d9d34403b44d92fe2b263c8ecc50ef31dcaa9ae87bc8",
+    "date": "2026-12-24"
+  },
+  "tools/standard/fr/fiscal-ai/tutoriels/index.html": {
+    "hash": "4a62ea79fcd2edd1e83930d388c988dd2a53fdb51b3639be7dc72f0040fcec8d",
+    "date": "2026-12-24"
+  },
+  "tools/standard/fr/flutterflow-ai/index.html": {
+    "hash": "8859ce3b4349ade0ffd8e5590bd1b7099aa95fe7d9e4d87326ec3a6705ac9eb8",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/flutterflow-ai/tutoriels/index.html": {
+    "hash": "033bab0c9715cd55004b8dde904aaa4565752d37ae4d56301eb322b645c23fa6",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/free-ai-generator/index.html": {
+    "hash": "4dfd5b8cc3edd5fdb72719e76b5980cfc5f2a493dc2638836e74063ed39b3da6",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/freepik-ai/index.html": {
+    "hash": "5e7419540542fd56b0e68abb7596476e985d8671af00de192167e774c364ec1f",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/freepik-ai/tutoriels/index.html": {
+    "hash": "ac82dea84fea1db7e4eca93daa32eeed20302f9ebc0e7653b403c162add0c5e6",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/genspark/index.html": {
+    "hash": "1b652a59b739ba8cda420559c8c49419f3fb4d4260c52078bcfb4df8b6efde5a",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/genspark/tutoriels/index.html": {
+    "hash": "66a30a13758dc81930f310f77d58fb1a8530a8ba2ef26aa79d7bd162197fda89",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/getaiphotoeditor/index.html": {
+    "hash": "f8c53a21d38f138326645112681393da79910a5e3d81e3d167673deb8750aafd",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/github-copilot/index.html": {
+    "hash": "a4a7a005469044293d1a502d95a027ed20c06245d0c45b60ddb61b00ff7e339b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/github-copilot/tutoriels/index.html": {
+    "hash": "0df9e378a6dfcc90e7073aa825cdb8b71ecc14382b7a827c6c9620ee16811411",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/google-veo/index.html": {
+    "hash": "d7ab6db0f018a03c1c3589a49f79f0431085d5ddc62df3c6686d8cfbeca2e8ed",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/google-veo/tutoriels/index.html": {
+    "hash": "4b025fb4fa60e632e3d38f090b2b2ce817f359fbbbf45ab30409f3a1ce48dc74",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/grok/index.html": {
+    "hash": "667195fe5b1cb75ea3c23ed83864768deea6d3cfe12d4b5661a3128883a6de12",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/grok/tutoriels/index.html": {
+    "hash": "a291ddc57f194b7d72b9f113d8ad50eb744035dc7cb705c40cdb0fcd5a7f09ff",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/ideogram/index.html": {
+    "hash": "f9a871e594b2c8ccba4cd5f30a3220782b3f11d33409c09baa34fe9a4e46ff47",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/ideogram/tutoriels/index.html": {
+    "hash": "ec86437bad4e0d6621acafe434162f8cd0c90b8c5cc26eda0420a7d382b77556",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/izotope-rx/index.html": {
+    "hash": "09b4133f6c00e69ef5aff6a9c33107d24abff719179e09cf1e1e2a18178b0b60",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/izotope-rx/tutoriels/index.html": {
+    "hash": "37a41d612527112584de84b0c18bfbef2166372260f3bc751982624712c7b111",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/kira-systems/index.html": {
+    "hash": "17a5bbd34b4db2fa581012923b33414012ac672b0f2a0e3cabb2a2290ac9b6f1",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/kira-systems/tutoriels/index.html": {
+    "hash": "6f9d407feca16a63d4fb19eecae41929aa23d4e9dcf006a82d58b96391c51837",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/kits-ai/index.html": {
+    "hash": "5f3787153c309f5d2736530df761298a9c62faa18df3270a8df13a1d75c6da93",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/kits-ai/tutoriels/index.html": {
+    "hash": "5e9e8e955185d35f5f5bcefb78cdf37e5ab5995f65803f030bc075b4f0598499",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/kling-ai/index.html": {
+    "hash": "b5c8724df48238f805eba1397f3bb709d43074b0c561b413664b8a2da220c974",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/kling-ai/tutoriels/index.html": {
+    "hash": "e18cb24dd85d8d92b74c70a40722fb7b5e699f47c1c8da044bb7c54638714c52",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/landr/index.html": {
+    "hash": "de28eb28d7e6e77e6c27779ccfe331384180124b4a2e90a87d16392526119e44",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/landr/tutoriels/index.html": {
+    "hash": "296d3bc1905c51a47fdfa56166e5769eb4d324346d0b0c36f7a818d51aba620b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/leonardo-ai/index.html": {
+    "hash": "05afeb4fd688408444759d12cc7467c3a6e0a69b9733ec46f8543a8400311b94",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/leonardo-ai/tutoriels/index.html": {
+    "hash": "e49eaa1908c311e7ec3343f5ce47ee47eb61679f790f81b9afc601e18e21a79c",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/letterdrop/index.html": {
+    "hash": "16bb01fa3ee2395a0a9690658ba68b122af7a329f39340fd5e9011e6a2dbfd4c",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/letterdrop/tutoriels/index.html": {
+    "hash": "671843c0fdd8443576ef693e66a7b4ecc6100885bb4792d5ba1e733b4d7c2fa6",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/looka/index.html": {
+    "hash": "048145aea03a48c7036cec118c86f309bd6cae7f0681844fb2b239602c237edd",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/looka/tutoriels/index.html": {
+    "hash": "533501e1cc6fb567cbc41ceb6e231a4eda080d6aa4f7d7c368930a73f00d98dc",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/lovable/index.html": {
+    "hash": "a2e70a8653cbbd05ee87a1a4ee0000cfe3935113f65af9fff10948553e58655a",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/lovable/tutoriels/index.html": {
+    "hash": "814706fae8eae61d8dabc3e743a23eb14f89c940d2acfc176f5657a77b46d7cc",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/mangatranslate/index.html": {
+    "hash": "4e5fd399d13ada6c6b8351223e212a5a6d4988f80d4fbb59bbd6fd37bf426e06",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/mangatranslate/tutoriels/index.html": {
+    "hash": "bd1d9b4738a2692cdb5ebc34c4418c6dabe9b639e328bce00fd602e17c50fe0b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/mem-ai/index.html": {
+    "hash": "f1198468050b745848400e065ac779944a64456a840b117fa8dfcf549f3bf1ee",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/mem-ai/tutoriels/index.html": {
+    "hash": "6c83ae15f9b82cd40fdfefdc78e6f64110a369510c81e362b12f9b087f86d0d3",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/meta-ai/index.html": {
+    "hash": "a8d00dec556d8b685f364681a0c5f513266c8b97ba0cc38a622c717bc53e119b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/meta-ai/tutoriels/index.html": {
+    "hash": "11c76a6e4da5a3403a06b290929b59189c3ea336857b42c8a85dc8796182dd9b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/microsoft-designer/index.html": {
+    "hash": "0543e8b1e47a69c240c98aecbd0f5650cb0ac27ec4d06dd9ec1329e22f160905",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/microsoft-designer/tutoriels/index.html": {
+    "hash": "359d6fd3195c5e21b800adb31c7790b10d897e568214166f0b684a00e4434973",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/mutiny/index.html": {
+    "hash": "4bc1f8b0dbf8f66d9cc63dc2ef3abd2a3086c5098ed28d196043d9cdc94cc088",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/mutiny/tutoriels/index.html": {
+    "hash": "f64b567e8ad758a9ffad10295a7088f669094b6037d939e9475ff7a635294f52",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/n8n/index.html": {
+    "hash": "b2d7bdd57fba7cc7ee090c14e9b635ece9361803fa5177403cf81829c39c3c12",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/n8n/tutoriels/index.html": {
+    "hash": "71bf098756fe8bf1e3b44b3108ded144e16e2cf4405012b85f8d9edcffab1dbb",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/nano-image-ai-camera-angle/index.html": {
+    "hash": "d4227afeba7bdc757a2da86e074e73dd402b496a172fa9c608c718acc907f6f9",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/nano-image-ai-camera-angle/tutoriels/index.html": {
+    "hash": "1b213ea71ac84a3852a93e1e6b31877b13f3e9fc75746430852654b86ed043c6",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/notebooklm/index.html": {
+    "hash": "e7dde013752422abc23651d289018afe400e2e62faec37d78344219a0b4d9789",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/notebooklm/tutoriels/index.html": {
+    "hash": "e808529b3eba96f86d1cfc66bdf42fa0f52d5b69d74a12e53b4c0aa6db9f096f",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/notfair/index.html": {
+    "hash": "1aa6bdf8dad7a9198d3093872d27a45b7f5f15b30aab4927020780fbcc807f3e",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/notion-ai/index.html": {
+    "hash": "9b4a57b8cced47c4540792ae40b6acde8ad6de6b4253458cb183599d98afcf08",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/notion-ai/tutoriels/index.html": {
+    "hash": "a4ad43fffab2f333cc1f5f654a0d40ca0a0533bb522e90faf82cd27be610c684",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/otter-ai/index.html": {
+    "hash": "a9e2d621469bbeedf2eeb6b67770f22233282f0d3a4ad910b8613bb8f34b1598",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/otter-ai/tutoriels/index.html": {
+    "hash": "b8886015cbb8265febfbd817449b2d6ddefa9df3c04add13bb977f4bb022550b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/outranking/tutoriels/index.html": {
+    "hash": "f9c76d932818b2b3851695d03b5b4e65e3bd29e2fe9e98dc2f00ac5e3f097d68",
+    "date": "2026-12-24"
+  },
+  "tools/standard/fr/perplexity-ai/index.html": {
+    "hash": "d095bfebe8faa51db3d949b62bf9a476ad822ec56c524cc3e7553e81a5edad2a",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/perplexity-ai/tutoriels/index.html": {
+    "hash": "a897a3960dce994b36c0f70928890a9bf2d4ca80733ff9c398ccad8b7c7ad8df",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/phrasee/index.html": {
+    "hash": "da399cc7127e4f8535f35bde59910bc3a343f40c479b56a53bf8c6d8f4e61d3c",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/pika/index.html": {
+    "hash": "a94dadb0cf986a238bf8046a7fe7b6f419030f731266c955243f2bdd9d951098",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/pika/tutoriels/index.html": {
+    "hash": "4bd813d2ad2d9e23fcf0375476a5bd74d5cdc36bdf084aca58e213bd36809105",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/playground-ai/index.html": {
+    "hash": "a355c09eaf4b26c614c7aaa3e86bb946da1a8c2704ac6cb125ca431b0e9346cb",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/playground-ai/tutoriels/index.html": {
+    "hash": "ae87e79bf5455b95856acc8e9b91c13fe2b2940d263ed8f3bb8ceb33a794c5b3",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/poe/index.html": {
+    "hash": "426eed2a76db7a9d5488bf1c4bcdbfb8d98abb56b09a9100d589823617d0156d",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/poe/tutoriels/index.html": {
+    "hash": "311956d5402aed55b4263771915d97a9016b087f61ec110c5e59acf49803015c",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/quillbot/index.html": {
+    "hash": "e8b79f32d8c989b48beb039f6389b46b19299baf4f6d853c5ee009beb97af892",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/quillbot/tutoriels/index.html": {
+    "hash": "0b7153c0032d30ae50717806162807084ac0e823bd7f78bcfe6bc5efbf4c9ecd",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/ramp/index.html": {
+    "hash": "2100904c29a2a58b67ec70c7cb0b87b7e218ad72877e810595fa4bfb9ec2030e",
+    "date": "2026-12-24"
+  },
+  "tools/standard/fr/ramp/tutoriels/index.html": {
+    "hash": "741f40900bb6ea7a2268fe0768ae766c957772ae13fef04010bb6b6bc3716da7",
+    "date": "2026-12-24"
+  },
+  "tools/standard/fr/recraft/index.html": {
+    "hash": "5d3c37bf7b7f57bc40619d3d0b252b245e7211c4dd7b3e432748e9782fc29d23",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/recraft/tutoriels/index.html": {
+    "hash": "db0095c6d82ea7ddb85e6615b175e708e1bda60f9738fceafd26bbd9fa6192d0",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/revenue-scout/index.html": {
+    "hash": "bacdda654c6c7e5a4f48a0a80e41f9247f1f4e39f92e35e7d27b9a1705c1e348",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/runway/index.html": {
+    "hash": "7793f0318a5a8db4e6bb1bdbe6aa8a858955d97ec595ad5012dd36947c7b4e2a",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/runway/tutoriels/index.html": {
+    "hash": "54f4f2477a7440c9e3442bb3d4decb24893be531dc47754fe4b3f03717e50554",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/rytr/index.html": {
+    "hash": "cddfe26388f5cdf92b700395c55765b6dd6806427550326d192e1e10122128f5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/rytr/tutoriels/index.html": {
+    "hash": "650052dad3dcaf77f9bb45485cdd187e62c12bf08503c49fe801095b2388e3d2",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/semrush/index.html": {
+    "hash": "0db8a3789de640b51226358c8cf729f89da396a10ce67dae4bfdf5a1a39c70fa",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/semrush/tutoriels/index.html": {
+    "hash": "83a775fafa93313dbc4b13f3c1ce7c264a336553139d5c4a2329066740e06a34",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/smart-eq-4/index.html": {
+    "hash": "0f2a60a79b246d2df29593cacd77bf2bd7f95344dc0a1da4ed28a76bde429ce5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/smart-eq-4/tutoriels/index.html": {
+    "hash": "10bab6d0c50b4ca82fde80acc8973421607f397753a65001bccee90477ea478b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/socialecho/index.html": {
+    "hash": "e0c9591595812a6eb37c1ea8bf0ac532ecd57043565615647d32f970cfac7972",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/socialecho/tutoriels/index.html": {
+    "hash": "3a3ba49acc3e9e65eaaeb3504816ce66a61ae300b94737e775de3ac2867fd0a8",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/soundraw/index.html": {
+    "hash": "efb70fcea212a5107a903c11a9e264bea08134c4c38b599c8612ed17d7052f57",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/soundraw/tutoriels/index.html": {
+    "hash": "e4541c8285ea1387f78b737b65d32201b58f15fa8b188c9521467e78cf2aa8e5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/sourcegraph-cody/index.html": {
+    "hash": "399035df075da766502ad1ba9fd089a9c1ef055522981f26097a74ac32144843",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/sourcegraph-cody/tutoriels/index.html": {
+    "hash": "aad12b3dd0ddc4083d4d1187de3501187ee779c334dde2180a9027aee82c4f2b",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/spellbook/index.html": {
+    "hash": "149e8d0fdcd55819c6ab1af356bda74ed2b9995919e06885df4f9ce7e139e599",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/suno/index.html": {
+    "hash": "482a8cdbf333a640dab2fa1505162950472cb39967a7fe4e86d00cb565c9d917",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/suno/tutoriels/index.html": {
+    "hash": "d57302b5e6c8d771ec63f9a6819e55890709e5aebef756672badf27da2f8b8d5",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/supabase-ai/index.html": {
+    "hash": "2abc42a9dfe8a92cbcac3de48672f44a62f78f6b074cb3b5c971b61b41bc8684",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/supabase-ai/tutoriels/index.html": {
+    "hash": "968093d6ce378f60b4044d6914e1f8640ddab4bc96df4964e10198fcd5c95d67",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/tome/tutoriels/index.html": {
+    "hash": "d0cd4d1c1e4e506545ce78db06afc063d289778dbbbf9c43a1a9b1cb740f2b42",
+    "date": "2026-12-24"
+  },
+  "tools/standard/fr/udio/index.html": {
+    "hash": "4fe912caacba68bc423277741ef56d4ddb8ac9d56cc0724f40df63ef1738aa50",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/udio/tutoriels/index.html": {
+    "hash": "bb86e13a61bd38e1f1c1907c903a873793b0280bc38e1b81d286384728853e89",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/uizard/index.html": {
+    "hash": "00abc79cb1fd1cf5f0064feff93a4d52c563220b46f8f05ef4b64185db8fea47",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/uizard/tutoriels/index.html": {
+    "hash": "67ea550c562ae1059ef87ab64508b430f7fe831951ad55f9cbbaeb7bd5004970",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/v0/index.html": {
+    "hash": "2b9cdc1b2446ab0fd87619679a6f2dabb9fda94ec6e813518f52613401b71dab",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/v0/tutoriels/index.html": {
+    "hash": "37dbed7b9889890c49749ddc7b99abe0f42d0f590245d9823085d9e974895e41",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/viggle/index.html": {
+    "hash": "4f9f6101eb4e304567c856b6c24084b6514106ce208276e005331b287739f7a4",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/viggle/tutoriels/index.html": {
+    "hash": "e99ea75080f914373813e527060317e487dfcf3ea99037eeb575ce925406e3ad",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/vistacreate/index.html": {
+    "hash": "dc7218c2d74760c9a6cc11dac1c913f269fd2827c1fef68408d26aad7f026d58",
+    "date": "2026-12-23"
+  },
+  "tools/standard/fr/vistacreate/tutoriels/index.html": {
+    "hash": "a481e565c7bc4374c10fb2802b7df1e35fa01979c0d8d61fc6f283d462f4a2e3",
+    "date": "2026-12-23"
+  },
+  "tools/standard/fr/voicetestlab/index.html": {
+    "hash": "b335ad1eebf1b073addd1cafe2279c433668652f5c2f9fc0dcf79f965192f473",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/windsurf/index.html": {
+    "hash": "5d487a9928990d7e61d63be6277649da785154af00f57dcf8ae3a1615d53297f",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/windsurf/tutoriels/index.html": {
+    "hash": "c662638b287bdb9b715f0c095b6ac2356d69011a5515d67acff4c143b730e989",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/wordlift/index.html": {
+    "hash": "a6a38dd18547042401a953756ffd49a5ef79edb05a193edf7872976f42bbb69c",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/wordlift/tutoriels/index.html": {
+    "hash": "b1ac19caaee742e953212e88fe22e91e5cfd411529830bea41b135d175d27343",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/xcrawl/index.html": {
+    "hash": "74431414bd002462f6e3bfa7fdbf6d62e58f3a2fe160a08e7fde4a206f870b6a",
+    "date": "2026-12-24"
+  },
+  "tools/standard/fr/xcrawl/tutoriels/index.html": {
+    "hash": "07093078eb6ed50200dd8454e7d2387478b5437036bc7c0b42ebacb6971b9d5a",
+    "date": "2026-12-24"
+  },
+  "tools/standard/fr/xero-jax/index.html": {
+    "hash": "8ba026dc6efcf31be8bc731883990446f2bc49d4745ebf8d7890e1879e40ff43",
+    "date": "2026-12-24"
+  },
+  "tools/standard/fr/xero-jax/tutoriels/index.html": {
+    "hash": "8fe41e26ddc7971025258eb6976b6334f194b0f34d86b1e486e87cbfdc44a376",
+    "date": "2026-12-24"
+  },
+  "tools/standard/fr/yoast-ai/index.html": {
+    "hash": "fa25e5ee4fc3051405d5f41f77eb1219e41e33c4a0b07b0d62d03342c56c4c58",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/yoast-ai/tutoriels/index.html": {
+    "hash": "c51718dcc4af28acc397094921f280b8be9f5f945f1defcd3488f9b51a038a58",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/zed/index.html": {
+    "hash": "0050a53640e7e9295b1cd537a70fab3f5a7168817c26b96fae038747d7eeba9a",
+    "date": "2026-12-22"
+  },
+  "tools/standard/fr/zed/tutoriels/index.html": {
+    "hash": "72d9fbcb4aea6b426b8364176db2f659d9fb7fda1a356cdb8cc507884d34aaba",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/adcreative-ai/index.html": {
+    "hash": "1235c6d8ef4ae6bde0b19af6c7c26b24b9d1c7308f0abf4ff8fb0042e1a75a08",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/adcreative-ai/tutoriels/index.html": {
+    "hash": "cdbdf6d16eb4d8d10dbf529ab913aff01cb5f65c7559dc0fba5fd2939db83cd5",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/brand24/index.html": {
+    "hash": "abf4c44f0913e627a4c1356f93d601aa1a412e0cf7a670b7be8e870663499c16",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/brand24/tutoriels/index.html": {
+    "hash": "59a6d79e7207c854350ff8072e4872de2e3149f66d9185b756655d1418a11708",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/cocounsel/index.html": {
+    "hash": "1d1a2d799f39afbefa0ce3ad28d7f2f78727121c448a1673cbacc335bbc3f6d0",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/cocounsel/tutoriels/index.html": {
+    "hash": "6bdab53600fddaca9905fc0cf797aceb85208ceb42852f9a8bb03efa2938609c",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/gumloop/index.html": {
+    "hash": "33faf2f6c1a9219b2a6e755af1af6e34d43f3a12395cb7d9122ed7dc05cbfc3c",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/gumloop/tutoriels/index.html": {
+    "hash": "8d6ab294fce707b5645d874a508257ed2df05438168eff214299a4ab11505e57",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/harvey/index.html": {
+    "hash": "7e8d6851deb7f6671a3a69e089353036f965ce727ab3db4684c28eb6849df663",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/harvey/tutoriels/index.html": {
+    "hash": "75c53ef2d2a9c234c1c6948f948a3cb04911917571cd0342399e9ff45c3b56ae",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/juri-predis/index.html": {
+    "hash": "7046b705d3259738914f308c8ec8e6ae2e743e509e62ea523dca8314f23d7f80",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/juri-predis/tutoriels/index.html": {
+    "hash": "ec3b041eac0f81a1d8bc0dee1753f83a2e4760123c502e07c6aba7cf0943d771",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/luminance/index.html": {
+    "hash": "bfc4216e3293796e20d2bf50f27b06cd7a1859a1f444711213bab726874e0546",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/magnus/index.html": {
+    "hash": "fd6f8ccb3df07b134b1a26083d1a700c95687ce9280e408a4c0bbb1ec5f6de5d",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/makebook/index.html": {
+    "hash": "30065ba682d676e142efacad86b219fef7c802bcf68aded9409c685dd6c75a71",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/marketmuse/index.html": {
+    "hash": "0059dab59dd1691b78be0c5594ec350cc492744dc7017bca35308a7a9ff42df8",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/marketmuse/tutoriels/index.html": {
+    "hash": "113ce5897307177843c00cfa5a57ce8c1826ec303b1430f8001d8298701200ab",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/opinly/index.html": {
+    "hash": "375db706cbd4eae61305a386fd8c9f8649fa61f6b0cf63848524aab28ed1dd72",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/opinly/tutoriels/index.html": {
+    "hash": "d931343390c9fff037055b8255ee0d44d5b945129e3839cc70e8f5180d833ff3",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/reelforge-ai/index.html": {
+    "hash": "c1c002983cc6a26b8459166885ade9015c84c78249d9afbd30fd53d9dfc76d81",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/reelforge-ai/tutoriels/index.html": {
+    "hash": "76f2074132185d0d5b1f2040a09657d3d669611551eb39afd9522af93981cff8",
+    "date": "2026-12-22"
+  },
+  "tools/starter/en/se-ranking/index.html": {
+    "hash": "af348f7516ec5b99b18419af5837f6a6ec09e579abf8740150745c55a34ff50b",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/adcreative-ai/index.html": {
+    "hash": "4d4bc6dda121abbabfb883c404f1c0a9c85c1d397c90f3b88ba709fb7da274fb",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/adcreative-ai/tutoriels/index.html": {
+    "hash": "06e217f93938862ac0e46796cbc08812243962dbb15fb5881dc575525307de86",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/brand24/index.html": {
+    "hash": "c49ebd64aea7103cd0218106168c206945f424784ba0cc51619c5ff121184c76",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/brand24/tutoriels/index.html": {
+    "hash": "e062776b5729a49df760668f5b7a79bc7e582befe9d17cf969ad1796b3e782bd",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/cocounsel/index.html": {
+    "hash": "f13d38518aa7100788536ac2f5da210630bcd724167ce4102fbb45c1ad0eaf9c",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/cocounsel/tutoriels/index.html": {
+    "hash": "63b6a727370fac06d5a3641dcdd083f340a9ab0f727d28d03cd807b4089ce400",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/gumloop/index.html": {
+    "hash": "901e79df9228a5cdee5d227171968b3bad549fc60a2606a359650bf001b41061",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/gumloop/tutoriels/index.html": {
+    "hash": "0ad8900fbc783166201ca865d0de8860f3a5e5124739e5f3a018d27aecb9cb7b",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/harvey/index.html": {
+    "hash": "7da2a3763ef326c13e2019b84e568440d446447be5d2b198e7fe74797b6354ea",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/harvey/tutoriels/index.html": {
+    "hash": "64e369e125e6e1e2732942e4a3c90865da268d523a7a343e0176deb455722e19",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/juri-predis/index.html": {
+    "hash": "55de9df5abae900d5d4059580bf3760b2767a60bfd6d323fa987cd87ec4a7009",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/juri-predis/tutoriels/index.html": {
+    "hash": "c58a28446d2e76c573bc90e90fe2efcf7d7ee93a9afcd4e2c95a370fe3ca6e6d",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/luminance/index.html": {
+    "hash": "722ac3baa702f73d402c5af7bab7af0a7b703311a04d0c1b9f86def0b2435015",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/magnus/index.html": {
+    "hash": "8cc93adeddd1bddf06db1bfc79c9fc8c60613524e11c24619f1eb8c81a28f9a0",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/makebook/index.html": {
+    "hash": "3e8b900ed605aca6ef82515e0ce16547b779df93c6aed838b5bd42cc85ea773e",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/marketmuse/index.html": {
+    "hash": "1a14d5c5f0904f383d1022f16ec0bb4107f3e54375db4e8ca16f413811e827ea",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/marketmuse/tutoriels/index.html": {
+    "hash": "d245e963707684d594f92e7a543165ce9fb46e566618f4728b44c7344d97527d",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/opinly/index.html": {
+    "hash": "44122f8b2020b8c6172bae721b842195c16280f9aeefb46a1c7ea0d7c2be8ece",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/opinly/tutoriels/index.html": {
+    "hash": "f22c9d1e0fb86ee4d9a89e0bf638a8246a5f48a86543b865f1854a8f498924e4",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/reelforge-ai/index.html": {
+    "hash": "d1d45c54bd4b4a1fc1cf8684a831174ff793da16476fb2eb131ecb5fb27c5a88",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/reelforge-ai/tutoriels/index.html": {
+    "hash": "758e7a9667abebde592cec388fa4d62ca84e9a44d698eb575a7f8f07bdaa1e3c",
+    "date": "2026-12-22"
+  },
+  "tools/starter/es/se-ranking/index.html": {
+    "hash": "1b69da3606e04464cb80c8e09f94419ef9775d33c8895b238b5fc86a861f38cf",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/adcreative-ai/index.html": {
+    "hash": "6eed46c3e73c1ba543db107b2e47c0a28741aa5011be72d1714da341708ad866",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/adcreative-ai/tutoriels/index.html": {
+    "hash": "a82ba9cf8479834fdbb47af4e2fae1f012a4e859a1db050f3328057acf5ecd5c",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/brand24/index.html": {
+    "hash": "3ce3b03005827b6bd202c2bd158509ca4ff365c4dd9cf98a36e1fbf0ce4f62df",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/brand24/tutoriels/index.html": {
+    "hash": "6874dc77132f4c8813d64e4bec2a06799664d3ec6c1b2dbfcd5d27d53291c870",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/cocounsel/index.html": {
+    "hash": "91263f180fa66276b804d0d823780d552c0ce9ca532e24daa89709c2ee1583a9",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/cocounsel/tutoriels/index.html": {
+    "hash": "e755f5d7a30b8b4de309c5c1201dd962401dd188653a0994f1112c1dce22601e",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/gumloop/index.html": {
+    "hash": "39ec2fac60cbab1fe8c4426efb17d884ac41a9e80c78ae86717605eb37ab0864",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/gumloop/tutoriels/index.html": {
+    "hash": "2915e14b72fdf970b814c3c354590b85c8ac1eec2c30bdf629e88d229cc52df2",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/harvey/index.html": {
+    "hash": "d780ed908a032cf1b57d45044b6cf3253b2ca4da8352874f3ddb53c50eab09ab",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/harvey/tutoriels/index.html": {
+    "hash": "ba3f8a112c0697ad53e6909b968b5c1e490f1f4c8c986c23c1dd085e0c0f69a6",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/juri-predis/index.html": {
+    "hash": "134f4196414b868d342ac621e0fe9adfaa58845b4531660aa0f42f01103ebe1b",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/juri-predis/tutoriels/index.html": {
+    "hash": "d8a4137b885d9a8d83dd3179debe0dc699d030ac8f77e9c45a254084885eaaed",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/luminance/index.html": {
+    "hash": "c1caf9bb9786f2f31f82b9e64507625d27401eb405998a1cbfc1327088fcc577",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/magnus/index.html": {
+    "hash": "b3c789a26c7e97a174d0cbffbac20bedfc35f5d9b8141a494fb9c80f35d20170",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/marketmuse/index.html": {
+    "hash": "62158bd286632b0b88f646ab3ad93d9feee9b77e4ea86cd0fd359b20d62933f0",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/marketmuse/tutoriels/index.html": {
+    "hash": "27a1c3d29e9000cf5e106e3b14ba42287cc4053d351e2bca75b3014042e78051",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/opinly/index.html": {
+    "hash": "3052b4c9b90b5c329cc00c2796981d25bbf622d2b35ed388d1f5fdc955117a76",
+    "date": "2026-12-22"
+  },
+  "tools/starter/fr/opinly/tutoriels/index.html": {
+    "hash": "e7ec3ce7b19521ded15b382a60c99d9aed711ada18fac6ccebbfbb3ce4228c59",
+    "date": "2026-12-22"
+  },
+  "articles/en/10-usages-pratiques-de-l-ia-dans-la-vie-quotidienne/index.html": {
+    "hash": "2d5d7281caa1eb2b71b9bd22bb61c2120faf8487e5493b91f7bcfb650c80caec",
+    "date": "2026-12-20"
+  },
+  "articles/en/agents-ia-autonomes-ce-qui-devient-reellement-possible-en-2026/index.html": {
+    "hash": "037bc46cbfec8a778aeb7caf6c6305fe8446ad0e0e78ad1066041cc970bf2962",
+    "date": "2026-12-20"
+  },
+  "articles/en/annuaire-ia-comment-choisir-l-outil-adapte-a-vos-besoins/index.html": {
+    "hash": "1e1491b11b7911bfd64583a013666ff9a145d32147114decda7d37dd3a368eef",
+    "date": "2026-12-20"
+  },
+  "articles/en/avis-customgpt-ai-agent-entreprise/index.html": {
+    "hash": "84c46df7fff2fc7ed565d474117eebf477d8589e11db93d9938e19e8bf6139ef",
+    "date": "2026-12-20"
+  },
+  "articles/en/comment-proteger-vos-donnees-face-aux-services-ia/index.html": {
+    "hash": "5676a3893516eaee6bf4b3152de6d4525a99b122ea59a02f167f113b46aa32ba",
+    "date": "2026-12-20"
+  },
+  "articles/en/france-la-colere-contre-la-vie-chere-degenere-en-journee-de-chaos/index.html": {
+    "hash": "bcaf501a7839f3f2d7e8a2153439b3f13750b2c2346c1f80717f141d3175e39b",
+    "date": "2026-12-20"
+  },
+  "articles/en/gpt-6-gemini-4-et-mistral-quel-modele-choisir-selon-vos-besoins/index.html": {
+    "hash": "7f03fc15c5b98fb4813f39a374e7e70b563f54eed593496b6305dfdb2c6bc777",
+    "date": "2026-12-20"
+  },
+  "articles/en/ia-petits-plus-forts/index.html": {
+    "hash": "ebc3a78d358bf31ee849cf1fb3f4e3f333b0a9b26430da85e6262ff0a76513ca",
+    "date": "2026-12-20"
+  },
+  "articles/en/jeu-video-et-autonomie-quatre-agents-gemini-4-argon-vainquent-le-dragon-de-l-ender-dans-minecraft/index.html": {
+    "hash": "28482b4bf782bac737d0b3d9ef832bb8a8a9a4339fda763137670accbd96535c",
+    "date": "2026-12-20"
+  },
+  "articles/en/les-limites-actuelles-de-l-intelligence-artificielle-expliquees-simplement/index.html": {
+    "hash": "da4db6cf5f476bb9487c1aeeed90694f4677b9bd65d072cdc9eaf29f146b6c74",
+    "date": "2026-12-20"
+  },
+  "articles/en/meta-devoile-muse-spark-open-un-modele-open-weight-de-816-milliards-de-parametres/index.html": {
+    "hash": "6c1cdb20cf71e5b4aedf65874f59e47c0db912d4fad7c6f3798a447f42b418de",
+    "date": "2026-12-20"
+  },
+  "articles/en/prompting-comment-poser-les-bonnes-questions-a-une-ia/index.html": {
+    "hash": "6ebc7d07f74ae66f25859b58ef2103f90da84314894f44ceda4ba4f6c139ad02",
+    "date": "2026-12-20"
+  },
+  "articles/en/qu-est-ce-que-l-intelligence-artificielle-explications-simples-pour-tous/index.html": {
+    "hash": "3c60751e2282694baad58594c8555cbe6a76522ee390d06f701dec815cc6aa65",
+    "date": "2026-12-20"
+  },
+  "articles/en/regulation-des-agents-ia-l-union-europeenne-et-la-ftc-ouvrent-des-procedures-paralleles-visant-openai-et-anthropic/index.html": {
+    "hash": "f35a20f0d48b76f984d6ebfe259251869109bb34ae6d2385442908eb89ee1a7a",
+    "date": "2026-12-20"
+  },
+  "articles/en/revolution-no-code-ia/index.html": {
+    "hash": "93525e4618f2b6eeacc51c3cc680fd41dedf30f97f6fef886222bf0de8e198ab",
+    "date": "2026-12-20"
+  },
+  "articles/en/top-10-artificial-intelligence-tools-to-know-in-2026/index.html": {
+    "hash": "bfc15267c4ad7895b939de0205a0860aa7891cf5d556cc455f42a1180b750e79",
+    "date": "2026-12-20"
+  },
+  "articles/en/windows-11-24h2-arrive-en-fin-de-mises-a-jour-pourquoi-passer-a-windows-11-26h2/index.html": {
+    "hash": "334ef8763d25860f577ee8c05c066cc0507bd9ea1a2adec8e720e7587da4e40d",
+    "date": "2026-12-20"
+  },
+  "articles/es/10-usages-pratiques-de-l-ia-dans-la-vie-quotidienne/index.html": {
+    "hash": "ccffd5b9a75a72996b904fdd3bac15986879626766ad377b86dcf7227d788563",
+    "date": "2026-12-20"
+  },
+  "articles/es/agents-ia-autonomes-ce-qui-devient-reellement-possible-en-2026/index.html": {
+    "hash": "0754d6d7499fb110adb033cd95f0ab9dc18bdb124fcd35895dde279b7c2cb836",
+    "date": "2026-12-20"
+  },
+  "articles/es/annuaire-ia-comment-choisir-l-outil-adapte-a-vos-besoins/index.html": {
+    "hash": "bd979657cfa3509390499f3fe092d0f61f594cf5e33e77a0638175c2e2dca266",
+    "date": "2026-12-20"
+  },
+  "articles/es/avis-customgpt-ai-agent-entreprise/index.html": {
+    "hash": "de7a15111fd41bff17197a3eb4a88b43858193dba871033f4695d0b1562c65a0",
+    "date": "2026-12-20"
+  },
+  "articles/es/comment-proteger-vos-donnees-face-aux-services-ia/index.html": {
+    "hash": "9532e900a53250a1ac0ca4955f1ac57239da57951d9da4c988630a90fbd2f45e",
+    "date": "2026-12-20"
+  },
+  "articles/es/france-la-colere-contre-la-vie-chere-degenere-en-journee-de-chaos/index.html": {
+    "hash": "c6a7a0b0ad2df582ebd12bc89f2dcbd79a86fd33e94364a64da6b8fa05cc8b95",
+    "date": "2026-12-20"
+  },
+  "articles/es/gpt-6-gemini-4-et-mistral-quel-modele-choisir-selon-vos-besoins/index.html": {
+    "hash": "e92a12d679fe299ff4b8456374463f380cdd372234def2a679b9065d38235624",
+    "date": "2026-12-20"
+  },
+  "articles/es/ia-petits-plus-forts/index.html": {
+    "hash": "d4b08b20ed1a939c3b2c473faf0c468d766324f839fe02abf202bd669f67b1df",
+    "date": "2026-12-20"
+  },
+  "articles/es/jeu-video-et-autonomie-quatre-agents-gemini-4-argon-vainquent-le-dragon-de-l-ender-dans-minecraft/index.html": {
+    "hash": "8be638e953821b91a781492f660e77e4d4e1def7592c6c4e19d2dd495e357729",
+    "date": "2026-12-20"
+  },
+  "articles/es/les-limites-actuelles-de-l-intelligence-artificielle-expliquees-simplement/index.html": {
+    "hash": "f607789baeba62504a1f02fb7259c8276e372a67781fd2ebbfec7ee2bfd7a858",
+    "date": "2026-12-20"
+  },
+  "articles/es/meta-devoile-muse-spark-open-un-modele-open-weight-de-816-milliards-de-parametres/index.html": {
+    "hash": "af688fa9cbf33a0e4cb344e74a35082eeb2c2f893bf12f3d4dd97e9ca145f7d9",
+    "date": "2026-12-20"
+  },
+  "articles/es/prompting-comment-poser-les-bonnes-questions-a-une-ia/index.html": {
+    "hash": "c5a995fd4aeea9a0049c522d0af8bb08a31150ad4d40504ef4df3874b2f063a7",
+    "date": "2026-12-20"
+  },
+  "articles/es/qu-est-ce-que-l-intelligence-artificielle-explications-simples-pour-tous/index.html": {
+    "hash": "2f84ef39956a88e8638935f844e7ee599d4da5f9697e4cb25110a82ea314770f",
+    "date": "2026-12-20"
+  },
+  "articles/es/regulation-des-agents-ia-l-union-europeenne-et-la-ftc-ouvrent-des-procedures-paralleles-visant-openai-et-anthropic/index.html": {
+    "hash": "a9abe4aa9a455a825a7f364cc1780a9acd84ef871e710092c321d477fe567abf",
+    "date": "2026-12-20"
+  },
+  "articles/es/revolution-no-code-ia/index.html": {
+    "hash": "231d55f6e6720721a3cac4a5963094ca6d47a7c19ddc96786383517b60052070",
+    "date": "2026-12-20"
+  },
+  "articles/es/top-10-herramientas-de-inteligencia-artificial-para-saber-en-2026/index.html": {
+    "hash": "261b4de11a211ea73b8bbfe7e07d3cd391bae6222bc9f8800079a6a029fb1d0d",
+    "date": "2026-12-20"
+  },
+  "articles/es/windows-11-24h2-arrive-en-fin-de-mises-a-jour-pourquoi-passer-a-windows-11-26h2/index.html": {
+    "hash": "c043bf5a4385d57ab627ed3aba03f437d23ab95fcf03d03384782a0fc12b4e76",
+    "date": "2026-12-20"
+  },
+  "articles/fr/10-usages-pratiques-de-l-ia-dans-la-vie-quotidienne/index.html": {
+    "hash": "b10d75eeaeb25dc6ba3e02f41518413b1fb3d03021aecce8f3a6995c832eca1d",
+    "date": "2026-12-20"
+  },
+  "articles/fr/agents-ia-autonomes-ce-qui-devient-reellement-possible-en-2026/index.html": {
+    "hash": "a88ff2395ad5a26d1c568a087fb5898be8e37ffbcb7d9112e785674e35cfd111",
+    "date": "2026-12-20"
+  },
+  "articles/fr/annuaire-ia-comment-choisir-l-outil-adapte-a-vos-besoins/index.html": {
+    "hash": "41ff1f1a548cbf0c54541387ea442843e8f8d7fdc788526789bae45604642248",
+    "date": "2026-12-20"
+  },
+  "articles/fr/avis-customgpt-ai-agent-entreprise/index.html": {
+    "hash": "5abe9a4d8703d490b97753a07d08b0bc02cf48616397983a7805754729a5f30d",
+    "date": "2026-12-20"
+  },
+  "articles/fr/comment-proteger-vos-donnees-face-aux-services-ia/index.html": {
+    "hash": "c4d4ff73c2804c419c0476849c626178f880039991f929615657ac23cea39123",
+    "date": "2026-12-20"
+  },
+  "articles/fr/france-la-colere-contre-la-vie-chere-degenere-en-journee-de-chaos/index.html": {
+    "hash": "0ef1b862c0d67684768dfa12ea0bdbfe3e9633a73d5153ad31823b39fd0560ec",
+    "date": "2026-12-20"
+  },
+  "articles/fr/gpt-6-gemini-4-et-mistral-quel-modele-choisir-selon-vos-besoins/index.html": {
+    "hash": "d250fe454a0538838c98ad42f6e11b3a54cb7f77fe92544168b091ab6a795a8c",
+    "date": "2026-12-20"
+  },
+  "articles/fr/ia-petits-plus-forts/index.html": {
+    "hash": "005351ee1013742c0efea3311ade943ddcb71fc6a0642c190f75674328a66681",
+    "date": "2026-12-20"
+  },
+  "articles/fr/jeu-video-et-autonomie-quatre-agents-gemini-4-argon-vainquent-le-dragon-de-l-ender-dans-minecraft/index.html": {
+    "hash": "50130788e40b6a5899744d59846823bf2b47859b3fb23b0c3f5f36545556ff3d",
+    "date": "2026-12-20"
+  },
+  "articles/fr/les-limites-actuelles-de-l-intelligence-artificielle-expliquees-simplement/index.html": {
+    "hash": "8d13f8af04aa35724fa7e0c2fa7a3a11b1844ea40b1f7857d9bed298149bc620",
+    "date": "2026-12-20"
+  },
+  "articles/fr/meta-devoile-muse-spark-open-un-modele-open-weight-de-816-milliards-de-parametres/index.html": {
+    "hash": "22e0c8bc5c34346964cc21ccfcfee8c983e89e12ab4eb8a46a9550f66741496d",
+    "date": "2026-12-20"
+  },
+  "articles/fr/prompting-comment-poser-les-bonnes-questions-a-une-ia/index.html": {
+    "hash": "d472234f5045f6637f4e59774c1fdb66b7a79405a7bd914cfd8a0c114a00c89a",
+    "date": "2026-12-20"
+  },
+  "articles/fr/qu-est-ce-que-l-intelligence-artificielle-explications-simples-pour-tous/index.html": {
+    "hash": "9b37f986bb5bb74feaeaf0ea501a87e2de6c11f503e7479d026292832d2ac541",
+    "date": "2026-12-20"
+  },
+  "articles/fr/regulation-des-agents-ia-l-union-europeenne-et-la-ftc-ouvrent-des-procedures-paralleles-visant-openai-et-anthropic/index.html": {
+    "hash": "623d57f9edaa12d98da0cee2c0edfd64173aef0cd1950ac00465fb4e64ff69e2",
+    "date": "2026-12-20"
+  },
+  "articles/fr/revolution-no-code-ia/index.html": {
+    "hash": "a4026bc1fa20d50854930ea750f0e0eac3c95d09773c8702cbb7d733c625024d",
+    "date": "2026-12-20"
+  },
+  "articles/fr/top-10-des-outils-d-intelligence-artificielle-a-connaitre-en-2026/index.html": {
+    "hash": "3c36546c93d799ca3bc118190b239c03947a2ced684e38858d7a40f6975c3f93",
+    "date": "2026-12-20"
+  },
+  "articles/fr/windows-11-24h2-arrive-en-fin-de-mises-a-jour-pourquoi-passer-a-windows-11-26h2/index.html": {
+    "hash": "3f5039d673c862eb1492d6b3c3be05c20ba894965f7b3089b37111cacdef2f54",
+    "date": "2026-12-20"
+  },
+  "comparateur/chatgpt-vs-gemini-ai/index.html": {
+    "hash": "f2e9fa32bba21877e0516f1f544fea91c21362fee94ae135e9a35b3247612547",
+    "date": "2026-12-09"
+  },
+  "comparateur/en/chatgpt-vs-gemini-ai-en/index.html": {
+    "hash": "6b5d117638df5666c9b2fbd9c69b7df7e5a822a342cf4c346808b6a5665005d9",
+    "date": "2026-12-09"
+  },
+  "comparateur/en/grok-build-formerly-cursor-vs-github-copilot-which-tool-to-choose-in-december-2026/index.html": {
+    "hash": "de2a0f0405a3f09559b8f37a5144714d1e2c8be3a79ca0950671a27460ca1ebd",
+    "date": "2026-12-20"
+  },
+  "comparateur/en/zapier-vs-make-en/index.html": {
+    "hash": "a788d26a0bc12b1c61b1a0f0b77239a828e633c603294ae6475fdc6652b00fc3",
+    "date": "2026-12-09"
+  },
+  "comparateur/es/chatgpt-vs-gemini-ai-es/index.html": {
+    "hash": "7d12d9a5da35990fd94a285311f50e8f958a46955245088adf984714422c978c",
+    "date": "2026-12-09"
+  },
+  "comparateur/es/grok-build-antes-cursor-vs-github-copilot-que-herramienta-elegir-en-diciembre-de-2026/index.html": {
+    "hash": "b442e93df74175f9528cefac0894ce1a5c0b4e48b9dfc88e82830a1c8d6681df",
+    "date": "2026-12-20"
+  },
+  "comparateur/es/zapier-vs-make-es/index.html": {
+    "hash": "941bac2966430b1d13cb95b3dae3358ac806388bd04925e7cb44b5b44cd6c096",
+    "date": "2026-12-09"
+  },
+  "comparateur/grok-build-anciennement-cursor-vs-github-copilot-quel-outil-choisir-en-decembre-2026/index.html": {
+    "hash": "5f86d44ef9e60005a572dabd3a591d00a3c0384e3bce26797e74f0a00f1432d7",
+    "date": "2026-12-20"
+  },
+  "comparateur/zapier-vs-make/index.html": {
+    "hash": "43eec38a09797d02adef0d41b5a894766c32989e60e7d85cd2ce804d6e287dd0",
+    "date": "2026-12-09"
+  },
+  "niches/en/ia-pour-les-avocats/index.html": {
+    "hash": "309252b19774980b93273ffd915ddabf681e7ec6153b7155b05bc9ae07f875ad",
+    "date": "2026-12-22"
+  },
+  "niches/en/ia-pour-les-marketeurs-digitaux/index.html": {
+    "hash": "7d52826b4da08799592c03c7b3a5678be8869a128209f0f550b3af4540e2168b",
+    "date": "2026-12-22"
+  },
+  "niches/en/ia-pour-les-specialistes-seo/index.html": {
+    "hash": "2e925e08527c0a2efa53989810b616e1925b64ce59a532614327d9750c1292b4",
+    "date": "2026-12-22"
+  },
+  "niches/es/ia-pour-les-avocats/index.html": {
+    "hash": "77b825770dd10c0b6a5c8b000021fe32447ad720b154757ecd0e4b112a4eb645",
+    "date": "2026-12-22"
+  },
+  "niches/es/ia-pour-les-marketeurs-digitaux/index.html": {
+    "hash": "3c45bc02b8f84d9709e3117f3a045006b5c964d5a319dcf4a59eec4758892741",
+    "date": "2026-12-22"
+  },
+  "niches/es/ia-pour-les-specialistes-seo/index.html": {
+    "hash": "b4e7fbe446726be4138f388dccc0b0233a48c23638907f4c4f18109869ecbf31",
+    "date": "2026-12-22"
+  },
+  "niches/ia-pour-les-avocats/index.html": {
+    "hash": "eb30369e19f9e57be1ee62718e46374a3d9e869ba4f96079b0919b27a389be75",
+    "date": "2026-12-22"
+  },
+  "niches/ia-pour-les-marketeurs-digitaux/index.html": {
+    "hash": "bc8943a7f9da0a10129f21e454c70b47904f129512f83a3fecfafae22172252b",
+    "date": "2026-12-22"
+  },
+  "niches/ia-pour-les-specialistes-seo/index.html": {
+    "hash": "f7d29d2e0d6944beeb9f8cef9a2fd89565a14538d9235a215776b4192de5cfca",
+    "date": "2026-12-22"
+  },
+  "glossaire/aeo-answer-engine-optimization/en/index.html": {
+    "hash": "c1d6923b2391232d28e04bb14d172b2222b67776e00384cdc01883a6c8696feb",
+    "date": "2026-12-22"
+  },
+  "glossaire/aeo-answer-engine-optimization/es/index.html": {
+    "hash": "b2af276093816740255eb96d241c22cf7a562d06c3d3fd602f6deec31100b9a3",
+    "date": "2026-12-22"
+  },
+  "glossaire/aeo-answer-engine-optimization/index.html": {
+    "hash": "f16ab2f08b8d033cbb92bcde8096dc761c7fcb320c48d384be5db0deb579b86f",
+    "date": "2026-12-22"
+  },
+  "glossaire/agent-ia/en/index.html": {
+    "hash": "ca046ed8d9236db258f7698f32a50e44151eacda929f1291a94eba472f426f0c",
+    "date": "2026-12-20"
+  },
+  "glossaire/agent-ia/es/index.html": {
+    "hash": "c1b905e4eb66369247d6c70069b7eb0e438b1ff44b477eaa64efa6df4ce2e342",
+    "date": "2026-12-20"
+  },
+  "glossaire/agent-ia/index.html": {
+    "hash": "a3df7546157eb0b7a038e3cce38df9ad3d3719360c736c9f0f8d91b187c58ae0",
+    "date": "2026-12-20"
+  },
+  "glossaire/api/en/index.html": {
+    "hash": "7d85c6e178aa5b9cc27da9b6305c3b28ebf7294f418cb2c80c17399d463622d5",
+    "date": "2026-12-22"
+  },
+  "glossaire/api/es/index.html": {
+    "hash": "d053a76c19f03647a70b01cfa8a8c6c55c0b53bb4acadc737c7fec51fc87fb31",
+    "date": "2026-12-22"
+  },
+  "glossaire/api/index.html": {
+    "hash": "787ffe7b023063f128850e7f10711596083a98f61f39e77f3b42130f8ca93eea",
+    "date": "2026-12-22"
+  },
+  "glossaire/apprentissage-automatique/en/index.html": {
+    "hash": "6621ffaa906604756e492d9f0e3bdd207f405dccdc364a8deec88466c1e4e7f4",
+    "date": "2026-12-20"
+  },
+  "glossaire/apprentissage-automatique/es/index.html": {
+    "hash": "e7567a020baa881122e152fb63b15530722284c5787b62d3c61967fa1cfad9e4",
+    "date": "2026-12-20"
+  },
+  "glossaire/apprentissage-automatique/index.html": {
+    "hash": "7ac84d8c24fa1b1967586cffdd4941c93ef6a83d424fdfcbaf87051c887fa7f1",
+    "date": "2026-12-20"
+  },
+  "glossaire/apprentissage-profond/en/index.html": {
+    "hash": "c0d3e7ed8a9e90b7abd96488ccc0bb9151d3f18aabb6a838553c94af6d156ea6",
+    "date": "2026-12-22"
+  },
+  "glossaire/apprentissage-profond/es/index.html": {
+    "hash": "bebc638042a2abac1d52612a56b43f876cc389968cd1476906f4770182e5907b",
+    "date": "2026-12-22"
+  },
+  "glossaire/apprentissage-profond/index.html": {
+    "hash": "f30c7789e64e760b062271b9c93284ad602333e29a9dd3d10f1ec281fa110e48",
+    "date": "2026-12-22"
+  },
+  "glossaire/chatbot/en/index.html": {
+    "hash": "22e5b0a4d325a02f445ea6c6ba3662664d25e2158482c3c96d81948e6d76045a",
+    "date": "2026-12-24"
+  },
+  "glossaire/chatbot/es/index.html": {
+    "hash": "95f105ff9a8c7d2437d9a84b109c11c39b2c1511bba521f18d5d1beb50d7c85f",
+    "date": "2026-12-24"
+  },
+  "glossaire/chatbot/index.html": {
+    "hash": "335409940a677058c5bd9238fd9aee2154a6fb1c8c0c8294fe017ccdc8d9d7e3",
+    "date": "2026-12-24"
+  },
+  "glossaire/contenu-genere-par-ia/en/index.html": {
+    "hash": "acf805f5bcd81b1554bf328496bd85f9106c7646e97a187b70c5806e8dc68999",
+    "date": "2026-12-22"
+  },
+  "glossaire/contenu-genere-par-ia/es/index.html": {
+    "hash": "34885b3c8fb157554091597a0be633ab54d6a7fee3d986adc6f6c51f13205cb7",
+    "date": "2026-12-22"
+  },
+  "glossaire/contenu-genere-par-ia/index.html": {
+    "hash": "259b8a2114cefc08e840a1acdce33b24f1d934d58d19663002a07f03e5a4f32b",
+    "date": "2026-12-22"
+  },
+  "glossaire/fine-tuning/en/index.html": {
+    "hash": "8262b794f5859c993c700f201d1345af6e34967dc5ab4d2ea608b9441a6edaf2",
+    "date": "2026-12-20"
+  },
+  "glossaire/fine-tuning/es/index.html": {
+    "hash": "c844fd7493571ac03f15316b050c37b63f0357f0233df33e593ac5e0e93f1c6a",
+    "date": "2026-12-20"
+  },
+  "glossaire/fine-tuning/index.html": {
+    "hash": "f7f3e09a7ca041407fa94d37d74dc7981c47c8701df9f0938fde0d78e778a0bb",
+    "date": "2026-12-20"
+  },
+  "glossaire/geo-generative-engine/en/index.html": {
+    "hash": "e93cd70954fc3c7b9ea200049753138a4db54a4c811565d0f833d7d8a11246c8",
+    "date": "2026-12-24"
+  },
+  "glossaire/geo-generative-engine/es/index.html": {
+    "hash": "4fa148bf6ef87ecac56a7c51edee10d879b30c47534b277a5482f62155a0500d",
+    "date": "2026-12-24"
+  },
+  "glossaire/geo-generative-engine/index.html": {
+    "hash": "9ac68ad6f47ac0ca00a63bbebbc31ce721433d4b427261e3a23dd079944ba750",
+    "date": "2026-12-24"
+  },
+  "glossaire/gpt/en/index.html": {
+    "hash": "1cbc44c8975f5f5273119ab2cdd78005835bf874e5acc16b1c913cd8c16e3199",
+    "date": "2026-12-24"
+  },
+  "glossaire/gpt/es/index.html": {
+    "hash": "397f8b7cb10d68cc7853a468eb2fc6c511395fed2d75f804cfb2c3aacb75d88a",
+    "date": "2026-12-24"
+  },
+  "glossaire/gpt/index.html": {
+    "hash": "b44b9ec7eec3830209805bd810131899df41e681b8968454ae9b84e8eb7952a7",
+    "date": "2026-12-24"
+  },
+  "glossaire/hallucination/en/index.html": {
+    "hash": "c6bb8242fbc6624129fdc93b075894421436402e8bb0a14d8c4840f002ce038a",
+    "date": "2026-12-24"
+  },
+  "glossaire/hallucination/es/index.html": {
+    "hash": "0ecf9c51a5ce44eaa9e78a9e9812309a10ec206003d0a82808385ad9337e4932",
+    "date": "2026-12-24"
+  },
+  "glossaire/hallucination/index.html": {
+    "hash": "ce23aebbb58d2736d4d1f2b5ed7cf10cb34209cbc3bb66d706909e8475637752",
+    "date": "2026-12-24"
+  },
+  "glossaire/ia-generative/en/index.html": {
+    "hash": "d0ebfbcd0da17609aa912bae019c8da63d13a2e59eef972067d7ac977240f25a",
+    "date": "2026-12-24"
+  },
+  "glossaire/ia-generative/es/index.html": {
+    "hash": "3d2635699b0ce09c8b5d661d68159473171df3df561d0d108d53208bb1b3ce1c",
+    "date": "2026-12-24"
+  },
+  "glossaire/ia-generative/index.html": {
+    "hash": "7842b6aa8f8a7f8d6f83f514fbe8689219019bc6ab9b67bcc6885f8d962c95bc",
+    "date": "2026-12-24"
+  },
+  "glossaire/index.html": {
+    "hash": "dfa818e1ae47126e9cefca3c24167f74294dea17316beda3f99fdefc9230e700",
+    "date": "2026-12-24"
+  },
+  "glossaire/prompt-engineering/en/index.html": {
+    "hash": "0c29f2739ab7b2353a17774a2034bc81afd9ac007444fdce773e252e6fad5bec",
+    "date": "2026-12-22"
+  },
+  "glossaire/prompt-engineering/es/index.html": {
+    "hash": "907ac23008de42686b022c5641af5fb7474c6c72bcfd058a56ae56390080efe5",
+    "date": "2026-12-22"
+  },
+  "glossaire/prompt-engineering/index.html": {
+    "hash": "68ab6142d318f05b53d00ef053f5d432b7e7be3167e59f04c9bafd7790e97c99",
+    "date": "2026-12-22"
+  },
+  "glossaire/rag-retrieval/en/index.html": {
+    "hash": "ed9527c96a8edbe89777683923ee8da8113359d00d3f18af30f0008d39259e2a",
+    "date": "2026-12-20"
+  },
+  "glossaire/rag-retrieval/es/index.html": {
+    "hash": "1ca709431c2c7b94f9a86f0fa6f8d34d03b412a2d2d9b7411ee88497c0000031",
+    "date": "2026-12-20"
+  },
+  "glossaire/rag-retrieval/index.html": {
+    "hash": "6b0882929fa409a84be102a012e0d50912faaba6ffe4e72a6d43f1657974b67a",
+    "date": "2026-12-20"
+  },
+  "glossaire/recherche-vectorielle/en/index.html": {
+    "hash": "81585d4e4f1a0ff8d9e920026353a8000e9368d6ba877e03015195518ce2a9ea",
+    "date": "2026-12-20"
+  },
+  "glossaire/recherche-vectorielle/es/index.html": {
+    "hash": "dc9a4b2a6205d0880d861eedcfb25e1fb5c070ad70d9cdbe9d06d304145e9c19",
+    "date": "2026-12-20"
+  },
+  "glossaire/recherche-vectorielle/index.html": {
+    "hash": "b40eaae68d3af546b95274385209417b94a2605af01b4b05b0d01fef51d9047a",
+    "date": "2026-12-20"
+  },
+  "glossaire/text-to-speech/en/index.html": {
+    "hash": "821eeaf6e4f3d54ff2a7df5307bda689d0998fa59191e3b66d4ba58421240c4e",
+    "date": "2026-12-22"
+  },
+  "glossaire/text-to-speech/es/index.html": {
+    "hash": "cd5d484120e0e4e316d2ba489f9f961b61bef166027c63e20b5597ee7b91c8f4",
+    "date": "2026-12-22"
+  },
+  "glossaire/text-to-speech/index.html": {
+    "hash": "552957f15a1634d4658ee487128e074944ffde2334b65785c34919b35b947e53",
+    "date": "2026-12-22"
+  },
+  "glossaire/zero-shot-prompting/en/index.html": {
+    "hash": "e4dd227a07165f04da38f54596939b539c062d5854cd4d3302926d748c4017f2",
+    "date": "2026-12-22"
+  },
+  "glossaire/zero-shot-prompting/es/index.html": {
+    "hash": "038a8eb188db9168bbe0204e8cc8b2fd4958c17d7bb9d48bc3d6e433c855fef6",
+    "date": "2026-12-22"
+  },
+  "glossaire/zero-shot-prompting/index.html": {
+    "hash": "6e7cfb82108832263835608807b91b39d55d38d650f22325ed5e2311848fe420",
+    "date": "2026-12-22"
+  },
+  "categorie/en/audio-music/index.html": {
+    "hash": "84b041890e1fdc4df3a4552fe23f33bb1f3583354811e854de4b91ab07cbcfef",
+    "date": "2026-12-24"
+  },
+  "categorie/en/content/index.html": {
+    "hash": "247d3976181e5bbb8254fbb178d1c4d42adfb0e4180b3d060e3de2a4377c258c",
+    "date": "2026-12-24"
+  },
+  "categorie/en/data/index.html": {
+    "hash": "2ec3c5a5ac19f3e7bc4cf9843d94a277dd1e044bca03072c10dc4206ab8a6695",
+    "date": "2026-12-24"
+  },
+  "categorie/en/developpement/index.html": {
+    "hash": "6e5b380f50adce72381a1805970a630b1346f86b33117782a6ea7bf25215182d",
+    "date": "2026-11-25"
+  },
+  "categorie/en/ecriture-creative/index.html": {
+    "hash": "3e63c4894756ad1ef390fc7abd25ac1c2c9d2160923a05c25efc9792def7deca",
+    "date": "2026-12-05"
+  },
+  "categorie/en/email/index.html": {
+    "hash": "852a9afd71aebc0be7ab41d882084e3cde29c5068ecaa156526d4815671eed37",
+    "date": "2026-12-16"
+  },
+  "categorie/en/finance/index.html": {
+    "hash": "229d00c014a6bc19b2effaf23d1ab773988d4ec7183fd0eb3258d4478829d59b",
+    "date": "2026-12-23"
+  },
+  "categorie/en/finance-investing/index.html": {
+    "hash": "ee8ea6b731d89d6d28f82344f15e5efc9d738e2fa738ad9aaef8d2740b0b1fac",
+    "date": "2026-12-24"
+  },
+  "categorie/en/ia-assistants-and-research/index.html": {
+    "hash": "e06cc252808b5497a11edf77d19aa4ee57b8b072b2eac95e6d09c6adc4db6632",
+    "date": "2026-12-24"
+  },
+  "categorie/en/images-and-design/index.html": {
+    "hash": "689aaac2fa1644f99b49d8c8bb75d19df3622c33f23803ca8ab90708df0a9ef5",
+    "date": "2026-12-24"
+  },
+  "categorie/en/index.html": {
+    "hash": "d06d410d132b12e37513bac629a33dd29af8fa0eb2c67c127b786e125076c414",
+    "date": "2026-12-24"
+  },
+  "categorie/en/introduction/index.html": {
+    "hash": "dca5abdc2d4ee941cc2740abac66eb851ef5a02ee76baa59c97e7c3515149cfc",
+    "date": "2026-12-24"
+  },
+  "categorie/en/legal/index.html": {
+    "hash": "ecf20eedb196df8e269dbc6d2674cfc623ec75c57d55078cc9f07c6dd9b4acd5",
+    "date": "2026-12-24"
+  },
+  "categorie/en/productivite-et-travail/index.html": {
+    "hash": "3137881df18b9cda9a23fb86b06d50c699b23a05055b189b879be0b6dd6d427f",
+    "date": "2026-11-26"
+  },
+  "categorie/en/productivity-studies-and-translation/index.html": {
+    "hash": "417bffe2290ebeda945ef83650f1f44668be941d1818842cfed9fab5aeebc67a",
+    "date": "2026-12-24"
+  },
+  "categorie/en/programming-and-creating-applications/index.html": {
+    "hash": "0ca71a768d26c661f7523a006f2e8107e732662eee75bbba77eae576705fb7d3",
+    "date": "2026-12-24"
+  },
+  "categorie/en/seo/index.html": {
+    "hash": "3cd2252dcf48398838659c0cfe0dc25d63411903bf04fa85322519a0da74c849",
+    "date": "2026-12-24"
+  },
+  "categorie/en/text/index.html": {
+    "hash": "5ba56187737fe5bb22893c02abc74de1480f47a7a29494049375bfa5191b63ae",
+    "date": "2026-12-24"
+  },
+  "categorie/en/trading-crypto/index.html": {
+    "hash": "89b965e89953dca565a2d0fc578d7ddd7e4aa7acfc75c691e0b26b35935c1c2a",
+    "date": "2026-12-24"
+  },
+  "categorie/en/video-and-animation/index.html": {
+    "hash": "28989d06a10446e31df6d99c161650d3fdd63b410b921a46f900c12b16c8998b",
+    "date": "2026-12-24"
+  },
+  "categorie/en/writing-and-marketing/index.html": {
+    "hash": "1f323db9d04f2d0852807c271143198fa8b53e34767b0af8cef900c7bc74c01e",
+    "date": "2026-12-24"
+  },
+  "categorie/es/asistentes-ia-e-investigacion/index.html": {
+    "hash": "29c391966713ce652585c5bddb42e5244a1be87e5ea5eb966fff612e79766fd9",
+    "date": "2026-12-24"
+  },
+  "categorie/es/audio-musica/index.html": {
+    "hash": "0ea62796963054664164b4ab9161bc9a242b6e28c5a0e666a335b85bd6037448",
+    "date": "2026-12-24"
+  },
+  "categorie/es/datos/index.html": {
+    "hash": "6b0e0f9d808c92dc8cc46c23f77131a4c9747b50bd215ebeb41e74b5f126914c",
+    "date": "2026-12-24"
+  },
+  "categorie/es/developpement/index.html": {
+    "hash": "3cb46f9ec0e67436e5523321f4eed4de5fefb1c0225592592730bbc53664131d",
+    "date": "2026-11-25"
+  },
+  "categorie/es/ecriture-creative/index.html": {
+    "hash": "3d3f6a3826a2763b2202fb7ca532d882e345184e959ecf2007751a44de5a67ed",
+    "date": "2026-12-05"
+  },
+  "categorie/es/email/index.html": {
+    "hash": "3af03f01ac61e384f66606bb127749b7cb8a0a4697878893d060d8a3b2001afc",
+    "date": "2026-12-16"
+  },
+  "categorie/es/finanzas/index.html": {
+    "hash": "0b6467a93432f54be40f8bdaf67031d9528d07fdb33bf32818830ba43805a9e3",
+    "date": "2026-12-23"
+  },
+  "categorie/es/finanzas-e-inversion/index.html": {
+    "hash": "fbf6350b331b4937269ab5419ccff8333ca2e30011171e7b119f5222b6fb216b",
+    "date": "2026-12-24"
+  },
+  "categorie/es/ia-assistants-and-research/index.html": {
+    "hash": "24d701e20b7896348549ecc24fb7da7142cee0999c179d3042f82e09bad8b2ef",
+    "date": "2026-12-10"
+  },
+  "categorie/es/imagenes-y-diseno/index.html": {
+    "hash": "469128334c6881e2f338b46f597ac1722e0a65bd0df30cf09537d40d1f7728fc",
+    "date": "2026-12-24"
+  },
+  "categorie/es/index.html": {
+    "hash": "39c0f13e66af72d71707f6bf3db323416f8185891bbf43c8d8b7a75864a005c4",
+    "date": "2026-12-24"
+  },
+  "categorie/es/indice/index.html": {
+    "hash": "4ca7290294d43ddda2e3e4eb2f17807c8ec7b622463e3e4b954fc6308b2c4658",
+    "date": "2026-12-24"
+  },
+  "categorie/es/introduccion/index.html": {
+    "hash": "c0ad2e742c500758e40c8b04045184c01afa3cc1578981e1b5f38023e189fbcb",
+    "date": "2026-12-24"
+  },
+  "categorie/es/legal/index.html": {
+    "hash": "3718dfc0938efef09c34ea6bbfd41624654affe3a529ceb7d6b72b466251f24b",
+    "date": "2026-12-24"
+  },
+  "categorie/es/productividad-estudios-y-traduccion/index.html": {
+    "hash": "4af7e9871cd108b29d9786c0e9005608dd167cca74b6adb93f80a827ae77f242",
+    "date": "2026-12-24"
+  },
+  "categorie/es/productivite-et-travail/index.html": {
+    "hash": "5b7034b830fe043428b64e62a7c136287c25e51c64a973159d7371f66895468a",
+    "date": "2026-11-26"
+  },
+  "categorie/es/programacion-y-creacion-de-aplicaciones/index.html": {
+    "hash": "d1fe1338cceabc9b2cba1e658b115ea38f42b8a87e558a7b135e3552f9902f7e",
+    "date": "2026-12-24"
+  },
+  "categorie/es/redaccion-y-marketing/index.html": {
+    "hash": "ff10cda5b02eb444c39d85e1f3ab297e7bd74e088fd95282ce4b727398a1f129",
+    "date": "2026-12-24"
+  },
+  "categorie/es/seo/index.html": {
+    "hash": "e6251bcc2cd2b64c2885069cdfed1342ff93364279de7f632e14b4d6c564ed4b",
+    "date": "2026-12-24"
+  },
+  "categorie/es/texto/index.html": {
+    "hash": "353d037244509fc1046165b63192f38ceab6f917bd73d57964901136d9cf0ee8",
+    "date": "2026-12-24"
+  },
+  "categorie/es/trading-y-cripto/index.html": {
+    "hash": "6404021df189802b2d8f466780e58ab4dffa15912d3389704cc6679a9fe95647",
+    "date": "2026-12-24"
+  },
+  "categorie/es/video-y-animacion/index.html": {
+    "hash": "2155b35713db39b8090aa4f6408832c4c40cea9c7c38ba699111db6df7c76062",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/assistants-ia-et-recherche/index.html": {
+    "hash": "4dfd3b4315157c0707521488d5c4074554d4d4b7edd27c82547bcf18685a7877",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/audio-musique/index.html": {
+    "hash": "f7611a706c425fb827fabe06c557c2ca75d499377d49fded12ae7f467dfbf5b6",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/contenu/index.html": {
+    "hash": "acc4c62c56457c67a4d00671d6bc11556e2a01acd430d2267282189a6f318712",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/developpement/index.html": {
+    "hash": "64abe3847e83f42871d7186d4fa9db48036d50c08909c718cca1574a49b4af29",
+    "date": "2026-12-23"
+  },
+  "categorie/fr/donnees/index.html": {
+    "hash": "0c16b6659b023fd1d7ffb41ffbd0e5446ff8512ab53665b2b7a8d9c3b7173dd0",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/ecriture-creative/index.html": {
+    "hash": "4dbc51933822478a6caa195f3aee3e4f5c2c5fab10e6cbb04f62310bc2aa43e7",
+    "date": "2026-12-05"
+  },
+  "categorie/fr/email/index.html": {
+    "hash": "333a393c023f193a59f19274c5c74e8997da338f8e9d898d1938d3e3c657056f",
+    "date": "2026-12-13"
+  },
+  "categorie/fr/finance/index.html": {
+    "hash": "46f9bf08ff33b9e47dab81d6498c1c03761ca3aaaaaf3a9273bb21eab86613e3",
+    "date": "2026-12-23"
+  },
+  "categorie/fr/finance-investissement/index.html": {
+    "hash": "adb0ebd97e46d2410b51f4b013b8c49c36ae2960b732db4f81f96163fa363853",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/images-et-design/index.html": {
+    "hash": "aa17f7995864e5a1a05cb1a1cef6b67539807d36dd03e1a9147b6a4c25c8f5cf",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/index.html": {
+    "hash": "0d9943c32744bb464eb563f532c3e7ec090ae6ff2f8f00102a0ae8e4120941eb",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/juridique/index.html": {
+    "hash": "5b531df14373fa0dc3d51dee327b5da97e93e071816e39858cc29e5d8af9602e",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/presentation/index.html": {
+    "hash": "8faf93ad3acd3accedb404149631f4503f4f5f8b8ccbafd5929328fe660f010b",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/productivite-et-travail/index.html": {
+    "hash": "5c01687abd1f72e21c220a5ef026d454e726e33ff437e285424443b72e883253",
+    "date": "2026-11-25"
+  },
+  "categorie/fr/productivite-etudes-et-traduction/index.html": {
+    "hash": "cc533cd697cf0de44a1239fd27c6bdc6f5600dbb928d7e378eb96661848d10ef",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/programmation-et-creation-d-applications/index.html": {
+    "hash": "69856faaa35c88ef79fb8272c8d571f9284971692e791771cfb46652f18b578e",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/redaction-et-marketing/index.html": {
+    "hash": "11e003637bebfc72eccc9b458c82680e796541272a8d3524399f94cd4b463bb0",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/seo/index.html": {
+    "hash": "3efad11b22e4312b712e1b767d6e36935c05bb70921f793c92ef1625d127a820",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/texte/index.html": {
+    "hash": "4d1205a208709441d80d5a135eae0479a65517bfaa00d5654e2190bf6f7678ce",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/trading-crypto/index.html": {
+    "hash": "c527276dc92e9a276d212ac5df80de35517f2f75a1d352ce67d95d7d6c956529",
+    "date": "2026-12-24"
+  },
+  "categorie/fr/video-et-animation/index.html": {
+    "hash": "50f6541e3df7ab828e9c7f9bd2fd200b1b8119b43f8bdc752607de6a76aadfc3",
+    "date": "2026-12-24"
+  },
+  "tutoriels/index.html": {
+    "hash": "f7478e11bc77f3ec083fae56ee3536c946b2bbaccb845026b5487603bbcc8105",
+    "date": "2026-12-24"
+  },
+  "pages/qu-est-ce-que-l-api-openai/en/index.html": {
+    "hash": "81fc6e93240f5d741cdac91e65e92dfc48bbf7543947ee0511c106220ef79388",
+    "date": "2026-12-20"
+  },
+  "pages/qu-est-ce-que-l-api-openai/es/index.html": {
+    "hash": "59224b4f7e6c297e320525bd5e7bf495aa3e6bccea981efbb72d148a7d2d06f7",
+    "date": "2026-12-20"
+  },
+  "pages/qu-est-ce-que-l-api-openai/fr/index.html": {
+    "hash": "ed4ddf382edc0504c84bdda69d6785c3ac570702e58de2660d47d0dd9a9b5b2a",
+    "date": "2026-12-20"
+  },
+  "faq/en/index.html": {
+    "hash": "493570dab016f8ebdbeacb099d4702f5f1e8f577fad5eff867240cad515b99f2",
+    "date": "2026-12-24"
+  },
+  "faq/es/index.html": {
+    "hash": "7eb68386e182a2a4eaa4e975d3816984d843733c1b987179a1ecab4ad153900a",
+    "date": "2026-12-24"
+  },
+  "faq/index.html": {
+    "hash": "9489373fedcc924735ad528d09115cb861d8eb00f911eb6697232fb28599d39a",
+    "date": "2026-12-24"
+  }
+}

@@ -344,6 +344,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/contenu/"/>
   </url>
   <url>
+    <loc>https://albexia.com/categorie/en/data/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/donnees/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/data/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/datos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/donnees/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/categorie/en/developpement/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/developpement/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/developpement/"/>
@@ -362,6 +369,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/email/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/email/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/en/email/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/categorie/en/finance-investing/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/finance-investissement/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/finance-investing/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/finanzas-e-inversion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/finance-investissement/"/>
   </url>
   <url>
     <loc>https://albexia.com/categorie/en/finance/</loc>
@@ -434,6 +448,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/texte/"/>
   </url>
   <url>
+    <loc>https://albexia.com/categorie/en/trading-crypto/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/trading-crypto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/trading-crypto/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/trading-y-cripto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/trading-crypto/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/categorie/en/video-and-animation/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/video-et-animation/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/video-and-animation/"/>
@@ -465,6 +486,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/audio-musique/"/>
   </url>
   <url>
+    <loc>https://albexia.com/categorie/es/datos/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/donnees/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/data/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/datos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/donnees/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/categorie/es/developpement/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/developpement/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/developpement/"/>
@@ -483,6 +511,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/email/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/email/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/es/email/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/categorie/es/finanzas-e-inversion/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/finance-investissement/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/finance-investing/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/finanzas-e-inversion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/finance-investissement/"/>
   </url>
   <url>
     <loc>https://albexia.com/categorie/es/finanzas/</loc>
@@ -569,6 +604,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/texte/"/>
   </url>
   <url>
+    <loc>https://albexia.com/categorie/es/trading-y-cripto/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/trading-crypto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/trading-crypto/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/trading-y-cripto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/trading-crypto/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/categorie/es/video-y-animacion/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/video-et-animation/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/video-and-animation/"/>
@@ -605,6 +647,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/developpement/"/>
   </url>
   <url>
+    <loc>https://albexia.com/categorie/fr/donnees/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/donnees/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/data/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/datos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/donnees/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/categorie/fr/ecriture-creative/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/ecriture-creative/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/ecriture-creative/"/>
@@ -617,6 +666,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/email/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/email/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/email/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/categorie/fr/finance-investissement/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/finance-investissement/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/finance-investing/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/finanzas-e-inversion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/finance-investissement/"/>
   </url>
   <url>
     <loc>https://albexia.com/categorie/fr/finance/</loc>
@@ -687,6 +743,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/text/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/texto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/texte/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/categorie/fr/trading-crypto/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/trading-crypto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/trading-crypto/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/trading-y-cripto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/trading-crypto/"/>
   </url>
   <url>
     <loc>https://albexia.com/categorie/fr/video-et-animation/</loc>

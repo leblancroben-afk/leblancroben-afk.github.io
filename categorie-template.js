@@ -597,9 +597,13 @@ function genererPageHub(langue, categories, helpers) {
   const hubSeo = helpers.hubSeo || {};
   const titreTag = hubSeo['meta_title_' + langue] || `${T.repTitle} — Albexia (${total} outils IA)`;
   const descTag = hubSeo['meta_desc_' + langue] || `${T.repLead} — ${total} outils IA dans ${N} catégories.`;
-  const langueUrls = {};
-  langueUrls[langue] = `${SITE_ORIGIN}/categorie/${langue}/`;
-  const { canonicalUrl } = seoHeadTags(langue, langueUrls);
+  // Le hub existe en FR, EN et ES : on déclare les trois versions pour hreflang.
+  const langueUrls = {
+    fr: `${SITE_ORIGIN}/categorie/fr/`,
+    en: `${SITE_ORIGIN}/categorie/en/`,
+    es: `${SITE_ORIGIN}/categorie/es/`,
+  };
+  const { canonicalUrl, hreflangTags } = seoHeadTags(langue, langueUrls);
 
   const cartes = tri.map((c, i) => {
     const i18n = libelleCategorie(c.name, langue);
@@ -627,6 +631,7 @@ function genererPageHub(langue, categories, helpers) {
 <title>${escHtml(titreTag)}</title>
 <meta name="description" content="${escHtml(descTag)}">
 <link rel="canonical" href="${canonicalUrl}">
+${hreflangTags}
 <link rel="stylesheet" href="${R}css/style.css">
 <link rel="stylesheet" href="${R}css/categorie.css">
 <link rel="stylesheet" href="${R}css/hub-categories.css">

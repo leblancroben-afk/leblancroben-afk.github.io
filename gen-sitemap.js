@@ -147,6 +147,56 @@ for (const e of entries.values()) {
   e.alternates = kept.length >= 2 ? kept : [];
 }
 
+// ── Dates de dernière modification réelle (lastmod) ─────────
+// Fichier d'état committé : .lastmod.json  { "fichier": { "hash": "...", "date": "AAAA-MM-JJ" } }
+// - Hash du contenu de chaque page : si le contenu change, la date devient celle du run.
+// - Sinon la date enregistrée est conservée (elle survit à une suppression de l'historique git).
+// - Première fois : la date vient de l'historique git (si présent), sinon de la date du run.
+// Une page n'a jamais de date inventée au-delà de ce cas : la date reflète un vrai changement.
+const crypto = require('crypto');
+const LASTMOD_PATH = '.lastmod.json';
+const aujourdhui = new Date().toISOString().slice(0, 10);
+
+const lastmodState = fs.existsSync(LASTMOD_PATH)
+  ? (() => { try { return JSON.parse(fs.readFileSync(LASTMOD_PATH, 'utf8')); } catch { return {}; } })()
+  : {};
+
+// Amorçage depuis git, une seule lecture, seulement pour les pages absentes de l'état.
+let gitDates = null;
+function dateGitPour(file) {
+  if (gitDates === null) {
+    gitDates = new Map();
+    try {
+      const { execFileSync } = require('child_process');
+      const out = execFileSync('git', ['log', '--perl-regexp', '--author=^(?!ga4-bot)', '--name-only',
+        '--diff-filter=AMR', '--pretty=format:@@%cs'], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 });
+      let date = null;
+      for (const line of out.split('\n')) {
+        if (line.startsWith('@@')) { date = line.slice(2).trim(); continue; }
+        const f = line.trim();
+        if (f && date && !gitDates.has(f)) gitDates.set(f, date);
+      }
+    } catch { /* pas d'historique : on retombe sur la date du run */ }
+  }
+  return gitDates.get(file) || null;
+}
+
+const nouvelEtat = {};
+for (const e of entries.values()) {
+  if (!e.file) continue;
+  const rel = String(e.file).replace(/^\.\//, '');
+  let contenu;
+  try { contenu = fs.readFileSync(rel); } catch { continue; }
+  const hash = crypto.createHash('sha256').update(contenu).digest('hex');
+  const connu = lastmodState[rel];
+  let date;
+  if (connu && connu.hash === hash) date = connu.date;          // inchangé : date conservée
+  else if (connu) date = aujourdhui;                             // contenu modifié : date du changement
+  else date = dateGitPour(rel) || aujourdhui;                    // première fois
+  nouvelEtat[rel] = { hash, date };
+  e.lastmod = date;
+}
+
 // ── Garde-fous ───────────────────────────────────────────
 const urls = [...entries.keys()].sort();
 if (urls.length > MAX_URLS) errors.push(`${urls.length} URLs : dépasse la limite de ${MAX_URLS} par sitemap (il faudra un index de sitemaps).`);
@@ -182,6 +232,7 @@ for (const url of urls) {
   const e = entries.get(url);
   xml.push('  <url>');
   xml.push(`    <loc>${esc(url)}</loc>`);
+  if (e.lastmod) xml.push(`    <lastmod>${esc(e.lastmod)}</lastmod>`);
   if (e.changefreq) xml.push(`    <changefreq>${esc(e.changefreq)}</changefreq>`);
   if (e.priority !== undefined) xml.push(`    <priority>${esc(e.priority)}</priority>`);
   for (const a of e.alternates) xml.push(`    <xhtml:link rel="alternate" hreflang="${esc(a.lang)}" href="${esc(a.href)}"/>`);
@@ -189,6 +240,7 @@ for (const url of urls) {
 }
 xml.push('</urlset>', '');
 fs.writeFileSync(SITEMAP_PATH, xml.join('\n'), 'utf8');
+fs.writeFileSync(LASTMOD_PATH, JSON.stringify(nouvelEtat, null, 2) + '\n', 'utf8');
 
 const robots = ['# Fichier généré automatiquement par gen-sitemap.js — ne pas modifier à la main.',
   '# Modifier sitemap-pages.json (section "robots") puis relancer le workflow.',

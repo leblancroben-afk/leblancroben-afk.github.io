@@ -4038,6 +4038,41 @@ function genererLlmsTxt(tools, origin, autres = {}) {
   return lignes.join('\n');
 }
 
+// ── Guide et FAQ de catégorie : texte saisi dans l'admin → structure ──
+// Guide : 1re ligne = titre ; lignes suivantes avant « ## » = intro ; « ## Titre » suivi du texte = section (4 max).
+// FAQ   : « Q : question » puis « R : réponse » (5 max).
+// Retourne null si le champ est vide ou incomplet : rien n'est affiché.
+function parseGuideCategorie(texte) {
+  const lignes = String(texte || '').split(/\r?\n/);
+  const titre = (lignes.shift() || '').trim();
+  if (!titre) return null;
+  const intro = []; const sections = []; let courante = null;
+  for (const l of lignes) {
+    const h = l.match(/^##\s+(.+)$/);
+    if (h) { courante = { titre: h[1].trim(), texte: [] }; sections.push(courante); continue; }
+    if (courante) courante.texte.push(l); else intro.push(l);
+  }
+  const propre = x => x.join('\n').replace(/\n{2,}/g, '\n\n').trim();
+  const sectionsOk = sections
+    .map(x => ({ titre: x.titre, texte: propre(x.texte) }))
+    .filter(x => x.titre && x.texte)
+    .slice(0, 4);
+  if (!sectionsOk.length) return null;
+  return { titre, intro: propre(intro), sections: sectionsOk };
+}
+function parseFaqCategorie(texte) {
+  const lignes = String(texte || '').split(/\r?\n/).map(l => l.trim());
+  const items = []; let q = null;
+  for (const l of lignes) {
+    const mq = l.match(/^Q\s*:\s*(.+)$/i);
+    const mr = l.match(/^R\s*:\s*(.+)$/i);
+    if (mq) { q = mq[1].trim(); continue; }
+    if (mr && q) { items.push({ question: q, reponse: mr[1].trim() }); q = null; }
+  }
+  const ok = items.filter(x => x.question && x.reponse).slice(0, 5);
+  return ok.length ? ok : null;
+}
+
 async function main() {
   const state = loadState();
   const newState = { outils: {}, articles: {}, comparaisons: {}, niches: {}, videotheques: {}, glossaire: {}, faq: {} };
@@ -5109,10 +5144,13 @@ async function main() {
   for (const d of categoriesSnap.docs) {
     const c = d.data();
     if (!c.nom) continue;
-    libellesCategories[slugify(c.nom)] = {
-      fr: { name: c.nom, desc: c.description_fr || '', metaTitle: c.meta_title_fr || '', metaDesc: c.meta_desc_fr || '' },
-      en: { name: c.nom_en || '', desc: c.description_en || '', metaTitle: c.meta_title_en || '', metaDesc: c.meta_desc_en || '', slug: c.slug_en || '' },
-      es: { name: c.nom_es || '', desc: c.description_es || '', metaTitle: c.meta_title_es || '', metaDesc: c.meta_desc_es || '', slug: c.slug_es || '' },
+    // Nom canonique : « marketing » (Firestore) → « Rédaction et marketing » (page), avec sa description.
+    const nomCanon = canonicalCategory(c.nom);
+    libellesCategories[slugify(nomCanon)] = {
+      // guide_xx / faq_xx : saisis dans l'admin. Vides = bloc éditorial non affiché.
+      fr: { name: nomCanon, desc: c.description_fr || '', metaTitle: c.meta_title_fr || '', metaDesc: c.meta_desc_fr || '', guide: parseGuideCategorie(c.guide_fr_texte), faq: parseFaqCategorie(c.faq_fr_texte) },
+      en: { name: c.nom_en || '', desc: c.description_en || '', metaTitle: c.meta_title_en || '', metaDesc: c.meta_desc_en || '', slug: c.slug_en || '', guide: parseGuideCategorie(c.guide_en_texte), faq: parseFaqCategorie(c.faq_en_texte) },
+      es: { name: c.nom_es || '', desc: c.description_es || '', metaTitle: c.meta_title_es || '', metaDesc: c.meta_desc_es || '', slug: c.slug_es || '', guide: parseGuideCategorie(c.guide_es_texte), faq: parseFaqCategorie(c.faq_es_texte) },
     };
   }
   const hubSnap = await db.collection('config').doc('categories_hub').get();

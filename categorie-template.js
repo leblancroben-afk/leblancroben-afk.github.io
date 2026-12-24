@@ -136,10 +136,10 @@ function categoryName(cat, langue) {
 function libelleCategorie(nom, langue) {
   const cle = slugifyFallback(nom);
   const saisi = LIBELLES_FIRESTORE[cle] && LIBELLES_FIRESTORE[cle][langue];
-  if (saisi && saisi.name) return { name: saisi.name, desc: saisi.desc || '', metaTitle: saisi.metaTitle || '', metaDesc: saisi.metaDesc || '' };
+  if (saisi && saisi.name) return { name: saisi.name, desc: saisi.desc || '', metaTitle: saisi.metaTitle || '', metaDesc: saisi.metaDesc || '', guide: saisi.guide || null, faq: saisi.faq || null };
   if (langue === 'fr') {
     const fr = LIBELLES_FIRESTORE[cle] && LIBELLES_FIRESTORE[cle].fr;
-    return { name: (fr && fr.name) || nom, desc: (fr && fr.desc) || '', metaTitle: (fr && fr.metaTitle) || '', metaDesc: (fr && fr.metaDesc) || '' };
+    return { name: (fr && fr.name) || nom, desc: (fr && fr.desc) || '', metaTitle: (fr && fr.metaTitle) || '', metaDesc: (fr && fr.metaDesc) || '', guide: (fr && fr.guide) || null, faq: (fr && fr.faq) || null };
   }
   return { name: '', desc: '', metaTitle: '', metaDesc: '' };
 }
@@ -184,7 +184,7 @@ function genererPagesCategories(tousLesOutils, helpers) {
 
   const parCategorie = new Map(); // categorie -> Map(langue -> [outils])
   for (const t of outilsActifs) {
-    const cat = t.category;
+    const cat = canonicalCategory(t.category);
     if (!cat) continue;
     const langue = t.langue || 'fr';
     if (!parCategorie.has(cat)) parCategorie.set(cat, new Map());
@@ -302,6 +302,50 @@ function genererPagesCategories(tousLesOutils, helpers) {
   return { genere, langues: languesGenerees.size, hubs: hubsGeneres, redirections: redirections + redirectionsLangue };
 }
 
+// ─── Bloc éditorial de catégorie (guide + FAQ), saisi dans l'admin ───
+// Affiché SEULEMENT si le champ est rempli : sinon rien n'est écrit.
+// guide = { titre, intro, sections: [{ titre, texte }] }  (4 sections max)
+// faq   = [{ question, reponse }]                          (5 questions max)
+const BLOC_TXT = {
+  fr: { label: 'Guide thématique', faq: 'FAQ', faqTitre: 'Questions fréquentes', voir: 'Consulter les questions fréquentes ↓', signature: 'Guide thématique Albexia' },
+  en: { label: 'Thematic guide', faq: 'FAQ', faqTitre: 'Frequently asked questions', voir: 'See the frequently asked questions ↓', signature: 'Albexia thematic guide' },
+  es: { label: 'Guía temática', faq: 'FAQ', faqTitre: 'Preguntas frecuentes', voir: 'Ver las preguntas frecuentes ↓', signature: 'Guía temática de Albexia' },
+};
+function blocEditorialCategorie(li, langue, escHtml) {
+  const T = BLOC_TXT[langue] || BLOC_TXT.fr;
+  const g = li && li.guide;
+  const guideOk = g && g.titre && Array.isArray(g.sections) && g.sections.some(x => x && x.titre && x.texte);
+  const sections = guideOk ? g.sections.filter(x => x && x.titre && x.texte).slice(0, 4) : [];
+  const faqItems = Array.isArray(li && li.faq) ? li.faq.filter(x => x && x.question && x.reponse).slice(0, 5) : [];
+  if (!(guideOk && sections.length) && !faqItems.length) return '';
+
+  const guideHTML = (guideOk && sections.length) ? `
+    <article class="acc-guide">
+      <p class="acc-guide-label">${escHtml(T.label)}</p>
+      <h2>${escHtml(g.titre)}</h2>
+      ${g.intro ? `<p class="acc-introduction">${escHtml(g.intro)}</p>` : ''}
+      ${sections.map(x => `<section><h3>${escHtml(x.titre)}</h3><p>${escHtml(x.texte)}</p></section>`).join('')}
+      <div class="acc-guide-meta">
+        <span>${escHtml(T.signature)}</span>
+        ${faqItems.length ? `<a href="#faq-categorie">${escHtml(T.voir)}</a>` : ''}
+      </div>
+    </article>` : '';
+
+  const faqHTML = faqItems.length ? `
+    <section class="acc-faq" id="faq-categorie">
+      <div class="acc-faq-heading">
+        <p class="acc-guide-label">${escHtml(T.faq)}</p>
+        <h2>${escHtml(T.faqTitre)}</h2>
+      </div>
+      <div class="acc-faq-list">
+        ${faqItems.map(x => `<details class="acc-faq-item"><summary><span>${escHtml(x.question)}</span><span class="acc-faq-toggle"></span></summary><div class="acc-faq-answer"><p>${escHtml(x.reponse)}</p></div></details>`).join('')}
+      </div>
+    </section>` : '';
+
+  return `
+    <div class="albexia-category-content"><div class="acc-editorial">${guideHTML}${faqHTML}</div></div>`;
+}
+
 function genererPageCategorie(cat, tools, opts = {}) {
   const { navHTML, footerHTML, seoHeadTags, sharedJS, R, SITE_ORIGIN, escHtml } = opts.helpers;
   const langue = opts.langue || 'fr';
@@ -412,6 +456,8 @@ ${cartesInitiales || `<p class="cat-empty">${u('empty', langue)}</p>`}
     <div id="tools-grid-pagination"></div>
 
     ${genererCategoriesPopulaires(autresCategories, langue, hubUrl)}
+
+    ${blocEditorialCategorie(libelleCategorie(cat.name, langue), langue, escHtml)}
 
   </div>
 </main>

@@ -131,3 +131,9 @@
 .acc-faq-item[open] .acc-faq-toggle::before { content: "−"; }
 .acc-faq-answer { padding: 0 0 16px; font-size: 14px; opacity: .85; }
 .acc-faq-answer p { margin: 0; }
+
+/* Espace entre les paragraphes du bloc éditorial (une ligne vide dans l'admin) */
+.acc-editorial p { margin: 0 0 1.2em; }
+.acc-editorial section p:last-child,
+.acc-editorial .acc-introduction p:last-child,
+.acc-faq-answer p:last-child { margin-bottom: 0; }

@@ -458,6 +458,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/finance/"/>
   </url>
   <url>
+    <loc>https://albexia.com/categorie/en/health/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/sante/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/health/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/salud/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/sante/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/categorie/en/ia-assistants-and-research/</loc>
     <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/assistants-ia-et-recherche/"/>
@@ -705,6 +713,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/redaction-et-marketing/"/>
   </url>
   <url>
+    <loc>https://albexia.com/categorie/es/salud/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/sante/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/health/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/salud/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/sante/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/categorie/es/seo/</loc>
     <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/seo/"/>
@@ -877,6 +893,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/writing-and-marketing/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/redaccion-y-marketing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/redaction-et-marketing/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/categorie/fr/sante/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/sante/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/health/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/salud/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/sante/"/>
   </url>
   <url>
     <loc>https://albexia.com/categorie/fr/seo/</loc>

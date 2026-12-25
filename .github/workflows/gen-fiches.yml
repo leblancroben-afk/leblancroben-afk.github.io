@@ -1,6 +1,9 @@
 name: Générer les fiches outils, articles, comparateur et niches
 
 on:
+  schedule:
+    # Chaque nuit à 02h UTC (21h chez toi), après les chaînes nocturnes (23h–23h30 UTC)
+    - cron: '0 2 * * *'
   workflow_dispatch:        # Bouton manuel dans GitHub Actions
   push:
     branches: [main]

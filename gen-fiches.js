@@ -4346,7 +4346,8 @@ async function main() {
   }
   fs.mkdirSync('data', { recursive: true });
   fs.writeFileSync(path.join('data', 'outils-publies.json'),
-    JSON.stringify({ genere_le: new Date().toISOString(), pages: pagesOutilsPresentes.sort() }, null, 2), 'utf8');
+    // Pas d'horodatage : le fichier ne change que si la liste des pages change (pas de commit inutile).
+    JSON.stringify({ pages: pagesOutilsPresentes.sort() }, null, 2) + '\n', 'utf8');
   console.log(`✓ data/outils-publies.json — ${pagesOutilsPresentes.length} page(s) outil présente(s).`);
 
   // ════════════════════════════════════════════════════════════

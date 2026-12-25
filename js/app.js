@@ -40,7 +40,10 @@ function buildToolPageUrl(t) {
   if (!slug) return null;
   const folder = t.plan === 'featured' ? 'featured' : t.plan === 'starter' ? 'starter' : 'standard';
   const langue = t.langue || 'fr';
-  return `/tools/${folder}/${langue}/${slug}/`;
+  const url = `/tools/${folder}/${langue}/${slug}/`;
+  // Pas de lien tant que la page n'est pas déployée (évite le 404 pendant une génération).
+  if (window.OUTILS_PUBLIES && !window.OUTILS_PUBLIES.has(url)) return null;
+  return url;
 }
 
 // Reconstruit toujours l'URL de l'article à partir du slug + de la langue
@@ -513,9 +516,20 @@ async function loadAllDataOnce() {
         es: { name: c.nom_es || '' },
       }])
     );
+    // Descriptions des catégories saisies dans l'admin (affichées sur l'accueil, sans texte écrit en dur).
+    window.CATEGORY_DESCS = Object.fromEntries(
+      categoriesSnap.docs.map(d => d.data()).filter(c => c && c.nom).map(c => [c.nom, {
+        fr: c.description_fr || '', en: c.description_en || '', es: c.description_es || '',
+      }])
+    );
     const _AC = window.AlbexiaArticleCats;
     // Seuls les articles dont la page HTML existe sont affichés (voir articles/publies.json).
     const pagesDisponibles = await retryDataRequest(chargerPagesArticles);
+    // Pages outils réellement déployées (data/outils-publies.json). Si absent : comportement d'avant.
+    try {
+      const rep = await fetch('/data/outils-publies.json', { cache: 'no-cache' });
+      if (rep.ok) window.OUTILS_PUBLIES = new Set((await rep.json()).pages || []);
+    } catch { /* fichier absent : pas de filtrage */ }
     state.blog = [...articlesSnap.docs.map(d => d.data()), ...articlesCreateurs]
       .filter(p => pagesDisponibles.has(`${p.langue || 'fr'}/${p.slug || slugify(p.title || '')}`))
       .map(p => _AC ? { ...p, category: _AC.normaliser(p.category) || p.category } : p);
@@ -1311,7 +1325,22 @@ function renderHome() {
     tools.forEach(x => counts.set(x.category, (counts.get(x.category) || 0) + 1));
     const all = [...counts.entries()].sort((a, b) => b[1] - a[1]);
     const top = all.slice(0, 6);
+    // Tronque à max caractères, coupé à la fin d'un mot, avec « … » (même règle que le hub des catégories).
+    const tronquer = (texte, max) => {
+      const t = (texte || '').trim();
+      if (t.length <= max) return t;
+      const coupe = t.slice(0, max);
+      const dernier = coupe.lastIndexOf(' ');
+      return (dernier > 0 ? coupe.slice(0, dernier) : coupe).replace(/[\s,;:.]+$/, '') + '…';
+    };
     const catText = (c, field) => {
+      if (field === 'catdesc') {
+        // Description depuis Firestore uniquement, limitée à 300 caractères. Rien si absente.
+        const cle = Object.keys(window.CATEGORY_DESCS || {}).find(nom => window.canonicalCategory(nom) === window.canonicalCategory(c));
+        if (!cle) return '';
+        const d = window.CATEGORY_DESCS[cle] || {};
+        return tronquer(d[lang] || d.fr || '', 300);
+      }
       const key = field + '.' + window.categoryId(window.canonicalCategory(c));
       const dict = window.UI_TRANSLATIONS || {};
       return (dict[lang] && dict[lang][key]) || (dict.fr && dict.fr[key]) || '';

@@ -4302,6 +4302,12 @@ async function main() {
     validToolPaths.add(path.join('tools', plan, langue, slug));
   }
 
+  // Garde-fou : une lecture Firestore en échec renvoie une erreur, pas une liste vide.
+  // Si aucun outil n'est lu, on ne supprime rien. Sinon, une fiche dont l'outil a été
+  // effacé dans l'admin est bien supprimée, même si plusieurs outils disparaissent.
+  const lectureComplete = tools.length > 0;
+  if (!lectureComplete) console.log('⚠️  Aucun outil lu dans Firestore : nettoyage des fiches ignoré.');
+
   let removedTools = 0;
   for (const plan of ['featured', 'starter', 'standard']) {
     const planDir = path.join('tools', plan);
@@ -4312,7 +4318,7 @@ async function main() {
       for (const slugDir of fs.readdirSync(langueDir)) {
         const fullPath = path.join(langueDir, slugDir);
         if (!fs.statSync(fullPath).isDirectory()) continue;
-        if (!validToolPaths.has(fullPath)) {
+        if (lectureComplete && !validToolPaths.has(fullPath)) {
           fs.rmSync(fullPath, { recursive: true, force: true });
           console.log(`  🗑️  Supprimé : ${fullPath}`);
           removedTools++;
@@ -4321,6 +4327,27 @@ async function main() {
     }
   }
   console.log(`✓ ${removedTools} dossier(s) outil orphelin(s) supprimé(s).`);
+
+  // Liste des pages outils réellement présentes dans le dépôt : le site ne lie que celles-ci.
+  // Écrite dans le même commit que les pages : elle ne change qu'avec le déploiement.
+  const pagesOutilsPresentes = [];
+  for (const plan of ['featured', 'starter', 'standard']) {
+    const planDir = path.join('tools', plan);
+    if (!fs.existsSync(planDir)) continue;
+    for (const langue of fs.readdirSync(planDir)) {
+      const langueDir = path.join(planDir, langue);
+      if (!fs.statSync(langueDir).isDirectory()) continue;
+      for (const slugDir of fs.readdirSync(langueDir)) {
+        if (fs.existsSync(path.join(langueDir, slugDir, 'index.html'))) {
+          pagesOutilsPresentes.push(`/tools/${plan}/${langue}/${slugDir}/`);
+        }
+      }
+    }
+  }
+  fs.mkdirSync('data', { recursive: true });
+  fs.writeFileSync(path.join('data', 'outils-publies.json'),
+    JSON.stringify({ genere_le: new Date().toISOString(), pages: pagesOutilsPresentes.sort() }, null, 2), 'utf8');
+  console.log(`✓ data/outils-publies.json — ${pagesOutilsPresentes.length} page(s) outil présente(s).`);
 
   // ════════════════════════════════════════════════════════════
   // VIDÉOTHÈQUE (tutoriels vidéo — indépendant des plans)

@@ -62,7 +62,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add tools/ articles/ comparateur/ niches/ tutoriels/ glossaire/ categorie/ pages/ faq/ data/search-index.json data/outils-publies.json llms.txt .gen-state.json
+          git add tools/ articles/ comparateur/ niches/ tutoriels/ glossaire/ categorie/ pages/ faq/ data/search-index.json data/pages-publiees.json llms.txt .gen-state.json
           git diff --staged --quiet || git commit -m "🎬 Nouvelles vidéos de la vidéothèque + régénération fiches (auto)"
           git pull --rebase --autostash origin main
           git push

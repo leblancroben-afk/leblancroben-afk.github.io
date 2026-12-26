@@ -4328,27 +4328,6 @@ async function main() {
   }
   console.log(`✓ ${removedTools} dossier(s) outil orphelin(s) supprimé(s).`);
 
-  // Liste des pages outils réellement présentes dans le dépôt : le site ne lie que celles-ci.
-  // Écrite dans le même commit que les pages : elle ne change qu'avec le déploiement.
-  const pagesOutilsPresentes = [];
-  for (const plan of ['featured', 'starter', 'standard']) {
-    const planDir = path.join('tools', plan);
-    if (!fs.existsSync(planDir)) continue;
-    for (const langue of fs.readdirSync(planDir)) {
-      const langueDir = path.join(planDir, langue);
-      if (!fs.statSync(langueDir).isDirectory()) continue;
-      for (const slugDir of fs.readdirSync(langueDir)) {
-        if (fs.existsSync(path.join(langueDir, slugDir, 'index.html'))) {
-          pagesOutilsPresentes.push(`/tools/${plan}/${langue}/${slugDir}/`);
-        }
-      }
-    }
-  }
-  fs.mkdirSync('data', { recursive: true });
-  fs.writeFileSync(path.join('data', 'outils-publies.json'),
-    // Pas d'horodatage : le fichier ne change que si la liste des pages change (pas de commit inutile).
-    JSON.stringify({ pages: pagesOutilsPresentes.sort() }, null, 2) + '\n', 'utf8');
-  console.log(`✓ data/outils-publies.json — ${pagesOutilsPresentes.length} page(s) outil présente(s).`);
 
   // ════════════════════════════════════════════════════════════
   // VIDÉOTHÈQUE (tutoriels vidéo — indépendant des plans)
@@ -5214,6 +5193,23 @@ async function main() {
   } catch (e) {
     console.error('[Albexia] Index de recherche non généré :', e.message);
   }
+
+  // Liste des pages réellement présentes dans le dépôt (outils + catégories + hubs catégorie).
+  // Écrite en fin de run, après toutes les pages ; committée avec elles, donc elle suit le déploiement.
+  const pagesPresentes = [];
+  const scan = (dir, prefixe) => {
+    if (!fs.existsSync(dir)) return;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) scan(path.join(dir, e.name), `${prefixe}${e.name}/`);
+    }
+    if (fs.existsSync(path.join(dir, 'index.html'))) pagesPresentes.push(prefixe);
+  };
+  for (const plan of ['featured', 'starter', 'standard']) scan(path.join('tools', plan), `/tools/${plan}/`);
+  scan('categorie', '/categorie/');
+  fs.mkdirSync('data', { recursive: true });
+  fs.writeFileSync(path.join('data', 'pages-publiees.json'),
+    JSON.stringify({ pages: [...new Set(pagesPresentes)].sort() }, null, 2) + '\n', 'utf8');
+  console.log(`✓ data/pages-publiees.json — ${pagesPresentes.length} page(s) présente(s).`);
 
   saveState(newState);
   console.log(`\n💾 État de génération sauvegardé dans ${STATE_PATH} (à committer avec le reste).`);

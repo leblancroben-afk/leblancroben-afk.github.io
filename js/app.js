@@ -42,7 +42,7 @@ function buildToolPageUrl(t) {
   const langue = t.langue || 'fr';
   const url = `/tools/${folder}/${langue}/${slug}/`;
   // Pas de lien tant que la page n'est pas déployée (évite le 404 pendant une génération).
-  if (window.OUTILS_PUBLIES && !window.OUTILS_PUBLIES.has(url)) return null;
+  if (window.PAGES_PUBLIEES && !window.PAGES_PUBLIEES.has(url)) return null;
   return url;
 }
 
@@ -525,10 +525,10 @@ async function loadAllDataOnce() {
     const _AC = window.AlbexiaArticleCats;
     // Seuls les articles dont la page HTML existe sont affichés (voir articles/publies.json).
     const pagesDisponibles = await retryDataRequest(chargerPagesArticles);
-    // Pages outils réellement déployées (data/outils-publies.json). Si absent : comportement d'avant.
+    // Pages réellement déployées (outils et catégories) : data/pages-publiees.json.
     try {
-      const rep = await fetch('/data/outils-publies.json', { cache: 'no-cache' });
-      if (rep.ok) window.OUTILS_PUBLIES = new Set((await rep.json()).pages || []);
+      const rep = await fetch('/data/pages-publiees.json', { cache: 'no-cache' });
+      if (rep.ok) window.PAGES_PUBLIEES = new Set((await rep.json()).pages || []);
     } catch { /* fichier absent : pas de filtrage */ }
     state.blog = [...articlesSnap.docs.map(d => d.data()), ...articlesCreateurs]
       .filter(p => pagesDisponibles.has(`${p.langue || 'fr'}/${p.slug || slugify(p.title || '')}`))
@@ -1095,9 +1095,11 @@ function renderCatConfirmBar(cat, count) {
   const slug = slugify(cat);
   const langueBar = window.detecterLangue ? window.detecterLangue() : 'fr';
 
-  bar.innerHTML = `
-    <a class="cat-confirm-cta" href="/categorie/${state.langue}/${slug}/">${t('idx.exploreCategory', langueBar)}</a>
-  `;
+  // Lien seulement si la page catégorie est déployée : sinon pas de 404 pendant une génération.
+  const urlCat = `/categorie/${state.langue}/${slug}/`;
+  const publiee = !window.PAGES_PUBLIEES || window.PAGES_PUBLIEES.has(urlCat);
+  if (!publiee) { bar.hidden = true; bar.innerHTML = ''; return; }
+  bar.innerHTML = `<a class="cat-confirm-cta" href="${urlCat}">${t('idx.exploreCategory', langueBar)}</a>`;
 
   bar.hidden = false;
 }
@@ -1323,7 +1325,9 @@ function renderHome() {
   if (catRow) {
     const counts = new Map();
     tools.forEach(x => counts.set(x.category, (counts.get(x.category) || 0) + 1));
-    const all = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+    // Une catégorie n'apparaît sur l'accueil que si sa page est déployée (data/pages-publiees.json).
+    const pageCatPubliee = c => !window.PAGES_PUBLIEES || window.PAGES_PUBLIEES.has(`/categorie/${lang}/${slugify(c)}/`);
+    const all = [...counts.entries()].filter(([c]) => pageCatPubliee(c)).sort((a, b) => b[1] - a[1]);
     const top = all.slice(0, 6);
     // Tronque à max caractères, coupé à la fin d'un mot, avec « … » (même règle que le hub des catégories).
     const tronquer = (texte, max) => {

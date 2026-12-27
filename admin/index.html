@@ -6490,13 +6490,17 @@ document.getElementById('hc-translate').addEventListener('click', async e => {
     input.addEventListener('input', () => {
       clearTimeout(deb);
       const q = input.value.trim().toLowerCase();
-      if (!q) { results.innerHTML = ''; return; }
+      if (!q) { results.innerHTML = ''; results.classList.remove('open'); return; }
       deb = setTimeout(async () => {
         const tools = await fetchAllTools();
-        const m = tools.filter(t => (t.name || '').toLowerCase().includes(q) && (!t.langue || t.langue === 'fr')).slice(0, 8);
+        // Recherche tolérante : espaces, tirets et accents ignorés (« zendesk ai agents » = « Zendesk AI Agents »).
+        const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+        const qn = norm(q);
+        const m = tools.filter(t => norm(t.name).includes(qn) && (!t.langue || t.langue === 'fr')).slice(0, 8);
         results.innerHTML = m.length
           ? m.map(t => `<div class="search-result-item" data-name="${String(t.name).replace(/"/g, '&quot;')}">${t.emoji || '🤖'} ${t.name}</div>`).join('')
           : '<div class="search-result-item" style="cursor:default;">Aucun outil trouvé.</div>';
+        results.classList.add('open');
       }, 200);
     });
     results.addEventListener('click', e => {
@@ -6515,6 +6519,7 @@ document.getElementById('hc-translate').addEventListener('click', async e => {
       }
       ta.focus();
       results.innerHTML = '';
+      results.classList.remove('open');
       input.value = '';
     });
   })();

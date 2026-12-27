@@ -1473,6 +1473,14 @@
       <label>Meta description (ES) — 110 car. max, vide = description</label>
       <textarea id="cat-meta-desc-es" rows="2" maxlength="300"></textarea>
       <small class="field-counter" id="cnt-cat-meta-desc-es"></small>
+      <h4 style="margin:18px 0 6px;">Niches de la catégorie (optionnel)</h4>
+      <p class="field-hint" style="margin-bottom:8px;">Une niche par bloc, blocs séparés par une ligne « === » (4 max). Dans chaque bloc : 1) titre, 2) nombre d'outils (ex. « 5 à 6 outils »), 3) slug de la page (ex. « assistants-code-ide-ia »), puis les paragraphes de présentation (séparés par une ligne vide), puis « Outils : slug1, slug2 », puis les questions « Q : … » / « R : … » (5 max). Une niche sans page déployée n'est pas affichée.</p>
+      <label>Niches (FR)</label>
+      <textarea id="cat-niches-fr" rows="12" placeholder="Assistants de code et IDE IA&#10;5 à 6 outils&#10;assistants-code-ide-ia&#10;Premier paragraphe.&#10;&#10;Deuxième paragraphe.&#10;Outils : cursor, github-copilot, windsurf&#10;Q : Question ?&#10;R : Réponse.&#10;==="></textarea>
+      <label>Niches (EN)</label>
+      <textarea id="cat-niches-en" rows="12"></textarea>
+      <label>Niches (ES)</label>
+      <textarea id="cat-niches-es" rows="12"></textarea>
       <h4 style="margin:18px 0 6px;">Guide et FAQ de la page catégorie (optionnel)</h4>
       <p class="field-hint" style="margin-bottom:8px;">Affiché sur la page de la catégorie seulement s'il est rempli. <strong>Guide</strong> : 1re ligne = titre ; lignes suivantes = introduction ; puis une ligne « ## Titre de section » suivie du texte (4 sections max). Une ligne vide = nouveau paragraphe. <strong>FAQ</strong> : « Q : question » puis « R : réponse » (5 questions max), séparées par une ligne vide.</p>
       <label>Guide (FR)</label>
@@ -3015,6 +3023,7 @@
     { id: 'cat-meta-title-es', cle: 'meta_title_es' }, { id: 'cat-meta-desc-es', cle: 'meta_desc_es' },
     { id: 'cat-slug-en', cle: 'slug_en' }, { id: 'cat-slug-es', cle: 'slug_es' },
     // Guide et FAQ : texte brut, analysé par gen-fiches.js (champs *_texte)
+    { id: 'cat-niches-fr', cle: 'niches_fr_texte' }, { id: 'cat-niches-en', cle: 'niches_en_texte' }, { id: 'cat-niches-es', cle: 'niches_es_texte' },
     { id: 'cat-guide-fr', cle: 'guide_fr_texte' }, { id: 'cat-faq-fr', cle: 'faq_fr_texte' },
     { id: 'cat-guide-en', cle: 'guide_en_texte' }, { id: 'cat-faq-en', cle: 'faq_en_texte' },
     { id: 'cat-guide-es', cle: 'guide_es_texte' }, { id: 'cat-faq-es', cle: 'faq_es_texte' },

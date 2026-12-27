@@ -200,7 +200,8 @@ const NICHE_PAGE_TXT = {
 function genererPageNicheCategorie(niche, cat, langue, tousLesOutils, helpers, blocsMemeCategorie, existeFiche) {
   const { navHTML, footerHTML, seoHeadTags, sharedJS, R, SITE_ORIGIN, escHtml, slugify } = helpers;
   const T = NICHE_PAGE_TXT[langue] || NICHE_PAGE_TXT.fr;
-  const outilsPages = (niche.outils || []).map(slug => tousLesOutils.find(t => slugify(t.name) === slug)).filter(Boolean);
+  // « Outils : » accepte le nom officiel (« Zendesk AI Agents ») ou le slug (« zendesk-ai-agents »).
+  const outilsPages = (niche.outils || []).map(x => { const k = slugify(x); return tousLesOutils.find(t => slugify(t.name) === k); }).filter(Boolean);
   const dossierPlan = t => t.plan === 'featured' ? 'featured' : t.plan === 'starter' ? 'starter' : 'standard';
   const urlFiche = t => { const u = `/tools/${dossierPlan(t)}/${t.langue || 'fr'}/${slugify(t.name)}/`; return existeFiche(u) ? u : null; };
   const catUrl = `/categorie/${langue}/${slugify(cat.name)}/`;
@@ -247,12 +248,12 @@ function genererPageNicheCategorie(niche, cat, langue, tousLesOutils, helpers, b
     </section>
 
     <section class="niche-section">
-      <div class="niche-section-heading">
+      ${outilsPages.length ? `<div class="niche-section-heading">
         <h2>${escHtml(T.outils)} — ${escHtml(niche.titre)}</h2>
         <p>${escHtml(T.outilsLead)}</p>
       </div>
       <div class="niche-tools-grid">${cartesOutils}
-      </div>
+      </div>` : ''}
     </section>
 
     ${faqHTML ? `<section class="niche-section">

@@ -294,7 +294,7 @@ function genererPageNicheCategorie(niche, cat, langue, tousLesOutils, helpers, b
 
   return `<!DOCTYPE html>
 <!-- source: bloc-categorie -->
-<html lang="${langue}">
+<html lang="${langue}" data-static-lang>
 <head>
 <meta charset="UTF-8">
 <script src="${R}js/theme.js"></script>
@@ -303,7 +303,9 @@ function genererPageNicheCategorie(niche, cat, langue, tousLesOutils, helpers, b
 <meta name="description" content="${escHtml(descTag)}">
 <link rel="canonical" href="${canonicalUrl}">
 ${hreflangTags}
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${R}css/style.css">
+<link rel="stylesheet" href="${R}css/themes.css">
 <link rel="stylesheet" href="${R}css/niche-categorie.css">
 </head>
 <body>

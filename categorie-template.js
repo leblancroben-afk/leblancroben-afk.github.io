@@ -136,10 +136,10 @@ function categoryName(cat, langue) {
 function libelleCategorie(nom, langue) {
   const cle = slugifyFallback(nom);
   const saisi = LIBELLES_FIRESTORE[cle] && LIBELLES_FIRESTORE[cle][langue];
-  if (saisi && saisi.name) return { name: saisi.name, desc: saisi.desc || '', metaTitle: saisi.metaTitle || '', metaDesc: saisi.metaDesc || '', guide: saisi.guide || null, faq: saisi.faq || null };
+  if (saisi && saisi.name) return { name: saisi.name, desc: saisi.desc || '', metaTitle: saisi.metaTitle || '', metaDesc: saisi.metaDesc || '', guide: saisi.guide || null, faq: saisi.faq || null, niches: saisi.niches || null };
   if (langue === 'fr') {
     const fr = LIBELLES_FIRESTORE[cle] && LIBELLES_FIRESTORE[cle].fr;
-    return { name: (fr && fr.name) || nom, desc: (fr && fr.desc) || '', metaTitle: (fr && fr.metaTitle) || '', metaDesc: (fr && fr.metaDesc) || '', guide: (fr && fr.guide) || null, faq: (fr && fr.faq) || null };
+    return { name: (fr && fr.name) || nom, desc: (fr && fr.desc) || '', metaTitle: (fr && fr.metaTitle) || '', metaDesc: (fr && fr.metaDesc) || '', guide: (fr && fr.guide) || null, faq: (fr && fr.faq) || null, niches: (fr && fr.niches) || null };
   }
   return { name: '', desc: '', metaTitle: '', metaDesc: '' };
 }
@@ -175,6 +175,169 @@ function slugifyFallback(str) {
   return String(str || '')
     .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+
+// ─── Pages niches issues des blocs de catégorie ───────────────────────────
+const NICHE_PAGE_TXT = {
+  fr: { outils: 'Outils IA', outilsLead: "Découvrez les outils d'intelligence artificielle associés à cette niche et explorez leurs fonctionnalités.",
+        faq: 'Questions fréquentes', faqLead: 'Les réponses aux questions essentielles sur cette niche.',
+        autres: 'Autres niches similaires', autresLead: "Explorez d'autres niches appartenant à la même catégorie.",
+        parent: 'Catégorie parente', parentLead: 'Retrouvez toutes les niches et tous les outils associés à cette grande catégorie.',
+        voir: 'Explorer la catégorie →', essayer: "Essayer l'outil ↗", decouvrir: 'Découvrir la niche →', vide: 'Aucune niche similaire disponible pour le moment.', exemples: "Exemples d'outils" },
+  en: { outils: 'AI tools', outilsLead: 'Discover the AI tools linked to this niche and explore their features.',
+        faq: 'Frequently asked questions', faqLead: 'Answers to the essential questions about this niche.',
+        autres: 'Other similar niches', autresLead: 'Explore other niches in the same category.',
+        parent: 'Parent category', parentLead: 'Find all the niches and tools linked to this main category.',
+        voir: 'Explore the category →', essayer: 'Try the tool ↗', decouvrir: 'Discover the niche →', vide: 'No similar niche available for now.', exemples: 'Example tools' },
+  es: { outils: 'Herramientas de IA', outilsLead: 'Descubre las herramientas de inteligencia artificial vinculadas a este nicho y explora sus funciones.',
+        faq: 'Preguntas frecuentes', faqLead: 'Respuestas a las preguntas esenciales sobre este nicho.',
+        autres: 'Otros nichos similares', autresLead: 'Explora otros nichos de la misma categoría.',
+        parent: 'Categoría principal', parentLead: 'Encuentra todos los nichos y herramientas vinculados a esta gran categoría.',
+        voir: 'Explorar la categoría →', essayer: 'Probar la herramienta ↗', decouvrir: 'Descubrir el nicho →', vide: 'No hay nichos similares disponibles por ahora.', exemples: 'Herramientas de ejemplo' },
+};
+
+function genererPageNicheCategorie(niche, cat, langue, tousLesOutils, helpers, blocsMemeCategorie, existeFiche) {
+  const { navHTML, footerHTML, seoHeadTags, sharedJS, R, SITE_ORIGIN, escHtml, slugify } = helpers;
+  const T = NICHE_PAGE_TXT[langue] || NICHE_PAGE_TXT.fr;
+  const outilsPages = (niche.outils || []).map(slug => tousLesOutils.find(t => slugify(t.name) === slug)).filter(Boolean);
+  const dossierPlan = t => t.plan === 'featured' ? 'featured' : t.plan === 'starter' ? 'starter' : 'standard';
+  const urlFiche = t => { const u = `/tools/${dossierPlan(t)}/${t.langue || 'fr'}/${slugify(t.name)}/`; return existeFiche(u) ? u : null; };
+  const catUrl = `/categorie/${langue}/${slugify(cat.name)}/`;
+  const libCat = libelleCategorie(cat.name, langue);
+  const urlNiche = (slug, l) => l === 'fr' ? `/niches/${slug}/` : `/niches/${l}/${slug}/`;
+
+  const hreflangUrls = { [langue]: `${SITE_ORIGIN}${urlNiche(niche.slug, langue)}` };
+  const titreTag = `${niche.titre} — ${libCat.name} | Albexia`;
+  const descTag = (niche.paragraphes[0] || '').slice(0, 155);
+  const { canonicalUrl, hreflangTags } = seoHeadTags(langue, hreflangUrls);
+
+  const cartesOutils = outilsPages.map(t => {
+    const fiche = urlFiche(t);
+    const lien = t.url || fiche || '#';
+    const logo = t.favicon
+      ? `<img src="${escHtml(t.favicon)}" alt="Logo de ${escHtml(t.name)}" loading="lazy">`
+      : `<span class="niche-tool-emoji">${escHtml(t.emoji || '🔧')}</span>`;
+    return `
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo">${logo}</div>
+          <h3>${escHtml(t.name)}</h3>
+          <p class="tool-description">${escHtml(String(t.description || '').slice(0, 220))}</p>
+          <a class="tool-link" href="${escHtml(lien)}" target="_blank" rel="noopener noreferrer">${escHtml(T.essayer)}</a>
+        </article>`;
+  }).join('');
+
+  const faqHTML = (niche.faq || []).map(f => `
+        <article class="niche-faq-item">
+          <h3>${escHtml(f.question)}</h3>
+          <p>${escHtml(f.reponse)}</p>
+        </article>`).join('');
+
+  const autres = blocsMemeCategorie.filter(b => b.slug !== niche.slug).map(b => ({
+    name: b.titre, description: b.paragraphes[0] || '', url: urlNiche(b.slug, langue),
+  }));
+
+  const corps = `
+<main class="albexia-niche">
+  <div class="niche-container">
+
+    <section class="niche-intro">
+      <h2>${escHtml(niche.titre)}</h2>
+      ${niche.paragraphes.map(p => `<p>${escHtml(p)}</p>`).join('\n      ')}
+    </section>
+
+    <section class="niche-section">
+      <div class="niche-section-heading">
+        <h2>${escHtml(T.outils)} — ${escHtml(niche.titre)}</h2>
+        <p>${escHtml(T.outilsLead)}</p>
+      </div>
+      <div class="niche-tools-grid">${cartesOutils}
+      </div>
+    </section>
+
+    ${faqHTML ? `<section class="niche-section">
+      <div class="niche-section-heading">
+        <h2>${escHtml(T.faq)}</h2>
+        <p>${escHtml(T.faqLead)}</p>
+      </div>
+      <div class="niche-faq-list">${faqHTML}
+      </div>
+    </section>` : ''}
+
+    ${autres.length ? `<section class="niche-section">
+      <div class="niche-section-heading">
+        <h2>${escHtml(T.autres)}</h2>
+        <p>${escHtml(T.autresLead)}</p>
+      </div>
+      <div class="niche-related-grid" id="nicheRelatedGrid"></div>
+      <nav class="niche-pagination" id="nichePagination" aria-label="${escHtml(T.autres)}"></nav>
+    </section>
+    <script>window.NICHES_SIMILAIRES = ${JSON.stringify(autres).replace(/</g, '\\u003c')};</script>` : ''}
+
+    <section class="niche-section">
+      <div class="niche-section-heading">
+        <h2>${escHtml(T.parent)}</h2>
+        <p>${escHtml(T.parentLead)}</p>
+      </div>
+      <div class="niche-parent-card">
+        <div>
+          <h3>${escHtml(libCat.name)}</h3>
+          <p>${escHtml(libCat.desc || '')}</p>
+        </div>
+        <a href="${catUrl}">${escHtml(T.voir)}</a>
+      </div>
+    </section>
+
+  </div>
+</main>`;
+
+  return `<!DOCTYPE html>
+<!-- source: bloc-categorie -->
+<html lang="${langue}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escHtml(titreTag)}</title>
+<meta name="description" content="${escHtml(descTag)}">
+<link rel="canonical" href="${canonicalUrl}">
+${hreflangTags}
+<link rel="stylesheet" href="${R}css/style.css">
+<link rel="stylesheet" href="${R}css/niche-categorie.css">
+</head>
+<body>
+${navHTML(langue)}
+${corps}
+${footerHTML(langue)}
+${sharedJS ? sharedJS() : ''}
+<script>
+(function () {
+  var data = window.NICHES_SIMILAIRES || [];
+  var perPage = 6, page = 1;
+  var grid = document.getElementById('nicheRelatedGrid'), nav = document.getElementById('nichePagination');
+  if (!grid || !nav) return;
+  var esc = function (v) { return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]; }); };
+  function rendre() {
+    var total = Math.ceil(data.length / perPage);
+    if (page > total) page = total;
+    grid.innerHTML = data.slice((page - 1) * perPage, page * perPage).map(function (n) {
+      return '<a class="niche-related-card" href="' + esc(n.url) + '"><div><h3>' + esc(n.name) + '</h3><p>' + esc(n.description) + '</p></div><span>' + esc(${JSON.stringify(T.decouvrir)}) + '</span></a>';
+    }).join('');
+    if (total <= 1) { nav.innerHTML = ''; return; }
+    var h = '<button type="button" data-page="' + (page - 1) + '"' + (page === 1 ? ' disabled' : '') + '>←</button>';
+    for (var i = 1; i <= total; i++) h += '<button type="button" data-page="' + i + '"' + (i === page ? ' class="active"' : '') + '>' + i + '</button>';
+    h += '<button type="button" data-page="' + (page + 1) + '"' + (page === total ? ' disabled' : '') + '>→</button>';
+    nav.innerHTML = h;
+  }
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-page]'); if (!b || b.disabled) return;
+    page = Number(b.dataset.page); rendre();
+  });
+  rendre();
+})();
+</script>
+</body>
+</html>
+`;
 }
 
 function genererPagesCategories(tousLesOutils, helpers) {
@@ -299,6 +462,42 @@ function genererPagesCategories(tousLesOutils, helpers) {
     }
   }
 
+  // ── Pages niches issues des blocs saisis dans chaque catégorie ──
+  {
+    const fs = require('fs'); const path = require('path');
+    const existeFiche = u => fs.existsSync(path.join(...u.split('/').filter(Boolean), 'index.html'));
+    let nichesEcrites = 0;
+    for (const [cat] of parCategorie) {
+      for (const lg of ['fr', 'en', 'es']) {
+        const li = libelleCategorie(cat, lg);
+        const blocs = Array.isArray(li.niches) ? li.niches : [];
+        for (const n of blocs) {
+          const html = genererPageNicheCategorie(n, { name: cat }, lg, tousLesOutils, helpers, blocs, existeFiche);
+          const dossier = lg === 'fr' ? path.join('niches', n.slug) : path.join('niches', lg, n.slug);
+          fs.mkdirSync(dossier, { recursive: true });
+          fs.writeFileSync(path.join(dossier, 'index.html'), html, 'utf8');
+          nichesEcrites++;
+        }
+      }
+    }
+    // Supprimer les pages issues d'un bloc retiré de l'admin (marqueur source: bloc-categorie).
+    const attendues = new Set(); 
+    for (const [cat] of parCategorie) for (const lg of ['fr','en','es']) for (const n of (libelleCategorie(cat, lg).niches || [])) attendues.add(path.resolve(lg === 'fr' ? path.join('niches', n.slug) : path.join('niches', lg, n.slug)));
+    const racines = ['niches', path.join('niches','en'), path.join('niches','es')];
+    for (const r of racines) {
+      if (!fs.existsSync(r)) continue;
+      for (const e of fs.readdirSync(r, { withFileTypes: true })) {
+        if (!e.isDirectory() || ['en','es'].includes(e.name) && r === 'niches') continue;
+        const d = path.join(r, e.name);
+        const f = path.join(d, 'index.html');
+        if (!fs.existsSync(f)) continue;
+        if (fs.readFileSync(f, 'utf8').includes('<!-- source: bloc-categorie -->') && !attendues.has(path.resolve(d))) {
+          fs.rmSync(d, { recursive: true, force: true });
+        }
+      }
+    }
+    console.log(`  niches de catégorie écrites : ${nichesEcrites}`);
+  }
   return { genere, langues: languesGenerees.size, hubs: hubsGeneres, redirections: redirections + redirectionsLangue };
 }
 
@@ -319,6 +518,44 @@ function paragraphesHTML(texte, escHtml) {
     .filter(Boolean)
     .map(p => `<p>${escHtml(p)}</p>`)
     .join('');
+}
+
+// ─── Section « Explorez l'écosystème IA par besoin : [catégorie] » (niches saisies dans l'admin Catégories) ───
+const NICHES_TXT = {
+  fr: { titre: "Explorez l'écosystème IA par besoin :", exemples: "Exemples d'outils", decouvrir: 'Découvrir cette niche' },
+  en: { titre: 'Explore the AI ecosystem by need:', exemples: 'Example tools', decouvrir: 'Discover this niche' },
+  es: { titre: 'Explora el ecosistema de IA por necesidad:', exemples: 'Herramientas de ejemplo', decouvrir: 'Descubrir este nicho' },
+};
+// Lien vers la page niche seulement si elle existe sur le disque (sinon la niche n'est pas affichée).
+function urlNicheSiExiste(slug, langue) {
+  const fs = require('fs'); const path = require('path');
+  const dossier = langue === 'fr' ? path.join('niches', slug) : path.join('niches', langue, slug);
+  if (!fs.existsSync(path.join(dossier, 'index.html'))) return null;
+  return langue === 'fr' ? `/niches/${slug}/` : `/niches/${langue}/${slug}/`;
+}
+function blocNichesCategorie(cat, li, langue, escHtml) {
+  const T = NICHES_TXT[langue] || NICHES_TXT.fr;
+  const liste = Array.isArray(li && li.niches) ? li.niches : [];
+  const cartes = liste
+    .map(n => ({ n, url: urlNicheSiExiste(n.slug, langue) }))
+    .filter(x => x.url);
+  if (!cartes.length) return '';
+  return `
+    <section class="category-niches"><div class="niches-container">
+      <header class="niches-header"><h2>${escHtml(T.titre)} <span>${escHtml(li.name || cat.name)}</span></h2></header>
+      <div class="niches-list">${cartes.map((x, i) => `
+        <article class="niche-item">
+          <div class="niche-number">${String(i + 1).padStart(2, '0')}</div>
+          <div class="niche-content">
+            ${x.n.compte ? `<span class="niche-count">${escHtml(x.n.compte)}</span>` : ''}
+            <h3>${escHtml(x.n.titre)}</h3>
+            ${x.n.description ? `<p>${escHtml(x.n.description)}</p>` : ''}
+            ${x.n.exemples ? `<div class="niche-examples"><strong>${escHtml(T.exemples)}</strong><span>${escHtml(x.n.exemples)}</span></div>` : ''}
+            <a href="${x.url}">${escHtml(T.decouvrir)} <span>↗</span></a>
+          </div>
+        </article>`).join('')}
+      </div>
+    </div></section>`;
 }
 
 function blocEditorialCategorie(li, langue, escHtml) {
@@ -466,6 +703,8 @@ ${cartesInitiales || `<p class="cat-empty">${u('empty', langue)}</p>`}
     ${genererCategoriesPopulaires(autresCategories, langue, hubUrl)}
 
     ${blocEditorialCategorie(libelleCategorie(cat.name, langue), langue, escHtml)}
+
+    ${blocNichesCategorie(cat, libelleCategorie(cat.name, langue), langue, escHtml)}
 
   </div>
 </main>

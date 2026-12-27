@@ -4038,6 +4038,46 @@ function genererLlmsTxt(tools, origin, autres = {}) {
   return lignes.join('\n');
 }
 
+// Page niche écrite depuis un bloc de catégorie (marqueur dans le HTML).
+function estPageBlocCategorie(dossier) {
+  const f = path.join(dossier, 'index.html');
+  try { return fs.readFileSync(f, 'utf8').includes('<!-- source: bloc-categorie -->'); } catch { return false; }
+}
+
+// ── Niches de catégorie : texte saisi dans l'admin → structure ──
+// Une niche par bloc, blocs séparés par une ligne « === ». Dans un bloc :
+//   1) titre  2) nombre d'outils  3) slug de la page
+//   puis des paragraphes (séparés par une ligne vide)
+//   « Outils : slug1, slug2 »            → outils de la niche
+//   « Q : question » / « R : réponse »   → FAQ (5 max)
+// 4 niches max. Retourne null si vide.
+function parseNichesCategorie(texte) {
+  const blocs = String(texte || '').split(/^\s*===\s*$/m).map(b => b.trim()).filter(Boolean);
+  const niches = [];
+  for (const bloc of blocs) {
+    const lignes = bloc.split(/\r?\n/);
+    const titre = (lignes.shift() || '').trim();
+    const compte = (lignes.shift() || '').trim();
+    const slug = (lignes.shift() || '').trim();
+    if (!titre || !slug) continue;
+    const paragraphes = []; let para = []; const outils = []; const faq = []; let q = null;
+    for (const l0 of [...lignes, '']) {
+      const l = l0.trim();
+      const mo = l.match(/^Outils\s*:\s*(.+)$/i);
+      const mq = l.match(/^Q\s*:\s*(.+)$/i);
+      const mr = l.match(/^R\s*:\s*(.+)$/i);
+      if (mo) { outils.push(...mo[1].split(',').map(s => s.trim()).filter(Boolean)); continue; }
+      if (mq) { q = mq[1].trim(); continue; }
+      if (mr && q) { faq.push({ question: q, reponse: mr[1].trim() }); q = null; continue; }
+      if (!l) { if (para.length) paragraphes.push(para.join(' ')); para = []; continue; }
+      para.push(l);
+    }
+    niches.push({ titre, compte, slug, paragraphes, outils: [...new Set(outils)], faq: faq.slice(0, 5), description: paragraphes[0] || '', exemples: '' });
+  }
+  const ok = niches.slice(0, 4);
+  return ok.length ? ok : null;
+}
+
 // ── Guide et FAQ de catégorie : texte saisi dans l'admin → structure ──
 // Guide : 1re ligne = titre ; lignes suivantes avant « ## » = intro ; « ## Titre » suivi du texte = section (4 max).
 // FAQ   : « Q : question » puis « R : réponse » (5 max).
@@ -4869,7 +4909,7 @@ async function main() {
         for (const slugDir of fs.readdirSync(fullPath)) {
           const subPath = path.join(fullPath, slugDir);
           if (!fs.statSync(subPath).isDirectory()) continue;
-          if (!validNichePaths.has(subPath)) {
+          if (!validNichePaths.has(subPath) && !estPageBlocCategorie(subPath)) {
             fs.rmSync(subPath, { recursive: true, force: true });
             console.log(`  🗑️  Supprimé : ${subPath}`);
             removedNiches++;
@@ -4879,7 +4919,7 @@ async function main() {
         continue;
       }
 
-      if (!validNichePaths.has(fullPath)) {
+      if (!validNichePaths.has(fullPath) && !estPageBlocCategorie(fullPath)) {
         fs.rmSync(fullPath, { recursive: true, force: true });
         console.log(`  🗑️  Supprimé : ${fullPath}`);
         removedNiches++;
@@ -5155,9 +5195,9 @@ async function main() {
     const nomCanon = canonicalCategory(c.nom);
     libellesCategories[slugify(nomCanon)] = {
       // guide_xx / faq_xx : saisis dans l'admin. Vides = bloc éditorial non affiché.
-      fr: { name: nomCanon, desc: c.description_fr || '', metaTitle: c.meta_title_fr || '', metaDesc: c.meta_desc_fr || '', guide: parseGuideCategorie(c.guide_fr_texte), faq: parseFaqCategorie(c.faq_fr_texte) },
-      en: { name: c.nom_en || '', desc: c.description_en || '', metaTitle: c.meta_title_en || '', metaDesc: c.meta_desc_en || '', slug: c.slug_en || '', guide: parseGuideCategorie(c.guide_en_texte), faq: parseFaqCategorie(c.faq_en_texte) },
-      es: { name: c.nom_es || '', desc: c.description_es || '', metaTitle: c.meta_title_es || '', metaDesc: c.meta_desc_es || '', slug: c.slug_es || '', guide: parseGuideCategorie(c.guide_es_texte), faq: parseFaqCategorie(c.faq_es_texte) },
+      fr: { name: nomCanon, desc: c.description_fr || '', metaTitle: c.meta_title_fr || '', metaDesc: c.meta_desc_fr || '', guide: parseGuideCategorie(c.guide_fr_texte), faq: parseFaqCategorie(c.faq_fr_texte), niches: parseNichesCategorie(c.niches_fr_texte) },
+      en: { name: c.nom_en || '', desc: c.description_en || '', metaTitle: c.meta_title_en || '', metaDesc: c.meta_desc_en || '', slug: c.slug_en || '', guide: parseGuideCategorie(c.guide_en_texte), faq: parseFaqCategorie(c.faq_en_texte), niches: parseNichesCategorie(c.niches_en_texte) },
+      es: { name: c.nom_es || '', desc: c.description_es || '', metaTitle: c.meta_title_es || '', metaDesc: c.meta_desc_es || '', slug: c.slug_es || '', guide: parseGuideCategorie(c.guide_es_texte), faq: parseFaqCategorie(c.faq_es_texte), niches: parseNichesCategorie(c.niches_es_texte) },
     };
   }
   const hubSnap = await db.collection('config').doc('categories_hub').get();

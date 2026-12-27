@@ -1477,6 +1477,9 @@
       <p class="field-hint" style="margin-bottom:8px;">Une niche par bloc, blocs séparés par une ligne « === » (4 max). Dans chaque bloc : 1) titre, 2) nombre d'outils (ex. « 5 à 6 outils »), 3) slug de la page (ex. « assistants-code-ide-ia »), puis les paragraphes de présentation (séparés par une ligne vide), puis « Outils : slug1, slug2 », puis les questions « Q : … » / « R : … » (5 max). Une niche sans page déployée n'est pas affichée.</p>
       <label>Niches (FR)</label>
       <textarea id="cat-niches-fr" rows="12" placeholder="Assistants de code et IDE IA&#10;5 à 6 outils&#10;assistants-code-ide-ia&#10;Premier paragraphe.&#10;&#10;Deuxième paragraphe.&#10;Outils : cursor, github-copilot, windsurf&#10;Q : Question ?&#10;R : Réponse.&#10;==="></textarea>
+      <label>Ajouter un outil existant à la niche (FR)</label>
+      <input type="text" id="cat-niche-outil-search" placeholder="Tapez le nom d'un outil…" autocomplete="off">
+      <div class="search-results" id="cat-niche-outil-results"></div>
       <label>Niches (EN)</label>
       <textarea id="cat-niches-en" rows="12"></textarea>
       <label>Niches (ES)</label>
@@ -6475,6 +6478,46 @@ document.getElementById('hc-translate').addEventListener('click', async e => {
   if (echecs === 0) hubMsg('ok', `Traduction terminée (${succes} champ(s)). Relisez avant d'enregistrer.`);
   else hubMsg('warn', `Traduction : ${succes} réussi(s), ${echecs} échec(s). Motif : ${motif}`);
 });
+
+  // Recherche d'un outil existant pour la section « Outils : » des niches (FR).
+  // Insère le nom officiel de l'outil à la position du curseur : pas de slug à taper.
+  (function () {
+    const input = document.getElementById('cat-niche-outil-search');
+    const results = document.getElementById('cat-niche-outil-results');
+    const ta = document.getElementById('cat-niches-fr');
+    if (!input || !results || !ta) return;
+    let deb = null;
+    input.addEventListener('input', () => {
+      clearTimeout(deb);
+      const q = input.value.trim().toLowerCase();
+      if (!q) { results.innerHTML = ''; return; }
+      deb = setTimeout(async () => {
+        const tools = await fetchAllTools();
+        const m = tools.filter(t => (t.name || '').toLowerCase().includes(q) && (!t.langue || t.langue === 'fr')).slice(0, 8);
+        results.innerHTML = m.length
+          ? m.map(t => `<div class="search-result-item" data-name="${String(t.name).replace(/"/g, '&quot;')}">${t.emoji || '🤖'} ${t.name}</div>`).join('')
+          : '<div class="search-result-item" style="cursor:default;">Aucun outil trouvé.</div>';
+      }, 200);
+    });
+    results.addEventListener('click', e => {
+      const item = e.target.closest('[data-name]');
+      if (!item) return;
+      const nom = item.dataset.name;
+      const pos = ta.selectionStart ?? ta.value.length;
+      const avant = ta.value.slice(0, pos);
+      const apres = ta.value.slice(pos);
+      const ligne = avant.split('\n').pop();
+      if (/^\s*Outils\s*:/i.test(ligne)) {
+        const sep = /:\s*$/.test(ligne) ? ' ' : ', ';
+        ta.value = avant + sep + nom + apres;
+      } else {
+        ta.value = avant + (avant && !avant.endsWith('\n') ? '\n' : '') + 'Outils : ' + nom + '\n' + apres.replace(/^\n/, '');
+      }
+      ta.focus();
+      results.innerHTML = '';
+      input.value = '';
+    });
+  })();
 </script>
 </body>
 </html>

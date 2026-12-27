@@ -371,6 +371,42 @@ function genererPagesCategories(tousLesOutils, helpers) {
     return s.slug ? slugify(s.slug) : slugify(s.name);
   };
   const parLangueGlobal = new Map(); // langue -> [{ name, slug, count }]
+  // ── Pages niches issues des blocs saisis dans chaque catégorie ──
+  {
+    const fs = require('fs'); const path = require('path');
+    const existeFiche = u => fs.existsSync(path.join(...u.split('/').filter(Boolean), 'index.html'));
+    let nichesEcrites = 0;
+    for (const [cat] of parCategorie) {
+      for (const lg of ['fr', 'en', 'es']) {
+        const li = libelleCategorie(cat, lg);
+        const blocs = Array.isArray(li.niches) ? li.niches : [];
+        for (const n of blocs) {
+          const html = genererPageNicheCategorie(n, { name: cat }, lg, tousLesOutils, helpers, blocs, existeFiche);
+          const dossier = lg === 'fr' ? path.join('niches', n.slug) : path.join('niches', lg, n.slug);
+          fs.mkdirSync(dossier, { recursive: true });
+          fs.writeFileSync(path.join(dossier, 'index.html'), html, 'utf8');
+          nichesEcrites++;
+        }
+      }
+    }
+    // Supprimer les pages issues d'un bloc retiré de l'admin (marqueur source: bloc-categorie).
+    const attendues = new Set(); 
+    for (const [cat] of parCategorie) for (const lg of ['fr','en','es']) for (const n of (libelleCategorie(cat, lg).niches || [])) attendues.add(path.resolve(lg === 'fr' ? path.join('niches', n.slug) : path.join('niches', lg, n.slug)));
+    const racines = ['niches', path.join('niches','en'), path.join('niches','es')];
+    for (const r of racines) {
+      if (!fs.existsSync(r)) continue;
+      for (const e of fs.readdirSync(r, { withFileTypes: true })) {
+        if (!e.isDirectory() || ['en','es'].includes(e.name) && r === 'niches') continue;
+        const d = path.join(r, e.name);
+        const f = path.join(d, 'index.html');
+        if (!fs.existsSync(f)) continue;
+        if (fs.readFileSync(f, 'utf8').includes('<!-- source: bloc-categorie -->') && !attendues.has(path.resolve(d))) {
+          fs.rmSync(d, { recursive: true, force: true });
+        }
+      }
+    }
+    console.log(`  niches de catégorie écrites : ${nichesEcrites}`);
+  }
   for (const [cat, parLangue] of parCategorie) {
     for (const [langue, outils] of parLangue) {
       if (!categorieTraduite(cat, langue)) continue;
@@ -466,42 +502,6 @@ function genererPagesCategories(tousLesOutils, helpers) {
     }
   }
 
-  // ── Pages niches issues des blocs saisis dans chaque catégorie ──
-  {
-    const fs = require('fs'); const path = require('path');
-    const existeFiche = u => fs.existsSync(path.join(...u.split('/').filter(Boolean), 'index.html'));
-    let nichesEcrites = 0;
-    for (const [cat] of parCategorie) {
-      for (const lg of ['fr', 'en', 'es']) {
-        const li = libelleCategorie(cat, lg);
-        const blocs = Array.isArray(li.niches) ? li.niches : [];
-        for (const n of blocs) {
-          const html = genererPageNicheCategorie(n, { name: cat }, lg, tousLesOutils, helpers, blocs, existeFiche);
-          const dossier = lg === 'fr' ? path.join('niches', n.slug) : path.join('niches', lg, n.slug);
-          fs.mkdirSync(dossier, { recursive: true });
-          fs.writeFileSync(path.join(dossier, 'index.html'), html, 'utf8');
-          nichesEcrites++;
-        }
-      }
-    }
-    // Supprimer les pages issues d'un bloc retiré de l'admin (marqueur source: bloc-categorie).
-    const attendues = new Set(); 
-    for (const [cat] of parCategorie) for (const lg of ['fr','en','es']) for (const n of (libelleCategorie(cat, lg).niches || [])) attendues.add(path.resolve(lg === 'fr' ? path.join('niches', n.slug) : path.join('niches', lg, n.slug)));
-    const racines = ['niches', path.join('niches','en'), path.join('niches','es')];
-    for (const r of racines) {
-      if (!fs.existsSync(r)) continue;
-      for (const e of fs.readdirSync(r, { withFileTypes: true })) {
-        if (!e.isDirectory() || ['en','es'].includes(e.name) && r === 'niches') continue;
-        const d = path.join(r, e.name);
-        const f = path.join(d, 'index.html');
-        if (!fs.existsSync(f)) continue;
-        if (fs.readFileSync(f, 'utf8').includes('<!-- source: bloc-categorie -->') && !attendues.has(path.resolve(d))) {
-          fs.rmSync(d, { recursive: true, force: true });
-        }
-      }
-    }
-    console.log(`  niches de catégorie écrites : ${nichesEcrites}`);
-  }
   return { genere, langues: languesGenerees.size, hubs: hubsGeneres, redirections: redirections + redirectionsLangue };
 }
 

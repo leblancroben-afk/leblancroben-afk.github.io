@@ -137,3 +137,38 @@
 .acc-editorial section p:last-child,
 .acc-editorial .acc-introduction p:last-child,
 .acc-faq-answer p:last-child { margin-bottom: 0; }
+
+/* ── Section « Explorez l'écosystème IA par besoin » (niches de la catégorie) ── */
+.category-niches { background: #F4F1EA; padding: 60px 0 70px; margin-top: 35px; }
+.niches-container { max-width: 1100px; width: calc(100% - 40px); margin: 0 auto; }
+.niches-header { max-width: 780px; margin-bottom: 55px; }
+.niches-header h2 { font-family: Georgia, serif; font-size: clamp(25px, 3vw, 35px); font-weight: 500; line-height: 1.3; color: #29251F; margin: 13px 0; }
+.niches-header h2 span { color: #AD8190; }
+.niches-list { display: flex; flex-direction: column; gap: 35px; }
+.niche-item { width: 53%; min-width: 0; box-sizing: border-box; position: relative; background: #FFFFFF; border: 1px solid #E8E3DA; border-radius: 4px; padding: 27px; }
+.niche-item:nth-child(odd) { align-self: flex-start; }
+.niche-item:nth-child(even) { align-self: flex-end; }
+.niche-number { position: absolute; top: 15px; right: 20px; font-family: Georgia, serif; font-size: 35px; color: #E5D9D9; line-height: 1; }
+.niche-count { display: inline-block; background: #F4F1EA; color: #82716D; font-size: 11px; padding: 6px 10px; border-radius: 3px; margin-bottom: 15px; }
+.niche-content h3 { font-family: Georgia, serif; font-size: 22px; line-height: 1.4; font-weight: 500; color: #29251F; margin: 0 0 13px; padding-right: 30px; }
+.niche-content > p { color: #716C64; font-size: 13px; line-height: 1.85; margin: 0 0 20px; }
+.niche-examples { border-top: 1px solid #EAE6DE; padding-top: 15px; margin-bottom: 18px; }
+.niche-examples strong { display: block; color: #9A8587; font-size: 10px; letter-spacing: .7px; text-transform: uppercase; margin-bottom: 7px; }
+.niche-examples span { display: block; color: #514B45; font-size: 12px; line-height: 1.7; }
+.niche-content > a { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #EAE6DE; padding-top: 15px; color: #AD8190; font-size: 12px; font-weight: 600; text-decoration: none; }
+.niche-content > a:hover { color: #79535E; }
+.niche-content > a span { font-size: 17px; }
+@media (max-width: 650px) {
+  .category-niches { padding: 40px 0 50px; }
+  .niches-container { width: calc(100% - 24px); }
+  .niches-header { margin-bottom: 35px; }
+  .niches-list { gap: 22px; }
+  .niche-item { width: 78%; padding: 17px 13px; }
+  .niche-number { font-size: 27px; top: 12px; right: 12px; }
+  .niche-count { font-size: 9px; padding: 5px 7px; margin-bottom: 11px; }
+  .niche-content h3 { font-size: 16px; padding-right: 20px; }
+  .niche-content > p { font-size: 11px; line-height: 1.7; }
+  .niche-examples strong { font-size: 9px; }
+  .niche-examples span { font-size: 10px; }
+  .niche-content > a { font-size: 10px; }
+}

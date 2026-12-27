@@ -1,0 +1,50 @@
+/* Page niche issue d'un bloc de catégorie — structure de la maquette */
+.albexia-niche { --niche-ink:#292724; --niche-muted:#706d67; --niche-border:#e8e3dc; --niche-bg:#f8f6f2; --niche-accent:#947783; color:var(--niche-ink); font-family:Inter,Arial,sans-serif; font-size:16px; line-height:1.75; width:100%; }
+.albexia-niche * { box-sizing:border-box; }
+.albexia-niche .niche-container { width:100%; max-width:1160px; margin:0 auto; padding:0 20px; }
+.albexia-niche .niche-section { margin:0 0 58px; }
+.albexia-niche .niche-section-heading { margin-bottom:25px; }
+.albexia-niche .niche-section-heading h2 { font-family:Georgia,serif; font-size:clamp(25px,3vw,34px); line-height:1.25; font-weight:600; margin:0 0 10px; letter-spacing:-0.5px; }
+.albexia-niche .niche-section-heading p { color:var(--niche-muted); font-size:16px; margin:0; max-width:760px; }
+.niche-intro { padding:34px; background:var(--niche-bg); border:1px solid var(--niche-border); border-radius:8px; margin-bottom:55px; }
+.niche-intro h2 { font-family:Georgia,serif; font-size:29px; line-height:1.35; margin:0 0 18px; }
+.niche-intro p { color:#514e49; margin:0 0 15px; font-size:16px; line-height:1.85; }
+.niche-intro p:last-child { margin-bottom:0; }
+.niche-tools-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+.niche-tool-card { display:flex; flex-direction:column; min-width:0; padding:23px; border:1px solid var(--niche-border); border-radius:8px; background:#fff; transition:border-color .2s,transform .2s; }
+.niche-tool-card:hover { border-color:#c7b5bd; transform:translateY(-3px); }
+.niche-tool-logo { width:66px; height:66px; display:flex; align-items:center; justify-content:center; background:#f8f6f2; border:1px solid var(--niche-border); border-radius:10px; margin-bottom:19px; overflow:hidden; }
+.niche-tool-logo img { width:48px; height:48px; object-fit:contain; display:block; }
+.niche-tool-emoji { font-size:28px; line-height:1; }
+.niche-tool-card h3 { font-size:19px; line-height:1.35; margin:0 0 9px; font-weight:650; }
+.niche-tool-card .tool-description { color:var(--niche-muted); font-size:14px; line-height:1.7; margin:0 0 18px; flex-grow:1; }
+.niche-tool-card .tool-link { display:inline-flex; align-items:center; justify-content:center; min-height:43px; padding:9px 15px; border:1px solid var(--niche-accent); border-radius:5px; color:#fff; background:var(--niche-accent); text-decoration:none; font-size:14px; font-weight:600; transition:background .2s; }
+.niche-tool-card .tool-link:hover { background:#806570; }
+.niche-faq-list { border-top:1px solid var(--niche-border); }
+.niche-faq-item { padding:23px 0; border-bottom:1px solid var(--niche-border); }
+.niche-faq-item h3 { font-size:18px; line-height:1.45; margin:0 0 10px; font-weight:650; }
+.niche-faq-item p { color:#5d5953; font-size:15px; line-height:1.8; margin:0; max-width:900px; }
+.niche-related-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.niche-related-card { display:flex; flex-direction:column; justify-content:space-between; min-height:155px; padding:21px; background:#fff; border:1px solid var(--niche-border); border-radius:8px; text-decoration:none; color:var(--niche-ink); transition:border-color .2s,transform .2s; }
+.niche-related-card:hover { border-color:var(--niche-accent); transform:translateY(-2px); }
+.niche-related-card h3 { font-family:Georgia,serif; font-size:19px; line-height:1.4; margin:0 0 9px; }
+.niche-related-card p { color:var(--niche-muted); font-size:14px; line-height:1.6; margin:0 0 13px; }
+.niche-related-card span { color:var(--niche-accent); font-size:14px; font-weight:650; }
+.niche-pagination { display:flex; justify-content:center; align-items:center; gap:8px; margin-top:28px; flex-wrap:wrap; }
+.niche-pagination button { min-width:40px; height:40px; padding:0 12px; border:1px solid var(--niche-border); border-radius:5px; background:#fff; color:var(--niche-ink); font-size:14px; cursor:pointer; }
+.niche-pagination button.active { background:var(--niche-accent); border-color:var(--niche-accent); color:#fff; }
+.niche-pagination button:disabled { opacity:.4; cursor:not-allowed; }
+.niche-parent-card { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:25px 28px; background:var(--niche-bg); border:1px solid var(--niche-border); border-radius:8px; }
+.niche-parent-card h3 { font-family:Georgia,serif; font-size:22px; margin:0 0 5px; }
+.niche-parent-card p { color:var(--niche-muted); font-size:14px; margin:0; }
+.niche-parent-card a { flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; padding:10px 17px; background:var(--niche-accent); color:#fff; text-decoration:none; border-radius:5px; font-size:14px; font-weight:600; }
+@media (max-width:850px) { .niche-tools-grid,.niche-related-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px) {
+  .albexia-niche .niche-container { padding:0 15px; }
+  .niche-intro { padding:22px; }
+  .niche-tools-grid,.niche-related-grid { grid-template-columns:1fr; }
+  .niche-section { margin-bottom:43px; }
+  .niche-parent-card { align-items:flex-start; flex-direction:column; }
+  .niche-parent-card a { width:100%; }
+  .niche-tool-card { padding:20px; }
+}

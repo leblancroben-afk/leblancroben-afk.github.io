@@ -18,8 +18,8 @@
 .niche-tool-emoji { font-size:28px; line-height:1; }
 .niche-tool-card h3 { font-size:19px; line-height:1.35; margin:0 0 9px; font-weight:650; }
 .niche-tool-card .tool-description { color:var(--niche-muted); font-size:14px; line-height:1.7; margin:0 0 18px; flex-grow:1; }
-.niche-tool-card .tool-link { display:inline-flex; align-items:center; justify-content:center; min-height:43px; padding:9px 15px; border:1px solid var(--niche-accent); border-radius:5px; color:var(--text); background:var(--niche-accent); text-decoration:none; font-size:14px; font-weight:600; transition:background .2s; }
-.niche-tool-card .tool-link:hover { background:#806570; }
+.niche-tool-card .tool-link { display:inline-flex; align-items:center; justify-content:center; min-height:43px; padding:9px 15px; border:1px solid #947783; border-radius:5px; color:#fff; background:#947783; text-decoration:none; font-size:14px; font-weight:600; transition:background .2s; }
+
 .niche-faq-list { border-top:1px solid var(--niche-border); }
 .niche-faq-item { padding:23px 0; border-bottom:1px solid var(--niche-border); }
 .niche-faq-item h3 { font-size:18px; line-height:1.45; margin:0 0 10px; font-weight:650; }
@@ -48,3 +48,5 @@
   .niche-parent-card a { width:100%; }
   .niche-tool-card { padding:20px; }
 }
+
+.niche-tool-card .tool-link:hover { background:#806570; }

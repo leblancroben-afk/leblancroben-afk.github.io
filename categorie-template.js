@@ -297,6 +297,7 @@ function genererPageNicheCategorie(niche, cat, langue, tousLesOutils, helpers, b
 <html lang="${langue}">
 <head>
 <meta charset="UTF-8">
+<script src="${R}js/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escHtml(titreTag)}</title>
 <meta name="description" content="${escHtml(descTag)}">

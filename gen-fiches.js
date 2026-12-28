@@ -4060,19 +4060,21 @@ function parseNichesCategorie(texte) {
     const compte = (lignes.shift() || '').trim();
     const slug = (lignes.shift() || '').trim();
     if (!titre || !slug) continue;
-    const paragraphes = []; let para = []; const outils = []; const faq = []; let q = null;
+    const paragraphes = []; let para = []; const outils = []; const faq = []; let q = null; let meta = '';
     for (const l0 of [...lignes, '']) {
       const l = l0.trim();
       const mo = l.match(/^Outils\s*:\s*(.+)$/i);
       const mq = l.match(/^Q\s*:\s*(.+)$/i);
       const mr = l.match(/^R\s*:\s*(.+)$/i);
+      const mm = l.match(/^Meta\s*:\s*(.+)$/i);
+      if (mm) { meta = mm[1].trim(); continue; }
       if (mo) { outils.push(...mo[1].split(',').map(s => s.trim()).filter(Boolean)); continue; }
       if (mq) { q = mq[1].trim(); continue; }
       if (mr && q) { faq.push({ question: q, reponse: mr[1].trim() }); q = null; continue; }
       if (!l) { if (para.length) paragraphes.push(para.join(' ')); para = []; continue; }
       para.push(l);
     }
-    niches.push({ titre, compte, slug, paragraphes, outils: [...new Set(outils)], faq: faq.slice(0, 5), description: paragraphes[0] || '', exemples: '' });
+    niches.push({ titre, compte, slug, paragraphes, meta, outils: [...new Set(outils)], faq: faq.slice(0, 5), description: paragraphes[0] || '', exemples: '' });
   }
   const ok = niches.slice(0, 4);
   return ok.length ? ok : null;

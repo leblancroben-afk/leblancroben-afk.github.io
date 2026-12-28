@@ -210,7 +210,9 @@ function genererPageNicheCategorie(niche, cat, langue, tousLesOutils, helpers, b
 
   const hreflangUrls = { [langue]: `${SITE_ORIGIN}${urlNiche(niche.slug, langue)}` };
   const titreTag = `${niche.titre} — ${libCat.name} | Albexia`;
-  const descTag = (niche.paragraphes[0] || '').slice(0, 155);
+  // Meta description : ligne « Meta : » du bloc si elle existe, sinon le premier paragraphe coupé à la fin d'un mot.
+  const coupeMot = (t, max) => { t = String(t || '').trim(); if (t.length <= max) return t; const c = t.slice(0, max); const e = c.lastIndexOf(' '); return (e > 0 ? c.slice(0, e) : c).replace(/[\s,;:.]+$/, '') + '…'; };
+  const descTag = niche.meta || coupeMot(niche.paragraphes[0], 155);
   const { canonicalUrl, hreflangTags } = seoHeadTags(langue, hreflangUrls);
 
   const cartesOutils = outilsPages.map(t => {

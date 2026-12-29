@@ -4059,16 +4059,19 @@ function parseNichesCategorie(texte) {
     const mtitle = bloc.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
     const titreSeo = mtitle ? mtitle[1].replace(/<[^>]*>/g, '').trim() : '';
     const lignes = bloc.replace(/<title[^>]*>[\s\S]*?<\/title>/i, '').trim().split(/\r?\n/);
-    const titre = (lignes.shift() || '').trim();
+    // « Titre : » en préfixe est accepté (retiré du titre affiché).
+    const titre = (lignes.shift() || '').trim().replace(/^Titre\s*:\s*/i, '');
     const compte = (lignes.shift() || '').trim();
     const slug = (lignes.shift() || '').trim();
     if (!titre || !slug) continue;
-    const paragraphes = []; let para = []; const outils = []; const faq = []; let q = null; let meta = '';
+    const paragraphes = []; let para = []; const outils = []; const faq = []; let q = null; let meta = ''; let titreSeoLigne = '';
     for (const l0 of [...lignes, '']) {
       const l = l0.trim();
       const mo = l.match(/^Outils\s*:\s*(.+)$/i);
       const mq = l.match(/^Q\s*:\s*(.+)$/i);
       const mr = l.match(/^R\s*:\s*(.+)$/i);
+      const ms = l.match(/^Titre SEO\s*:\s*(.+)$/i);
+      if (ms) { titreSeoLigne = ms[1].trim(); continue; }
       const mm = l.match(/^Meta\s*:\s*(.+)$/i);
       if (mm) { meta = mm[1].trim(); continue; }
       if (mo) { outils.push(...mo[1].split(',').map(s => s.trim()).filter(Boolean)); continue; }
@@ -4077,7 +4080,7 @@ function parseNichesCategorie(texte) {
       if (!l) { if (para.length) paragraphes.push(para.join(' ')); para = []; continue; }
       para.push(l);
     }
-    niches.push({ titre, titreSeo, compte, slug, paragraphes, meta, outils: [...new Set(outils)], faq: faq.slice(0, 5), description: paragraphes[0] || '', exemples: '' });
+    niches.push({ titre, titreSeo: titreSeo || titreSeoLigne, compte, slug, paragraphes, meta, outils: [...new Set(outils)], faq: faq.slice(0, 5), description: paragraphes[0] || '', exemples: '' });
   }
   const ok = niches.slice(0, 12); // 12 niches max par catégorie
   return ok.length ? ok : null;

@@ -394,8 +394,14 @@ function genererPagesCategories(tousLesOutils, helpers) {
         for (const n of blocs) {
           const html = genererPageNicheCategorie(n, { name: cat }, lg, tousLesOutils, helpers, blocs, existeFiche);
           const dossier = lg === 'fr' ? path.join('niches', n.slug) : path.join('niches', lg, n.slug);
+          const fichier = path.join(dossier, 'index.html');
+          // Ne jamais écraser une niche déjà publiée qui n'a pas été créée depuis un bloc de catégorie.
+          if (fs.existsSync(fichier) && !fs.readFileSync(fichier, 'utf8').includes('<!-- source: bloc-categorie -->')) {
+            console.log(`  ⚠️  niche existante conservée (non écrasée) : ${dossier}`);
+            continue;
+          }
           fs.mkdirSync(dossier, { recursive: true });
-          fs.writeFileSync(path.join(dossier, 'index.html'), html, 'utf8');
+          fs.writeFileSync(fichier, html, 'utf8');
           nichesEcrites++;
         }
       }

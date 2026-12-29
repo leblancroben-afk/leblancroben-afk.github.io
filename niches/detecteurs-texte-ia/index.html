@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<!-- source: bloc-categorie -->
+<html lang="fr" data-static-lang>
+<head>
+<meta charset="UTF-8">
+<script src="/js/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Détecteurs de texte généré par IA — Détection et Humanisation de Texte IA | Albexia</title>
+<meta name="description" content="Détecter un texte écrit par IA : détecteurs gratuits et payants, précision et limites des scores.">
+<link rel="canonical" href="https://albexia.com/niches/detecteurs-texte-ia/">
+  <link rel="alternate" hreflang="fr" href="https://albexia.com/niches/detecteurs-texte-ia/" />
+  <link rel="alternate" hreflang="x-default" href="https://albexia.com/niches/detecteurs-texte-ia/" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/themes.css">
+<link rel="stylesheet" href="/css/niche-categorie.css">
+</head>
+<body>
+<nav>
+  <div class="logo"><a href="/index.html" aria-label="Albexia" style="display:flex;text-decoration:none">
+    <svg viewBox="0 0 130 36" xmlns="http://www.w3.org/2000/svg" height="32" aria-label="Albexia">
+      <style>.poly-part{animation:buildIn 1.2s ease-out forwards;opacity:0}.logo-text{animation:fadeIn 1s ease-out 0.8s forwards;opacity:0}@keyframes buildIn{0%{opacity:0;transform:translateY(10px) scale(.8)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes fadeIn{0%{opacity:0;transform:translateX(-5px)}100%{opacity:1;transform:translateX(0)}}.part-1{animation-delay:.1s}.part-2{animation-delay:.3s}.part-3{animation-delay:.5s}</style>
+      <polygon class="poly-part part-1" points="2,10 14,32 10,32" fill="#ff6b9d"/>
+      <polygon class="poly-part part-2" points="14,2 18,12 10,12" fill="#ff6b9d" opacity="0.6"/>
+      <polygon class="poly-part part-3" points="26,10 14,32 18,32" fill="#ff6b9d"/>
+      <text class="logo-text" x="36" y="26" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#f0f0f5" letter-spacing="-0.5">Albe<tspan fill="#ff6b9d">x</tspan>ia</text>
+    </svg>
+  </a></div>
+  <div class="nav-links">
+    <a class="nav-link" href="/index.html" style="text-decoration:none;display:inline-flex;align-items:center">Accueil</a>
+    <a class="nav-link" href="/index.html#tools" style="text-decoration:none;display:inline-flex;align-items:center">Outils</a>
+    <a class="nav-link" href="/index.html#blog" style="text-decoration:none;display:inline-flex;align-items:center">Blog</a>
+  </div>
+  <button type="button" class="nav-search-btn" id="search-open" aria-label="Rechercher" data-i18n-aria-label="search.open"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="nav-profile-slot">
+    <a href="/profil.html" id="nav-profile-btn" class="nav-avatar-link" style="display:none" title="Mon profil">
+      <div class="nav-avatar" id="nav-avatar">?</div>
+    </a>
+    <a href="/profil.html" id="nav-login-btn" class="nav-link" style="display:none">Connexion</a>
+  </div>
+  <a href="/soumettre/" class="nav-cta">Soumettre un outil +</a>
+</nav>
+<div class="search-overlay" id="search-overlay" hidden role="dialog" aria-modal="true" aria-label="Recherche">
+  <form class="search-bar" id="search-form" autocomplete="off">
+    <span class="search-bar-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <input class="search-bar-input" id="search-input" type="search" placeholder="Rechercher un outil, un tutoriel, un article..." data-i18n-placeholder="search.placeholder" autocomplete="off">
+    <button type="submit" class="search-bar-go" aria-label="Rechercher" data-i18n-aria-label="search.submit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="search-bar-close" id="search-close" aria-label="Fermer" data-i18n-aria-label="search.close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </form>
+  <div class="search-results" id="search-results"></div>
+</div>
+<script type="module" src="/js/auth-nav.js"></script>
+<script type="module" src="/js/notifications.js"></script>
+<script src="/js/header.js" defer></script>
+
+<main class="albexia-niche">
+  <div class="niche-container">
+
+    <section class="niche-intro">
+      <h2>Détecteurs de texte généré par IA</h2>
+      <p>Ces outils estiment la probabilité qu'un texte ait été produit par une IA. Ils donnent un score, parfois avec les passages concernés. Ils analysent des caractéristiques linguistiques et statistiques, comme la prévisibilité des mots ou la régularité des phrases.</p>
+      <p>Ils sont utilisés par les enseignants, les éditeurs, les rédacteurs, les agences de contenu et les entreprises qui veulent obtenir une première indication sur l'origine d'un texte. Certains proposent une offre gratuite, d'autres un abonnement, une API ou des rapports détaillés.</p>
+      <p>Un score n'est pas une preuve. Les résultats varient selon le modèle d'IA, la langue et la longueur du texte. Les recherches publiées montrent des erreurs de classification et des faux positifs, notamment sur des textes rédigés par des personnes qui n'écrivent pas dans leur langue maternelle.</p>
+    </section>
+
+    <section class="niche-section">
+      <div class="niche-section-heading">
+        <h2>Outils IA — Détecteurs de texte généré par IA</h2>
+        <p>Découvrez les outils d'intelligence artificielle associés à cette niche et explorez leurs fonctionnalités.</p>
+      </div>
+      <div class="niche-tools-grid">
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=gptzero.me" alt="Logo de GPTZero" loading="lazy"></div>
+          <h3>GPTZero</h3>
+          <span class="niche-tool-price">Freemium</span>
+          <p class="tool-description">Détecteur de texte IA qui analyse un document phrase par phrase et surligne les passages suspects.</p>
+          <a class="tool-link" href="https://gptzero.me" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
+        </article>
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=zerogpt.com" alt="Logo de ZeroGPT" loading="lazy"></div>
+          <h3>ZeroGPT</h3>
+          <span class="niche-tool-price">Freemium</span>
+          <p class="tool-description">Détecteur utilisable sans compte, qui renvoie un pourcentage d'IA et surligne les phrases concernées. Propose aussi un humaniseur.</p>
+          <a class="tool-link" href="https://www.zerogpt.com" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
+        </article>
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=originality.ai" alt="Logo de Originality.ai" loading="lazy"></div>
+          <h3>Originality.ai</h3>
+          <span class="niche-tool-price">Payant</span>
+          <p class="tool-description">Détecteur d'IA et de plagiat facturé au crédit.</p>
+          <a class="tool-link" href="https://originality.ai" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
+        </article>
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=pangram.com" alt="Logo de Pangram" loading="lazy"></div>
+          <h3>Pangram</h3>
+          <span class="niche-tool-price">Freemium</span>
+          <p class="tool-description">Détecteur dont le plan Individual traite 300 000 mots par mois et ajoute détection de plagiat, extension Chrome et analyse automatique de flux.</p>
+          <a class="tool-link" href="https://www.pangram.com" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
+        </article>
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=sapling.ai" alt="Logo de Sapling AI Detector" loading="lazy"></div>
+          <h3>Sapling AI Detector</h3>
+          <span class="niche-tool-price">Freemium</span>
+          <p class="tool-description">Détecteur de texte IA intégrable par API, pensé pour les équipes support et les développeurs.</p>
+          <a class="tool-link" href="https://sapling.ai/ai-content-detector" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
+        </article>
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=contentdetector.ai" alt="Logo de ContentDetector.AI" loading="lazy"></div>
+          <h3>ContentDetector.AI</h3>
+          <span class="niche-tool-price">Gratuit</span>
+          <p class="tool-description">Détecteur de texte généré par ChatGPT et d'autres modèles, doublé d'un vérificateur de plagiat et de compteurs de mots et de caractères.</p>
+          <a class="tool-link" href="https://contentdetector.ai" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
+        </article>
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=x.writefull.com" alt="Logo de Writefull GPT Detector" loading="lazy"></div>
+          <h3>Writefull GPT Detector</h3>
+          <span class="niche-tool-price">Gratuit</span>
+          <p class="tool-description">Outil gratuit de Writefull qui estime la probabilité qu'un texte vienne de GPT-3, GPT-4 ou ChatGPT.</p>
+          <a class="tool-link" href="https://x.writefull.com/gpt-detector" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
+        </article>
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=aidetector.pro" alt="Logo de AI Detector Pro" loading="lazy"></div>
+          <h3>AI Detector Pro</h3>
+          <span class="niche-tool-price">Freemium</span>
+          <p class="tool-description">Détecteur multilingue (anglais, espagnol, portugais, arabe, allemand) avec éditeur qui localise les passages, rapports en marque blanche et export des données.</p>
+          <a class="tool-link" href="https://aidetector.pro" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
+        </article>
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=detecting-ai.com" alt="Logo de Detecting-AI" loading="lazy"></div>
+          <h3>Detecting-AI</h3>
+          <span class="niche-tool-price">Freemium</span>
+          <p class="tool-description">Détecteur pour les textes de ChatGPT, GPT-5 et Claude, avec import de fichiers. Propose aussi une API dont la clé est gratuite et un humaniseur dans les forfaits payants.</p>
+          <a class="tool-link" href="https://detecting-ai.com" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
+        </article>
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=isgen.ai" alt="Logo de Isgen AI Detector" loading="lazy"></div>
+          <h3>Isgen AI Detector</h3>
+          <span class="niche-tool-price">Freemium</span>
+          <p class="tool-description">Détecteur d'IA avec vérificateur de plagiat et générateur de présentations. Le plan Ultimate ajoute un humaniseur et un accès illimité au détecteur.</p>
+          <a class="tool-link" href="https://isgen.ai" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="niche-section">
+      <div class="niche-section-heading">
+        <h2>Questions fréquentes</h2>
+        <p>Les réponses aux questions essentielles sur cette niche.</p>
+      </div>
+      <div class="niche-faq-list">
+        <article class="niche-faq-item">
+          <h3>Comment fonctionne un détecteur de texte IA ?</h3>
+          <p>Il analyse des caractéristiques linguistiques et statistiques du texte, comme la prévisibilité des mots, la structure des phrases et la régularité du vocabulaire, pour estimer la probabilité qu'il provienne d'un modèle génératif.</p>
+        </article>
+        <article class="niche-faq-item">
+          <h3>Que contient le résultat d'une analyse ?</h3>
+          <p>Un score ou un pourcentage de probabilité, parfois accompagné des phrases ou des passages concernés. Certains outils ajoutent un rapport détaillé ou un historique des analyses.</p>
+        </article>
+        <article class="niche-faq-item">
+          <h3>Existe-t-il des détecteurs gratuits ?</h3>
+          <p>Oui. Plusieurs proposent une utilisation gratuite limitée à un certain nombre de mots ou de vérifications. Les offres payantes ajoutent souvent des rapports détaillés, un traitement en volume ou une API.</p>
+        </article>
+        <article class="niche-faq-item">
+          <h3>Qui utilise ces détecteurs ?</h3>
+          <p>Les enseignants, les éditeurs, les rédacteurs, les agences de contenu et les entreprises qui veulent obtenir une première indication sur l'origine d'un texte.</p>
+        </article>
+        <article class="niche-faq-item">
+          <h3>Quels critères comparer avant de choisir un détecteur ?</h3>
+          <p>Le volume de mots autorisé, les langues prises en charge, la présence d'une API, la clarté des explications fournies et les tarifs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="niche-section">
+      <div class="niche-section-heading">
+        <h2>Autres niches similaires</h2>
+        <p>Explorez d'autres niches appartenant à la même catégorie.</p>
+      </div>
+      <div class="niche-related-grid" id="nicheRelatedGrid"></div>
+      <nav class="niche-pagination" id="nichePagination" aria-label="Autres niches similaires"></nav>
+    </section>
+    <script>window.NICHES_SIMILAIRES = [{"name":"Humanisation pour contenus web et marketing","description":"Ces outils réécrivent un texte généré par IA pour qu'il paraisse plus naturel : rythme, vocabulaire et tournures changent, tandis que le sens est conservé. Ils corrigent les formulations répétitives, les transitions trop mécaniques et les phrases de longueur uniforme qui trahissent souvent une rédaction automatique.","url":"/niches/humanisation-contenus-web/"},{"name":"Humanisation avancée et variantes","description":"Ces outils proposent une réécriture plus poussée d'un texte IA : plusieurs variantes, un style choisi, une reformulation complète. Certains intègrent un détecteur ou un contrôle de plagiat, d'autres un réglage de l'intensité de la réécriture ou plusieurs modes adaptés à des types de texte.","url":"/niches/humanisation-avancee-variantes/"},{"name":"Réécriture généraliste et assistants","description":"Ces outils mélangent plusieurs fonctions : paraphrase, humanisation, correction, reformulation, et parfois accès à plusieurs modèles d'IA. Ils conviennent aux personnes qui veulent un outil unique plutôt qu'un service spécialisé pour chaque tâche.","url":"/niches/rewriting-assistants-generalistes/"},{"name":"Plagiat et contrôle académique","description":"Ces solutions sont surtout utilisées par les écoles et les universités. Elles combinent la recherche de similitudes avec des sources et la détection de textes générés. Elles aident à repérer les passages copiés, mal cités ou rédigés de façon automatique.","url":"/niches/plagiat-controle-academique/"}];</script>
+
+    <section class="niche-section">
+      <div class="niche-section-heading">
+        <h2>Catégorie parente</h2>
+        <p>Retrouvez toutes les niches et tous les outils associés à cette grande catégorie.</p>
+      </div>
+      <div class="niche-parent-card">
+        <div>
+          <h3>Détection et Humanisation de Texte IA</h3>
+          <p>Outils pour humaniser un texte généré par IA ou pour détecter si un contenu a été écrit par une IA. Les humaniseurs réécrivent le rythme, le vocabulaire et les tournures ; les détecteurs analysent un texte et renvoient un score, avec des plans gratuits ou payants. Une sélection couvre aussi la détection d'images, de vidéos et de sons générés par IA.</p>
+        </div>
+        <a href="/categorie/fr/detection-et-humanisation-de-texte-ia/">Explorer la catégorie →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+<link rel="stylesheet" href="/css/footer.css">
+<footer id="site-footer">
+  <div style="text-align:center;padding:24px;font-size:13px;color:#4a4a6a;border-top:1px solid rgba(255,255,255,0.07)">
+    &copy; 2025-2026 <a href="/index.html" style="color:#a8a3ff;text-decoration:none">Albexia</a> —
+    <a href="/mentions-legales.html" style="color:#7a7a9a;text-decoration:none">Mentions légales</a> ·
+    <a href="/politique-confidentialite.html" style="color:#7a7a9a;text-decoration:none">Confidentialité</a> ·
+    <a href="/contact.html" style="color:#7a7a9a;text-decoration:none">Contact</a>
+  </div>
+</footer>
+<script src="/js/footer.js" defer></script>
+
+<script>
+(function () {
+  var data = window.NICHES_SIMILAIRES || [];
+  var perPage = 6, page = 1;
+  var grid = document.getElementById('nicheRelatedGrid'), nav = document.getElementById('nichePagination');
+  if (!grid || !nav) return;
+  var esc = function (v) { return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]; }); };
+  function rendre() {
+    var total = Math.ceil(data.length / perPage);
+    if (page > total) page = total;
+    grid.innerHTML = data.slice((page - 1) * perPage, page * perPage).map(function (n) {
+      return '<a class="niche-related-card" href="' + esc(n.url) + '"><div><h3>' + esc(n.name) + '</h3><p>' + esc(n.description) + '</p></div><span>' + esc("Découvrir la niche →") + '</span></a>';
+    }).join('');
+    if (total <= 1) { nav.innerHTML = ''; return; }
+    var h = '<button type="button" data-page="' + (page - 1) + '"' + (page === 1 ? ' disabled' : '') + '>←</button>';
+    for (var i = 1; i <= total; i++) h += '<button type="button" data-page="' + i + '"' + (i === page ? ' class="active"' : '') + '>' + i + '</button>';
+    h += '<button type="button" data-page="' + (page + 1) + '"' + (page === total ? ' disabled' : '') + '>→</button>';
+    nav.innerHTML = h;
+  }
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-page]'); if (!b || b.disabled) return;
+    page = Number(b.dataset.page); rendre();
+  });
+  rendre();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!-- source: bloc-categorie -->
+<html lang="fr" data-static-lang>
+<head>
+<meta charset="UTF-8">
+<script src="/js/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plagiat et contrôle académique — Détection et Humanisation de Texte IA | Albexia</title>
+<meta name="description" content="Contrôle de plagiat et détection de textes IA pour les établissements : outils et usages encadrés.">
+<link rel="canonical" href="https://albexia.com/niches/plagiat-controle-academique/">
+  <link rel="alternate" hreflang="fr" href="https://albexia.com/niches/plagiat-controle-academique/" />
+  <link rel="alternate" hreflang="x-default" href="https://albexia.com/niches/plagiat-controle-academique/" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/themes.css">
+<link rel="stylesheet" href="/css/niche-categorie.css">
+</head>
+<body>
+<nav>
+  <div class="logo"><a href="/index.html" aria-label="Albexia" style="display:flex;text-decoration:none">
+    <svg viewBox="0 0 130 36" xmlns="http://www.w3.org/2000/svg" height="32" aria-label="Albexia">
+      <style>.poly-part{animation:buildIn 1.2s ease-out forwards;opacity:0}.logo-text{animation:fadeIn 1s ease-out 0.8s forwards;opacity:0}@keyframes buildIn{0%{opacity:0;transform:translateY(10px) scale(.8)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes fadeIn{0%{opacity:0;transform:translateX(-5px)}100%{opacity:1;transform:translateX(0)}}.part-1{animation-delay:.1s}.part-2{animation-delay:.3s}.part-3{animation-delay:.5s}</style>
+      <polygon class="poly-part part-1" points="2,10 14,32 10,32" fill="#ff6b9d"/>
+      <polygon class="poly-part part-2" points="14,2 18,12 10,12" fill="#ff6b9d" opacity="0.6"/>
+      <polygon class="poly-part part-3" points="26,10 14,32 18,32" fill="#ff6b9d"/>
+      <text class="logo-text" x="36" y="26" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#f0f0f5" letter-spacing="-0.5">Albe<tspan fill="#ff6b9d">x</tspan>ia</text>
+    </svg>
+  </a></div>
+  <div class="nav-links">
+    <a class="nav-link" href="/index.html" style="text-decoration:none;display:inline-flex;align-items:center">Accueil</a>
+    <a class="nav-link" href="/index.html#tools" style="text-decoration:none;display:inline-flex;align-items:center">Outils</a>
+    <a class="nav-link" href="/index.html#blog" style="text-decoration:none;display:inline-flex;align-items:center">Blog</a>
+  </div>
+  <button type="button" class="nav-search-btn" id="search-open" aria-label="Rechercher" data-i18n-aria-label="search.open"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="nav-profile-slot">
+    <a href="/profil.html" id="nav-profile-btn" class="nav-avatar-link" style="display:none" title="Mon profil">
+      <div class="nav-avatar" id="nav-avatar">?</div>
+    </a>
+    <a href="/profil.html" id="nav-login-btn" class="nav-link" style="display:none">Connexion</a>
+  </div>
+  <a href="/soumettre/" class="nav-cta">Soumettre un outil +</a>
+</nav>
+<div class="search-overlay" id="search-overlay" hidden role="dialog" aria-modal="true" aria-label="Recherche">
+  <form class="search-bar" id="search-form" autocomplete="off">
+    <span class="search-bar-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <input class="search-bar-input" id="search-input" type="search" placeholder="Rechercher un outil, un tutoriel, un article..." data-i18n-placeholder="search.placeholder" autocomplete="off">
+    <button type="submit" class="search-bar-go" aria-label="Rechercher" data-i18n-aria-label="search.submit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="search-bar-close" id="search-close" aria-label="Fermer" data-i18n-aria-label="search.close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </form>
+  <div class="search-results" id="search-results"></div>
+</div>
+<script type="module" src="/js/auth-nav.js"></script>
+<script type="module" src="/js/notifications.js"></script>
+<script src="/js/header.js" defer></script>
+
+<main class="albexia-niche">
+  <div class="niche-container">
+
+    <section class="niche-intro">
+      <h2>Plagiat et contrôle académique</h2>
+      <p>Ces solutions sont surtout utilisées par les écoles et les universités. Elles combinent la recherche de similitudes avec des sources et la détection de textes générés. Elles aident à repérer les passages copiés, mal cités ou rédigés de façon automatique.</p>
+      <p>Elles sont généralement intégrées à une plateforme d'enseignement ou à un service payant. Certaines proposent aussi une version accessible aux étudiants, aux rédacteurs ou aux équipes de contenu, avec des fonctions plus limitées.</p>
+      <p>Le résultat d'une analyse est un point de départ, pas un verdict. Un taux de similitude peut concerner des citations légitimes, et un score IA peut se tromper. Une évaluation équitable doit comparer les sources, les brouillons, le processus de rédaction et les explications de l'auteur.</p>
+    </section>
+
+    <section class="niche-section">
+      <div class="niche-section-heading">
+        <h2>Outils IA — Plagiat et contrôle académique</h2>
+        <p>Découvrez les outils d'intelligence artificielle associés à cette niche et explorez leurs fonctionnalités.</p>
+      </div>
+      <div class="niche-tools-grid">
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=turnitin.com" alt="Logo de Turnitin AI Detection" loading="lazy"></div>
+          <h3>Turnitin AI Detection</h3>
+          <span class="niche-tool-price">Payant</span>
+          <p class="tool-description">Module du rapport de similarité accessible.</p>
+          <a class="tool-link" href="https://www.turnitin.com" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
+        </article>
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=inspera.com" alt="Logo de Inspera Originality" loading="lazy"></div>
+          <h3>Inspera Originality</h3>
+          <span class="niche-tool-price">Payant</span>
+          <p class="tool-description">Vérificateur de plagiat et d'écriture IA intégré à la plateforme d'examens Inspera.</p>
+          <a class="tool-link" href="https://www.inspera.com" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
+        </article>
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=quillbot.com" alt="Logo de QuillBot" loading="lazy"></div>
+          <h3>QuillBot</h3>
+          <span class="niche-tool-price">Freemium</span>
+          <p class="tool-description">QuillBot est un outil de reformulation de texte assisté par IA. Il propose des fonctionnalités de paraphrazage, de vérification grammaticale, de résumé et de traduction.</p>
+          <a class="tool-link" href="https://quillbot.com" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
+        </article>
+        <article class="niche-tool-card">
+          <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.grammarly.com" alt="Logo de grammarly" loading="lazy"></div>
+          <h3>grammarly</h3>
+          <span class="niche-tool-price">Freemium</span>
+          <p class="tool-description">Assistant d'écriture IA pour correction, grammaire, style et ton. 40M+ utilisateurs. Plans Gratuit (100 prompts/mois) et Pro ($12/mo) avec détection plagiat et IA.</p>
+          <a class="tool-link" href="https://www.grammarly.com" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="niche-section">
+      <div class="niche-section-heading">
+        <h2>Questions fréquentes</h2>
+        <p>Les réponses aux questions essentielles sur cette niche.</p>
+      </div>
+      <div class="niche-faq-list">
+        <article class="niche-faq-item">
+          <h3>Qu'est-ce qu'un taux de similitude ?</h3>
+          <p>C'est la part du texte qui ressemble à des sources connues : documents publiés, pages web ou travaux déjà déposés. Il ne signifie pas à lui seul qu'il y a plagiat, car il inclut aussi les citations et les références.</p>
+        </article>
+        <article class="niche-faq-item">
+          <h3>Que contient un rapport de plagiat ?</h3>
+          <p>Généralement un pourcentage de similitude, les passages concernés et les sources correspondantes. Certains outils ajoutent un score de détection IA dans le même rapport.</p>
+        </article>
+        <article class="niche-faq-item">
+          <h3>Ces outils sont-ils accessibles aux particuliers ?</h3>
+          <p>Pas toujours. Certains sont réservés aux établissements, d'autres sont proposés avec un abonnement ou un compte gratuit limité.</p>
+        </article>
+        <article class="niche-faq-item">
+          <h3>Quelle différence avec un détecteur de texte IA simple ?</h3>
+          <p>Ces plateformes ajoutent la recherche de plagiat et le suivi des travaux, en plus du score IA.</p>
+        </article>
+        <article class="niche-faq-item">
+          <h3>Ces outils peuvent-ils s'intégrer à une plateforme d'enseignement ?</h3>
+          <p>Oui, c'est fréquent dans les offres destinées aux écoles et aux universités. L'intégration dépend de la solution choisie et de l'établissement.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="niche-section">
+      <div class="niche-section-heading">
+        <h2>Autres niches similaires</h2>
+        <p>Explorez d'autres niches appartenant à la même catégorie.</p>
+      </div>
+      <div class="niche-related-grid" id="nicheRelatedGrid"></div>
+      <nav class="niche-pagination" id="nichePagination" aria-label="Autres niches similaires"></nav>
+    </section>
+    <script>window.NICHES_SIMILAIRES = [{"name":"Humanisation pour contenus web et marketing","description":"Ces outils réécrivent un texte généré par IA pour qu'il paraisse plus naturel : rythme, vocabulaire et tournures changent, tandis que le sens est conservé. Ils corrigent les formulations répétitives, les transitions trop mécaniques et les phrases de longueur uniforme qui trahissent souvent une rédaction automatique.","url":"/niches/humanisation-contenus-web/"},{"name":"Humanisation avancée et variantes","description":"Ces outils proposent une réécriture plus poussée d'un texte IA : plusieurs variantes, un style choisi, une reformulation complète. Certains intègrent un détecteur ou un contrôle de plagiat, d'autres un réglage de l'intensité de la réécriture ou plusieurs modes adaptés à des types de texte.","url":"/niches/humanisation-avancee-variantes/"},{"name":"Réécriture généraliste et assistants","description":"Ces outils mélangent plusieurs fonctions : paraphrase, humanisation, correction, reformulation, et parfois accès à plusieurs modèles d'IA. Ils conviennent aux personnes qui veulent un outil unique plutôt qu'un service spécialisé pour chaque tâche.","url":"/niches/rewriting-assistants-generalistes/"},{"name":"Détecteurs de texte généré par IA","description":"Ces outils estiment la probabilité qu'un texte ait été produit par une IA. Ils donnent un score, parfois avec les passages concernés. Ils analysent des caractéristiques linguistiques et statistiques, comme la prévisibilité des mots ou la régularité des phrases.","url":"/niches/detecteurs-texte-ia/"}];</script>
+
+    <section class="niche-section">
+      <div class="niche-section-heading">
+        <h2>Catégorie parente</h2>
+        <p>Retrouvez toutes les niches et tous les outils associés à cette grande catégorie.</p>
+      </div>
+      <div class="niche-parent-card">
+        <div>
+          <h3>Détection et Humanisation de Texte IA</h3>
+          <p>Outils pour humaniser un texte généré par IA ou pour détecter si un contenu a été écrit par une IA. Les humaniseurs réécrivent le rythme, le vocabulaire et les tournures ; les détecteurs analysent un texte et renvoient un score, avec des plans gratuits ou payants. Une sélection couvre aussi la détection d'images, de vidéos et de sons générés par IA.</p>
+        </div>
+        <a href="/categorie/fr/detection-et-humanisation-de-texte-ia/">Explorer la catégorie →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+<link rel="stylesheet" href="/css/footer.css">
+<footer id="site-footer">
+  <div style="text-align:center;padding:24px;font-size:13px;color:#4a4a6a;border-top:1px solid rgba(255,255,255,0.07)">
+    &copy; 2025-2026 <a href="/index.html" style="color:#a8a3ff;text-decoration:none">Albexia</a> —
+    <a href="/mentions-legales.html" style="color:#7a7a9a;text-decoration:none">Mentions légales</a> ·
+    <a href="/politique-confidentialite.html" style="color:#7a7a9a;text-decoration:none">Confidentialité</a> ·
+    <a href="/contact.html" style="color:#7a7a9a;text-decoration:none">Contact</a>
+  </div>
+</footer>
+<script src="/js/footer.js" defer></script>
+
+<script>
+(function () {
+  var data = window.NICHES_SIMILAIRES || [];
+  var perPage = 6, page = 1;
+  var grid = document.getElementById('nicheRelatedGrid'), nav = document.getElementById('nichePagination');
+  if (!grid || !nav) return;
+  var esc = function (v) { return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]; }); };
+  function rendre() {
+    var total = Math.ceil(data.length / perPage);
+    if (page > total) page = total;
+    grid.innerHTML = data.slice((page - 1) * perPage, page * perPage).map(function (n) {
+      return '<a class="niche-related-card" href="' + esc(n.url) + '"><div><h3>' + esc(n.name) + '</h3><p>' + esc(n.description) + '</p></div><span>' + esc("Découvrir la niche →") + '</span></a>';
+    }).join('');
+    if (total <= 1) { nav.innerHTML = ''; return; }
+    var h = '<button type="button" data-page="' + (page - 1) + '"' + (page === 1 ? ' disabled' : '') + '>←</button>';
+    for (var i = 1; i <= total; i++) h += '<button type="button" data-page="' + i + '"' + (i === page ? ' class="active"' : '') + '>' + i + '</button>';
+    h += '<button type="button" data-page="' + (page + 1) + '"' + (page === total ? ' disabled' : '') + '>→</button>';
+    nav.innerHTML = h;
+  }
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-page]'); if (!b || b.disabled) return;
+    page = Number(b.dataset.page); rendre();
+  });
+  rendre();
+})();
+</script>
+</body>
+</html>

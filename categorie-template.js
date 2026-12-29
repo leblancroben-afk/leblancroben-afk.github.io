@@ -217,7 +217,7 @@ function genererPageNicheCategorie(niche, cat, langue, tousLesOutils, helpers, b
   const urlNiche = (slug, l) => l === 'fr' ? `/niches/${slug}/` : `/niches/${l}/${slug}/`;
 
   const hreflangUrls = { [langue]: `${SITE_ORIGIN}${urlNiche(niche.slug, langue)}` };
-  const titreTag = `${niche.titre} — ${libCat.name} | Albexia`;
+  const titreTag = niche.titreSeo || `${niche.titre} — ${libCat.name} | Albexia`;
   // Meta description : ligne « Meta : » du bloc si elle existe, sinon le premier paragraphe coupé à la fin d'un mot.
   const coupeMot = (t, max) => { t = String(t || '').trim(); if (t.length <= max) return t; const c = t.slice(0, max); const e = c.lastIndexOf(' '); return (e > 0 ? c.slice(0, e) : c).replace(/[\s,;:.]+$/, '') + '…'; };
   const descTag = niche.meta || coupeMot(niche.paragraphes[0], 155);

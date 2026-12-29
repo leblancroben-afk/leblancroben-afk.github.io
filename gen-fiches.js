@@ -4055,7 +4055,10 @@ function parseNichesCategorie(texte) {
   const blocs = String(texte || '').split(/^\s*===\s*$/m).map(b => b.trim()).filter(Boolean);
   const niches = [];
   for (const bloc of blocs) {
-    const lignes = bloc.split(/\r?\n/);
+    // Balise <title>…</title> optionnelle : titre SEO propre à cette niche (retirée du texte avant analyse).
+    const mtitle = bloc.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const titreSeo = mtitle ? mtitle[1].replace(/<[^>]*>/g, '').trim() : '';
+    const lignes = bloc.replace(/<title[^>]*>[\s\S]*?<\/title>/i, '').trim().split(/\r?\n/);
     const titre = (lignes.shift() || '').trim();
     const compte = (lignes.shift() || '').trim();
     const slug = (lignes.shift() || '').trim();
@@ -4074,7 +4077,7 @@ function parseNichesCategorie(texte) {
       if (!l) { if (para.length) paragraphes.push(para.join(' ')); para = []; continue; }
       para.push(l);
     }
-    niches.push({ titre, compte, slug, paragraphes, meta, outils: [...new Set(outils)], faq: faq.slice(0, 5), description: paragraphes[0] || '', exemples: '' });
+    niches.push({ titre, titreSeo, compte, slug, paragraphes, meta, outils: [...new Set(outils)], faq: faq.slice(0, 5), description: paragraphes[0] || '', exemples: '' });
   }
   const ok = niches.slice(0, 12); // 12 niches max par catégorie
   return ok.length ? ok : null;

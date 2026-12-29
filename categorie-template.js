@@ -178,6 +178,14 @@ function slugifyFallback(str) {
 }
 
 
+// Libellé du prix d'un outil dans la langue de la page (même vocabulaire que les cartes outils).
+function libellePrixOutil(price, langue) {
+  const L = { fr: { free: 'Gratuit', freemium: 'Freemium', paid: 'Payant' }, en: { free: 'Free', freemium: 'Freemium', paid: 'Paid' }, es: { free: 'Gratis', freemium: 'Freemium', paid: 'De pago' } }[langue] || { free: 'Gratuit', freemium: 'Freemium', paid: 'Payant' };
+  const p = String(price || '').toLowerCase();
+  const cle = (p === 'free' || p === 'gratuit') ? 'free' : (p === 'paid' || p === 'payant') ? 'paid' : (p === 'freemium') ? 'freemium' : null;
+  return cle ? L[cle] : '';
+}
+
 // ─── Pages niches issues des blocs de catégorie ───────────────────────────
 const NICHE_PAGE_TXT = {
   fr: { outils: 'Outils IA', outilsLead: "Découvrez les outils d'intelligence artificielle associés à cette niche et explorez leurs fonctionnalités.",
@@ -225,6 +233,7 @@ function genererPageNicheCategorie(niche, cat, langue, tousLesOutils, helpers, b
         <article class="niche-tool-card">
           <div class="niche-tool-logo">${logo}</div>
           <h3>${escHtml(t.name)}</h3>
+          ${libellePrixOutil(t.price, langue) ? `<span class="niche-tool-price">${escHtml(libellePrixOutil(t.price, langue))}</span>` : ''}
           <p class="tool-description">${escHtml(String(t.description || '').slice(0, 220))}</p>
           <a class="tool-link" href="${escHtml(lien)}" target="_blank" rel="noopener noreferrer">${escHtml(T.essayer)}</a>
         </article>`;

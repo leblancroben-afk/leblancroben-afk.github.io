@@ -4050,7 +4050,7 @@ function estPageBlocCategorie(dossier) {
 //   puis des paragraphes (séparés par une ligne vide)
 //   « Outils : slug1, slug2 »            → outils de la niche
 //   « Q : question » / « R : réponse »   → FAQ (5 max)
-// 4 niches max. Retourne null si vide.
+// 12 niches max. Retourne null si vide.
 function parseNichesCategorie(texte) {
   const blocs = String(texte || '').split(/^\s*===\s*$/m).map(b => b.trim()).filter(Boolean);
   const niches = [];
@@ -4076,7 +4076,7 @@ function parseNichesCategorie(texte) {
     }
     niches.push({ titre, compte, slug, paragraphes, meta, outils: [...new Set(outils)], faq: faq.slice(0, 5), description: paragraphes[0] || '', exemples: '' });
   }
-  const ok = niches.slice(0, 4);
+  const ok = niches.slice(0, 12); // 12 niches max par catégorie
   return ok.length ? ok : null;
 }
 

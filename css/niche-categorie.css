@@ -50,3 +50,5 @@
 }
 
 .niche-tool-card .tool-link:hover { background:#806570; }
+
+.niche-tool-price { display:inline-block; align-self:flex-start; font-size:11px; padding:3px 9px; border:1px solid var(--niche-border); border-radius:999px; color:var(--niche-muted); margin:0 0 10px; }

@@ -32,20 +32,20 @@
     "date": "2026-12-22"
   },
   "tools/featured/en/canva/index.html": {
-    "hash": "6501fca56ffb8ed6ae2d5c41170048dd1cfb66b9ff7bc75a65eed98ec87d87e9",
-    "date": "2026-12-22"
+    "hash": "8d95c4079de9f46b2bc245aea145a3ca861e44dfabf8a577a7fb27ef94bee936",
+    "date": "2026-12-29"
   },
   "tools/featured/en/canva/tutoriels/index.html": {
-    "hash": "fee0d60e8744635071f392c3523efef60aa979de18dc25bce287b1c334d00698",
-    "date": "2026-12-22"
+    "hash": "0443fd714190ab3d8604f4e7b44733859675e601920045e0701cc24b9729c308",
+    "date": "2026-12-29"
   },
   "tools/featured/en/chatgpt/index.html": {
-    "hash": "22cde2a74f5d6e1047e14cc0119c7a5cb9d17a526f1e37a7e660172a79790792",
-    "date": "2026-12-22"
+    "hash": "5c3c528d236cd800f92e6917ce0261dbff1e038784e877678674f230c6e1ea02",
+    "date": "2026-12-29"
   },
   "tools/featured/en/chatgpt/tutoriels/index.html": {
-    "hash": "f68544ba159f748045432b18b37afc5c215ed01d2da9db6e223625dc183acedd",
-    "date": "2026-12-22"
+    "hash": "07c32012b23233664477cb183772064785cc1cf1b4efef7453d75a848cb7d22f",
+    "date": "2026-12-29"
   },
   "tools/featured/en/claude/index.html": {
     "hash": "f2abc66f47f19f45f6fd74d69eff3986d66a2f4fd65fa968d11a1b5888d958a7",
@@ -107,13 +107,13 @@
     "hash": "c99845f2e41e26be69f4e4d6ad0981031de7a47d244f55c8630531580fe50175",
     "date": "2026-12-22"
   },
-  "tools/featured/en/midday/index.html": {
-    "hash": "890e8a40e628351acc66463031719886309bd751ca258af995a962c44f6ed0b3",
-    "date": "2026-12-22"
+  "tools/featured/en/midjourney/index.html": {
+    "hash": "9c3069b086132d04d17bdb93ab8e371e1d36ef191ff97b085453617c231c5abc",
+    "date": "2026-12-29"
   },
-  "tools/featured/en/midday/tutoriels/index.html": {
-    "hash": "cd6474e7971bb645f4fcf07ee6d2330a9b1c7b060dfae66222bb42690758533f",
-    "date": "2026-12-22"
+  "tools/featured/en/midjourney/tutoriels/index.html": {
+    "hash": "617113ab2778eba84eadf6441abf4e0e4b748e88f4c373876f7107afdceed234",
+    "date": "2026-12-29"
   },
   "tools/featured/en/months/index.html": {
     "hash": "82d433fd7ec29c89deff9878f09f80c589ef7b4ad4f8f6d58145dec467696fbd",
@@ -164,20 +164,20 @@
     "date": "2026-12-22"
   },
   "tools/featured/es/canva/index.html": {
-    "hash": "74eabbc51ffb3b8b06fc9ba8281bde84e1cad57826c656463813abfb43b334ec",
-    "date": "2026-12-22"
+    "hash": "e83c02c20a4fced637f6ffc353373aba768ae31927b8843ce01d2d7e20d275bd",
+    "date": "2026-12-29"
   },
   "tools/featured/es/canva/tutoriels/index.html": {
-    "hash": "9c7781068ef3c90c5c4a56ebfc67c1dcacf59766022361784f762ec63cd9da03",
-    "date": "2026-12-22"
+    "hash": "aa66ac7d5919d0708b96006ad356b926a59c2fec0d8511f049ea0161a9e5af9c",
+    "date": "2026-12-29"
   },
   "tools/featured/es/chatgpt/index.html": {
-    "hash": "152afc7163c86bc3851f33075f0b5dc91cba6cf6938125109caf7d3a0afa5305",
-    "date": "2026-12-22"
+    "hash": "b3e307a74e2300a4b45634d2fb87728f69a76b497cc025178ae447f86b81b4d9",
+    "date": "2026-12-29"
   },
   "tools/featured/es/chatgpt/tutoriels/index.html": {
-    "hash": "f5fc02057c1d7cf6421887437ce99afeec1631417aefa72c39b8d2b6410d96e4",
-    "date": "2026-12-22"
+    "hash": "4eea7971d18c2cb7bcf1228046c9d3ecd90c5974fbd4778b78759b82024c8012",
+    "date": "2026-12-29"
   },
   "tools/featured/es/claude/index.html": {
     "hash": "5002e0a9dd3d9325cb5fe38ffc8df8f55094070b14a5a92a4c23defa01a706d7",
@@ -239,14 +239,6 @@
     "hash": "6c0911cbfb6c686494bcf24198a6efee1adf69b389b00b25deea86105abe3347",
     "date": "2026-12-22"
   },
-  "tools/featured/es/medio-dia/index.html": {
-    "hash": "7c538ab801c4e93a80c38adfe2a1a383dddd9dd97fd095225f2162cbf861b03a",
-    "date": "2026-12-22"
-  },
-  "tools/featured/es/medio-dia/tutoriels/index.html": {
-    "hash": "d369e2773a89f4d47b9eba2c4d7eea7f579a4b9d3b115779be71f2163365f06a",
-    "date": "2026-12-22"
-  },
   "tools/featured/es/meses/index.html": {
     "hash": "0fd1bb6aeb365ff76240b5515ea47ce4d01084c2178e462cc756351d5a7783c2",
     "date": "2026-12-22"
@@ -254,6 +246,14 @@
   "tools/featured/es/meses/tutoriels/index.html": {
     "hash": "a6698d360bc32b28530a627a5bfd3d6771edbc260dcb1cb9ffbb1b2de8748047",
     "date": "2026-12-22"
+  },
+  "tools/featured/es/midjourney/index.html": {
+    "hash": "8f08a3c59563db19b13341344516e4ac7f016789f90affd45cb68ffca3aba693",
+    "date": "2026-12-29"
+  },
+  "tools/featured/es/midjourney/tutoriels/index.html": {
+    "hash": "87461b5d48b30c24d2c9a892b69d98d3e2c9e99cc08d9f0bf9c91b206661c8f5",
+    "date": "2026-12-29"
   },
   "tools/featured/es/murf-ai/index.html": {
     "hash": "6340dc27564bd174b1ee7fd52dec9f25900b108d9874bbc82b5ceaa53ea63834",
@@ -296,20 +296,20 @@
     "date": "2026-12-22"
   },
   "tools/featured/fr/canva/index.html": {
-    "hash": "04e905596fff744c32c6a7a5a5f391e5bcd2863128a6d29bf96ffb00be38679d",
-    "date": "2026-12-22"
+    "hash": "e6a518a614e86b4d6d43d6213c7bd29e11f616dc58984bd6b57d5f61ee327e35",
+    "date": "2026-12-29"
   },
   "tools/featured/fr/canva/tutoriels/index.html": {
-    "hash": "ca698be68f5736149c2dd9850f47a1ab8fd3e87db1ec784ee3112c0ef445b9a2",
-    "date": "2026-12-22"
+    "hash": "1dce2aec5397e6ec9894be34ff745b9f52da11eb1f916ea6b88a80057963eacb",
+    "date": "2026-12-29"
   },
   "tools/featured/fr/chatgpt/index.html": {
-    "hash": "5e9d550ad0dff2f50c50fbf0b196873e28fb2809d8e884eeb11f0d7cd7f02729",
-    "date": "2026-12-22"
+    "hash": "7f98fcdb18e45690273d1095baf12303600ad310285c64223358d75360dc3f94",
+    "date": "2026-12-29"
   },
   "tools/featured/fr/chatgpt/tutoriels/index.html": {
-    "hash": "df0a835be8e38e329f3e1a60961a9f1ec964dbfc0f855622aaab98dfb854af48",
-    "date": "2026-12-22"
+    "hash": "6467a97f0a861a8c966ec683fa84d30a3f9089dff35dd9773c5a36de4756dae0",
+    "date": "2026-12-29"
   },
   "tools/featured/fr/claude/index.html": {
     "hash": "931d54c9cd3e5ec11dd1370ed0a8b9f0da7f5c4a5d3dbb771a0b290905bf7ebe",
@@ -384,12 +384,12 @@
     "date": "2026-12-22"
   },
   "tools/featured/fr/midjourney/index.html": {
-    "hash": "f7c854d14a59d0089a89362b639f4d297a1653d2f4b69ecb223714c72fce93e2",
-    "date": "2026-12-22"
+    "hash": "ac27510cf6321112262d694936fc427969355e787a714e8d38aaa6f4115c388a",
+    "date": "2026-12-29"
   },
   "tools/featured/fr/midjourney/tutoriels/index.html": {
-    "hash": "0ccddba1501a0a3a7301cd87421fdeea5f3682e0355abceb3834a8f56a39acf9",
-    "date": "2026-12-22"
+    "hash": "26b012a436078d33a8c393118d13d9065cde877d7f4d436e7f30dff6331800fd",
+    "date": "2026-12-29"
   },
   "tools/featured/fr/moises/index.html": {
     "hash": "22af1d7eef174b9feb03c2e3804384df56007955007e7a76a3fea8081140cbf7",
@@ -448,12 +448,12 @@
     "date": "2026-12-22"
   },
   "tools/standard/en/adobe-firefly/index.html": {
-    "hash": "0f4c8b280889339b8a91db4e8ef0aac36e76edf3278281c79f90a1911b8e7324",
-    "date": "2026-12-22"
+    "hash": "e10ebb040ac1670342e82f752fa928a182b2d66fbc76730e40a5c030e0e2b6f3",
+    "date": "2026-12-29"
   },
   "tools/standard/en/adobe-firefly/tutoriels/index.html": {
-    "hash": "898c45786e56a14d8d7672d569f4be64b1f4cad9e0228f0b38da9c99e8dc7166",
-    "date": "2026-12-22"
+    "hash": "aafb49ec498295df844822f18dd26f6747693b6344818de35d1a9c820a847667",
+    "date": "2026-12-29"
   },
   "tools/standard/en/ai-character-swap/index.html": {
     "hash": "2de478feb337e194abfa2a454d6764f21b56c5b7ada10b52664f8a11bd8ebea9",
@@ -584,12 +584,12 @@
     "date": "2026-12-22"
   },
   "tools/standard/en/freepik-ai/index.html": {
-    "hash": "169dbbae10b655cf9ca5330baf8cfc377b07eaa091406a24a8313a8553b17846",
-    "date": "2026-12-22"
+    "hash": "6fdafae841df25f4e0059c981c73175c5652975f1dd1d1134a62ba420d512d00",
+    "date": "2026-12-29"
   },
   "tools/standard/en/freepik-ai/tutoriels/index.html": {
-    "hash": "d10ec39fc3c93466b401a78c98a4d969d69d372acc49425ccb03092b7451329e",
-    "date": "2026-12-22"
+    "hash": "88e104abdd205dacf30e43adba55d279e5a8691b31e6fa0e6583779509950864",
+    "date": "2026-12-29"
   },
   "tools/standard/en/genspark/index.html": {
     "hash": "98b70f725a2cd027435e04a2ec8d3a1a2a7fb36e5770784241b93825ef9fe7e5",
@@ -628,12 +628,12 @@
     "date": "2026-12-22"
   },
   "tools/standard/en/ideogram/index.html": {
-    "hash": "829f13c262a768811441af3cee3a657801978c2b5f9d14d5912e93ea22112bf4",
-    "date": "2026-12-22"
+    "hash": "a43a0db4fe932fd40e651e6cafa166fe31858dd327b209a242d34475c4b12ab9",
+    "date": "2026-12-29"
   },
   "tools/standard/en/ideogram/tutoriels/index.html": {
-    "hash": "f0e1d0baacc65e5fb052b133fa90ee56e2c5549bd564b33dcce792cd599870e4",
-    "date": "2026-12-22"
+    "hash": "1b5349608607bdfcbe22d5cb0420e42e9c3096ca74311e3124a82473bfb1ebb1",
+    "date": "2026-12-29"
   },
   "tools/standard/en/income-scout/index.html": {
     "hash": "9d350d5b1379cd37145580e8877a765e958f00874f4aff8da99755534b51a3a5",
@@ -680,12 +680,12 @@
     "date": "2026-12-22"
   },
   "tools/standard/en/leonardo-ai/index.html": {
-    "hash": "b5b552ada32045aea8522f8bbe5a4771d6bd8b7d27ea9b03fb1b07de4907ae53",
-    "date": "2026-12-22"
+    "hash": "a63a1a4d7b73fd28531a16d5bd9a817ed0ad10f004df700dde1f20a25948d8fb",
+    "date": "2026-12-29"
   },
   "tools/standard/en/leonardo-ai/tutoriels/index.html": {
-    "hash": "746952c43cf87c202c70d0083e9be466a02ae38ee35e0fca667df69bce364eff",
-    "date": "2026-12-22"
+    "hash": "c412988a521d1014ee59a49cc7430c1996a1e547162a9ef885a780a220c05d52",
+    "date": "2026-12-29"
   },
   "tools/standard/en/letterdrop/index.html": {
     "hash": "f6c739b4de1a091b79950629f80324f1ddbd302daf5b03c2ed2d2374dbd8a627",
@@ -696,12 +696,12 @@
     "date": "2026-12-22"
   },
   "tools/standard/en/looka/index.html": {
-    "hash": "7b0e8bb0a87da92b701d495c734a31e92e3504f0e55316a548cb59a70adfd5ee",
-    "date": "2026-12-22"
+    "hash": "90888bc59d59271d1785b02b9c964b7d7111816a3d8ce945a1c2f102cbaa2162",
+    "date": "2026-12-29"
   },
   "tools/standard/en/looka/tutoriels/index.html": {
-    "hash": "7e181ce06f516bcc4d198913686092697770d12bb0d00fc04860923188e2e197",
-    "date": "2026-12-22"
+    "hash": "88790bd9e73147accc099eaeeeb978767fb7e6e3b4fa7d50c77d13173b37f36a",
+    "date": "2026-12-29"
   },
   "tools/standard/en/mangatranslate/index.html": {
     "hash": "1ec7323959df583a32c9a2d6bba3b3e48d201a15b19cb31eaec034bf7b6cd1db",
@@ -848,12 +848,12 @@
     "date": "2026-12-24"
   },
   "tools/standard/en/recraft/index.html": {
-    "hash": "c5013b8e34965882300787cc970bda8bfc71b977e5d175d747c0d98c250ab4d2",
-    "date": "2026-12-22"
+    "hash": "f13c115dec02e8316b86fa8c4f6372fddb3a0d0c5796383ae08a081f2f31e20c",
+    "date": "2026-12-29"
   },
   "tools/standard/en/recraft/tutoriels/index.html": {
-    "hash": "b791fcd21a4760da210f80c2586ed75de858cea95a249b6cf8ea0e6ee1e97e42",
-    "date": "2026-12-22"
+    "hash": "f883eaedc7bbbf25446bf8b8b944b4d06f3c094a679e9f55a0ba01f5c43c7873",
+    "date": "2026-12-29"
   },
   "tools/standard/en/runway/index.html": {
     "hash": "f5fc0fd5111e0894d8a68db5ea6234968218a2f99b71f69b04003a095c534f1d",
@@ -1044,12 +1044,12 @@
     "date": "2026-12-22"
   },
   "tools/standard/es/adobe-firefly/index.html": {
-    "hash": "37a9f4557b08c3140d795ca59b7871878250df55bd88143b73271c6d1d8558fa",
-    "date": "2026-12-22"
+    "hash": "80c4b05dd666be2a8627352235d4711d40ff5e6baefaaf13e5b10cd63b4420bf",
+    "date": "2026-12-29"
   },
   "tools/standard/es/adobe-firefly/tutoriels/index.html": {
-    "hash": "0a81d0c11ae70a066124083900dc1f6bcf71c132d22bf72b1c5a85f61fbb9927",
-    "date": "2026-12-22"
+    "hash": "f86826a44c6196689b20033a233c58f0251fe05d21f6b1de06ca52d1def218ef",
+    "date": "2026-12-29"
   },
   "tools/standard/es/ai-character-swap/index.html": {
     "hash": "e089c9ec7629da2e36b0f42c25de60a468ba37043da4d53b7733fb6aabbd116e",
@@ -1188,12 +1188,12 @@
     "date": "2026-12-22"
   },
   "tools/standard/es/freepik-ai/index.html": {
-    "hash": "15b5ef971aac3a8535886c2d05f16c7eeb4d69bc2ce2793d5ed5f9f215b40603",
-    "date": "2026-12-22"
+    "hash": "aba0bd7bc08cd99c6a835cb59382a494544f15d879635dd1f912c9c13d3b735a",
+    "date": "2026-12-29"
   },
   "tools/standard/es/freepik-ai/tutoriels/index.html": {
-    "hash": "9d494c2cb88ce399182cc1ff7c8c9c91b9dc139c3203eebaa271b29491bc325c",
-    "date": "2026-12-22"
+    "hash": "060f15fc8ed7d2309e2602ffea858dd83e52e85231a4bb5551c0113c10da563f",
+    "date": "2026-12-29"
   },
   "tools/standard/es/genspark/index.html": {
     "hash": "0afce7dda868c8ece729a8b95853ff0214bc38a923fcb1b1938c6b4a57201130",
@@ -1231,13 +1231,13 @@
     "hash": "781c1d5609ca149492ef2961d4629b8eac459337287fda1e8a78f38745be99bd",
     "date": "2026-12-22"
   },
-  "tools/standard/es/ideograma/index.html": {
-    "hash": "249cc5e2763b8b94addc60ced94db64eda06038eec03f742936dd02125939b72",
-    "date": "2026-12-22"
+  "tools/standard/es/ideogram/index.html": {
+    "hash": "e1c6bb4c4aa44c1879c7bad9b9006aacccea93df3882fac5daed02770468af17",
+    "date": "2026-12-29"
   },
-  "tools/standard/es/ideograma/tutoriels/index.html": {
-    "hash": "098cdd7430d28393e928bc633c22417264ef93fb8e6ebd146ba2f5c8edbff7de",
-    "date": "2026-12-22"
+  "tools/standard/es/ideogram/tutoriels/index.html": {
+    "hash": "c9caff815c00ebaa47a3054c2d9ee059128dd4add8b7753a96f0989a475dcaeb",
+    "date": "2026-12-29"
   },
   "tools/standard/es/ingresos-scout/index.html": {
     "hash": "cf8e474deeffa63e55a9644222a874cabfc87a3fc44fa2bf96cc2ad2718293fe",
@@ -1292,12 +1292,12 @@
     "date": "2026-12-22"
   },
   "tools/standard/es/leonardo-ai/index.html": {
-    "hash": "7ffe9c2586b3985c02d669561fbea884dad16d056e642ff4a79199a0dd2ad1e2",
-    "date": "2026-12-22"
+    "hash": "89c0b455de9f53b26532f2d5308fa407de3b095ff162dfa0f40803d67bc6960e",
+    "date": "2026-12-29"
   },
   "tools/standard/es/leonardo-ai/tutoriels/index.html": {
-    "hash": "a8f36d5ff8e34131c497bbc9b10fd630196d42e7e771268f849d67190a34ab29",
-    "date": "2026-12-22"
+    "hash": "ba08c12af2ccc766eaec32f426b7fe571fea5a622b17d58e3a3d5873fa2d6ef8",
+    "date": "2026-12-29"
   },
   "tools/standard/es/letterdrop/index.html": {
     "hash": "10a13dfcb6f2a67543b92709fd1d4457dfdc0198f0cb64e202fee3db085a9a84",
@@ -1306,6 +1306,14 @@
   "tools/standard/es/letterdrop/tutoriels/index.html": {
     "hash": "0e0555ef8c01b793d5cb174bc1bbba3fe9de06ef7af530b455f6be89b5e1e477",
     "date": "2026-12-22"
+  },
+  "tools/standard/es/looka/index.html": {
+    "hash": "5ca671f0b973a93b54be0c544dfd77c23b194b36100900b0d821f3def8d4c26f",
+    "date": "2026-12-29"
+  },
+  "tools/standard/es/looka/tutoriels/index.html": {
+    "hash": "f65bc3a09dd79b3c63e8553825f86d3085e7264eee5ff23093e9d5ce3c67bc57",
+    "date": "2026-12-29"
   },
   "tools/standard/es/mangatranslate/index.html": {
     "hash": "ca009e458794b4673c028008e8deae53d5d7974c4fd17274da0ede21da5146d0",
@@ -1337,14 +1345,6 @@
   },
   "tools/standard/es/microsoft-designer/tutoriels/index.html": {
     "hash": "532495d085fe4636d73cbccce243fdfb4f972033711fd1d67a9fa1cb58fb8851",
-    "date": "2026-12-22"
-  },
-  "tools/standard/es/mira/index.html": {
-    "hash": "ed17cbf9f9d6726fe8ae65985fa22710d46a90bae5a58449491ac6c772a7f7a3",
-    "date": "2026-12-22"
-  },
-  "tools/standard/es/mira/tutoriels/index.html": {
-    "hash": "3cef1fd1c76667cba61b677db3c29e4b9d5ed93923145e1b4bb3e51033e2e1a0",
     "date": "2026-12-22"
   },
   "tools/standard/es/mutiny/index.html": {
@@ -1452,12 +1452,12 @@
     "date": "2026-12-24"
   },
   "tools/standard/es/recraft/index.html": {
-    "hash": "bdcd0ca80ff0178c52910d02dafd216faae3a15937a3fe1c68c5fe4f1f696d34",
-    "date": "2026-12-22"
+    "hash": "5af4576bad61595ebfe1d3110200363fc76ea83cbefbfc83d8d5d2025030184c",
+    "date": "2026-12-29"
   },
   "tools/standard/es/recraft/tutoriels/index.html": {
-    "hash": "a4198e2b00c3ce7cf0c282be2f462ef038703eae34e15c45eaf9daed682ed8ae",
-    "date": "2026-12-22"
+    "hash": "9b5eaf0edcb361ba7a8bb4547c4573a4377e599e8a763d201ae6dec43a68c2d4",
+    "date": "2026-12-29"
   },
   "tools/standard/es/runway/index.html": {
     "hash": "d1d897fcbc77eea2558c036fa728d56f7c0230aa0d277c58d326a6e328e8e510",
@@ -1640,12 +1640,12 @@
     "date": "2026-12-22"
   },
   "tools/standard/fr/adobe-firefly/index.html": {
-    "hash": "893e1f0f82dc09f6ea5e7dddf78ba82d4d5d2c40688184da844bada5a270c9af",
-    "date": "2026-12-22"
+    "hash": "c4b6c66bcce58f2ce559db205279a992bc1ca63399196b351fa2871ea9a5b29a",
+    "date": "2026-12-29"
   },
   "tools/standard/fr/adobe-firefly/tutoriels/index.html": {
-    "hash": "d688ea00d61cee6d5e289309cf26bea2d3a8f9c891b8ccba67fba85413529405",
-    "date": "2026-12-22"
+    "hash": "c73a7f103534ca91909003dfff66886ceed8deab13338c9e3cb6ce34db9c7b34",
+    "date": "2026-12-29"
   },
   "tools/standard/fr/ai-character-swap/index.html": {
     "hash": "57db10b3474538bd20d937e65c7dbc2b1d0e804b516d265320505e8d41b1f2d3",
@@ -1768,12 +1768,12 @@
     "date": "2026-12-22"
   },
   "tools/standard/fr/freepik-ai/index.html": {
-    "hash": "5e7419540542fd56b0e68abb7596476e985d8671af00de192167e774c364ec1f",
-    "date": "2026-12-22"
+    "hash": "e4bbdabf65533404975d2f4b69263cb04f27c96a6c104818e25897b6d1c9be75",
+    "date": "2026-12-29"
   },
   "tools/standard/fr/freepik-ai/tutoriels/index.html": {
-    "hash": "ac82dea84fea1db7e4eca93daa32eeed20302f9ebc0e7653b403c162add0c5e6",
-    "date": "2026-12-22"
+    "hash": "19bd059324b36f4bf1b5caa8dbeb525bb3bbcdaa4f6cd0f69d5933700e4e9c0f",
+    "date": "2026-12-29"
   },
   "tools/standard/fr/genspark/index.html": {
     "hash": "1b652a59b739ba8cda420559c8c49419f3fb4d4260c52078bcfb4df8b6efde5a",
@@ -1812,12 +1812,12 @@
     "date": "2026-12-22"
   },
   "tools/standard/fr/ideogram/index.html": {
-    "hash": "f9a871e594b2c8ccba4cd5f30a3220782b3f11d33409c09baa34fe9a4e46ff47",
-    "date": "2026-12-22"
+    "hash": "3c09bf921e3e1d51b815e7c834c46cd6458993a66ac8d18c9177d006fd4faa62",
+    "date": "2026-12-29"
   },
   "tools/standard/fr/ideogram/tutoriels/index.html": {
-    "hash": "ec86437bad4e0d6621acafe434162f8cd0c90b8c5cc26eda0420a7d382b77556",
-    "date": "2026-12-22"
+    "hash": "f4c9c35dd69517efec14b79286beb2b1b0b3c42019c1182dd9a0810fadcb41d8",
+    "date": "2026-12-29"
   },
   "tools/standard/fr/izotope-rx/index.html": {
     "hash": "09b4133f6c00e69ef5aff6a9c33107d24abff719179e09cf1e1e2a18178b0b60",
@@ -1860,12 +1860,12 @@
     "date": "2026-12-22"
   },
   "tools/standard/fr/leonardo-ai/index.html": {
-    "hash": "05afeb4fd688408444759d12cc7467c3a6e0a69b9733ec46f8543a8400311b94",
-    "date": "2026-12-22"
+    "hash": "51676ca335869724333e91f016dc778a75060d5bd1c6b1bff9f8f49e84d0edc2",
+    "date": "2026-12-29"
   },
   "tools/standard/fr/leonardo-ai/tutoriels/index.html": {
-    "hash": "e49eaa1908c311e7ec3343f5ce47ee47eb61679f790f81b9afc601e18e21a79c",
-    "date": "2026-12-22"
+    "hash": "7dc04280b05cd108434df908b789f3e662a039484343e8460c967397334a6a2a",
+    "date": "2026-12-29"
   },
   "tools/standard/fr/letterdrop/index.html": {
     "hash": "16bb01fa3ee2395a0a9690658ba68b122af7a329f39340fd5e9011e6a2dbfd4c",
@@ -1876,12 +1876,12 @@
     "date": "2026-12-22"
   },
   "tools/standard/fr/looka/index.html": {
-    "hash": "048145aea03a48c7036cec118c86f309bd6cae7f0681844fb2b239602c237edd",
-    "date": "2026-12-22"
+    "hash": "5e66dbcbab8ea095d71b2defdb85d4d856a2312520de83c1eaeb235fc26c0dd0",
+    "date": "2026-12-29"
   },
   "tools/standard/fr/looka/tutoriels/index.html": {
-    "hash": "533501e1cc6fb567cbc41ceb6e231a4eda080d6aa4f7d7c368930a73f00d98dc",
-    "date": "2026-12-22"
+    "hash": "be9825349221f9ac3660d8fa924356336b86bf0b2e36aa4d7167285c42232c49",
+    "date": "2026-12-29"
   },
   "tools/standard/fr/lovable/index.html": {
     "hash": "a2e70a8653cbbd05ee87a1a4ee0000cfe3935113f65af9fff10948553e58655a",
@@ -2032,12 +2032,12 @@
     "date": "2026-12-24"
   },
   "tools/standard/fr/recraft/index.html": {
-    "hash": "5d3c37bf7b7f57bc40619d3d0b252b245e7211c4dd7b3e432748e9782fc29d23",
-    "date": "2026-12-22"
+    "hash": "9f1f983fd84b21137a29aec1aa842534a61d139fed84cb5a3927e37e93c5c2d3",
+    "date": "2026-12-29"
   },
   "tools/standard/fr/recraft/tutoriels/index.html": {
-    "hash": "db0095c6d82ea7ddb85e6615b175e708e1bda60f9738fceafd26bbd9fa6192d0",
-    "date": "2026-12-22"
+    "hash": "cb5e9f255e45d8cf60dbe81c7edefc9f91ebeeea8df1e52a6d8c17356ce8a01e",
+    "date": "2026-12-29"
   },
   "tools/standard/fr/revenue-scout/index.html": {
     "hash": "bacdda654c6c7e5a4f48a0a80e41f9247f1f4e39f92e35e7d27b9a1705c1e348",
@@ -2776,16 +2776,16 @@
     "date": "2026-12-20"
   },
   "glossaire/api/en/index.html": {
-    "hash": "7d85c6e178aa5b9cc27da9b6305c3b28ebf7294f418cb2c80c17399d463622d5",
-    "date": "2026-12-22"
+    "hash": "7ad4d2df008785039917ac77e4763445fd93b1a0a1ac1a83f30b4c1abfb2ab21",
+    "date": "2026-12-29"
   },
   "glossaire/api/es/index.html": {
-    "hash": "d053a76c19f03647a70b01cfa8a8c6c55c0b53bb4acadc737c7fec51fc87fb31",
-    "date": "2026-12-22"
+    "hash": "778774929937509cd19236a9b0052c1a59935d8e512a0fcfe605aa663d702c96",
+    "date": "2026-12-29"
   },
   "glossaire/api/index.html": {
-    "hash": "787ffe7b023063f128850e7f10711596083a98f61f39e77f3b42130f8ca93eea",
-    "date": "2026-12-22"
+    "hash": "a0b98e577c8eac87d68fc9f51dd30e7e0139fe84c9f1a2617c3c06417b00eccd",
+    "date": "2026-12-29"
   },
   "glossaire/apprentissage-automatique/en/index.html": {
     "hash": "6621ffaa906604756e492d9f0e3bdd207f405dccdc364a8deec88466c1e4e7f4",
@@ -2800,40 +2800,40 @@
     "date": "2026-12-20"
   },
   "glossaire/apprentissage-profond/en/index.html": {
-    "hash": "c0d3e7ed8a9e90b7abd96488ccc0bb9151d3f18aabb6a838553c94af6d156ea6",
-    "date": "2026-12-22"
+    "hash": "4159ddb2171dada08be9882cfc122a3498f0dc1ad0ef797db36cf3297c8011cc",
+    "date": "2026-12-29"
   },
   "glossaire/apprentissage-profond/es/index.html": {
-    "hash": "bebc638042a2abac1d52612a56b43f876cc389968cd1476906f4770182e5907b",
-    "date": "2026-12-22"
+    "hash": "81fc03c15b52444ada2e23545fef7a869ab63570a3b56dc75d75f6f0176f15a5",
+    "date": "2026-12-29"
   },
   "glossaire/apprentissage-profond/index.html": {
-    "hash": "f30c7789e64e760b062271b9c93284ad602333e29a9dd3d10f1ec281fa110e48",
-    "date": "2026-12-22"
+    "hash": "77de6a35c76158af7431c524d54e5a47f8cfe52310ca09a3582352c80f2a8607",
+    "date": "2026-12-29"
   },
   "glossaire/chatbot/en/index.html": {
-    "hash": "22e5b0a4d325a02f445ea6c6ba3662664d25e2158482c3c96d81948e6d76045a",
-    "date": "2026-12-24"
+    "hash": "2bd348c85ddd047062e1c8e39bd1ce3fd1db11ba763399963c0ee15725f7decd",
+    "date": "2026-12-29"
   },
   "glossaire/chatbot/es/index.html": {
-    "hash": "95f105ff9a8c7d2437d9a84b109c11c39b2c1511bba521f18d5d1beb50d7c85f",
-    "date": "2026-12-24"
+    "hash": "01f84045c0d5919f9dcffd056d6490fc3f9302476491498ddf13bef70daed1c3",
+    "date": "2026-12-29"
   },
   "glossaire/chatbot/index.html": {
-    "hash": "335409940a677058c5bd9238fd9aee2154a6fb1c8c0c8294fe017ccdc8d9d7e3",
-    "date": "2026-12-24"
+    "hash": "02e127ead6bd9d9dbe48072181102b67390b29fbf10c546c84bccfe3f05e9429",
+    "date": "2026-12-29"
   },
   "glossaire/contenu-genere-par-ia/en/index.html": {
-    "hash": "acf805f5bcd81b1554bf328496bd85f9106c7646e97a187b70c5806e8dc68999",
-    "date": "2026-12-22"
+    "hash": "3e5dbfcb64e4626414c62c91e3be91cc360586e2049280d39886f95bf5f13f9a",
+    "date": "2026-12-29"
   },
   "glossaire/contenu-genere-par-ia/es/index.html": {
-    "hash": "34885b3c8fb157554091597a0be633ab54d6a7fee3d986adc6f6c51f13205cb7",
-    "date": "2026-12-22"
+    "hash": "ce9fee8e00ad1634655d3f30a4028c04606d52d08cea9c09e038b4e71f99b6e3",
+    "date": "2026-12-29"
   },
   "glossaire/contenu-genere-par-ia/index.html": {
-    "hash": "259b8a2114cefc08e840a1acdce33b24f1d934d58d19663002a07f03e5a4f32b",
-    "date": "2026-12-22"
+    "hash": "74aeaadaa1588334e09cb3c177cd161ac760ee88d9585da3880da764edc8b0e8",
+    "date": "2026-12-29"
   },
   "glossaire/fine-tuning/en/index.html": {
     "hash": "8262b794f5859c993c700f201d1345af6e34967dc5ab4d2ea608b9441a6edaf2",
@@ -2848,68 +2848,68 @@
     "date": "2026-12-20"
   },
   "glossaire/geo-generative-engine/en/index.html": {
-    "hash": "e93cd70954fc3c7b9ea200049753138a4db54a4c811565d0f833d7d8a11246c8",
-    "date": "2026-12-24"
+    "hash": "2dd983861b8a4597d5766c9212daf70e56e58dbb976c590cf16d4239b5120ef2",
+    "date": "2026-12-29"
   },
   "glossaire/geo-generative-engine/es/index.html": {
-    "hash": "4fa148bf6ef87ecac56a7c51edee10d879b30c47534b277a5482f62155a0500d",
-    "date": "2026-12-24"
+    "hash": "12575ed6e9a7f871785c0f6567176b00cc39a79663dd55d05f59b5a5b1e76316",
+    "date": "2026-12-29"
   },
   "glossaire/geo-generative-engine/index.html": {
-    "hash": "9ac68ad6f47ac0ca00a63bbebbc31ce721433d4b427261e3a23dd079944ba750",
-    "date": "2026-12-24"
+    "hash": "f40c743190b5ad5bb0d7b97d84234a5838be0963e6b4f6be91bfe260ff7ce6d0",
+    "date": "2026-12-29"
   },
   "glossaire/gpt/en/index.html": {
-    "hash": "1cbc44c8975f5f5273119ab2cdd78005835bf874e5acc16b1c913cd8c16e3199",
-    "date": "2026-12-24"
+    "hash": "1e62db3f272cd1aebaf2b3822b5c3b7fe0b9b9ab44c8c2b91146b8aa892f2eb8",
+    "date": "2026-12-29"
   },
   "glossaire/gpt/es/index.html": {
-    "hash": "397f8b7cb10d68cc7853a468eb2fc6c511395fed2d75f804cfb2c3aacb75d88a",
-    "date": "2026-12-24"
+    "hash": "e50280d386a1d4f85905d60f05c07bd846d88692b4a5f993237e90033237ca4e",
+    "date": "2026-12-29"
   },
   "glossaire/gpt/index.html": {
-    "hash": "b44b9ec7eec3830209805bd810131899df41e681b8968454ae9b84e8eb7952a7",
-    "date": "2026-12-24"
+    "hash": "41cdc338431de8f77da02284b5c1963e112f1556ed332503e38c7a513471c6e6",
+    "date": "2026-12-29"
   },
   "glossaire/hallucination/en/index.html": {
-    "hash": "c6bb8242fbc6624129fdc93b075894421436402e8bb0a14d8c4840f002ce038a",
-    "date": "2026-12-24"
+    "hash": "7826d059a862b39b999e1776775663dde92bf3880fda45d469afcc072cdb0eb8",
+    "date": "2026-12-29"
   },
   "glossaire/hallucination/es/index.html": {
-    "hash": "0ecf9c51a5ce44eaa9e78a9e9812309a10ec206003d0a82808385ad9337e4932",
-    "date": "2026-12-24"
+    "hash": "b9fd636d4f78f648309662ea9c7c5a46690b21bfe2391e23d76ac909058d2fe4",
+    "date": "2026-12-29"
   },
   "glossaire/hallucination/index.html": {
-    "hash": "ce23aebbb58d2736d4d1f2b5ed7cf10cb34209cbc3bb66d706909e8475637752",
-    "date": "2026-12-24"
+    "hash": "c1964f9023385b06c7ad2d01e67dfa027c8eca295a3e712dd5d5f4093c07e0e4",
+    "date": "2026-12-29"
   },
   "glossaire/ia-generative/en/index.html": {
-    "hash": "d0ebfbcd0da17609aa912bae019c8da63d13a2e59eef972067d7ac977240f25a",
-    "date": "2026-12-24"
+    "hash": "f83bc9b819c08c97b816e9d8e6393d215a0b938298dc5fadbe11e1d49e0bf6f7",
+    "date": "2026-12-29"
   },
   "glossaire/ia-generative/es/index.html": {
-    "hash": "3d2635699b0ce09c8b5d661d68159473171df3df561d0d108d53208bb1b3ce1c",
-    "date": "2026-12-24"
+    "hash": "fbf6a676577e511814daef6ee3f2c98da7493021baf1f09461912c077f12e1a1",
+    "date": "2026-12-29"
   },
   "glossaire/ia-generative/index.html": {
-    "hash": "7842b6aa8f8a7f8d6f83f514fbe8689219019bc6ab9b67bcc6885f8d962c95bc",
-    "date": "2026-12-24"
+    "hash": "41272ec77230eef23df4e00a84551e1f8a9935570144cc90b91568fe32fecbdc",
+    "date": "2026-12-29"
   },
   "glossaire/index.html": {
-    "hash": "dfa818e1ae47126e9cefca3c24167f74294dea17316beda3f99fdefc9230e700",
-    "date": "2026-12-24"
+    "hash": "e8444af28d1d6c0565c46187b7768a03165a518e7d30b378ae788d7c2a02fe22",
+    "date": "2026-12-29"
   },
   "glossaire/prompt-engineering/en/index.html": {
-    "hash": "0c29f2739ab7b2353a17774a2034bc81afd9ac007444fdce773e252e6fad5bec",
-    "date": "2026-12-22"
+    "hash": "dcd12a64d4c727f0e16badc0963c585dda8bdc5d38ccd570c69176c2b0e5ffbb",
+    "date": "2026-12-29"
   },
   "glossaire/prompt-engineering/es/index.html": {
-    "hash": "907ac23008de42686b022c5641af5fb7474c6c72bcfd058a56ae56390080efe5",
-    "date": "2026-12-22"
+    "hash": "79427b802dfca3587f02b9344a462de364b16687bf778b428c27a7b4af594506",
+    "date": "2026-12-29"
   },
   "glossaire/prompt-engineering/index.html": {
-    "hash": "68ab6142d318f05b53d00ef053f5d432b7e7be3167e59f04c9bafd7790e97c99",
-    "date": "2026-12-22"
+    "hash": "909d2f7684b7cf493fc5796e50790d7432e9b4f89d23af78f6edd67670fb6c44",
+    "date": "2026-12-29"
   },
   "glossaire/rag-retrieval/en/index.html": {
     "hash": "ed9527c96a8edbe89777683923ee8da8113359d00d3f18af30f0008d39259e2a",
@@ -2948,43 +2948,43 @@
     "date": "2026-12-22"
   },
   "glossaire/zero-shot-prompting/en/index.html": {
-    "hash": "e4dd227a07165f04da38f54596939b539c062d5854cd4d3302926d748c4017f2",
-    "date": "2026-12-22"
+    "hash": "1f481230fc3b38239d2d03bfaa373148f3de884802611fd3b65708b2a6614349",
+    "date": "2026-12-29"
   },
   "glossaire/zero-shot-prompting/es/index.html": {
-    "hash": "038a8eb188db9168bbe0204e8cc8b2fd4958c17d7bb9d48bc3d6e433c855fef6",
-    "date": "2026-12-22"
+    "hash": "6f89fed7ba085d0d9be2e48460ce83128e19dd34d16f42476be7358c366c8354",
+    "date": "2026-12-29"
   },
   "glossaire/zero-shot-prompting/index.html": {
-    "hash": "6e7cfb82108832263835608807b91b39d55d38d650f22325ed5e2311848fe420",
-    "date": "2026-12-22"
+    "hash": "1cee4bc2068848557a2401b1893867cabff1415624f867bd79e5d35c8974a0bb",
+    "date": "2026-12-29"
   },
   "categorie/en/ai-humanizer/index.html": {
     "hash": "509b59398dc3046c0ae4376d8c4e21095c5e53e410743f1a5cae833826cca5ac",
     "date": "2026-12-26"
   },
   "categorie/en/ai-image-and-video-detection/index.html": {
-    "hash": "3df15014a7ac76c1d6a9523d17fd2c25edbf3fbb5db9807ca19667d7a78790fb",
+    "hash": "dc70c16945d6c3e30975b4fb19b45363c88b62ffab448282246f4bb24d601acc",
     "date": "2026-12-29"
   },
   "categorie/en/ai-text-detection-humanization/index.html": {
-    "hash": "ec15d3b3c581fa8fb982fa7995114307e774f8b79ef729fdd421b7b283760709",
+    "hash": "c794994140ad470892658b2db10c8f58b1d081362e53de5f7c77671aae2b3e55",
     "date": "2026-12-29"
   },
   "categorie/en/audio-music/index.html": {
-    "hash": "2c9a1f709da9287ddd38f6cb0e9022c2b459569da078aa7de4566e44ae2e7d55",
+    "hash": "952258643d9b1e4e37f0291261bcd07a701f098efae83827f959c05c8f54e71d",
     "date": "2026-12-29"
   },
   "categorie/en/autonomous-ai-agents/index.html": {
-    "hash": "1ef44030045351974e50ef56e489d21c397d8a6f0cf5c83af2d9f5f78d9c103b",
+    "hash": "b787d2b77898d948d09f792567f3ce2431f5655596597cd4a57ddfe64503c2f3",
     "date": "2026-12-29"
   },
   "categorie/en/content/index.html": {
-    "hash": "e733cd3a633be67584ca621d639bb054391a861eb994bd6ec6ed7ee9f0a15f92",
+    "hash": "ce02ae5623fe31246f2d40f514f9af6c3c2d5a1bc52330557316d01c6a8bb288",
     "date": "2026-12-29"
   },
   "categorie/en/data/index.html": {
-    "hash": "327bfef8356a682be844f3ca16ebd6b9c3861d4d8f8ff86fefde82487dbe0ef0",
+    "hash": "fde29d9b2366a06425608bd63c3b54f6f6b6a8364904de90dd37b7e907f14fe6",
     "date": "2026-12-29"
   },
   "categorie/en/developpement/index.html": {
@@ -3004,31 +3004,31 @@
     "date": "2026-12-23"
   },
   "categorie/en/finance-investing/index.html": {
-    "hash": "d3f017cfa94f94ab5c67f1ea5f26d0dab639bce05e9503c2cdc65129a8eab4cc",
+    "hash": "e724365f7f0bbb06d23416667704ae6e2b4da1bd95967551defe416ef2a10c06",
     "date": "2026-12-29"
   },
   "categorie/en/health/index.html": {
-    "hash": "14146730126e19086873fe564ef0f78c0cb454da53d73033b034e6d65693e31a",
+    "hash": "833032917bd0db251fef5fe504c5ca6a2ef90b94d9fc798f7e0b6b14edd8a3de",
     "date": "2026-12-29"
   },
   "categorie/en/ia-assistants-and-research/index.html": {
-    "hash": "7496dd8982430d178e7c359ddc9ea404a13c886beaade029042023ac0cc27b09",
+    "hash": "a01c657b4b93c86deac84da2ffad1d173b47f73be8b676efce72c3620dccf3e8",
     "date": "2026-12-29"
   },
   "categorie/en/images-and-design/index.html": {
-    "hash": "3bb2de91ba20787293f095a3137bfc9267348c616ee2026a4d392a486a768f28",
+    "hash": "e5f290862ba8ec71a7abb391bdb97afda8d890d4ce3146fa8eeecbbda23f90df",
     "date": "2026-12-29"
   },
   "categorie/en/index.html": {
-    "hash": "f526426418707b670666d1b0a8b35290daba7169805942c37dfcd667d0f5f276",
+    "hash": "7b92d9623b6227ada5397ea3445c8bcfe48b72d6e641bf110d193d10bfe79522",
     "date": "2026-12-29"
   },
   "categorie/en/introduction/index.html": {
-    "hash": "43163da6d98e7509b4c6a26cde222436b1015df0ddbdf1484a6af3b0b6acf479",
+    "hash": "4655503a5019992ae661c40e8c1559d7a30ccc641ce37a98776d92ebafdea843",
     "date": "2026-12-29"
   },
   "categorie/en/legal/index.html": {
-    "hash": "6e9b21d1bbb000ef277072768fb278ebbfea2f9e8d1d7437cba7941ae567251e",
+    "hash": "c2b507fe442a69ec46c22100393efca7e92fdeca776c12a3b20909d4fc563459",
     "date": "2026-12-29"
   },
   "categorie/en/productivite-et-travail/index.html": {
@@ -3036,55 +3036,55 @@
     "date": "2026-11-26"
   },
   "categorie/en/productivity-studies-and-translation/index.html": {
-    "hash": "0a827c22bbb77806d64e7fe764ea0bc57c15301d1146a81e5a557b0f7ff7e91d",
+    "hash": "510295a03ef1707920d733f523b3d0b02523d982c4866f058d498428568d3c6d",
     "date": "2026-12-29"
   },
   "categorie/en/programming-and-creating-applications/index.html": {
-    "hash": "f2ebc5d2e550b799988b43f5afc71ad9c8298fe6fafb84fd35ae4509a942c144",
+    "hash": "783dd495eb24c7e43a3203f39b81a36179f5f4b1f96264c752824aafdf3ccdc4",
     "date": "2026-12-29"
   },
   "categorie/en/seo/index.html": {
-    "hash": "51c6d4672c3f98da20c7df4a559adce4d22ca70f8e39fac580c753a645de48f1",
+    "hash": "f4fe6cfb0e272b3127f822f7dda647b956e40554dc06ba88e23908fb7a5d2dde",
     "date": "2026-12-29"
   },
   "categorie/en/text/index.html": {
-    "hash": "9e88b1f7077073c2307f873e6d7eef507a531df1c7daf419e5afe622185e6086",
+    "hash": "b8ff9a78171a726f1d337670a4fc7b50b24ccd75b7f07a564d2827f01b639736",
     "date": "2026-12-29"
   },
   "categorie/en/trading-crypto/index.html": {
-    "hash": "71e756fc7b6636fdd667bd28f231aee83af4365d9d2acafe2f4e4bae9913ce6b",
+    "hash": "d12c48852f6e3597c22689f00b3d0d2fbba139abfc4c43f0bab032db8149f3f8",
     "date": "2026-12-29"
   },
   "categorie/en/video-and-animation/index.html": {
-    "hash": "163c5e3a94c8798f31b35cc006888bc21001da8dce47163035bbd7d5708f1122",
+    "hash": "2a657c17fd58e484cda5ac214ff6662ecbe9980d45c2d9a34a0eb991664207a2",
     "date": "2026-12-29"
   },
   "categorie/en/writing-and-marketing/index.html": {
-    "hash": "ca52ed296d65a6c4fcacac4fe82d884db6d610afad60c7905128541ee5cc3e86",
+    "hash": "8143ad1e20d762ae6cc6d716fd75513fc79d0c5c106ed5e33418c4ff36b493ca",
     "date": "2026-12-29"
   },
   "categorie/es/agentes-de-ia-autonomos/index.html": {
-    "hash": "140a333795718c5f25a0422754c69976b6e93a397ada0212eb1c105da1450d60",
+    "hash": "c962863324742940d3bf31e27007efc350ff61bba98135f22e69a0c5a76dbf4d",
     "date": "2026-12-29"
   },
   "categorie/es/asistentes-ia-e-investigacion/index.html": {
-    "hash": "075760eefdc2277c7f55e3ed847900374ff86802944ad92d403c2a0822da8fa1",
+    "hash": "fa69beafac54a3b8d32a7898a666aff5a74962ef14c66b19524cc7b36ceead16",
     "date": "2026-12-29"
   },
   "categorie/es/audio-musica/index.html": {
-    "hash": "4eccc9e83f362032cb8f896e39ef33b97d1c30e3b619e9d1dcc19d3b5bc07246",
+    "hash": "0a54ca296b71e7c1b52bb09a4562959dfb8fa92441df5b8d10cc1bc1bdf0d988",
     "date": "2026-12-29"
   },
   "categorie/es/datos/index.html": {
-    "hash": "42ab434ab57836543831954077c5ce857e3469e69772568c2ea706754bc62408",
+    "hash": "66ff7584aea1213ffb51d8e9d18297617e750edf4193f2dc65ea7b56fc4c812a",
     "date": "2026-12-29"
   },
   "categorie/es/deteccion-de-imagenes-y-videos-ia/index.html": {
-    "hash": "4048c26f105ea12087265467626115721fdaa41b34a93980ba8dbd5b74245d14",
+    "hash": "30680cdcb63fa4b2a4860de68de8643cda38e90f9a23c6f80f9783a5f50c7833",
     "date": "2026-12-29"
   },
   "categorie/es/deteccion-y-humanizacion-de-textos-con-ia/index.html": {
-    "hash": "a63157288adad1b70b1a3009ac4e648712325e777f9b7ca86240f4a3821e5a50",
+    "hash": "f5ab6729c2eb1e9ace85e31c2869bcfecb318aec83a708e327b1126c11c2e81d",
     "date": "2026-12-29"
   },
   "categorie/es/developpement/index.html": {
@@ -3104,7 +3104,7 @@
     "date": "2026-12-23"
   },
   "categorie/es/finanzas-e-inversion/index.html": {
-    "hash": "2fdf428aa568393e4e28cba61e3461d48d3cf617d771e17bfeb7435dbcc7f242",
+    "hash": "51d987c0cb5bff8ed811f013fb0851e0ca07f6cb6f78f88ffa5b76dfec6298ed",
     "date": "2026-12-29"
   },
   "categorie/es/humanizador-de-ia/index.html": {
@@ -3116,27 +3116,27 @@
     "date": "2026-12-10"
   },
   "categorie/es/imagenes-y-diseno/index.html": {
-    "hash": "0481dcb48eb6dd807d7652a44e178c27f169b006e9de8197853e54a53aae40da",
+    "hash": "fcf282c766b9dfc42bc382d10f6b1e14b2882495584bf140884d7a3f8253c5fc",
     "date": "2026-12-29"
   },
   "categorie/es/index.html": {
-    "hash": "1f64fc1948effe1d02c74432db2ce806dc43b1442b3621c57e164699faa7f0bf",
+    "hash": "cbcddc69ea33d53d1f527d89cef6c2bd4dd2051465229f51b821e7e1bd58594d",
     "date": "2026-12-29"
   },
   "categorie/es/indice/index.html": {
-    "hash": "bdf6f5bdaf6a3ca437cbf1281d18e1a20fdddec4418ca6ad7ac5594266a79ac5",
+    "hash": "979c46d7d6625f754cc585aca89f7561343b128c8447239d6de531eb96bdbf8e",
     "date": "2026-12-29"
   },
   "categorie/es/introduccion/index.html": {
-    "hash": "11844a745d4d88e3251b3a67adedca24f61d7052739d9217b8ecb33beacdd786",
+    "hash": "db328f36850e586425b74ef7ac9e0ed13ce24b992dabf8c22de86b03e166bf9b",
     "date": "2026-12-29"
   },
   "categorie/es/legal/index.html": {
-    "hash": "fd4da801c4834a076c9ea01a33a71032caaaec1211f1a0dafd4f904645af735c",
+    "hash": "50a6377ada53db8f1bc78d1db0450bfba2251ad22c347259d521bd9cdc40354e",
     "date": "2026-12-29"
   },
   "categorie/es/productividad-estudios-y-traduccion/index.html": {
-    "hash": "76720ef0fe7c9f41b685bffdbff0f574b39fc057d7ca12b3e0fa72e70fa69b1c",
+    "hash": "877aa4656a9f048f868ae82281517f2223a9ebe632b2468bd73763bc90c95fab",
     "date": "2026-12-29"
   },
   "categorie/es/productivite-et-travail/index.html": {
@@ -3144,55 +3144,55 @@
     "date": "2026-11-26"
   },
   "categorie/es/programacion-y-creacion-de-aplicaciones/index.html": {
-    "hash": "565feb4ecae372bb28a1e2197348d975d11429855f92838313865b89586350db",
+    "hash": "8eacba30343874b793887091cfc0e5e5c2f2fe9e4000ff65c553ee3e26db8850",
     "date": "2026-12-29"
   },
   "categorie/es/redaccion-y-marketing/index.html": {
-    "hash": "739272df3e32081f6fce858515c882af2ae848d928120d48c840ce591f3973b3",
+    "hash": "23cba92117486012a326dae440c440382869ad7a68678a19fde6e26cc97082ed",
     "date": "2026-12-29"
   },
   "categorie/es/salud/index.html": {
-    "hash": "86bf4a47a79874b1d3287f795fff505a039bb530b4a303ddb6375eac2f09ae5b",
+    "hash": "33e94159186283a09f16b0edb0bb472e8ecff91e9dd2edffc3f4230d2750960f",
     "date": "2026-12-29"
   },
   "categorie/es/seo/index.html": {
-    "hash": "ad65f7983ebc3546ce8dc1c0cf722a608288c16ab10ec9ad425f41868c0ed459",
+    "hash": "915e4646cdcf1b770973577798bfda2e863b8b2631ad3337fef3554747c1779d",
     "date": "2026-12-29"
   },
   "categorie/es/texto/index.html": {
-    "hash": "9c3672edf928df0cb51c77343ccfc1c8f48b46fd66c3c964e6bdb1687c13cbee",
+    "hash": "12fab6e714cd59a931ff44f23512ea249459fd29c211f65092a5c80ec902c5e2",
     "date": "2026-12-29"
   },
   "categorie/es/trading-y-cripto/index.html": {
-    "hash": "0487eaf04dead28b3680aa35f54ca43191dc75000290dcb282a5a921d28de0e9",
+    "hash": "5c6ede314290a151869e4a1a6db11684951856a45d6403c129a27d44341c7fd4",
     "date": "2026-12-29"
   },
   "categorie/es/video-y-animacion/index.html": {
-    "hash": "5baf5c6c3515c5f040256fe8f236eb6c29deb15b0d5248a6f27d21a87604bdef",
+    "hash": "7074e1731f344eb77ac0195927d4aeef2cde574c1dc7e4e9ec84984eeb61956f",
     "date": "2026-12-29"
   },
   "categorie/fr/agents-ia-autonomes/index.html": {
-    "hash": "33cd4226294d2142bcd6eaf3a7ad62902e79a086b304ee187dcd3852d6dc12a5",
+    "hash": "8a8f3381c28c7309cf175b9fc0235595ca69f3763de8a5bc67b9dde62e32e903",
     "date": "2026-12-29"
   },
   "categorie/fr/assistants-ia-et-recherche/index.html": {
-    "hash": "32b882639e4c778ff624f806aa6cb67ae3ce6dca705218887bbaeee90a3b4102",
+    "hash": "425004a72f177e1078ee239b27168517dbf5bd5c716189b78f620c0db6869ad3",
     "date": "2026-12-29"
   },
   "categorie/fr/audio-musique/index.html": {
-    "hash": "db9d0115adefa7543c926d07a2406b133393858e394f3309fc2b0eaf49dc2773",
+    "hash": "8430091a5c5244ba82fbc038f9ffd193e1d9ec86f43cd0418a4fa0d458ddf6b2",
     "date": "2026-12-29"
   },
   "categorie/fr/contenu/index.html": {
-    "hash": "133501d3e1737903b4a77aaffc35727b9741443a75106e0cbb0a9fd6c93ce37c",
+    "hash": "c755e0408b0d47f642f66baec03a9593e3ca8b1e499ec7057ba5e392e1a53906",
     "date": "2026-12-29"
   },
   "categorie/fr/detection-d-images-et-videos-ia/index.html": {
-    "hash": "5da4a9ed2109dba473f9d316f28a3e7ff7cae44daa7bc75433f9c36190aaed40",
+    "hash": "23365ec92d1f876f260fbc5574271b68b96a20e7b16dc3203981629bf522e241",
     "date": "2026-12-29"
   },
   "categorie/fr/detection-et-humanisation-de-texte-ia/index.html": {
-    "hash": "7b719cc7a0e2dece7724542e1b88d9e541511c18718c0c473254c9c271764023",
+    "hash": "5498ef7ea52b8ee8e12214e4fc202cd68a24133bf395569547c95ae75e9cd007",
     "date": "2026-12-29"
   },
   "categorie/fr/developpement/index.html": {
@@ -3200,7 +3200,7 @@
     "date": "2026-12-23"
   },
   "categorie/fr/donnees/index.html": {
-    "hash": "7a01644f9eb46b480bd31ee559b78fd8d410ac868aa767e23caa2dbc3a08b27a",
+    "hash": "65ec3d99396a7920e1653899324e2e48bf31e14dbbd196a6e328530f0e44bb05",
     "date": "2026-12-29"
   },
   "categorie/fr/ecriture-creative/index.html": {
@@ -3216,7 +3216,7 @@
     "date": "2026-12-23"
   },
   "categorie/fr/finance-investissement/index.html": {
-    "hash": "b215247c458b8f4bf09f072d0cb62cec9ff459fd6b9a8aaf3c36b8cab70296f9",
+    "hash": "a8c6cf120dd190a98c495f05f5e6e46269a0cfeee21624e339218e33334455ab",
     "date": "2026-12-29"
   },
   "categorie/fr/humanisation-ia/index.html": {
@@ -3224,19 +3224,19 @@
     "date": "2026-12-26"
   },
   "categorie/fr/images-et-design/index.html": {
-    "hash": "2a78ea6691b0aa474b9e0f423c99461fcf7c0b410c92bc9b5bfbb5b15f925b45",
+    "hash": "7f1f88abf0f6ec95f20b82a53660eac0b6ef0944cfaadf7dea9b44808365b5c3",
     "date": "2026-12-29"
   },
   "categorie/fr/index.html": {
-    "hash": "e22cfdfbd12575d3116f17792813fedd9133677be0318164dd0d56dfc5733d0b",
+    "hash": "be62b57c63ec6f7f54e388ed2c4216e95a8b8d1c4903108bfb49b69e44974477",
     "date": "2026-12-29"
   },
   "categorie/fr/juridique/index.html": {
-    "hash": "e74064a4b29b1aa2d73759f8ac6baf99a23f4f3ef8bbef8a28f3908502835054",
+    "hash": "a71563755e2459ff74bb56f95a05322ac01a6e0387d5207ab72b7d9aac466354",
     "date": "2026-12-29"
   },
   "categorie/fr/presentation/index.html": {
-    "hash": "da22a14619341bda4f0bff943b8bd9e2cf7ac0517c7df952c7f7c4fb1721f56f",
+    "hash": "380bdc30d97c43a07f70e2cb31da3cdcfb64087e87a12025eb074cc0831a9a1b",
     "date": "2026-12-29"
   },
   "categorie/fr/productivite-et-travail/index.html": {
@@ -3244,39 +3244,39 @@
     "date": "2026-11-25"
   },
   "categorie/fr/productivite-etudes-et-traduction/index.html": {
-    "hash": "0d57577e633571886d8360ba1a9b9e07a4316792b9195d861b4b378d4d720159",
+    "hash": "fbc658f70e573a97507d84d0644ae0b098e7facf43848795da304de8344356a5",
     "date": "2026-12-29"
   },
   "categorie/fr/programmation-et-creation-d-applications/index.html": {
-    "hash": "a5a8612836c788217c01e844126159c06b05a790f0831332e0a1fe2be6f31e6d",
+    "hash": "02c33d358d0b50e7c54c0dca1cb3db7808e50011150530571a4e967dcedf2db2",
     "date": "2026-12-29"
   },
   "categorie/fr/redaction-et-marketing/index.html": {
-    "hash": "bf8eaa4e953f28b35dc0bbf446cc25d09d9db64f85618b9a6322e465b336f349",
+    "hash": "c64473376e1b63d083e49b9f3d69b838fdfff9eebe32e75b05ecb90b5719e8b9",
     "date": "2026-12-29"
   },
   "categorie/fr/sante/index.html": {
-    "hash": "9438cc4ce29df5ec5de4618f9976b43e8d2966c9d24201013867f754d89aa4bd",
+    "hash": "25cc4888323bc403bd2b7145c49976b136ba274a8a53ad5efa21615947913bb7",
     "date": "2026-12-29"
   },
   "categorie/fr/seo/index.html": {
-    "hash": "898211371a9987f02addcf187a0390fe07d3113b4e90c5623804ff41979422d0",
+    "hash": "00587b69d932382f9a73f6ac66782cc3b17683bfba2ccca58e80a6c1c89c12df",
     "date": "2026-12-29"
   },
   "categorie/fr/texte/index.html": {
-    "hash": "461b9ce51ea5562fb9365678077eb22bb5b5ae5af45fb43f33d31c5753194780",
+    "hash": "8381d4dc83526ea14b93f04f5a575977a126b0fcaff0fedd9c83aaa9ca60019f",
     "date": "2026-12-29"
   },
   "categorie/fr/trading-crypto/index.html": {
-    "hash": "3391fcc57968430dbf6f2ef6cff0b4a3cd20dd850c94c9273bb93d169be6e68b",
+    "hash": "9baf6bb4b28be1e72b5e83752a36e5af2cb6d1915e2707410095e2d0d7c8c941",
     "date": "2026-12-29"
   },
   "categorie/fr/video-et-animation/index.html": {
-    "hash": "90c10ac2770f91da975a04a376ea3e4f00d8132938765a9c495d2a050e4817c4",
+    "hash": "995b53b51cd93dde4493b339c52293c59e8cc591e1f3e8aae6b21d589c8ac649",
     "date": "2026-12-29"
   },
   "tutoriels/index.html": {
-    "hash": "9f758633a1cbe1988156ffbed1d7ce06443ee426dd835a560aa8dbe9a31f37ac",
+    "hash": "6e81ab680f3364a808fae8fe6eb712d6fdc800e263ffc854e003b5029953a9a2",
     "date": "2026-12-29"
   },
   "pages/qu-est-ce-que-l-api-openai/en/index.html": {

@@ -1,1 +1,181 @@
-1
+<!DOCTYPE html>
+<html lang="fr" data-static-lang>
+<head>
+<meta charset="UTF-8">
+<script src="/js/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Galerie IA — Albexia (test)</title>
+<meta name="description" content="Galerie d'œuvres générées par IA sur Albexia.">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/themes.css">
+<link rel="stylesheet" href="/css/footer.css">
+<script src="/js/consent.js" defer></script>
+<style>
+/* ── Galerie (test) : uniquement les variables du thème Albexia, aucune couleur en dur ── */
+.gal { max-width: 1200px; margin: 0 auto; padding: 32px 20px 64px; color: var(--text); }
+.gal-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:28px; }
+.gal-title { font-family: Georgia, serif; font-size: clamp(26px, 3.4vw, 36px); margin:0 0 6px; }
+.gal-lead { color: var(--text-muted); margin:0; font-size:14px; max-width:520px; }
+.gal-filters { display:flex; flex-wrap:wrap; gap:8px; }
+.gal-filter { padding:8px 16px; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--text-muted); font-size:13px; cursor:pointer; }
+.gal-filter.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+.gal-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap:22px; }
+.gal-card { position:relative; background: var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; cursor:pointer; transition: transform .25s, border-color .25s; }
+.gal-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.gal-card img { display:block; width:100%; aspect-ratio: 3 / 4; object-fit:cover; }
+.gal-card-info { padding:14px 16px; }
+.gal-card-cat { font-size:11px; text-transform:uppercase; letter-spacing:1px; color: var(--accent); }
+.gal-card-title { font-family: Georgia, serif; font-size:18px; margin:4px 0 2px; }
+.gal-card-meta { font-size:12px; color: var(--text-muted); margin:0; }
+.gal-empty { display:none; }
+.gal-modal { position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center; padding:20px; background: rgba(0,0,0,.6); }
+.gal-modal.open { display:flex; }
+.gal-modal-box { max-width:720px; width:100%; background: var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden; display:flex; flex-wrap:wrap; }
+.gal-modal-box img { width:100%; max-width:320px; object-fit:cover; }
+.gal-modal-body { padding:24px; flex:1; min-width:240px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+.gal-modal-body h3 { font-family: Georgia, serif; font-size:24px; margin:0; }
+.gal-modal-body p { color: var(--text-muted); font-size:14px; line-height:1.7; margin:0; }
+.gal-btn { padding:12px 18px; border:1px solid var(--border); border-radius:999px; background: transparent; color: var(--text); cursor:pointer; font-size:14px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo"><a href="/index.html" aria-label="Albexia" style="display:flex;text-decoration:none">
+    <svg viewBox="0 0 130 36" xmlns="http://www.w3.org/2000/svg" height="32" aria-label="Albexia">
+      <style>.poly-part{animation:buildIn 1.2s ease-out forwards;opacity:0}.logo-text{animation:fadeIn 1s ease-out 0.8s forwards;opacity:0}@keyframes buildIn{0%{opacity:0;transform:translateY(10px) scale(.8)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes fadeIn{0%{opacity:0;transform:translateX(-5px)}100%{opacity:1;transform:translateX(0)}}.part-1{animation-delay:.1s}.part-2{animation-delay:.3s}.part-3{animation-delay:.5s}</style>
+      <polygon class="poly-part part-1" points="2,10 14,32 10,32" fill="#ff6b9d"/>
+      <polygon class="poly-part part-2" points="14,2 18,12 10,12" fill="#ff6b9d" opacity="0.6"/>
+      <polygon class="poly-part part-3" points="26,10 14,32 18,32" fill="#ff6b9d"/>
+      <text class="logo-text" x="36" y="26" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#f0f0f5" letter-spacing="-0.5">Albe<tspan fill="#ff6b9d">x</tspan>ia</text>
+    </svg>
+  </a></div>
+  <div class="nav-links">
+    <a class="nav-link" href="/index.html" style="text-decoration:none;display:inline-flex;align-items:center">Accueil</a>
+    <a class="nav-link" href="/index.html#tools" style="text-decoration:none;display:inline-flex;align-items:center">Outils</a>
+    <a class="nav-link" href="/index.html#blog" style="text-decoration:none;display:inline-flex;align-items:center">Blog</a>
+  </div>
+  <button type="button" class="nav-search-btn" id="search-open" aria-label="Rechercher" data-i18n-aria-label="search.open"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="nav-profile-slot">
+    <a href="/profil.html" id="nav-profile-btn" class="nav-avatar-link" style="display:none" title="Mon profil">
+      <div class="nav-avatar" id="nav-avatar">?</div>
+    </a>
+    <a href="/profil.html" id="nav-login-btn" class="nav-link" style="display:none">Connexion</a>
+  </div>
+  <a href="/soumettre/" class="nav-cta">Soumettre un outil +</a>
+</nav>
+<div class="search-overlay" id="search-overlay" hidden role="dialog" aria-modal="true" aria-label="Recherche">
+  <form class="search-bar" id="search-form" autocomplete="off">
+    <span class="search-bar-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <input class="search-bar-input" id="search-input" type="search" placeholder="Rechercher un outil, un tutoriel, un article..." data-i18n-placeholder="search.placeholder" autocomplete="off">
+    <button type="submit" class="search-bar-go" aria-label="Rechercher" data-i18n-aria-label="search.submit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="search-bar-close" id="search-close" aria-label="Fermer" data-i18n-aria-label="search.close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </form>
+  <div class="search-results" id="search-results"></div>
+</div>
+<script type="module" src="/js/auth-nav.js"></script>
+<script type="module" src="/js/notifications.js"></script>
+<script src="/js/header.js" defer></script>
+
+<main class="gal">
+  <div class="gal-head">
+    <div>
+      <h1 class="gal-title">Galerie IA</h1>
+      <p class="gal-lead">Œuvres générées par intelligence artificielle, consultables en ligne.</p>
+    </div>
+    <div class="gal-filters" id="galFilters">
+      <button class="gal-filter active" data-filter="all">Tout</button>
+      <button class="gal-filter" data-filter="formes">Formes latentes</button>
+      <button class="gal-filter" data-filter="diffusion">Diffusion</button>
+      <button class="gal-filter" data-filter="espaces">Espaces courbes</button>
+    </div>
+  </div>
+
+  <div class="gal-grid" id="galGrid">
+    <article class="gal-card" data-cat="espaces" data-title="Courbes d’Infini" data-artist="Modèle Latent v4" data-cat-label="Espaces courbes" data-desc="Scène virtuelle générée en temps réel, sans ancrage géographique." data-img="https://placehold.co/600x800/e0f2fe/0f172a?text=Courbes+d%27Infini">
+      <img src="https://placehold.co/600x800/e0f2fe/0f172a?text=Courbes+d%27Infini" alt="Courbes d’Infini">
+      <div class="gal-card-info">
+        <span class="gal-card-cat">Espaces courbes</span>
+        <h2 class="gal-card-title">Courbes d’Infini</h2>
+        <p class="gal-card-meta">Modèle Latent v4</p>
+      </div>
+    </article>
+    <article class="gal-card" data-cat="formes" data-title="Synthèse Holographique" data-artist="NeuralFlow" data-cat-label="Formes latentes" data-desc="Filaments lumineux générés par interpolation dans l’espace latent." data-img="https://placehold.co/600x800/ede9fe/1e1b4b?text=Synthese+Holographique">
+      <img src="https://placehold.co/600x800/ede9fe/1e1b4b?text=Synthese+Holographique" alt="Synthèse Holographique">
+      <div class="gal-card-info">
+        <span class="gal-card-cat">Formes latentes</span>
+        <h2 class="gal-card-title">Synthèse Holographique</h2>
+        <p class="gal-card-meta">NeuralFlow</p>
+      </div>
+    </article>
+    <article class="gal-card" data-cat="diffusion" data-title="Mémoire Fluide" data-artist="Lumina AI" data-cat-label="Diffusion" data-desc="Composition issue d’un pipeline de diffusion guidé par le son." data-img="https://placehold.co/600x800/cffafe/083344?text=Memoire+Fluide">
+      <img src="https://placehold.co/600x800/cffafe/083344?text=Memoire+Fluide" alt="Mémoire Fluide">
+      <div class="gal-card-info">
+        <span class="gal-card-cat">Diffusion</span>
+        <h2 class="gal-card-title">Mémoire Fluide</h2>
+        <p class="gal-card-meta">Lumina AI</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<div class="gal-modal" id="galModal" role="dialog" aria-modal="true" aria-label="Détail de l’œuvre">
+  <div class="gal-modal-box">
+    <img id="galModalImg" src="" alt="">
+    <div class="gal-modal-body">
+      <div>
+        <span class="gal-card-cat" id="galModalCat"></span>
+        <h3 id="galModalTitle"></h3>
+        <p id="galModalArtist"></p>
+        <p id="galModalDesc"></p>
+      </div>
+      <button class="gal-btn" id="galModalClose" type="button">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var filtres = document.querySelectorAll('#galFilters .gal-filter');
+  var cartes = document.querySelectorAll('#galGrid .gal-card');
+  filtres.forEach(function (b) {
+    b.addEventListener('click', function () {
+      filtres.forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      var f = b.getAttribute('data-filter');
+      cartes.forEach(function (c) {
+        c.style.display = (f === 'all' || c.getAttribute('data-cat') === f) ? '' : 'none';
+      });
+    });
+  });
+  var modal = document.getElementById('galModal');
+  function fermer() { modal.classList.remove('open'); }
+  cartes.forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.getElementById('galModalImg').src = c.getAttribute('data-img');
+      document.getElementById('galModalImg').alt = c.getAttribute('data-title');
+      document.getElementById('galModalTitle').textContent = c.getAttribute('data-title');
+      document.getElementById('galModalArtist').textContent = c.getAttribute('data-artist');
+      document.getElementById('galModalCat').textContent = c.getAttribute('data-cat-label');
+      document.getElementById('galModalDesc').textContent = c.getAttribute('data-desc');
+      modal.classList.add('open');
+    });
+  });
+  document.getElementById('galModalClose').addEventListener('click', fermer);
+  modal.addEventListener('click', function (e) { if (e.target === modal) fermer(); });
+})();
+</script>
+
+<link rel="stylesheet" href="/css/footer.css">
+<footer id="site-footer">
+  <div style="text-align:center;padding:24px;font-size:13px;color:#4a4a6a;border-top:1px solid rgba(255,255,255,0.07)">
+    &copy; 2025-2026 <a href="/index.html" style="color:#a8a3ff;text-decoration:none">Albexia</a> —
+    <a href="/mentions-legales.html" style="color:#7a7a9a;text-decoration:none">Mentions légales</a> ·
+    <a href="/politique-confidentialite.html" style="color:#7a7a9a;text-decoration:none">Confidentialité</a> ·
+    <a href="/contact.html" style="color:#7a7a9a;text-decoration:none">Contact</a>
+  </div>
+</footer>
+<script src="/js/footer.js" defer></script>
+
+</body>
+</html>

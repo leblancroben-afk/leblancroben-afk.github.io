@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr" data-static-lang>
+<head>
+<meta charset="UTF-8">
+  <script src="/js/theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outils IA de Cybersécurité: SOC, XDR, Pentest, Open Source</title>
+<meta name="description" content="Outils IA de cybersécurité: détection des menaces, SOC, XDR, sécurité du code, pentest et open source.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://albexia.com/categorie/fr/cybersecurite-ia/">
+  <link rel="alternate" hreflang="fr" href="https://albexia.com/categorie/fr/cybersecurite-ia/" />
+  <link rel="alternate" hreflang="en" href="https://albexia.com/categorie/en/ai-cybersecurity/" />
+  <link rel="alternate" hreflang="es" href="https://albexia.com/categorie/es/ciberseguridad-con-ia/" />
+  <link rel="alternate" hreflang="x-default" href="https://albexia.com/categorie/fr/cybersecurite-ia/" />
+<meta property="og:title" content="Outils IA de Cybersécurité: SOC, XDR, Pentest, Open Source">
+<meta property="og:description" content="Outils IA de cybersécurité: détection des menaces, SOC, XDR, sécurité du code, pentest et open source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://albexia.com/categorie/fr/cybersecurite-ia/">
+<meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="es_ES" />
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/categorie.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Outils IA de Cybersécurité: SOC, XDR, Pentest, Open Source",
+  "description": "Outils IA de cybersécurité: détection des menaces, SOC, XDR, sécurité du code, pentest et open source.",
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://albexia.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Catégories", "item": "https://albexia.com/#tools" },
+      { "@type": "ListItem", "position": 3, "name": "Cybersécurité IA" }
+    ]
+  }
+}
+</script>
+  <link rel="stylesheet" href="/css/themes.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo"><a href="/index.html" aria-label="Albexia" style="display:flex;text-decoration:none">
+    <svg viewBox="0 0 130 36" xmlns="http://www.w3.org/2000/svg" height="32" aria-label="Albexia">
+      <style>.poly-part{animation:buildIn 1.2s ease-out forwards;opacity:0}.logo-text{animation:fadeIn 1s ease-out 0.8s forwards;opacity:0}@keyframes buildIn{0%{opacity:0;transform:translateY(10px) scale(.8)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes fadeIn{0%{opacity:0;transform:translateX(-5px)}100%{opacity:1;transform:translateX(0)}}.part-1{animation-delay:.1s}.part-2{animation-delay:.3s}.part-3{animation-delay:.5s}</style>
+      <polygon class="poly-part part-1" points="2,10 14,32 10,32" fill="#ff6b9d"/>
+      <polygon class="poly-part part-2" points="14,2 18,12 10,12" fill="#ff6b9d" opacity="0.6"/>
+      <polygon class="poly-part part-3" points="26,10 14,32 18,32" fill="#ff6b9d"/>
+      <text class="logo-text" x="36" y="26" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#f0f0f5" letter-spacing="-0.5">Albe<tspan fill="#ff6b9d">x</tspan>ia</text>
+    </svg>
+  </a></div>
+  <div class="nav-links">
+    <a class="nav-link" href="/index.html" style="text-decoration:none;display:inline-flex;align-items:center">Accueil</a>
+    <a class="nav-link" href="/index.html#tools" style="text-decoration:none;display:inline-flex;align-items:center">Outils</a>
+    <a class="nav-link" href="/index.html#blog" style="text-decoration:none;display:inline-flex;align-items:center">Blog</a>
+  </div>
+  <button type="button" class="nav-search-btn" id="search-open" aria-label="Rechercher" data-i18n-aria-label="search.open"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="nav-profile-slot">
+    <a href="/profil.html" id="nav-profile-btn" class="nav-avatar-link" style="display:none" title="Mon profil">
+      <div class="nav-avatar" id="nav-avatar">?</div>
+    </a>
+    <a href="/profil.html" id="nav-login-btn" class="nav-link" style="display:none">Connexion</a>
+  </div>
+  <a href="/soumettre/" class="nav-cta">Soumettre un outil +</a>
+</nav>
+<div class="search-overlay" id="search-overlay" hidden role="dialog" aria-modal="true" aria-label="Recherche">
+  <form class="search-bar" id="search-form" autocomplete="off">
+    <span class="search-bar-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <input class="search-bar-input" id="search-input" type="search" placeholder="Rechercher un outil, un tutoriel, un article..." data-i18n-placeholder="search.placeholder" autocomplete="off">
+    <button type="submit" class="search-bar-go" aria-label="Rechercher" data-i18n-aria-label="search.submit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="search-bar-close" id="search-close" aria-label="Fermer" data-i18n-aria-label="search.close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </form>
+  <div class="search-results" id="search-results"></div>
+</div>
+<script type="module" src="/js/auth-nav.js"></script>
+<script type="module" src="/js/notifications.js"></script>
+<script src="/js/header.js" defer></script>
+
+<main class="cat-page">
+  <div class="container">
+
+    <section class="cat-hero" style="--cat-color:#6c63ff">
+      <div class="cat-hero-main">
+        <div class="cat-hero-body">
+          <span class="cat-hero-badge">CATÉGORIE</span>
+          <h1 class="cat-hero-title">Cybersécurité IA</h1>
+          <p class="cat-hero-desc">Cette catégorie réunit des outils de cybersécurité qui s'appuient sur l'IA pour détecter les attaques en observant le comportement des postes, des réseaux et des comptes, trier et instruire les alertes à la place des analystes, repérer les failles et les secrets exposés dans le code, suivre les menaces, simuler de vraies intrusions et tester la robustesse des modèles d'IA, du service géré pour petite structure à la plateforme d'entreprise, en passant par les projets open source.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="cat-stats-bar">
+      <div class="cat-stat">
+        <span class="cat-stat-ico">★</span>
+        <div><strong>30</strong><span>Outils disponibles</span></div>
+      </div>
+      <div class="cat-stat">
+        <span class="cat-stat-ico">✦</span>
+        <div><strong>0.0</strong><span>Note moyenne</span></div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input class="search-input" id="tool-search" type="text" placeholder="Rechercher un outil Cybersécurité IA..." autocomplete="off">
+    </div>
+    <div id="tool-secondary-filters"><!-- genere par app.js --></div>
+
+    <div class="tools-grid" id="tools-grid" data-category="Cybersécurité IA">
+      <article class="tool-card" data-tool-slug="darktrace" onclick="window.location.href='http://darktrace.com'">
+        <div class="tool-head">
+          <div class="tool-ico"><img src="https://www.google.com/s2/favicons?sz=64&domain=darktrace.com" alt="Darktrace" class="tool-favicon"></div>
+          <div style="flex:1">
+            <div class="tool-name">Darktrace</div>
+            <div class="tool-cat">Cybersécurité IA</div>
+          </div>
+        </div>
+        <p class="tool-desc">Plateforme à IA adaptative qui apprend le comportement propre à votre organisation pour détecter les menaces sur réseau, cloud, e-mail et agents IA.</p>
+        <div class="tool-foot">
+          <span class="price-tag price-paid">Payant</span>
+          <span class="tool-rating-badge" data-slug="darktrace"></span>
+        </div>
+      </article>
+      <article class="tool-card" data-tool-slug="crowdstrike-charlotte-ai" onclick="window.location.href='https://crowdstrike.com/en-us/platform/charlotte-ai'">
+        <div class="tool-head">
+          <div class="tool-ico"><img src="https://www.google.com/s2/favicons?sz=64&domain=crowdstrike.com" alt="CrowdStrike Charlotte AI" class="tool-favicon"></div>
+          <div style="flex:1">
+            <div class="tool-name">CrowdStrike Charlotte AI</div>
+            <div class="tool-cat">Cybersécurité IA</div>
+          </div>
+        </div>
+        <p class="tool-desc">Analyste de sécurité agentique de la plateforme Falcon: enquêtes multi-agents, écriture de requêtes, analyse de malware et réponse encadrée.</p>
+        <div class="tool-foot">
+          <span class="price-tag price-paid">Payant</span>
+          <span class="tool-rating-badge" data-slug="crowdstrike-charlotte-ai"></span>
+        </div>
+      </article>
+      <article class="tool-card" data-tool-slug="sentinelone" onclick="window.location.href='http://sentinelone.com'">
+        <div class="tool-head">
+          <div class="tool-ico"><img src="https://www.google.com/s2/favicons?sz=64&domain=sentinelone.com" alt="SentinelOne" class="tool-favicon"></div>
+          <div style="flex:1">
+            <div class="tool-name">SentinelOne</div>
+            <div class="tool-cat">Cybersécurité IA</div>
+          </div>
+        </div>
+        <p class="tool-desc">Plateforme de sécurité native IA: protection des terminaux, identités et cloud avec IA comportementale, réponse automatisée et SOC autonome.</p>
+        <div class="tool-foot">
+          <span class="price-tag price-paid">Payant</span>
+          <span class="tool-rating-badge" data-slug="sentinelone"></span>
+        </div>
+      </article>
+      <article class="tool-card" data-tool-slug="microsoft-security-copilot" onclick="window.location.href='https://microsoft.com/security/business/ai-machine-learning/'">
+        <div class="tool-head">
+          <div class="tool-ico"><img src="https://www.google.com/s2/favicons?sz=64&domain=microsoft.com" alt="Microsoft Security Copilot" class="tool-favicon"></div>
+          <div style="flex:1">
+            <div class="tool-name">Microsoft Security Copilot</div>
+            <div class="tool-cat">Cybersécurité IA</div>
+          </div>
+        </div>
+        <p class="tool-desc">Assistant IA de sécurité intégré à Defender, Entra, Intune et Purview: résumés d'incidents, requêtes en langage naturel et agents de réponse.</p>
+        <div class="tool-foot">
+          <span class="price-tag price-paid">Payant</span>
+          <span class="tool-rating-badge" data-slug="microsoft-security-copilot"></span>
+        </div>
+      </article>
+      <article class="tool-card" data-tool-slug="cortex-xsiam-palo-alto-networks" onclick="window.location.href='http://paloaltonetworks.com/cortex/'">
+        <div class="tool-head">
+          <div class="tool-ico"><img src="https://www.google.com/s2/favicons?sz=64&domain=paloaltonetworks.com" alt="Cortex XSIAM (Palo Alto Networks)" class="tool-favicon"></div>
+          <div style="flex:1">
+            <div class="tool-name">Cortex XSIAM (Palo Alto Networks)</div>
+            <div class="tool-cat">Cybersécurité IA</div>
+          </div>
+        </div>
+        <p class="tool-desc">Plateforme SOC pilotée par l'IA qui remplace le SIEM classique: données unifiées, triage automatisé et actions de réponse guidées.</p>
+        <div class="tool-foot">
+          <span class="price-tag price-paid">Payant</span>
+          <span class="tool-rating-badge" data-slug="cortex-xsiam-palo-alto-networks"></span>
+        </div>
+      </article>
+      <article class="tool-card" data-tool-slug="vectra-ai" onclick="window.location.href='https://vectra.ai'">
+        <div class="tool-head">
+          <div class="tool-ico"><img src="https://www.google.com/s2/favicons?sz=64&domain=vectra.ai" alt="Vectra AI" class="tool-favicon"></div>
+          <div style="flex:1">
+            <div class="tool-name">Vectra AI</div>
+            <div class="tool-cat">Cybersécurité IA</div>
+          </div>
+        </div>
+        <p class="tool-desc">IA comportementale qui détecte les attaques sur réseaux, cloud et identités humaines ou non humaines, avec signaux d'attaque priorisés.</p>
+        <div class="tool-foot">
+          <span class="price-tag price-paid">Payant</span>
+          <span class="tool-rating-badge" data-slug="vectra-ai"></span>
+        </div>
+      </article>
+      <article class="tool-card" data-tool-slug="abnormal-ai" onclick="window.location.href='http://abnormal.ai'">
+        <div class="tool-head">
+          <div class="tool-ico"><img src="https://www.google.com/s2/favicons?sz=64&domain=abnormal.ai" alt="Abnormal AI" class="tool-favicon"></div>
+          <div style="flex:1">
+            <div class="tool-name">Abnormal AI</div>
+            <div class="tool-cat">Cybersécurité IA</div>
+          </div>
+        </div>
+        <p class="tool-desc">IA qui bloque phishing, fraude et ingénierie sociale par e-mail, et protège aussi les identités et l'usage de l'IA.</p>
+        <div class="tool-foot">
+          <span class="price-tag price-paid">Payant</span>
+          <span class="tool-rating-badge" data-slug="abnormal-ai"></span>
+        </div>
+      </article>
+      <article class="tool-card" data-tool-slug="sophos-endpoint" onclick="window.location.href='http://sophos.com/en-us/products/endpoint-security'">
+        <div class="tool-head">
+          <div class="tool-ico"><img src="https://www.google.com/s2/favicons?sz=64&domain=sophos.com" alt="Sophos Endpoint" class="tool-favicon"></div>
+          <div style="flex:1">
+            <div class="tool-name">Sophos Endpoint</div>
+            <div class="tool-cat">Cybersécurité IA</div>
+          </div>
+        </div>
+        <p class="tool-desc">Protection des terminaux et EDR fondés sur l'IA pour Windows, macOS et Linux, avec anti-ransomware, retour arrière CryptoGuard et détection comportementale.</p>
+        <div class="tool-foot">
+          <span class="price-tag price-paid">Payant</span>
+          <span class="tool-rating-badge" data-slug="sophos-endpoint"></span>
+        </div>
+      </article>
+      <article class="tool-card" data-tool-slug="elastic-security" onclick="window.location.href='http://elastic.co/security'">
+        <div class="tool-head">
+          <div class="tool-ico"><img src="https://www.google.com/s2/favicons?sz=64&domain=elastic.co" alt="Elastic Security" class="tool-favicon"></div>
+          <div style="flex:1">
+            <div class="tool-name">Elastic Security</div>
+            <div class="tool-cat">Cybersécurité IA</div>
+          </div>
+        </div>
+        <p class="tool-desc">Plateforme ouverte de SIEM, EDR et XDR avec IA agentique: Attack Discovery corrèle les alertes en chaînes d'attaque et accepte plusieurs LLM. Tarif selon calcul et stockage.</p>
+        <div class="tool-foot">
+          <span class="price-tag price-paid">Payant</span>
+          <span class="tool-rating-badge" data-slug="elastic-security"></span>
+        </div>
+      </article>
+      <article class="tool-card" data-tool-slug="huntress" onclick="window.location.href='http://huntress.com'">
+        <div class="tool-head">
+          <div class="tool-ico"><img src="https://www.google.com/s2/favicons?sz=64&domain=huntress.com" alt="Huntress" class="tool-favicon"></div>
+          <div style="flex:1">
+            <div class="tool-name">Huntress</div>
+            <div class="tool-cat">Cybersécurité IA</div>
+          </div>
+        </div>
+        <p class="tool-desc">Plateforme gérée avec SOC IA 24/7: protection des identités Microsoft 365 et Google Workspace, SIEM géré et réponse aux menaces, pour PME.</p>
+        <div class="tool-foot">
+          <span class="price-tag price-paid">Payant</span>
+          <span class="tool-rating-badge" data-slug="huntress"></span>
+        </div>
+      </article>
+      <article class="tool-card" data-tool-slug="dropzone-ai" onclick="window.location.href='http://dropzone.ai'">
+        <div class="tool-head">
+          <div class="tool-ico"><img src="https://www.google.com/s2/favicons?sz=64&domain=dropzone.ai" alt="Dropzone AI" class="tool-favicon"></div>
+          <div style="flex:1">
+            <div class="tool-name">Dropzone AI</div>
+            <div class="tool-cat">Cybersécurité IA</div>
+          </div>
+        </div>
+        <p class="tool-desc">Agents IA de SOC qui enquêtent sur chaque alerte de bout en bout, chassent les menaces et s'appuient sur vos outils de sécurité existants.</p>
+        <div class="tool-foot">
+          <span class="price-tag price-paid">Payant</span>
+          <span class="tool-rating-badge" data-slug="dropzone-ai"></span>
+        </div>
+      </article>
+      <article class="tool-card" data-tool-slug="prophet-security" onclick="window.location.href='http://prophetsecurity.ai'">
+        <div class="tool-head">
+          <div class="tool-ico"><img src="https://www.google.com/s2/favicons?sz=64&domain=prophetsecurity.ai" alt="Prophet Security" class="tool-favicon"></div>
+          <div style="flex:1">
+            <div class="tool-name">Prophet Security</div>
+            <div class="tool-cat">Cybersécurité IA</div>
+          </div>
+        </div>
+        <p class="tool-desc">Plateforme SOC agentique: analyste IA pour les alertes, chasseur de menaces en langage naturel et ingénierie de détection en boucle fermée.</p>
+        <div class="tool-foot">
+          <span class="price-tag price-paid">Payant</span>
+          <span class="tool-rating-badge" data-slug="prophet-security"></span>
+        </div>
+      </article>
+    </div>
+    <div id="tools-grid-pagination"></div>
+
+    <section class="cat-popular">
+    <div class="cat-popular-head">
+      <h2>Catégories populaires</h2>
+      <a href="/categorie/fr/" class="cat-popular-all">Voir toutes les catégories →</a>
+    </div>
+    <div class="cat-popular-grid"><a class="pop-cat-tile" href="/categorie/fr/images-et-design/">
+      <span class="pop-cat-name">Images et design</span>
+      <span class="pop-cat-count">41 outils</span>
+    </a><a class="pop-cat-tile" href="/categorie/fr/detection-et-humanisation-de-texte-ia/">
+      <span class="pop-cat-name">Détection et Humanisation de Texte IA</span>
+      <span class="pop-cat-count">36 outils</span>
+    </a><a class="pop-cat-tile" href="/categorie/fr/trading-crypto/">
+      <span class="pop-cat-name">Trading & Crypto</span>
+      <span class="pop-cat-count">29 outils</span>
+    </a><a class="pop-cat-tile" href="/categorie/fr/juridique/">
+      <span class="pop-cat-name">Juridique</span>
+      <span class="pop-cat-count">22 outils</span>
+    </a><a class="pop-cat-tile" href="/categorie/fr/agents-ia-autonomes/">
+      <span class="pop-cat-name">Agents IA autonomes</span>
+      <span class="pop-cat-count">22 outils</span>
+    </a><a class="pop-cat-tile" href="/categorie/fr/video-et-animation/">
+      <span class="pop-cat-name">Vidéo et animation</span>
+      <span class="pop-cat-count">18 outils</span>
+    </a></div>
+  </section>
+
+    
+    <div class="albexia-category-content"><div class="acc-editorial">
+    <article class="acc-guide">
+      <h2>Choisir un outil de cybersécurité IA</h2>
+      <div class="acc-introduction"><p>La cybersécurité IA regroupe les outils qui utilisent l'apprentissage automatique ou des agents d'IA pour détecter, analyser et contrer les menaces. Ils ne remplacent pas les équipes de sécurité, mais ils absorbent une partie du travail répétitif: trier des alertes, corréler des signaux, rédiger des requêtes ou tester des défenses.</p><p>Cette page présente 30 outils spécialisés, des plateformes d'entreprise aux projets open source. Elle écarte volontairement les assistants généralistes, car leur usage en sécurité demande un cadre précis. Ce guide explique ce que font ces outils, comment les comparer et quelles précautions prendre avant d'en déployer un.</p></div>
+      <section><h3>Ce que fait l'IA en cybersécurité</h3><p>Dans la plupart des outils, l'IA remplit trois rôles. Le premier est la détection: un modèle apprend le comportement normal d'un réseau, d'un compte ou d'une messagerie, puis signale les écarts, comme une connexion inhabituelle ou un e-mail qui imite un fournisseur. Cette approche comportementale complète les signatures classiques, qui ne reconnaissent que les menaces déjà connues.</p><p>Le deuxième rôle est l'investigation. Des agents d'IA reprennent une alerte, collectent le contexte dans plusieurs sources, rédigent un résumé et proposent une conclusion que l'analyste peut contrôler. Beaucoup d'outils permettent aussi de poser des questions en langage naturel au lieu d'écrire des requêtes complexes.</p><p>Le troisième rôle est l'action: isoler un poste, bloquer un message, ouvrir un ticket ou proposer un correctif de code. Ces actions sont généralement soumises à une validation humaine, que l'équipe peut assouplir à mesure que sa confiance augmente. Comprendre ces trois rôles aide à repérer ce qu'un outil apporte vraiment, au-delà du vocabulaire marketing.</p><p>Cette évolution répond à un problème concret: le volume d'alertes dépasse souvent ce qu'une équipe peut examiner à la main. Les attaquants utilisent aussi l'automatisation, ce qui réduit le temps dont disposent les défenseurs pour réagir et rend l'assistance de l'IA de plus en plus utile.</p></section><section><h3>Les grandes familles d'outils</h3><p>Les outils de cette page se répartissent en plusieurs familles. Les plateformes de détection et de réponse protègent les postes, les réseaux, les identités et la messagerie. Elles conviennent aux organisations qui veulent une couverture large et un point de pilotage unique.</p><p>Les agents de centre d'opérations de sécurité (SOC) automatisent le traitement des alertes et la chasse aux menaces. Ils se branchent sur les outils existants plutôt que de les remplacer, ce qui facilite l'adoption dans une équipe déjà équipée.</p><p>Les outils de sécurité applicative analysent le code, les dépendances et les secrets exposés, directement dans l'environnement des développeurs. Les solutions de test d'intrusion autonome simulent de vraies attaques pour prouver quelles failles sont exploitables, au lieu de produire de longues listes de vulnérabilités théoriques.</p><p>Enfin, une dernière famille s'intéresse à la sécurité des modèles d'IA eux-mêmes: elle teste si une application fondée sur un modèle de langage peut être détournée. Plusieurs projets de cette catégorie sont open source, donc inspectables et gratuits à utiliser.</p><p>Beaucoup d'outils combinent plusieurs familles dans une même plateforme, ce qui brouille parfois les frontières. Identifiez la fonction principale de l'outil avant de comparer les fiches, afin d'éviter de mettre côte à côte des produits qui ne répondent pas au même besoin.</p></section><section><h3>Comment choisir son outil</h3><p>Commencez par votre besoin, pas par la technologie. Une petite équipe sans expert dédié cherchera un service géré ou une solution simple à déployer. Une grande organisation privilégiera l'intégration avec ses outils actuels et la possibilité d'auditer les décisions de l'IA.</p><p>Examinez ensuite le modèle de prix. Les outils de développeurs affichent souvent une offre gratuite limitée, puis un tarif par utilisateur. Les plateformes d'entreprise demandent le plus souvent un devis: le prix dépend alors du nombre de postes, du volume de données ou des modules choisis. Les projets open source n'ont pas de licence, mais ils demandent du temps d'installation et de maintenance.</p><p>Vérifiez enfin trois points: les intégrations avec vos systèmes, la transparence du raisonnement de l'IA et le contrôle laissé à l'humain sur les actions automatiques. Un essai ou une démonstration sur vos propres données reste la meilleure façon de comparer deux solutions, car les résultats varient selon l'environnement.</p><p>Pensez aussi à la charge de travail réelle: un outil puissant mais difficile à configurer peut coûter plus cher en temps qu'une solution plus simple. Prévoyez une période pilote, un responsable désigné et des critères de réussite chiffrés, comme la baisse du temps de traitement d'une alerte.</p></section><section><h3>Limites et bonnes pratiques</h3><p>L'IA se trompe parfois. Elle peut produire de fausses alertes, manquer une attaque inhabituelle ou formuler une conclusion trop assurée. Il faut donc garder un contrôle humain sur les décisions sensibles et mesurer régulièrement la qualité des résultats.</p><p>Les données envoyées à un outil méritent aussi de l'attention. Avant de déployer une solution, vérifiez où les données sont traitées, combien de temps elles sont conservées et si elles servent à entraîner des modèles. Ces points pèsent dans les exigences de conformité.</p><p>Les outils offensifs, comme les agents de test d'intrusion, ne doivent être utilisés que sur des systèmes dont vous avez l'autorisation explicite de tester la sécurité. Un test non autorisé peut être illégal.</p><p>Enfin, l'IA est un complément à des bases solides: mises à jour régulières, authentification forte, sauvegardes testées et formation des utilisateurs. Aucun outil ne compense l'absence de ces fondations.</p><p>Documentez enfin vos choix: qui peut valider une action automatique, comment les erreurs sont signalées et à quel rythme l'outil est réévalué. Cette discipline simple rend le déploiement plus sûr et facilite les audits ainsi que les échanges avec la direction.</p></section>
+      <div class="acc-guide-meta">
+        <span>Guide thématique Albexia</span>
+        <a href="#faq-categorie">Consulter les questions fréquentes ↓</a>
+      </div>
+    </article>
+    <section class="acc-faq" id="faq-categorie">
+      <div class="acc-faq-heading">
+        <h2>Questions fréquentes</h2>
+      </div>
+      <div class="acc-faq-list">
+        <details class="acc-faq-item"><summary><span>Qu'est-ce qu'un outil de cybersécurité IA ?</span><span class="acc-faq-toggle"></span></summary><div class="acc-faq-answer"><p>Un outil de cybersécurité IA utilise l'apprentissage automatique ou des agents d'IA pour aider à protéger des systèmes. Il peut détecter des comportements anormaux, trier des alertes, analyser du code, simuler des attaques ou répondre à un incident. Il se distingue d'un assistant généraliste par sa spécialisation: il est conçu pour des données et des usages de sécurité précis, avec des intégrations adaptées. Cette spécialisation facilite aussi l'évaluation.</p></div></details><details class="acc-faq-item"><summary><span>L'IA peut-elle remplacer un analyste de sécurité ?</span><span class="acc-faq-toggle"></span></summary><div class="acc-faq-answer"><p>Non, pas complètement. L'IA accélère les tâches répétitives, comme le tri d'alertes, la collecte de contexte et la rédaction de requêtes, ce qui libère du temps pour les cas complexes. Les décisions sensibles, l'arbitrage des risques et la compréhension du contexte métier restent humains. Beaucoup d'outils prévoient d'ailleurs une validation humaine avant toute action automatique importante.Cela reste une aide à la décision.</p></div></details><details class="acc-faq-item"><summary><span>Existe-t-il des outils gratuits ou open source ?</span><span class="acc-faq-toggle"></span></summary><div class="acc-faq-answer"><p>Oui. Certains outils proposent une offre gratuite limitée, par exemple en nombre d'utilisateurs, de dépôts ou de projets. D'autres sont entièrement open source, comme des plateformes de détection ou des outils de test de modèles d'IA. Ils n'ont pas de frais de licence, mais ils demandent du temps d'installation, de configuration et de maintenance, et leur support repose souvent sur la communauté.</p></div></details><details class="acc-faq-item"><summary><span>Comment évaluer le prix d'un outil ?</span><span class="acc-faq-toggle"></span></summary><div class="acc-faq-answer"><p>Regardez d'abord le modèle de facturation: par utilisateur, par poste, par volume de données ou par crédits d'IA. Les outils d'entreprise affichent souvent un devis plutôt qu'un tarif public. Comparez le coût total, qui inclut le déploiement, la formation et l'intégration. Demandez un essai sur vos propres données, car la valeur dépend beaucoup de votre environnement. Le prix final peut donc différer sensiblement.</p></div></details><details class="acc-faq-item"><summary><span>Quels sont les risques d'utiliser l'IA en sécurité ?</span><span class="acc-faq-toggle"></span></summary><div class="acc-faq-answer"><p>Les principaux risques sont les fausses alertes, les attaques manquées et la confiance excessive dans les résultats. Il faut aussi surveiller la confidentialité des données envoyées à l'outil et le respect des règles de conformité. Enfin, les outils offensifs ne doivent servir que sur des systèmes autorisés. Un contrôle humain et des tests réguliers limitent ces risques. Ces précautions restent simples à appliquer.</p></div></details>
+      </div>
+    </section></div></div>
+
+    
+    <section class="category-niches"><div class="niches-container">
+      <header class="niches-header"><h2>Explorez l'écosystème IA par besoin : <span>Cybersécurité IA</span></h2></header>
+      <div class="niches-list">
+        <article class="niche-item">
+          <div class="niche-number">01</div>
+          <div class="niche-content">
+            <span class="niche-count">10 outils</span>
+            <h3>Détection et réponse (SOC, XDR)</h3>
+            <p>Un antivirus classique compare un fichier à une liste de menaces connues. Les outils de cette page font autre chose: ils observent ce qui se passe sur vos postes, vos serveurs, votre messagerie et vos comptes, puis réagissent quand quelque chose sort de l'ordinaire. Un employé qui se connecte à 3 h du matin depuis un autre pays, un serveur qui envoie soudain des gigaoctets vers l'extérieur: aucune règle ne l'avait prévu, l'IA le remarque quand même.</p>
+            
+            <a href="/niches/detection-reponse-soc-xdr-ia/">Découvrir cette niche <span>↗</span></a>
+          </div>
+        </article>
+        <article class="niche-item">
+          <div class="niche-number">02</div>
+          <div class="niche-content">
+            <span class="niche-count">4 outils</span>
+            <h3>Agents IA de SOC et automatisation</h3>
+            <p>Dans beaucoup d'équipes de sécurité, la journée commence par une file d'alertes dont la majorité sont sans gravité. Chacune demande pourtant dix à vingt minutes de vérifications: à qui appartient ce compte, cette adresse est-elle connue, ce fichier est-il déjà apparu ailleurs? Les agents de cette page font ce travail à la place de l'analyste et lui remettent un dossier prêt à relire.</p>
+            
+            <a href="/niches/agents-ia-soc-automatisation/">Découvrir cette niche <span>↗</span></a>
+          </div>
+        </article>
+        <article class="niche-item">
+          <div class="niche-number">03</div>
+          <div class="niche-content">
+            <span class="niche-count">3 outils</span>
+            <h3>Renseignement et analyse de menaces</h3>
+            <p>Savoir qui vous attaque, avec quels outils et à quel moment, change la façon de se défendre. C'est le travail du renseignement sur les menaces: lire des milliers de sources, du web public aux forums clandestins, et en tirer ce qui concerne votre secteur. L'IA sert ici à trier ce flot et à répondre à des questions précises sans passer des heures en recherche.</p>
+            
+            <a href="/niches/renseignement-analyse-menaces-ia/">Découvrir cette niche <span>↗</span></a>
+          </div>
+        </article>
+        <article class="niche-item">
+          <div class="niche-number">04</div>
+          <div class="niche-content">
+            <span class="niche-count">6 outils</span>
+            <h3>Sécurité du code et des applications</h3>
+            <p>Un site ou une application moderne est surtout composé de code écrit par d'autres: des centaines de bibliothèques open source, chacune avec son lot de failles possibles. À cela s'ajoutent les erreurs de l'équipe elle-même, comme un mot de passe oublié dans un fichier de configuration. Les outils ci-dessous inspectent tout cela pendant que le développeur travaille, avant la mise en ligne.</p>
+            
+            <a href="/niches/securite-code-applications-ia/">Découvrir cette niche <span>↗</span></a>
+          </div>
+        </article>
+        <article class="niche-item">
+          <div class="niche-number">05</div>
+          <div class="niche-content">
+            <span class="niche-count">4 outils</span>
+            <h3>Pentest et red teaming</h3>
+            <p>Un audit de sécurité classique produit un rapport de cinquante pages, souvent périmé le mois suivant. Le pentest autonome renverse l'approche: l'outil joue l'attaquant, enchaîne les failles comme le ferait un pirate et ne retient que ce qui a vraiment fonctionné. Vous obtenez un chemin d'attaque concret, du point d'entrée jusqu'aux données, au lieu d'une liste théorique.</p>
+            
+            <a href="/niches/pentest-red-teaming-ia/">Découvrir cette niche <span>↗</span></a>
+          </div>
+        </article>
+        <article class="niche-item">
+          <div class="niche-number">06</div>
+          <div class="niche-content">
+            <span class="niche-count">3 outils</span>
+            <h3>Open source et sécurité des modèles d'IA</h3>
+            <p>Pas besoin d'un gros budget pour se protéger sérieusement. Une plateforme open source de surveillance existe, utilisée par des entreprises de toutes tailles, et elle ne coûte aucune licence. Le prix à payer est ailleurs: il faut l'installer, la régler et la maintenir, avec l'aide d'une communauté plutôt que d'un contrat de support.</p>
+            
+            <a href="/niches/open-source-securite-modeles-ia/">Découvrir cette niche <span>↗</span></a>
+          </div>
+        </article>
+      </div>
+    </div></section>
+
+  </div>
+</main>
+
+<link rel="stylesheet" href="/css/footer.css">
+<footer id="site-footer">
+  <div style="text-align:center;padding:24px;font-size:13px;color:#4a4a6a;border-top:1px solid rgba(255,255,255,0.07)">
+    &copy; 2025-2026 <a href="/index.html" style="color:#a8a3ff;text-decoration:none">Albexia</a> —
+    <a href="/mentions-legales.html" style="color:#7a7a9a;text-decoration:none">Mentions légales</a> ·
+    <a href="/politique-confidentialite.html" style="color:#7a7a9a;text-decoration:none">Confidentialité</a> ·
+    <a href="/contact.html" style="color:#7a7a9a;text-decoration:none">Contact</a>
+  </div>
+</footer>
+<script src="/js/footer.js" defer></script>
+
+
+<script>
+  window.CATEGORY_TOOLS = [{"id":"325","name":"Darktrace","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=darktrace.com","logo_url":"","description":"Plateforme à IA adaptative qui apprend le comportement propre à votre organisation pour détecter les menaces sur réseau, cloud, e-mail et agents IA.","price":"paid","rating":0,"url":"http://darktrace.com","tags":[],"page":"tools/standard/darktrace.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"325-en","es":"325-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798596092,"_nanoseconds":748000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["darktrace"],"articles_lies":[]},{"id":"326","name":"CrowdStrike Charlotte AI","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=crowdstrike.com","logo_url":"","description":"Analyste de sécurité agentique de la plateforme Falcon: enquêtes multi-agents, écriture de requêtes, analyse de malware et réponse encadrée.","price":"paid","rating":0,"url":"https://crowdstrike.com/en-us/platform/charlotte-ai","tags":[],"page":"tools/standard/crowdstrike-charlotte-ai.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"326-en","es":"326-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798593509,"_nanoseconds":732000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["crowdstrike-charlotte-ai"],"articles_lies":[]},{"id":"327","name":"SentinelOne","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=sentinelone.com","logo_url":"","description":"Plateforme de sécurité native IA: protection des terminaux, identités et cloud avec IA comportementale, réponse automatisée et SOC autonome.","price":"paid","rating":0,"url":"http://sentinelone.com","tags":[],"page":"tools/standard/sentinelone.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"327-en","es":"327-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798596178,"_nanoseconds":253000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["sentinelone"],"articles_lies":[]},{"id":"328","name":"Microsoft Security Copilot","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=microsoft.com","logo_url":"","description":"Assistant IA de sécurité intégré à Defender, Entra, Intune et Purview: résumés d'incidents, requêtes en langage naturel et agents de réponse.","price":"paid","rating":0,"url":"https://microsoft.com/security/business/ai-machine-learning/","tags":[],"page":"tools/standard/microsoft-security-copilot.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"328-en","es":"328-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798596227,"_nanoseconds":306000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["microsoft-security-copilot"],"articles_lies":[]},{"id":"329","name":"Cortex XSIAM (Palo Alto Networks)","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=paloaltonetworks.com","logo_url":"","description":"Plateforme SOC pilotée par l'IA qui remplace le SIEM classique: données unifiées, triage automatisé et actions de réponse guidées.","price":"paid","rating":0,"url":"http://paloaltonetworks.com/cortex/","tags":[],"page":"tools/standard/cortex-xsiam-palo-alto-networks.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"329-en","es":"329-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798596261,"_nanoseconds":619000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["cortex-xsiam-palo-alto-networks"],"articles_lies":[]},{"id":"330","name":"Vectra AI","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=vectra.ai","logo_url":"","description":"IA comportementale qui détecte les attaques sur réseaux, cloud et identités humaines ou non humaines, avec signaux d'attaque priorisés.","price":"paid","rating":0,"url":"https://vectra.ai","tags":[],"page":"tools/standard/vectra-ai.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"330-en","es":"330-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798596026,"_nanoseconds":635000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["vectra-ai"],"articles_lies":[]},{"id":"331","name":"Abnormal AI","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=abnormal.ai","logo_url":"","description":"IA qui bloque phishing, fraude et ingénierie sociale par e-mail, et protège aussi les identités et l'usage de l'IA.","price":"paid","rating":0,"url":"http://abnormal.ai","tags":[],"page":"tools/standard/abnormal-ai.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"331-en","es":"331-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798595988,"_nanoseconds":7000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["abnormal-ai"],"articles_lies":[]},{"id":"332","name":"Sophos Endpoint","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=sophos.com","logo_url":"","description":"Protection des terminaux et EDR fondés sur l'IA pour Windows, macOS et Linux, avec anti-ransomware, retour arrière CryptoGuard et détection comportementale.","price":"paid","rating":0,"url":"http://sophos.com/en-us/products/endpoint-security","tags":[],"page":"tools/standard/sophos-endpoint.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"332-en","es":"332-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798595930,"_nanoseconds":133000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["sophos-endpoint"],"articles_lies":[]},{"id":"333","name":"Elastic Security","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=elastic.co","logo_url":"","description":"Plateforme ouverte de SIEM, EDR et XDR avec IA agentique: Attack Discovery corrèle les alertes en chaînes d'attaque et accepte plusieurs LLM. Tarif selon calcul et stockage.","price":"paid","rating":0,"url":"http://elastic.co/security","tags":[],"page":"tools/standard/elastic-security.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"333-en","es":"333-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798595782,"_nanoseconds":367000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["elastic-security"],"articles_lies":[]},{"id":"334","name":"Huntress","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=huntress.com","logo_url":"","description":"Plateforme gérée avec SOC IA 24/7: protection des identités Microsoft 365 et Google Workspace, SIEM géré et réponse aux menaces, pour PME.","price":"paid","rating":0,"url":"http://huntress.com","tags":[],"page":"tools/standard/huntress.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"334-en","es":"334-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798595731,"_nanoseconds":763000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["huntress"],"articles_lies":[]},{"id":"335","name":"Dropzone AI","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=dropzone.ai","logo_url":"","description":"Agents IA de SOC qui enquêtent sur chaque alerte de bout en bout, chassent les menaces et s'appuient sur vos outils de sécurité existants.","price":"paid","rating":0,"url":"http://dropzone.ai","tags":[],"page":"tools/standard/dropzone-ai.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"335-en","es":"335-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798595662,"_nanoseconds":90000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["dropzone-ai"],"articles_lies":[]},{"id":"336","name":"Prophet Security","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=prophetsecurity.ai","logo_url":"","description":"Plateforme SOC agentique: analyste IA pour les alertes, chasseur de menaces en langage naturel et ingénierie de détection en boucle fermée.","price":"paid","rating":0,"url":"http://prophetsecurity.ai","tags":[],"page":"tools/standard/prophet-security.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"336-en","es":"336-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798596369,"_nanoseconds":548000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["prophet-security"],"articles_lies":[]},{"id":"337","name":"Torq","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=torq.io","logo_url":"","description":"Plateforme SOC à agents IA qui trie, corrèle et enrichit les alertes, enquête sur les cas complexes et automatise la remédiation.","price":"paid","rating":0,"url":"http://torq.io","tags":[],"page":"tools/standard/torq.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"337-en","es":"337-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798596465,"_nanoseconds":930000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["torq"],"articles_lies":[]},{"id":"338","name":"Tines","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=tines.com","logo_url":"","description":"Automatisation de workflows de sécurité avec IA intégrée: connecteurs illimités, workflows personnalisés et possibilité d'utiliser votre propre modèle.","price":"freemium","rating":0,"url":"http://tines.com","tags":[],"page":"tools/standard/tines.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"338-en","es":"338-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798596580,"_nanoseconds":636000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["tines"],"articles_lies":[]},{"id":"339","name":"Recorded Future","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=recordedfuture.com","logo_url":"","description":"Renseignement sur les menaces à grande échelle: opérations cyber, protection contre les risques numériques, tiers et fraude au paiement.","price":"paid","rating":0,"url":"http://recordedfuture.com","tags":[],"page":"tools/standard/recorded-future.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"339-en","es":"339-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798596703,"_nanoseconds":557000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["recorded-future"],"articles_lies":[]},{"id":"340","name":"VirusTotal","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=virustotal.com","logo_url":"","description":"Analyse de fichiers, URL et domaines suspects, avec recherche de menaces en langage naturel et analyse de code assistée par IA (Code Insight).","price":"freemium","rating":0,"url":"http://virustotal.com","tags":[],"page":"tools/standard/virustotal.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"340-en","es":"340-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798596816,"_nanoseconds":464000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["virustotal"],"articles_lies":[]},{"id":"341","name":"KnowBe4","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=knowbe4.com","logo_url":"","description":"Sensibilisation à la sécurité pilotée par l'IA: simulations de phishing et de deepfakes, coaching personnalisé et protection e-mail comportementale.","price":"paid","rating":0,"url":"http://knowbe4.com","tags":[],"page":"tools/standard/knowbe4.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"341-en","es":"341-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798596932,"_nanoseconds":170000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["knowbe4"],"articles_lies":[]},{"id":"342","name":"Snyk","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=snyk.io","logo_url":"","description":"Sécurité du code pour développeurs: analyse SAST, dépendances, conteneurs et IaC dans l'IDE, le CLI et le CI, avec correctifs assistés par IA.","price":"freemium","rating":0,"url":"http://snyk.io","tags":[],"page":"tools/standard/snyk.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"342-en","es":"342-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798597045,"_nanoseconds":699000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["snyk"],"articles_lies":[]},{"id":"343","name":"Semgrep","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=semgrep.dev","logo_url":"","description":"Analyse statique de code, dépendances et secrets, avec détection, triage et correction assistés par IA.","price":"freemium","rating":0,"url":"https://semgrep.dev","tags":[],"page":"tools/standard/semgrep.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"343-en","es":"343-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798597186,"_nanoseconds":233000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["semgrep"],"articles_lies":[]},{"id":"344","name":"Socket","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=socket.dev","logo_url":"","description":"Sécurité de la chaîne d'approvisionnement logicielle: détecte les paquets open source malveillants, analyse 20+ langages et s'intègre à l'IDE.","price":"freemium","rating":0,"url":"https://socket.dev","tags":[],"page":"tools/standard/socket.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"344-en","es":"344-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798597294,"_nanoseconds":70000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["socket"],"articles_lies":[]},{"id":"345","name":"GitGuardian","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=gitguardian.com","logo_url":"","description":"Détection de secrets exposés dans le code, le CI/CD et les outils collaboratifs, avec gouvernance des identités non humaines.","price":"freemium","rating":0,"url":"http://gitguardian.com","tags":[],"page":"tools/standard/gitguardian.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"345-en","es":"345-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798597383,"_nanoseconds":609000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["gitguardian"],"articles_lies":[]},{"id":"346","name":"Aikido Security","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=aikido.dev","logo_url":"","description":"Plateforme de sécurité pour développeurs: dépendances, code, cloud, secrets et DAST, avec AutoFix et audit de code par IA.","price":"freemium","rating":0,"url":"https://aikido.dev","tags":[],"page":"tools/standard/aikido-security.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"346-en","es":"346-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798597493,"_nanoseconds":187000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["aikido-security"],"articles_lies":[]},{"id":"347","name":"Wiz","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=wiz.io","logo_url":"","description":"Sécurité cloud et applications IA: un graphe unique relie code, cloud et exécution pour prioriser les risques exploitables et accélérer la remédiation.","price":"paid","rating":0,"url":"http://wiz.io","tags":[],"page":"tools/standard/wiz.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"347-en","es":"347-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798597622,"_nanoseconds":282000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["wiz"],"articles_lies":[]},{"id":"348","name":"XBOW","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=xbow.com","logo_url":"","description":"Plateforme de pentest autonome: des milliers d'agents enchaînent les failles de vos applications et API, et ne rapportent que les exploits réussis.","price":"paid","rating":0,"url":"http://xbow.com","tags":[],"page":"tools/standard/xbow.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"348-en","es":"348-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798598579,"_nanoseconds":601000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["xbow"],"articles_lies":[]},{"id":"349","name":"horizon3","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=horizon3.ai","logo_url":"","description":"Pentest autonome NodeZero: exécute de vraies techniques d'attaque en production, montre les chemins d'attaque, puis vérifie les correctifs.","price":"paid","rating":0,"url":"http://horizon3.ai","tags":[],"page":"tools/standard/horizon3.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"349-en","es":"349-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798598699,"_nanoseconds":61000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["horizon3"],"articles_lies":[]},{"id":"350","name":"Pentera","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=pentera.io","logo_url":"","description":"Validation d'exposition pilotée par l'IA: teste vos défenses contre de vraies attaques, priorise les risques exploitables et vérifie les correctifs.","price":"paid","rating":0,"url":"http://pentera.io","tags":[],"page":"tools/standard/pentera.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"350-en","es":"350-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798598833,"_nanoseconds":629000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["pentera"],"articles_lies":[]},{"id":"351","name":"PentestGPT","category":"Cybersécurité IA","emoji":"🤖","favicon":"","logo_url":"","description":"Agent de test d'intrusion autonome propulsé par des LLM, publié à USENIX Security 2024.","price":"free","rating":0,"url":"http://github.com/GreyDGL/PentestGPT","tags":[],"page":"tools/standard/pentestgpt.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"351-en","es":"351-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798598958,"_nanoseconds":439000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["pentestgpt"],"articles_lies":[]},{"id":"352","name":"Wazuh","category":"Cybersécurité IA","emoji":"🤖","favicon":"https://www.google.com/s2/favicons?sz=64&domain=wazuh.com","logo_url":"","description":"Plateforme open source XDR et SIEM: surveillance, détection de menaces et réponse aux incidents pour postes, serveurs et charges cloud. Sans coût de licence.","price":"free","rating":0,"url":"http://wazuh.com","tags":[],"page":"tools/standard/wazuh.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"352-en","es":"352-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798599157,"_nanoseconds":776000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["wazuh"],"articles_lies":[]},{"id":"353","name":"Garak","category":"Cybersécurité IA","emoji":"🤖","favicon":"","logo_url":"","description":"Scanner de vulnérabilités pour LLM de NVIDIA: teste si une application basée sur un modèle peut être détournée, dans une démarche de red teaming. Licence Apache-2.0.","price":"free","rating":0,"url":"http://github.com/NVIDIA/garak","tags":[],"page":"tools/standard/garak.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"353-en","es":"353-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798599321,"_nanoseconds":866000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["garak"],"articles_lies":[]},{"id":"354","name":"PyRIT (Microsoft)","category":"Cybersécurité IA","emoji":"🤖","favicon":"","logo_url":"","description":"Framework open source de Microsoft pour identifier de façon proactive les risques dans les systèmes d'IA générative, via des tests offensifs.","price":"free","rating":0,"url":"http://github.com/Azure/PyRIT","tags":[],"page":"tools/standard/pyrit-microsoft.html","plan":"","langue":"fr","duree_essai":"","ideal_pour":"","traductions":{"en":"354-en","es":"354-es"},"langues_disponibles":"","integrations":[],"points_forts":[],"limite":"","idees_utilisation":[],"prompts":[],"alternatives_validees":[],"maker":"","plateformes":"","url_tarifs":"","presentation":"","meta_title":"","meta_description":"","screenshot_url":"","stats":[],"fonctionnalites":[],"faq":[],"tutoriels":[],"videotheque":[],"tarifs":[],"changelog":[],"status":"active","type_outil":"","sous_categorie":"","support":"","api_url":"","a_partir_de":"","verifie":false,"tarifs_verifie":true,"galerie":[],"plateformes_icones":[],"generer_fiche":false,"slug_articles":null,"soumission_id":null,"updatedAt":{"_seconds":1798599420,"_nanoseconds":538000000},"alternatives":[],"note_globale":null,"avis_recents":[],"slugs_famille":["pyrit-microsoft"],"articles_lies":[]}];
+  window.CATEGORY_META  = { name: "Cybersécurité IA", slug: "cybersecurite-ia", langue: "fr" };
+  function partagerPage() {
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: window.location.href }).catch(() => {});
+    } else {
+      navigator.clipboard?.writeText(window.location.href);
+      alert('✓');
+    }
+  }
+</script>
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

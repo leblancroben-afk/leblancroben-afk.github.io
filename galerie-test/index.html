@@ -14,7 +14,6 @@
     <script src="/js/consent.js" defer></script>
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -27,8 +26,6 @@
                         gallery: {
                             light: '#F8F9FA',
                             surface: '#FFFFFF',
-                            accent: '#6366F1',
-                            cyan: '#06B6D4',
                             dark: '#0F172A'
                         }
                     }
@@ -38,6 +35,8 @@
     </script>
     <style>
         /* Effets de verre et d'éclairage inspirés de l'architecture de la galerie */
+        .font-display, .font-sans { font-family: var(--sans) !important; }
+        .font-display { font-family: var(--serif) !important; }
         .glass-panel {
             background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(12px);
@@ -45,7 +44,7 @@
             border: 1px solid rgba(255, 255, 255, 0.6);
         }
         .neon-glow {
-            box-shadow: 0 0 25px rgba(6, 182, 212, 0.2), 0 0 50px rgba(99, 102, 241, 0.1);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
         }
         .smooth-curve {
             border-radius: 2rem;
@@ -67,7 +66,7 @@
         .border-slate-100, .border-slate-200 { border-color: var(--border) !important; }
     </style>
 </head>
-<body class="bg-gallery-light text-gallery-dark font-sans antialiased selection:bg-gallery-cyan selection:text-white overflow-x-hidden">
+<body class="bg-gallery-light text-gallery-dark font-sans antialiased selection:bg-[color:var(--accent)] selection:text-white overflow-x-hidden">
 
     <!-- En-tête du site (components/header.html, monté par js/header.js) -->
     <div id="site-header"></div>
@@ -76,18 +75,16 @@
     <!-- Section Héro -->
     <section class="relative min-h-screen flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 overflow-hidden">
         <!-- Formes organiques lumineuses en arrière-plan -->
-        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-cyan-200/40 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-indigo-200/40 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-5xl mx-auto text-center relative z-10">
             <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-tight mb-6 text-slate-900">
-                L'Architecture du <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-indigo-600">Rêve Artificiel</span>
+                L'Architecture du <span class="text-[color:var(--accent)]">Rêve Artificiel</span>
             </h1>
             <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
                 Une galerie web sans murs ni adresse : un espace d'exposition numérique où les modèles génératifs, les shaders et les sculptures de données prennent forme dans votre navigateur.
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#expositions" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gallery-dark text-white font-medium hover:bg-indigo-600 transition-all shadow-lg hover:shadow-indigo-500/25">
+                <a href="#expositions" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gallery-dark text-white font-medium hover:opacity-80 transition-all shadow-lg">
                     Parcourir la Collection
                 </a>
                 <a href="#architecture" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-slate-800 border border-slate-200 font-medium hover:bg-slate-50 transition-all shadow-sm">
@@ -107,45 +104,49 @@
             <!-- Filtres -->
             <div class="flex flex-wrap gap-2" id="filter-container">
                 <button data-filter="all" class="filter-btn active px-5 py-2 rounded-full text-sm font-medium bg-gallery-dark text-white transition-all">Tout</button>
-                <button data-filter="hologramme" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Formes Latentes</button>
-                <button data-filter="neuronal" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Diffusion</button>
-                <button data-filter="architecture" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Espaces Courbes</button>
+                <button data-filter="abstrait" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Art abstrait</button>
+                <button data-filter="figuratif" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Art figuratif</button>
+                <button data-filter="imaginaire" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Art imaginaire</button>
+                <button data-filter="architectural" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Art architectural</button>
+                <button data-filter="experimental" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Art expérimental</button>
+                <button data-filter="albexia" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition-all">Albexia</button>
             </div>
         </div>
 
         <!-- Grille des œuvres -->
+        <p id="gallery-empty" class="text-slate-500 text-center py-12" style="display:none;">Aucune image pour l’instant dans cette catégorie.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-grid">
             <!-- Carte 1 -->
-            <div class="artwork-card group relative bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer neon-glow transition-all" data-category="architecture" onclick="openArtworkModal('Courbes d’Infini', 'Modèle Latent v4', 'Espaces Courbes', 'Scène virtuelle inspirée de l’atrium blanc, rendue en temps réel sans ancrage géographique.', 'https://placehold.co/600x800/e0f2fe/0f172a?text=Courbes+d%27Infini')">
+            <div class="artwork-card group relative bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer neon-glow transition-all" data-source="galerie" data-famille="architectural" onclick="openArtworkModal('Courbes d’Infini', 'Modèle Latent v4', 'Art architectural', 'Scène virtuelle inspirée de l’atrium blanc, rendue en temps réel sans ancrage géographique.', 'https://placehold.co/600x800/e0f2fe/0f172a?text=Courbes+d%27Infini')">
                 <div class="aspect-[3/4] overflow-hidden bg-slate-100">
                     <img src="https://placehold.co/600x800/e0f2fe/0f172a?text=Courbes+d%27Infini" alt="Courbes d'Infini" class="w-full h-full object-cover transition-transform duration-700">
                 </div>
                 <div class="artwork-overlay absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
-                    <span class="text-xs uppercase tracking-wider text-cyan-300 mb-1">Espaces Courbes</span>
+                    <span class="text-xs uppercase tracking-wider text-[color:var(--accent)] mb-1">Art architectural</span>
                     <h3 class="font-display text-xl font-semibold">Courbes d’Infini</h3>
                     <p class="text-sm text-slate-200 mt-1">Seed #88412 • Rendu Web</p>
                 </div>
             </div>
 
             <!-- Carte 2 -->
-            <div class="artwork-card group relative bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer neon-glow transition-all" data-category="hologramme" onclick="openArtworkModal('Synthèse Holographique', 'NeuralFlow', 'Formes Latentes', 'Nuage de vecteurs et filaments lumineux générés par interpolation dans l’espace latent.', 'https://placehold.co/600x800/ede9fe/1e1b4b?text=Synthese+Holographique')">
+            <div class="artwork-card group relative bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer neon-glow transition-all" data-source="galerie" data-famille="abstrait" onclick="openArtworkModal('Synthèse Holographique', 'NeuralFlow', 'Art abstrait', 'Nuage de vecteurs et filaments lumineux générés par interpolation dans l’espace latent.', 'https://placehold.co/600x800/ede9fe/1e1b4b?text=Synthese+Holographique')">
                 <div class="aspect-[3/4] overflow-hidden bg-slate-100">
                     <img src="https://placehold.co/600x800/ede9fe/1e1b4b?text=Synthese+Holographique" alt="Synthèse Holographique" class="w-full h-full object-cover transition-transform duration-700">
                 </div>
                 <div class="artwork-overlay absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
-                    <span class="text-xs uppercase tracking-wider text-indigo-300 mb-1">Formes Latentes</span>
+                    <span class="text-xs uppercase tracking-wider text-[color:var(--accent)] mb-1">Art abstrait</span>
                     <h3 class="font-display text-xl font-semibold">Synthèse Holographique</h3>
                     <p class="text-sm text-slate-200 mt-1">NeuralFlow • Flux WebGL</p>
                 </div>
             </div>
 
             <!-- Carte 3 -->
-            <div class="artwork-card group relative bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer neon-glow transition-all" data-category="neuronal" onclick="openArtworkModal('Mémoire Fluide', 'Lumina AI', 'Diffusion', 'Composition chromatique issue d’un pipeline de diffusion guidé par spectre sonore.', 'https://placehold.co/600x800/cffafe/083344?text=Memoire+Fluide')">
+            <div class="artwork-card group relative bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer neon-glow transition-all" data-source="galerie" data-famille="imaginaire" onclick="openArtworkModal('Mémoire Fluide', 'Lumina AI', 'Art imaginaire', 'Composition chromatique issue d’un pipeline de diffusion guidé par spectre sonore.', 'https://placehold.co/600x800/cffafe/083344?text=Memoire+Fluide')">
                 <div class="aspect-[3/4] overflow-hidden bg-slate-100">
                     <img src="https://placehold.co/600x800/cffafe/083344?text=Memoire+Fluide" alt="Mémoire Fluide" class="w-full h-full object-cover transition-transform duration-700">
                 </div>
                 <div class="artwork-overlay absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
-                    <span class="text-xs uppercase tracking-wider text-cyan-300 mb-1">Diffusion</span>
+                    <span class="text-xs uppercase tracking-wider text-[color:var(--accent)] mb-1">Art imaginaire</span>
                     <h3 class="font-display text-xl font-semibold">Mémoire Fluide</h3>
                     <p class="text-sm text-slate-200 mt-1">Lumina AI • Archive Numérique</p>
                 </div>
@@ -166,7 +167,7 @@
                     Une architecture purement logicielle, sans lieu réel
                 </h2>
                 <p class="text-slate-600 leading-relaxed mb-6">
-                    Plutôt que de reproduire un musée physique, l'interface emprunte ses courbes blanches, ses dégradés lumineux et ses liserés cyan pour encadrer des œuvres IA. Chaque carte agit comme une fenêtre vers un espace latent navigable instantanément.
+                    Plutôt que de reproduire un musée physique, l'interface emprunte ses courbes blanches, ses couleurs d’Albexia pour encadrer des œuvres IA. Chaque carte agit comme une fenêtre vers un espace latent navigable instantanément.
                 </p>
                 <div class="grid grid-cols-2 gap-6 pt-4 border-t border-slate-100">
                     <div>
@@ -189,7 +190,7 @@
                 <h2 class="font-display text-2xl sm:text-3xl font-semibold mb-3">Galerie ouverte en continu</h2>
                 <p class="text-slate-300 max-w-md text-sm sm:text-base">Aucune billetterie, aucun fuseau horaire ni adresse : cliquez sur une œuvre pour inspecter ses métadonnées génératives.</p>
             </div>
-            <button onclick="openModalInfo()" class="px-8 py-4 rounded-full bg-white text-gallery-dark font-medium hover:bg-cyan-400 hover:text-slate-900 transition-all shadow-lg whitespace-nowrap">
+            <button onclick="openModalInfo()" class="px-8 py-4 rounded-full bg-white text-gallery-dark font-medium hover:opacity-80 transition-all shadow-lg whitespace-nowrap">
                 État du flux IA
             </button>
         </div>
@@ -204,7 +205,7 @@
             </div>
             <div class="p-6 sm:p-8 sm:w-1/2 flex flex-col justify-between">
                 <div>
-                    <span id="modalCategory" class="text-xs font-semibold uppercase tracking-wider text-indigo-600"></span>
+                    <span id="modalCategory" class="text-xs font-semibold uppercase tracking-wider text-[color:var(--accent)]"></span>
                     <h3 id="modalTitle" class="font-display text-2xl font-semibold text-slate-900 mt-1 mb-2"></h3>
                     <p id="modalArtist" class="text-sm font-medium text-slate-500 mb-4"></p>
                     <p id="modalDesc" class="text-sm text-slate-600 leading-relaxed"></p>
@@ -219,21 +220,71 @@
     <!-- Modale Message / Réservation -->
     <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl text-center">
-            <div class="w-12 h-12 rounded-full bg-cyan-50 text-cyan-600 flex items-center justify-center mx-auto mb-4">
+            <div class="w-12 h-12 rounded-full bg-[color:var(--bg)] text-[color:var(--accent)] flex items-center justify-center mx-auto mb-4">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
             </div>
             <h3 class="font-display text-2xl font-semibold text-slate-900 mb-2">Session Web Active</h3>
             <p class="text-sm text-slate-600 mb-6">Vous êtes connecté à l'exposition virtuelle Aetheria. Toutes les œuvres sont servies en ligne sans réservation ni point d'accueil.</p>
-            <button onclick="closeModalInfo()" class="w-full py-3 rounded-full bg-gallery-dark text-white font-medium hover:bg-indigo-600 transition-colors">
+            <button onclick="closeModalInfo()" class="w-full py-3 rounded-full bg-gallery-dark text-white font-medium hover:opacity-80 transition-colors">
                 Continuer l'exploration
             </button>
         </div>
     </div>
 
+
+    <!-- Œuvres enregistrées dans l'admin (collection Firestore « galerie », type image) -->
+    <script type="module">
+        import { db, collection, getDocs } from '/js/firebase-config.js';
+
+        const FAMILLES = {
+            abstrait: 'Art abstrait',
+            figuratif: 'Art figuratif',
+            imaginaire: 'Art imaginaire',
+            architectural: 'Art architectural',
+            experimental: 'Art expérimental'
+        };
+
+        const echapper = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        async function chargerGalerie() {
+            const grille = document.getElementById('gallery-grid');
+            if (!grille) return;
+            try {
+                const snap = await getDocs(collection(db, 'galerie'));
+                const oeuvres = snap.docs.map(d => d.data())
+                    .filter(o => o.type === 'image' && o.src)
+                    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+                oeuvres.forEach(o => {
+                    const famille = o.famille || '';
+                    const libelle = FAMILLES[famille] || 'Non classée';
+                    const carte = document.createElement('div');
+                    carte.className = 'artwork-card group relative bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer neon-glow transition-all';
+                    carte.setAttribute('data-source', 'galerie');
+                    carte.setAttribute('data-famille', famille);
+                    carte.innerHTML = `
+                        <div class="aspect-[3/4] overflow-hidden bg-slate-100">
+                            <img src="${echapper(o.thumb || o.src)}" alt="${echapper(o.title)}" class="w-full h-full object-cover transition-transform duration-700">
+                        </div>
+                        <div class="artwork-overlay absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                            <span class="text-xs uppercase tracking-wider text-[color:var(--accent)] mb-1">${echapper(libelle)}</span>
+                            <h3 class="font-display text-xl font-semibold">${echapper(o.title)}</h3>
+                            <p class="text-sm text-slate-200 mt-1">${echapper(o.tool)}${o.author ? ' • ' + echapper(o.author) : ''}</p>
+                        </div>`;
+                    carte.addEventListener('click', () => openArtworkModal(o.title, o.author || '', libelle, o.prompt || '', o.src));
+                    grille.appendChild(carte);
+                });
+            } catch (err) {
+                console.error('Galerie : chargement impossible', err);
+            }
+        }
+
+        chargerGalerie();
+    </script>
     <script>
         // Filtrage des œuvres
         const filterBtns = document.querySelectorAll('.filter-btn');
-        const cards = document.querySelectorAll('.artwork-card');
+        const videVide = document.getElementById('gallery-empty');
 
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
@@ -245,14 +296,23 @@
                 btn.classList.add('bg-gallery-dark', 'text-white');
 
                 const filter = btn.getAttribute('data-filter');
+                let visibles = 0;
+                const cards = document.querySelectorAll('.artwork-card');
 
                 cards.forEach(card => {
-                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                        card.style.display = 'block';
+                    let montrer;
+                    if (filter === 'all') {
+                        montrer = card.getAttribute('data-source') === 'galerie';
+                    } else if (filter === 'albexia') {
+                        montrer = card.getAttribute('data-source') === 'albexia';
                     } else {
-                        card.style.display = 'none';
+                        montrer = card.getAttribute('data-source') === 'galerie' && card.getAttribute('data-famille') === filter;
                     }
+                    card.style.display = montrer ? 'block' : 'none';
+                    if (montrer) visibles++;
                 });
+
+                if (videVide) videVide.style.display = visibles ? 'none' : 'block';
             });
         });
 

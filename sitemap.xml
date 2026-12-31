@@ -2413,14 +2413,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/featured/fr/make/tutoriels/"/>
   </url>
   <url>
-    <loc>https://albexia.com/tools/featured/fr/makebook/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/featured/fr/makebook/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/makebook/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/starter/es/makebook/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/featured/fr/makebook/"/>
-  </url>
-  <url>
     <loc>https://albexia.com/tools/featured/fr/midjourney/</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/featured/fr/midjourney/"/>
@@ -2467,22 +2459,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/featured/en/murf-ai/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/featured/es/murf-ai/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/featured/fr/murf-ai/tutoriels/"/>
-  </url>
-  <url>
-    <loc>https://albexia.com/tools/featured/fr/reelforge-ai/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/featured/fr/reelforge-ai/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/reelforge-ai/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/starter/es/reelforge-ai/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/featured/fr/reelforge-ai/"/>
-  </url>
-  <url>
-    <loc>https://albexia.com/tools/featured/fr/reelforge-ai/tutoriels/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/featured/fr/reelforge-ai/tutoriels/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/reelforge-ai/tutoriels/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/starter/es/reelforge-ai/tutoriels/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/featured/fr/reelforge-ai/tutoriels/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/featured/fr/soundful/</loc>
@@ -3304,6 +3280,21 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/recraft/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/recraft/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/recraft/tutoriels/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/en/reelforge-ai/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/reelforge-ai/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/reelforge-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/reelforge-ai/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/en/reelforge-ai/tutoriels/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/reelforge-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/reelforge-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/reelforge-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/reelforge-ai/tutoriels/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/en/runway/</loc>
@@ -4429,6 +4420,21 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/recraft/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/recraft/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/recraft/tutoriels/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/es/reelforge-ai/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/reelforge-ai/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/reelforge-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/reelforge-ai/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/es/reelforge-ai/tutoriels/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/reelforge-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/reelforge-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/reelforge-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/reelforge-ai/tutoriels/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/es/runway/</loc>
@@ -5569,6 +5575,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/recraft/tutoriels/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/fr/reelforge-ai/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/reelforge-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/reelforge-ai/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/reelforge-ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/reelforge-ai/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/fr/reelforge-ai/tutoriels/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/reelforge-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/reelforge-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/reelforge-ai/tutoriels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/reelforge-ai/tutoriels/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/fr/revenue-scout/</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/revenue-scout/"/>
@@ -6025,13 +6047,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/starter/fr/magnus/"/>
   </url>
   <url>
-    <loc>https://albexia.com/tools/starter/en/makebook/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/makebook/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/featured/fr/makebook/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/featured/fr/makebook/"/>
-  </url>
-  <url>
     <loc>https://albexia.com/tools/starter/en/marketmuse/</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/marketmuse/"/>
@@ -6060,21 +6075,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/opinly/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/starter/es/opinly/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/starter/fr/opinly/tutoriels/"/>
-  </url>
-  <url>
-    <loc>https://albexia.com/tools/starter/en/reelforge-ai/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/reelforge-ai/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/featured/fr/reelforge-ai/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/featured/fr/reelforge-ai/"/>
-  </url>
-  <url>
-    <loc>https://albexia.com/tools/starter/en/reelforge-ai/tutoriels/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/featured/fr/reelforge-ai/tutoriels/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/reelforge-ai/tutoriels/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/starter/es/reelforge-ai/tutoriels/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/featured/fr/reelforge-ai/tutoriels/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/starter/en/se-ranking/</loc>
@@ -6187,13 +6187,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/starter/fr/magnus/"/>
   </url>
   <url>
-    <loc>https://albexia.com/tools/starter/es/makebook/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/starter/es/makebook/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/featured/fr/makebook/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/featured/fr/makebook/"/>
-  </url>
-  <url>
     <loc>https://albexia.com/tools/starter/es/marketmuse/</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/starter/es/marketmuse/"/>
@@ -6222,21 +6215,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/opinly/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/starter/es/opinly/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/starter/fr/opinly/tutoriels/"/>
-  </url>
-  <url>
-    <loc>https://albexia.com/tools/starter/es/reelforge-ai/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/starter/es/reelforge-ai/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/featured/fr/reelforge-ai/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/featured/fr/reelforge-ai/"/>
-  </url>
-  <url>
-    <loc>https://albexia.com/tools/starter/es/reelforge-ai/tutoriels/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/featured/fr/reelforge-ai/tutoriels/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/starter/en/reelforge-ai/tutoriels/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/starter/es/reelforge-ai/tutoriels/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/featured/fr/reelforge-ai/tutoriels/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/starter/es/se-ranking/</loc>

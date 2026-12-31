@@ -32,6 +32,18 @@ const { getFirestore }        = require('firebase-admin/firestore');
 const fs     = require('fs');
 const path   = require('path');
 const crypto = require('crypto');
+// ── Adresse canonique unique : toute adresse leblancroben-afk.github.io écrite dans les pages
+// générées (images, og:image, données structurées…) devient albexia.com. Les fichiers
+// ne sont pas modifiés ailleurs : la normalisation se fait à l'écriture seulement.
+const _ecrireFichier = fs.writeFileSync;
+fs.writeFileSync = (chemin, contenu, ...reste) => {
+  if (typeof contenu === 'string' && /\.(html|xml|txt|json)$/i.test(String(chemin))) {
+    contenu = contenu.split('https://leblancroben-afk.github.io/').join('https://albexia.com/')
+                     .split('https://leblancroben-afk.github.io"').join('https://albexia.com"');
+  }
+  return _ecrireFichier(chemin, contenu, ...reste);
+};
+
 const ArticleCats = require('./js/categories-articles.js'); // nomenclature unique des catégories d'articles
 const { genererPagesCategories, categoryName, canonicalCategory, slugifyFallback } = require('./categorie-template.js');
 
@@ -45,7 +57,7 @@ const STATE_PATH = '.gen-state.json';
 
 // Change cette valeur quand le gabarit des pages change (header, footer, nav…)
 // pour forcer la régénération de toutes les pages.
-const TEMPLATE_VERSION = 'layout-v1'; // v20 : captures uniquement dans la section dédiée des fiches outil
+const TEMPLATE_VERSION = 'layout-v2'; // v20 : captures uniquement dans la section dédiée des fiches outil
 
 function loadState() {
   try {

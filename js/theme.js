@@ -1,3 +1,19 @@
+/* Redirection : l'ancienne adresse GitHub (leblancroben-afk.github.io) renvoie vers albexia.com.
+   Exécutée en tout premier, avant l'affichage, pour éviter que la page GitHub ne s'affiche
+   une fraction de seconde. Évite aussi le doublon d'indexation. */
+(function () {
+  if (location.hostname === 'leblancroben-afk.github.io') {
+    // Copie GitHub : ne pas l'indexer (ceinture et bretelles si la redirection est bloquée).
+    if (document.head && !document.querySelector('meta[name="robots"][data-gh-noindex]')) {
+      var m = document.createElement('meta');
+      m.name = 'robots';
+      m.content = 'noindex, nofollow';
+      m.setAttribute('data-gh-noindex', '');
+      document.head.appendChild(m);
+    }
+    location.replace('https://albexia.com' + location.pathname + location.search + location.hash);
+  }
+})();
 /* =========================================================
    Albexia — theme.js
    UN SEUL système de thèmes pour tout le site (sombre / clair).

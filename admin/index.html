@@ -762,6 +762,11 @@
   <div class="tab-panel" id="tab-galerie">
     <div class="msg msg-warn" id="warn-galerie"></div>
     <div class="msg msg-ok"   id="ok-galerie"></div>
+    <div style="margin-top:28px;">
+      <h4 style="margin:0 0 8px;">Œuvres enregistrées</h4>
+      <p class="field-hint" style="margin-bottom:10px;">Supprime une œuvre de la galerie. Le fichier image n'est pas effacé du dépôt.</p>
+      <div id="galerie-liste" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
     <div class="form-layout">
       <div class="form-col">
         <form id="form-galerie">
@@ -784,6 +789,16 @@
                 </select>
               </div>
             </div>
+            <label>Famille artistique</label>
+            <select id="g-famille">
+              <option value="">— Non classée —</option>
+              <option value="abstrait">Art abstrait</option>
+              <option value="figuratif">Art figuratif</option>
+              <option value="imaginaire">Art imaginaire</option>
+              <option value="architectural">Art architectural</option>
+              <option value="experimental">Art expérimental</option>
+            </select>
+            <p class="field-hint" style="margin-bottom:8px;">Utilisée par les filtres de la galerie. Une œuvre sans famille apparaît seulement dans « Tout ».</p>
             <label>Prompt utilisé</label>
             <textarea id="g-prompt"></textarea>
             <label>Auteur</label>
@@ -4036,7 +4051,8 @@ Exemple complet ci-dessous. Remplace les textes par les tiens.</p>
       const ids=allG.docs.map(d=>Number(d.data().id)).filter(n=>!isNaN(n));
       const nextId=ids.length?Math.max(...ids)+1:1;
       const date=new Date().toISOString().split('T')[0];
-      let docData={id:nextId,title,tool,type,prompt,author,likes:0,date};
+      const famille=(document.getElementById('g-famille')?.value||'').trim();
+      let docData={id:nextId,title,tool,type,prompt,author,likes:0,date,famille};
 
       if (type==='image') {
         const src=document.getElementById('g-src').value.trim();
@@ -4059,6 +4075,7 @@ Exemple complet ci-dessous. Remplace les textes par les tiens.</p>
       docData.updatedAt = serverTimestamp();
       await setDoc(doc(db,'galerie',String(nextId)),docData);
       showMsg('warn-galerie','ok-galerie','ok',`✓ Œuvre ajoutée (ID ${nextId}) — visible immédiatement dans la galerie.`);
+      chargerListeGalerie();
       e.target.reset();
       hideAllGallerySections();
       hideAllGalleryPreviews();
@@ -6490,6 +6507,47 @@ document.getElementById('hc-translate').addEventListener('click', async e => {
   if (echecs === 0) hubMsg('ok', `Traduction terminée (${succes} champ(s)). Relisez avant d'enregistrer.`);
   else hubMsg('warn', `Traduction : ${succes} réussi(s), ${echecs} échec(s). Motif : ${motif}`);
 });
+
+  // ── Liste et suppression des œuvres de la galerie (y compris les anciennes) ──
+  async function chargerListeGalerie() {
+    const zone = document.getElementById('galerie-liste');
+    if (!zone) return;
+    zone.innerHTML = '<p class="field-hint">Chargement…</p>';
+    try {
+      const snap = await getDocs(collection(db, 'galerie'));
+      const oeuvres = snap.docs
+        .map(d => ({ docId: d.id, ...d.data() }))
+        .sort((x, y) => Number(y.id || 0) - Number(x.id || 0));
+      if (!oeuvres.length) { zone.innerHTML = '<p class="field-hint">Aucune œuvre.</p>'; return; }
+      zone.innerHTML = oeuvres.map(o => `
+        <div style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border,#2a2a3a);border-radius:10px;">
+          ${o.thumb ? `<img src="${String(o.thumb).replace(/"/g,'&quot;')}" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:6px;">` : '<span style="width:48px;height:48px;display:inline-block;"></span>'}
+          <div style="flex:1;min-width:0;">
+            <strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${String(o.title || '(sans titre)').replace(/</g,'&lt;')}</strong>
+            <span class="field-hint">${o.type || ''}${o.famille ? ' · ' + o.famille : ' · non classée'}</span>
+          </div>
+          <button type="button" class="btn-secondary" data-del-oeuvre="${o.docId}" style="padding:6px 10px;">Supprimer</button>
+        </div>`).join('');
+    } catch (err) {
+      zone.innerHTML = '<p class="field-hint">Erreur de chargement : ' + err.message + '</p>';
+    }
+  }
+
+  document.getElementById('galerie-liste')?.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-del-oeuvre]');
+    if (!btn) return;
+    if (!confirm('Supprimer cette œuvre de la galerie ? Elle disparaîtra du site.')) return;
+    btn.disabled = true;
+    try {
+      await deleteDoc(doc(db, 'galerie', btn.dataset.delOeuvre));
+      await chargerListeGalerie();
+    } catch (err) {
+      btn.disabled = false;
+      alert('Suppression impossible : ' + err.message);
+    }
+  });
+
+  chargerListeGalerie();
 
   // Recherche d'un outil existant pour la section « Outils : » des niches (FR).
   // Insère le nom officiel de l'outil à la position du curseur : pas de slug à taper.

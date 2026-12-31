@@ -115,43 +115,8 @@
 
         <!-- Grille des œuvres -->
         <p id="gallery-empty" class="text-slate-500 text-center py-12" style="display:none;">Aucune image pour l’instant dans cette catégorie.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-grid">
-            <!-- Carte 1 -->
-            <div class="artwork-card group relative bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer neon-glow transition-all" data-source="galerie" data-famille="architectural" onclick="openArtworkModal('Courbes d’Infini', 'Modèle Latent v4', 'Art architectural', 'Scène virtuelle inspirée de l’atrium blanc, rendue en temps réel sans ancrage géographique.', 'https://placehold.co/600x800/e0f2fe/0f172a?text=Courbes+d%27Infini')">
-                <div class="aspect-[3/4] overflow-hidden bg-slate-100">
-                    <img src="https://placehold.co/600x800/e0f2fe/0f172a?text=Courbes+d%27Infini" alt="Courbes d'Infini" class="w-full h-full object-cover transition-transform duration-700">
-                </div>
-                <div class="artwork-overlay absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
-                    <span class="text-xs uppercase tracking-wider text-[color:var(--accent)] mb-1">Art architectural</span>
-                    <h3 class="font-display text-xl font-semibold">Courbes d’Infini</h3>
-                    <p class="text-sm text-slate-200 mt-1">Seed #88412 • Rendu Web</p>
-                </div>
-            </div>
-
-            <!-- Carte 2 -->
-            <div class="artwork-card group relative bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer neon-glow transition-all" data-source="galerie" data-famille="abstrait" onclick="openArtworkModal('Synthèse Holographique', 'NeuralFlow', 'Art abstrait', 'Nuage de vecteurs et filaments lumineux générés par interpolation dans l’espace latent.', 'https://placehold.co/600x800/ede9fe/1e1b4b?text=Synthese+Holographique')">
-                <div class="aspect-[3/4] overflow-hidden bg-slate-100">
-                    <img src="https://placehold.co/600x800/ede9fe/1e1b4b?text=Synthese+Holographique" alt="Synthèse Holographique" class="w-full h-full object-cover transition-transform duration-700">
-                </div>
-                <div class="artwork-overlay absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
-                    <span class="text-xs uppercase tracking-wider text-[color:var(--accent)] mb-1">Art abstrait</span>
-                    <h3 class="font-display text-xl font-semibold">Synthèse Holographique</h3>
-                    <p class="text-sm text-slate-200 mt-1">NeuralFlow • Flux WebGL</p>
-                </div>
-            </div>
-
-            <!-- Carte 3 -->
-            <div class="artwork-card group relative bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer neon-glow transition-all" data-source="galerie" data-famille="imaginaire" onclick="openArtworkModal('Mémoire Fluide', 'Lumina AI', 'Art imaginaire', 'Composition chromatique issue d’un pipeline de diffusion guidé par spectre sonore.', 'https://placehold.co/600x800/cffafe/083344?text=Memoire+Fluide')">
-                <div class="aspect-[3/4] overflow-hidden bg-slate-100">
-                    <img src="https://placehold.co/600x800/cffafe/083344?text=Memoire+Fluide" alt="Mémoire Fluide" class="w-full h-full object-cover transition-transform duration-700">
-                </div>
-                <div class="artwork-overlay absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
-                    <span class="text-xs uppercase tracking-wider text-[color:var(--accent)] mb-1">Art imaginaire</span>
-                    <h3 class="font-display text-xl font-semibold">Mémoire Fluide</h3>
-                    <p class="text-sm text-slate-200 mt-1">Lumina AI • Archive Numérique</p>
-                </div>
-            </div>
-        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-grid"></div>
+        <nav id="gallery-pages" class="flex justify-center flex-wrap gap-2 mt-10"></nav>
     </section>
 
     <!-- Section Architecture -->
@@ -190,9 +155,6 @@
                 <h2 class="font-display text-2xl sm:text-3xl font-semibold mb-3">Galerie ouverte en continu</h2>
                 <p class="text-slate-300 max-w-md text-sm sm:text-base">Aucune billetterie, aucun fuseau horaire ni adresse : cliquez sur une œuvre pour inspecter ses métadonnées génératives.</p>
             </div>
-            <button onclick="openModalInfo()" class="px-8 py-4 rounded-full bg-white text-gallery-dark font-medium hover:opacity-80 transition-all shadow-lg whitespace-nowrap">
-                État du flux IA
-            </button>
         </div>
     </section>
     <script src="/js/footer.js" defer></script>
@@ -200,8 +162,13 @@
     <!-- Modale Détails d'Œuvre -->
     <div id="artworkModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all flex flex-col sm:flex-row">
-            <div class="sm:w-1/2 bg-slate-100">
-                <img id="modalImg" src="" alt="Œuvre" class="w-full h-64 sm:h-full object-cover">
+            <div class="sm:w-1/2 bg-slate-100 relative overflow-hidden" id="modalImgWrap">
+                <img id="modalImg" src="" alt="Œuvre" class="w-full h-64 sm:h-full object-contain transition-transform duration-200 origin-center">
+                <div class="absolute bottom-3 left-3 flex gap-2">
+                    <button type="button" id="zoomMoins" class="w-9 h-9 rounded-full bg-white/90 text-slate-800 font-semibold shadow">−</button>
+                    <button type="button" id="zoomPlus" class="w-9 h-9 rounded-full bg-white/90 text-slate-800 font-semibold shadow">+</button>
+                    <button type="button" id="plein-ecran" class="px-3 h-9 rounded-full bg-white/90 text-slate-800 text-sm shadow">Plein écran</button>
+                </div>
             </div>
             <div class="p-6 sm:p-8 sm:w-1/2 flex flex-col justify-between">
                 <div>
@@ -217,135 +184,133 @@
         </div>
     </div>
 
-    <!-- Modale Message / Réservation -->
-    <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl text-center">
-            <div class="w-12 h-12 rounded-full bg-[color:var(--bg)] text-[color:var(--accent)] flex items-center justify-center mx-auto mb-4">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            </div>
-            <h3 class="font-display text-2xl font-semibold text-slate-900 mb-2">Session Web Active</h3>
-            <p class="text-sm text-slate-600 mb-6">Vous êtes connecté à l'exposition virtuelle Aetheria. Toutes les œuvres sont servies en ligne sans réservation ni point d'accueil.</p>
-            <button onclick="closeModalInfo()" class="w-full py-3 rounded-full bg-gallery-dark text-white font-medium hover:opacity-80 transition-colors">
-                Continuer l'exploration
-            </button>
-        </div>
-    </div>
-
-
-    <!-- Œuvres enregistrées dans l'admin (collection Firestore « galerie », type image) -->
+    
     <script type="module">
         import { db, collection, getDocs } from '/js/firebase-config.js';
 
-        const FAMILLES = {
-            abstrait: 'Art abstrait',
-            figuratif: 'Art figuratif',
-            imaginaire: 'Art imaginaire',
-            architectural: 'Art architectural',
-            experimental: 'Art expérimental'
-        };
-
+        const PAR_PAGE = 12;
+        const FAMILLES = { abstrait: 'Art abstrait', figuratif: 'Art figuratif', imaginaire: 'Art imaginaire', architectural: 'Art architectural', experimental: 'Art expérimental' };
         const echapper = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+        let oeuvres = [];
+        let filtre = 'all';
+        let page = 1;
+        let zoom = 1;
+
+        const grille = document.getElementById('gallery-grid');
+        const navPages = document.getElementById('gallery-pages');
+        const vide = document.getElementById('gallery-empty');
+
+        function listeFiltree() {
+            return oeuvres.filter(o => {
+                if (filtre === 'all') return true;
+                if (filtre === 'albexia') return o.source === 'albexia';
+                return o.famille === filtre;
+            });
+        }
+
+        function carte(o) {
+            const libelle = FAMILLES[o.famille] || 'Non classée';
+            const el = document.createElement('div');
+            el.className = 'artwork-card group relative bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer transition-all';
+            el.innerHTML = `
+                <div class="aspect-[3/4] overflow-hidden bg-slate-100">
+                    <img src="${echapper(o.thumb || o.src)}" alt="${echapper(o.title)}" class="w-full h-full object-cover transition-transform duration-700">
+                </div>
+                <div class="artwork-overlay absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                    <span class="text-xs uppercase tracking-wider text-[color:var(--accent)] mb-1">${echapper(libelle)}</span>
+                    <h3 class="font-display text-xl font-semibold">${echapper(o.title)}</h3>
+                    <p class="text-sm text-slate-200 mt-1">${echapper(o.tool)}${o.author ? ' • ' + echapper(o.author) : ''}</p>
+                </div>`;
+            el.addEventListener('click', () => ouvrir(o, libelle));
+            return el;
+        }
+
+        function rendre() {
+            const liste = listeFiltree();
+            const pages = Math.max(1, Math.ceil(liste.length / PAR_PAGE));
+            if (page > pages) page = pages;
+
+            grille.innerHTML = '';
+            liste.slice((page - 1) * PAR_PAGE, page * PAR_PAGE).forEach(o => grille.appendChild(carte(o)));
+            if (vide) vide.style.display = liste.length ? 'none' : 'block';
+
+            navPages.innerHTML = '';
+            if (pages <= 1) return;
+            const bouton = (label, cible, actif = false, desactive = false) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = label;
+                b.disabled = desactive;
+                b.className = 'px-4 py-2 rounded-full text-sm border border-slate-200 ' + (actif ? 'bg-gallery-dark text-white' : 'bg-white text-slate-600') + (desactive ? ' opacity-40' : '');
+                b.addEventListener('click', () => { page = cible; rendre(); window.scrollTo({ top: document.getElementById('expositions').offsetTop, behavior: 'smooth' }); });
+                navPages.appendChild(b);
+            };
+            bouton('←', page - 1, false, page === 1);
+            for (let i = 1; i <= pages; i++) bouton(String(i), i, i === page);
+            bouton('→', page + 1, false, page === pages);
+        }
+
         async function chargerGalerie() {
-            const grille = document.getElementById('gallery-grid');
-            if (!grille) return;
             try {
                 const snap = await getDocs(collection(db, 'galerie'));
-                const oeuvres = snap.docs.map(d => d.data())
+                oeuvres = snap.docs.map(d => ({ source: 'galerie', ...d.data() }))
                     .filter(o => o.type === 'image' && o.src)
                     .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-
-                oeuvres.forEach(o => {
-                    const famille = o.famille || '';
-                    const libelle = FAMILLES[famille] || 'Non classée';
-                    const carte = document.createElement('div');
-                    carte.className = 'artwork-card group relative bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 cursor-pointer neon-glow transition-all';
-                    carte.setAttribute('data-source', 'galerie');
-                    carte.setAttribute('data-famille', famille);
-                    carte.innerHTML = `
-                        <div class="aspect-[3/4] overflow-hidden bg-slate-100">
-                            <img src="${echapper(o.thumb || o.src)}" alt="${echapper(o.title)}" class="w-full h-full object-cover transition-transform duration-700">
-                        </div>
-                        <div class="artwork-overlay absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
-                            <span class="text-xs uppercase tracking-wider text-[color:var(--accent)] mb-1">${echapper(libelle)}</span>
-                            <h3 class="font-display text-xl font-semibold">${echapper(o.title)}</h3>
-                            <p class="text-sm text-slate-200 mt-1">${echapper(o.tool)}${o.author ? ' • ' + echapper(o.author) : ''}</p>
-                        </div>`;
-                    carte.addEventListener('click', () => openArtworkModal(o.title, o.author || '', libelle, o.prompt || '', o.src));
-                    grille.appendChild(carte);
-                });
+                rendre();
             } catch (err) {
                 console.error('Galerie : chargement impossible', err);
             }
         }
 
-        chargerGalerie();
-    </script>
-    <script>
-        // Filtrage des œuvres
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const videVide = document.getElementById('gallery-empty');
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => {
-                    b.classList.remove('bg-gallery-dark', 'text-white');
-                    b.classList.add('bg-white', 'text-slate-600');
+        document.querySelectorAll('#filter-container .filter-btn').forEach(b => {
+            b.addEventListener('click', () => {
+                document.querySelectorAll('#filter-container .filter-btn').forEach(x => {
+                    x.classList.remove('bg-gallery-dark', 'text-white');
+                    x.classList.add('bg-white', 'text-slate-600');
                 });
-                btn.classList.remove('bg-white', 'text-slate-600');
-                btn.classList.add('bg-gallery-dark', 'text-white');
-
-                const filter = btn.getAttribute('data-filter');
-                let visibles = 0;
-                const cards = document.querySelectorAll('.artwork-card');
-
-                cards.forEach(card => {
-                    let montrer;
-                    if (filter === 'all') {
-                        montrer = card.getAttribute('data-source') === 'galerie';
-                    } else if (filter === 'albexia') {
-                        montrer = card.getAttribute('data-source') === 'albexia';
-                    } else {
-                        montrer = card.getAttribute('data-source') === 'galerie' && card.getAttribute('data-famille') === filter;
-                    }
-                    card.style.display = montrer ? 'block' : 'none';
-                    if (montrer) visibles++;
-                });
-
-                if (videVide) videVide.style.display = visibles ? 'none' : 'block';
+                b.classList.remove('bg-white', 'text-slate-600');
+                b.classList.add('bg-gallery-dark', 'text-white');
+                filtre = b.getAttribute('data-filter');
+                page = 1;
+                rendre();
             });
         });
 
-        // Gestion de la modale d'œuvre
-        function openArtworkModal(title, artist, category, desc, img) {
-            document.getElementById('modalTitle').textContent = title;
-            document.getElementById('modalArtist').textContent = artist;
-            document.getElementById('modalCategory').textContent = category;
-            document.getElementById('modalDesc').textContent = desc;
-            document.getElementById('modalImg').src = img;
-            const modal = document.getElementById('artworkModal');
+        // Fenêtre d'œuvre : zoom et plein écran
+        const modal = document.getElementById('artworkModal');
+        const img = document.getElementById('modalImg');
+        const wrap = document.getElementById('modalImgWrap');
+
+        function appliquerZoom() { img.style.transform = `scale(${zoom})`; }
+
+        function ouvrir(o, libelle) {
+            zoom = 1; appliquerZoom();
+            img.src = o.src;
+            img.alt = o.title || '';
+            document.getElementById('modalTitle').textContent = o.title || '';
+            document.getElementById('modalArtist').textContent = o.author || '';
+            document.getElementById('modalCategory').textContent = libelle;
+            document.getElementById('modalDesc').textContent = o.prompt || '';
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
 
-        function closeArtworkModal() {
-            const modal = document.getElementById('artworkModal');
+        window.closeArtworkModal = function () {
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-        }
+            if (document.fullscreenElement) document.exitFullscreen();
+        };
 
-        // Gestion de la modale de réservation
-        function openModalInfo() {
-            const modal = document.getElementById('infoModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
+        document.getElementById('zoomPlus').addEventListener('click', () => { zoom = Math.min(4, zoom + 0.5); appliquerZoom(); });
+        document.getElementById('zoomMoins').addEventListener('click', () => { zoom = Math.max(1, zoom - 0.5); appliquerZoom(); });
+        document.getElementById('plein-ecran').addEventListener('click', () => {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else wrap.requestFullscreen?.();
+        });
+        modal.addEventListener('click', e => { if (e.target === modal) window.closeArtworkModal(); });
 
-        function closeModalInfo() {
-            const modal = document.getElementById('infoModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
+        chargerGalerie();
     </script>
 </body>
 </html>

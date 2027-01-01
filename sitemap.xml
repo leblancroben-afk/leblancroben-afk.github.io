@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://albexia.com/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://albexia.com/articles/en/10-usages-pratiques-de-l-ia-dans-la-vie-quotidienne/</loc>
@@ -2628,6 +2628,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/cursor/tutoriels/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/en/dbschema/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/dbschema/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/dbschema/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/dbschema/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/en/decktopus/</loc>
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/decktopus/"/>
@@ -3765,6 +3772,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/cursor/tutoriels/"/>
   </url>
   <url>
+    <loc>https://albexia.com/tools/standard/es/dbschema/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/dbschema/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/dbschema/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/dbschema/"/>
+  </url>
+  <url>
     <loc>https://albexia.com/tools/standard/es/decktopus/</loc>
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/decktopus/"/>
@@ -4890,6 +4904,8 @@
     <loc>https://albexia.com/tools/standard/fr/dbschema/</loc>
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/dbschema/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/dbschema/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/dbschema/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/dbschema/"/>
   </url>
   <url>
@@ -5315,6 +5331,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albexia.com/tools/standard/en/mem-ai/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://albexia.com/tools/standard/es/mem-ai/tutoriels/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/mem-ai/tutoriels/"/>
+  </url>
+  <url>
+    <loc>https://albexia.com/tools/standard/fr/memofluent/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://albexia.com/tools/standard/fr/memofluent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albexia.com/tools/standard/fr/memofluent/"/>
   </url>
   <url>
     <loc>https://albexia.com/tools/standard/fr/meta-ai/</loc>

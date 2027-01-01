@@ -31,7 +31,6 @@
     .glossaire-erreur-box strong{color:var(--accent);}
   </style>
   <link rel="stylesheet" href="/css/themes.css">
-  <script src="/js/consent.js" defer></script>
 </head>
 <body>
 
@@ -115,16 +114,21 @@
 <div class="niche-section">
   <div class="niche-section-title">🛠️ Herramientas IA para practicar</div>
   <div class="niche-tools-grid">
-    <a href="/tools/featured/fr/midjourney/" class="niche-tool-card">
-  <div class="ntc-top">
-    <img src="https://www.google.com/s2/favicons?sz=64&domain=midjourney.com" alt="Midjourney" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <span class="ntc-logo-fallback" style="display:none">🤖</span>
-    <span class="ntc-name">Midjourney</span>
-    
-  </div>
-  <span class="ntc-cat">Images et design</span>
-  <span class="ntc-cta">Voir la fiche →</span>
-</a>
+    <article class="niche-tool-card">
+  <button class="like-btn" type="button" data-slug="midjourney"
+    onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)"
+    aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
+  <a href="/tools/featured/fr/midjourney/" class="niche-tool-link">
+    <div class="ntc-top">
+      <img src="https://www.google.com/s2/favicons?sz=64&domain=midjourney.com" alt="Midjourney" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="ntc-logo-fallback" style="display:none">🤖</span>
+      <span class="ntc-name">Midjourney</span>
+      
+    </div>
+    <span class="ntc-cat">Images et design</span>
+    <span class="ntc-cta">Voir la fiche →</span>
+  </a>
+</article>
   </div>
 </div>
 <div class="niche-section">
@@ -147,6 +151,7 @@
 </footer>
 <script src="/js/footer.js" defer></script>
 <script>function toggleGlossaireFAQ(i){document.getElementById("gfaq-"+i).classList.toggle("open");}</script>
+<script src="/js/tool-likes.js"></script>
 
 </body>
 </html>

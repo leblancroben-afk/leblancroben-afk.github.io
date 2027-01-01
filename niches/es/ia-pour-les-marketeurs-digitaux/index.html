@@ -69,7 +69,6 @@
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/niche.css" />
   <link rel="stylesheet" href="/css/themes.css">
-  <script src="/js/consent.js" defer></script>
 </head>
 <body>
 
@@ -120,66 +119,96 @@
 <div class="niche-section">
   <div class="niche-section-title">Nuestra selección (6)</div>
   <div class="niche-tools-grid">
-<article class="niche-tool-card"><button class="like-btn" type="button" data-slug="phrasee" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="Me gusta" title="Me gusta">♡ <span class="like-count">0</span></button><a href="/tools/standard/es/phrasee/" class="niche-tool-link">
-  <div class="ntc-top">
-    <img src="https://www.google.com/s2/favicons?sz=64&domain=phrasee.co" alt="Phrasee" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <span class="ntc-logo-fallback" style="display:none">✒️</span>
-    <span class="ntc-name">Phrasee</span>
-    
-  </div>
-  <span class="ntc-cat">Redacción y marketing</span>
-  <span class="ntc-cta">Ver ficha →</span>
-</a></article>
-<article class="niche-tool-card"><button class="like-btn" type="button" data-slug="surf-seo" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="Me gusta" title="Me gusta">♡ <span class="like-count">0</span></button><a href="/tools/starter/es/surf-seo/" class="niche-tool-link">
-  <div class="ntc-top">
-    <img src="https://www.google.com/s2/favicons?sz=64&domain=surferseo.com" alt="Surf SEO" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <span class="ntc-logo-fallback" style="display:none">🏄</span>
-    <span class="ntc-name">Surf SEO</span>
-    
-  </div>
-  <span class="ntc-cat">SEO</span>
-  <span class="ntc-cta">Ver ficha →</span>
-</a></article>
-<article class="niche-tool-card"><button class="like-btn" type="button" data-slug="clearscope" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="Me gusta" title="Me gusta">♡ <span class="like-count">0</span></button><a href="/tools/standard/es/clearscope/" class="niche-tool-link">
-  <div class="ntc-top">
-    <img src="https://www.google.com/s2/favicons?sz=64&domain=www.clearscope.io" alt="Clearscope" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <span class="ntc-logo-fallback" style="display:none">📝</span>
-    <span class="ntc-name">Clearscope</span>
-    
-  </div>
-  <span class="ntc-cat">SEO</span>
-  <span class="ntc-cta">Ver ficha →</span>
-</a></article>
-<article class="niche-tool-card"><button class="like-btn" type="button" data-slug="adcreative-ai" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="Me gusta" title="Me gusta">♡ <span class="like-count">0</span></button><a href="/tools/starter/es/adcreative-ai/" class="niche-tool-link">
-  <div class="ntc-top">
-    <img src="https://www.google.com/s2/favicons?sz=64&domain=www.adcreative.ai" alt="AdCreative.ai" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <span class="ntc-logo-fallback" style="display:none">🎨</span>
-    <span class="ntc-name">AdCreative.ai</span>
-    
-  </div>
-  <span class="ntc-cat">Redacción y marketing</span>
-  <span class="ntc-cta">Ver ficha →</span>
-</a></article>
-<article class="niche-tool-card"><button class="like-btn" type="button" data-slug="albert" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="Me gusta" title="Me gusta">♡ <span class="like-count">0</span></button><a href="/tools/standard/es/albert/" class="niche-tool-link">
-  <div class="ntc-top">
-    <img src="https://www.google.com/s2/favicons?sz=64&domain=albert.ai" alt="Albert" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <span class="ntc-logo-fallback" style="display:none">🎛️</span>
-    <span class="ntc-name">Albert</span>
-    
-  </div>
-  <span class="ntc-cat">Redacción y marketing</span>
-  <span class="ntc-cta">Ver ficha →</span>
-</a></article>
-<article class="niche-tool-card"><button class="like-btn" type="button" data-slug="brand24" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="Me gusta" title="Me gusta">♡ <span class="like-count">0</span></button><a href="/tools/starter/es/brand24/" class="niche-tool-link">
-  <div class="ntc-top">
-    <img src="https://www.google.com/s2/favicons?sz=64&domain=brand24.com" alt="Brand24" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <span class="ntc-logo-fallback" style="display:none">📡</span>
-    <span class="ntc-name">Brand24</span>
-    
-  </div>
-  <span class="ntc-cat">Redacción y marketing</span>
-  <span class="ntc-cta">Ver ficha →</span>
-</a></article>
+<article class="niche-tool-card">
+  <button class="like-btn" type="button" data-slug="phrasee"
+    onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)"
+    aria-label="Me gusta" title="Me gusta">♡ <span class="like-count">0</span></button>
+  <a href="/tools/standard/es/phrasee/" class="niche-tool-link">
+    <div class="ntc-top">
+      <img src="https://www.google.com/s2/favicons?sz=64&domain=phrasee.co" alt="Phrasee" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="ntc-logo-fallback" style="display:none">✒️</span>
+      <span class="ntc-name">Phrasee</span>
+      
+    </div>
+    <span class="ntc-cat">Redacción y marketing</span>
+    <span class="ntc-cta">Ver ficha →</span>
+  </a>
+</article>
+<article class="niche-tool-card">
+  <button class="like-btn" type="button" data-slug="surf-seo"
+    onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)"
+    aria-label="Me gusta" title="Me gusta">♡ <span class="like-count">0</span></button>
+  <a href="/tools/starter/es/surf-seo/" class="niche-tool-link">
+    <div class="ntc-top">
+      <img src="https://www.google.com/s2/favicons?sz=64&domain=surferseo.com" alt="Surf SEO" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="ntc-logo-fallback" style="display:none">🏄</span>
+      <span class="ntc-name">Surf SEO</span>
+      
+    </div>
+    <span class="ntc-cat">SEO</span>
+    <span class="ntc-cta">Ver ficha →</span>
+  </a>
+</article>
+<article class="niche-tool-card">
+  <button class="like-btn" type="button" data-slug="clearscope"
+    onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)"
+    aria-label="Me gusta" title="Me gusta">♡ <span class="like-count">0</span></button>
+  <a href="/tools/standard/es/clearscope/" class="niche-tool-link">
+    <div class="ntc-top">
+      <img src="https://www.google.com/s2/favicons?sz=64&domain=www.clearscope.io" alt="Clearscope" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="ntc-logo-fallback" style="display:none">📝</span>
+      <span class="ntc-name">Clearscope</span>
+      
+    </div>
+    <span class="ntc-cat">SEO</span>
+    <span class="ntc-cta">Ver ficha →</span>
+  </a>
+</article>
+<article class="niche-tool-card">
+  <button class="like-btn" type="button" data-slug="adcreative-ai"
+    onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)"
+    aria-label="Me gusta" title="Me gusta">♡ <span class="like-count">0</span></button>
+  <a href="/tools/starter/es/adcreative-ai/" class="niche-tool-link">
+    <div class="ntc-top">
+      <img src="https://www.google.com/s2/favicons?sz=64&domain=www.adcreative.ai" alt="AdCreative.ai" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="ntc-logo-fallback" style="display:none">🎨</span>
+      <span class="ntc-name">AdCreative.ai</span>
+      
+    </div>
+    <span class="ntc-cat">Redacción y marketing</span>
+    <span class="ntc-cta">Ver ficha →</span>
+  </a>
+</article>
+<article class="niche-tool-card">
+  <button class="like-btn" type="button" data-slug="albert"
+    onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)"
+    aria-label="Me gusta" title="Me gusta">♡ <span class="like-count">0</span></button>
+  <a href="/tools/standard/es/albert/" class="niche-tool-link">
+    <div class="ntc-top">
+      <img src="https://www.google.com/s2/favicons?sz=64&domain=albert.ai" alt="Albert" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="ntc-logo-fallback" style="display:none">🎛️</span>
+      <span class="ntc-name">Albert</span>
+      
+    </div>
+    <span class="ntc-cat">Redacción y marketing</span>
+    <span class="ntc-cta">Ver ficha →</span>
+  </a>
+</article>
+<article class="niche-tool-card">
+  <button class="like-btn" type="button" data-slug="brand24"
+    onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)"
+    aria-label="Me gusta" title="Me gusta">♡ <span class="like-count">0</span></button>
+  <a href="/tools/starter/es/brand24/" class="niche-tool-link">
+    <div class="ntc-top">
+      <img src="https://www.google.com/s2/favicons?sz=64&domain=brand24.com" alt="Brand24" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="ntc-logo-fallback" style="display:none">📡</span>
+      <span class="ntc-name">Brand24</span>
+      
+    </div>
+    <span class="ntc-cat">Redacción y marketing</span>
+    <span class="ntc-cta">Ver ficha →</span>
+  </a>
+</article>
   </div>
 </div>
 
@@ -237,7 +266,7 @@
 </footer>
 <script src="/js/footer.js" defer></script>
 <script>function toggleNicheFAQ(i){document.getElementById("nfaq-"+i).classList.toggle("open");}</script>
-
 <script src="/js/tool-likes.js"></script>
+
 </body>
 </html>

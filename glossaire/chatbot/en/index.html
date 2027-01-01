@@ -31,7 +31,6 @@
     .glossaire-erreur-box strong{color:var(--accent);}
   </style>
   <link rel="stylesheet" href="/css/themes.css">
-  <script src="/js/consent.js" defer></script>
 </head>
 <body>
 
@@ -115,36 +114,51 @@
 <div class="niche-section">
   <div class="niche-section-title">🛠️ AI tools to practice with</div>
   <div class="niche-tools-grid">
-    <a href="/tools/featured/fr/chatgpt/" class="niche-tool-card">
-  <div class="ntc-top">
-    <img src="https://www.google.com/s2/favicons?sz=64&domain=chatgpt.com" alt="ChatGPT" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <span class="ntc-logo-fallback" style="display:none">🤖</span>
-    <span class="ntc-name">ChatGPT</span>
-    
-  </div>
-  <span class="ntc-cat">Contenu</span>
-  <span class="ntc-cta">Voir la fiche →</span>
-</a>
-    <a href="/tools/featured/fr/claude/" class="niche-tool-card">
-  <div class="ntc-top">
-    <img src="https://www.google.com/s2/favicons?sz=64&domain=claude.ai" alt="Claude" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <span class="ntc-logo-fallback" style="display:none">🤖</span>
-    <span class="ntc-name">Claude</span>
-    
-  </div>
-  <span class="ntc-cat">Programmation et création d'applications</span>
-  <span class="ntc-cta">Voir la fiche →</span>
-</a>
-    <a href="/tools/featured/fr/gemini-ai/" class="niche-tool-card">
-  <div class="ntc-top">
-    <img src="https://www.google.com/s2/favicons?sz=64&domain=gemini.google.com" alt="Gemini ai" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <span class="ntc-logo-fallback" style="display:none">🤖</span>
-    <span class="ntc-name">Gemini ai</span>
-    
-  </div>
-  <span class="ntc-cat">Productivité, études et traduction</span>
-  <span class="ntc-cta">Voir la fiche →</span>
-</a>
+    <article class="niche-tool-card">
+  <button class="like-btn" type="button" data-slug="chatgpt"
+    onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)"
+    aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
+  <a href="/tools/featured/fr/chatgpt/" class="niche-tool-link">
+    <div class="ntc-top">
+      <img src="https://www.google.com/s2/favicons?sz=64&domain=chatgpt.com" alt="ChatGPT" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="ntc-logo-fallback" style="display:none">🤖</span>
+      <span class="ntc-name">ChatGPT</span>
+      
+    </div>
+    <span class="ntc-cat">Contenu</span>
+    <span class="ntc-cta">Voir la fiche →</span>
+  </a>
+</article>
+    <article class="niche-tool-card">
+  <button class="like-btn" type="button" data-slug="claude"
+    onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)"
+    aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
+  <a href="/tools/featured/fr/claude/" class="niche-tool-link">
+    <div class="ntc-top">
+      <img src="https://www.google.com/s2/favicons?sz=64&domain=claude.ai" alt="Claude" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="ntc-logo-fallback" style="display:none">🤖</span>
+      <span class="ntc-name">Claude</span>
+      
+    </div>
+    <span class="ntc-cat">Programmation et création d'applications</span>
+    <span class="ntc-cta">Voir la fiche →</span>
+  </a>
+</article>
+    <article class="niche-tool-card">
+  <button class="like-btn" type="button" data-slug="gemini-ai"
+    onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)"
+    aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
+  <a href="/tools/featured/fr/gemini-ai/" class="niche-tool-link">
+    <div class="ntc-top">
+      <img src="https://www.google.com/s2/favicons?sz=64&domain=gemini.google.com" alt="Gemini ai" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="ntc-logo-fallback" style="display:none">🤖</span>
+      <span class="ntc-name">Gemini ai</span>
+      
+    </div>
+    <span class="ntc-cat">Productivité, études et traduction</span>
+    <span class="ntc-cta">Voir la fiche →</span>
+  </a>
+</article>
   </div>
 </div>
 
@@ -162,6 +176,7 @@
 </footer>
 <script src="/js/footer.js" defer></script>
 <script>function toggleGlossaireFAQ(i){document.getElementById("gfaq-"+i).classList.toggle("open");}</script>
+<script src="/js/tool-likes.js"></script>
 
 </body>
 </html>

@@ -1051,6 +1051,7 @@ function buildToolCardSSR(t, langue) {
   const pageUrl = t.url || '#';
 
   return `      <article class="tool-card" data-tool-slug="${slug}" onclick="window.location.href='${pageUrl}'">
+        ${t.verifie === true ? '<span class="tool-check" role="img" aria-label="Vérifié" title="Vérifié"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : ''}
         <div class="tool-head">
           <div class="tool-ico">${iconHtml}</div>
           <div style="flex:1">

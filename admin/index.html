@@ -339,7 +339,7 @@
         <!-- Badge « Featured on Albexia » : code d'intégration généré pour cet outil -->
         <fieldset id="badge-panel" style="margin-bottom:16px;">
           <legend>Badge backlink (à donner au créateur)</legend>
-          <p id="badge-version" class="field-hint" style="margin:0 0 6px;">Version du panneau : 3</p>
+          <p id="badge-version" class="field-hint" style="margin:0 0 6px;">Version du panneau : 4</p>
           <p class="field-hint" style="margin-bottom:10px;">Le créateur colle ce code sur son site. Le badge est servi depuis albexia.com, et le lien pointe vers la fiche de cet outil. Il ne faut remplacer aucune partie du code.</p>
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
             <img id="badge-preview" src="https://albexia.com/assets/badge-featured.svg" alt="Aperçu du badge" width="112" height="44" style="display:block;">
@@ -6562,6 +6562,9 @@ document.getElementById('hc-translate').addEventListener('click', async e => {
   ['o-plan', 'o-name-fr', 'o-name-en', 'o-name-es'].forEach(id => document.getElementById(id)?.addEventListener('input', majBadges));
   document.getElementById('o-plan')?.addEventListener('change', majBadges);
   majBadges();
+  // Les champs sont parfois remplis par programme, sans événement : on rafraîchit le panneau
+  // régulièrement (léger : une lecture de quelques champs). Ainsi il reste juste, quelle que soit la source.
+  setInterval(majBadges, 600);
 
   // ── Liste et suppression des œuvres de la galerie (y compris les anciennes) ──
   async function chargerListeGalerie() {

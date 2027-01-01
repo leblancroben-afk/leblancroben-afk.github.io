@@ -477,8 +477,9 @@ function generateFiche(tool, allTools = [], deps) {
     + `<span class="fo-score" data-fo-score data-fo-static${noteAff ? '' : ' hidden'}>${noteAff ? noteAff.toFixed(1) + ` <small>(${nbAff})</small>` : ''}</span>`
     + (note ? '' : `<span class="fo-badge fo-badge-new" data-fo-new>${E(T.newTool)}</span>`);
   const planBadge = rules.badge ? `<span class="fo-badge fo-badge-plan">${E(T[rules.badge])}</span>` : '';
+  // Badge unique « vérifié » : pastille verte avec un crochet (SVG tracé, sans image externe).
   const verifBadge = tool.verifie === true || (frDoc && frDoc.verifie === true)
-    ? `<span class="fo-badge fo-badge-ok">${ic('check')} ${E(T.verified)}</span>` : '';
+    ? `<span class="fo-check" role="img" aria-label="${E(T.verified)}" title="${E(T.verified)}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : '';
 
   const previewImg = galerie[0];
   // L'image principale reste l'image de partage et la première capture de la fiche.

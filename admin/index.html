@@ -3466,6 +3466,7 @@ Exemple complet ci-dessous. Remplace les textes par les tiens.</p>
     setVal('o-integrations', (tool.integrations || []).join(', '));
 
     setVal('o-name-fr', tool.name);
+    setTimeout(majBadges, 0); // met à jour le badge backlink après chargement (pas d'événement 'input')
     setVal('o-desc-fr', tool.description);
     setVal('o-ideal-fr', tool.ideal_pour);
 
@@ -6525,7 +6526,8 @@ document.getElementById('hc-translate').addEventListener('click', async e => {
     return `<a href="${url}" target="_blank" rel="noopener"><img src="${BADGE_SRC}" alt="Featured on Albexia" width="112" height="44"></a>`;
   }
   function majBadges() {
-    const plan = document.getElementById('o-plan')?.value || 'standard';
+    const planChoisi = document.getElementById('o-plan')?.value || '';
+    const plan = planChoisi || 'standard';
     const dossier = plan === 'featured' ? 'featured' : plan === 'starter' ? 'starter' : 'standard';
     const nomFr = document.getElementById('o-name-fr')?.value.trim() || '';
     const nomEn = document.getElementById('o-name-en')?.value.trim() || nomFr;
@@ -6533,6 +6535,7 @@ document.getElementById('hc-translate').addEventListener('click', async e => {
     const zone = document.getElementById('badge-codes');
     if (!zone) return;
     if (!nomFr) { zone.innerHTML = '<p class="field-hint">Saisis le nom de l\'outil pour générer le code.</p>'; return; }
+    if (!planChoisi) { zone.innerHTML = '<p class="field-hint">Choisis l\'offre Albexia (plan) : elle définit l\'adresse de la fiche.</p>'; return; }
     const langues = [['fr', 'Français', nomFr], ['en', 'English', nomEn], ['es', 'Español', nomEs]];
     zone.innerHTML = langues.map(([code, label, nom]) => {
       const url = `https://albexia.com/tools/${dossier}/${code}/${badgeSlug(nom)}/`;

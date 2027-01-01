@@ -71,7 +71,7 @@
       </div>
       <div class="niche-tools-grid">
         <article class="niche-tool-card">
-          <span class="niche-tool-like" aria-label="J'aime">♥ 0</span>
+          <button class="like-btn" type="button" data-slug="wazuh" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
           <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=wazuh.com" alt="Logo de Wazuh" loading="lazy"></div>
           <h3>Wazuh</h3>
           <span class="niche-tool-tag">Aperçu rapide</span>
@@ -80,7 +80,7 @@
           <a class="tool-link" href="http://wazuh.com" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
         </article>
         <article class="niche-tool-card">
-          <span class="niche-tool-like" aria-label="J'aime">♥ 0</span>
+          <button class="like-btn" type="button" data-slug="garak" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
           <div class="niche-tool-logo"><span class="niche-tool-emoji">🤖</span></div>
           <h3>Garak</h3>
           <span class="niche-tool-tag">Aperçu rapide</span>
@@ -179,5 +179,6 @@
   rendre();
 })();
 </script>
+<script src="/js/tool-likes.js"></script>
 </body>
 </html>

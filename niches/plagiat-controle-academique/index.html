@@ -71,7 +71,7 @@
       </div>
       <div class="niche-tools-grid">
         <article class="niche-tool-card">
-          <span class="niche-tool-like" aria-label="J'aime">♥ 0</span>
+          <button class="like-btn" type="button" data-slug="turnitin-ai-detection" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
           <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=turnitin.com" alt="Logo de Turnitin AI Detection" loading="lazy"></div>
           <h3>Turnitin AI Detection</h3>
           <span class="niche-tool-tag">Aperçu rapide</span>
@@ -80,7 +80,7 @@
           <a class="tool-link" href="https://www.turnitin.com" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
         </article>
         <article class="niche-tool-card">
-          <span class="niche-tool-like" aria-label="J'aime">♥ 0</span>
+          <button class="like-btn" type="button" data-slug="inspera-originality" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
           <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=inspera.com" alt="Logo de Inspera Originality" loading="lazy"></div>
           <h3>Inspera Originality</h3>
           <span class="niche-tool-tag">Aperçu rapide</span>
@@ -89,7 +89,7 @@
           <a class="tool-link" href="https://www.inspera.com" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
         </article>
         <article class="niche-tool-card">
-          <span class="niche-tool-like" aria-label="J'aime">♥ 0</span>
+          <button class="like-btn" type="button" data-slug="quillbot" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
           <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=quillbot.com" alt="Logo de QuillBot" loading="lazy"></div>
           <h3>QuillBot</h3>
           <span class="niche-tool-tag">Guide complet →</span>
@@ -98,7 +98,7 @@
           <a class="tool-link" href="https://quillbot.com" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
         </article>
         <article class="niche-tool-card">
-          <span class="niche-tool-like" aria-label="J'aime">♥ 0</span>
+          <button class="like-btn" type="button" data-slug="grammarly" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
           <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=www.grammarly.com" alt="Logo de grammarly" loading="lazy"></div>
           <h3>grammarly</h3>
           <span class="niche-tool-tag">Guide complet →</span>
@@ -201,5 +201,6 @@
   rendre();
 })();
 </script>
+<script src="/js/tool-likes.js"></script>
 </body>
 </html>

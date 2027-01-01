@@ -223,15 +223,24 @@ function genererPageNicheCategorie(niche, cat, langue, tousLesOutils, helpers, b
   const descTag = niche.meta || coupeMot(niche.paragraphes[0], 155);
   const { canonicalUrl, hreflangTags } = seoHeadTags(langue, hreflangUrls);
 
+  const likeButtonHTML = slug => {
+    const labels = { fr: "J'aime", en: 'Like', es: 'Me gusta' };
+    const label = labels[langue] || labels.fr;
+    return `<button class="like-btn" type="button" data-slug="${slug}"
+      onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)"
+      aria-label="${label}" title="${label}">♡ <span class="like-count">0</span></button>`;
+  };
+
   const cartesOutils = outilsPages.map(t => {
     const fiche = urlFiche(t);
     const lien = t.url || fiche || '#';
+    const toolSlug = slugify(t.name);
     const logo = t.favicon
       ? `<img src="${escHtml(t.favicon)}" alt="Logo de ${escHtml(t.name)}" loading="lazy">`
       : `<span class="niche-tool-emoji">${escHtml(t.emoji || '🔧')}</span>`;
     return `
         <article class="niche-tool-card">
-          <span class="niche-tool-like" aria-label="J'aime">♥ ${Number(t.likes || 0)}</span>
+          ${likeButtonHTML(toolSlug)}
           <div class="niche-tool-logo">${logo}</div>
           <h3>${escHtml(t.name)}</h3>
           <span class="niche-tool-tag">${fiche ? (T.guide || 'Guide complet') + ' →' : (T.apercu || 'Aperçu rapide')}</span>
@@ -325,6 +334,7 @@ ${hreflangTags}
 ${navHTML(langue)}
 ${corps}
 ${footerHTML(langue)}
+<script src="${R}js/tool-likes.js"></script>
 ${sharedJS ? sharedJS() : ''}
 <script>
 (function () {
@@ -748,6 +758,7 @@ ${sharedJS ? sharedJS() : ''}
   }
 </script>
 <script src="${R}js/i18n.js"></script>
+<script src="${R}js/tool-likes.js"></script>
 <script src="${R}js/app.js"></script>
 </body>
 </html>`;

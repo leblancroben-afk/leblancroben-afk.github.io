@@ -76,6 +76,7 @@
 }
 
 .niche-tool-card {
+  position: relative;
   background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: var(--radius, var(--radius-sm));
@@ -83,13 +84,27 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  text-decoration: none;
   color: var(--text);
   transition: border-color .2s, transform .2s;
 }
 
 .niche-tool-card:hover {
   border-color: var(--text);
+}
+
+.niche-tool-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.niche-tool-card > .like-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
 }
 
 .ntc-top {
@@ -123,6 +138,8 @@
   font-size: 15px;
   line-height: 1.2;
 }
+
+.ntc-top .ntc-name { padding-right: 52px; }
 
 .ntc-cat {
   font-size: 11px;

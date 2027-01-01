@@ -70,7 +70,7 @@
       </div>
       <div class="niche-tools-grid">
         <article class="niche-tool-card">
-          <span class="niche-tool-like" aria-label="J'aime">♥ 0</span>
+          <button class="like-btn" type="button" data-slug="zendesk-ai-agents" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
           <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=zendesk.com" alt="Logo de Zendesk AI Agents" loading="lazy"></div>
           <h3>Zendesk AI Agents</h3>
           <span class="niche-tool-tag">Aperçu rapide</span>
@@ -79,7 +79,7 @@
           <a class="tool-link" href="https://www.zendesk.com/ai-agents" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
         </article>
         <article class="niche-tool-card">
-          <span class="niche-tool-like" aria-label="J'aime">♥ 0</span>
+          <button class="like-btn" type="button" data-slug="forethought-ai" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
           <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=forethought.ai" alt="Logo de Forethought AI" loading="lazy"></div>
           <h3>Forethought AI</h3>
           <span class="niche-tool-tag">Aperçu rapide</span>
@@ -88,7 +88,7 @@
           <a class="tool-link" href="https://forethought.ai" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
         </article>
         <article class="niche-tool-card">
-          <span class="niche-tool-like" aria-label="J'aime">♥ 0</span>
+          <button class="like-btn" type="button" data-slug="intercom-fin" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
           <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=fin.ai" alt="Logo de Intercom Fin" loading="lazy"></div>
           <h3>Intercom Fin</h3>
           <span class="niche-tool-tag">Aperçu rapide</span>
@@ -191,5 +191,6 @@
   rendre();
 })();
 </script>
+<script src="/js/tool-likes.js"></script>
 </body>
 </html>

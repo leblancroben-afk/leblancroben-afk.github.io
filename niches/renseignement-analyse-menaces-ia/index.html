@@ -71,7 +71,7 @@
       </div>
       <div class="niche-tools-grid">
         <article class="niche-tool-card">
-          <span class="niche-tool-like" aria-label="J'aime">♥ 0</span>
+          <button class="like-btn" type="button" data-slug="recorded-future" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
           <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=recordedfuture.com" alt="Logo de Recorded Future" loading="lazy"></div>
           <h3>Recorded Future</h3>
           <span class="niche-tool-tag">Aperçu rapide</span>
@@ -80,7 +80,7 @@
           <a class="tool-link" href="http://recordedfuture.com" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
         </article>
         <article class="niche-tool-card">
-          <span class="niche-tool-like" aria-label="J'aime">♥ 0</span>
+          <button class="like-btn" type="button" data-slug="virustotal" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
           <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=virustotal.com" alt="Logo de VirusTotal" loading="lazy"></div>
           <h3>VirusTotal</h3>
           <span class="niche-tool-tag">Aperçu rapide</span>
@@ -89,7 +89,7 @@
           <a class="tool-link" href="http://virustotal.com" target="_blank" rel="noopener noreferrer">Essayer l'outil ↗</a>
         </article>
         <article class="niche-tool-card">
-          <span class="niche-tool-like" aria-label="J'aime">♥ 0</span>
+          <button class="like-btn" type="button" data-slug="knowbe4" onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)" aria-label="J'aime" title="J'aime">♡ <span class="like-count">0</span></button>
           <div class="niche-tool-logo"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain=knowbe4.com" alt="Logo de KnowBe4" loading="lazy"></div>
           <h3>KnowBe4</h3>
           <span class="niche-tool-tag">Aperçu rapide</span>
@@ -188,5 +188,6 @@
   rendre();
 })();
 </script>
+<script src="/js/tool-likes.js"></script>
 </body>
 </html>

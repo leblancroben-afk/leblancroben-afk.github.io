@@ -54,5 +54,5 @@
 .niche-tool-price { display:inline-block; align-self:flex-start; font-size:11px; padding:3px 9px; border:1px solid var(--niche-border); border-radius:999px; color:var(--niche-muted); margin:0 0 10px; }
 
 /* Cartes outils des niches : même logique que les cartes de l'accueil */
-.niche-tool-like { position:absolute; top:10px; right:10px; font-size:12px; padding:3px 9px; border:1px solid var(--niche-border); border-radius:999px; color:var(--accent); background:var(--surface); }
+.niche-tool-card > .like-btn { position:absolute; top:10px; right:10px; }
 .niche-tool-tag { display:inline-block; align-self:flex-start; font-size:11px; padding:4px 10px; border-radius:999px; background:var(--bg); color:var(--text-muted); margin:0 0 10px; }

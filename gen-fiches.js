@@ -57,7 +57,7 @@ const STATE_PATH = '.gen-state.json';
 
 // Change cette valeur quand le gabarit des pages change (header, footer, nav…)
 // pour forcer la régénération de toutes les pages.
-const TEMPLATE_VERSION = 'layout-v2'; // v20 : captures uniquement dans la section dédiée des fiches outil
+const TEMPLATE_VERSION = 'layout-v3'; // v21 : boutons J'aime partagés sur les pages niches
 
 function loadState() {
   try {
@@ -2092,6 +2092,14 @@ ${sharedJS()}
 // Damon ne l'a pas validé dans l'admin, quel que soit son contenu.
 // ════════════════════════════════════════════════════════════
 
+function nicheLikeButtonHTML(slug, langue = 'fr') {
+  const labels = { fr: "J'aime", en: 'Like', es: 'Me gusta' };
+  const label = labels[langue] || labels.fr;
+  return `<button class="like-btn" type="button" data-slug="${slug}"
+    onclick="event.stopPropagation(); event.preventDefault(); window.toggleToolLike(event, this)"
+    aria-label="${label}" title="${label}">♡ <span class="like-count">0</span></button>`;
+}
+
 function nicheToolCardHTML(tool) {
   const fav = tool.favicon || '';
   const note = typeof tool.note === 'number' ? tool.note : (typeof tool.rating === 'number' ? tool.rating : null);
@@ -2099,16 +2107,19 @@ function nicheToolCardHTML(tool) {
   const plan = tool.plan === 'featured' ? 'featured' : tool.plan === 'starter' ? 'starter' : 'standard';
   const langue = tool.langue || 'fr';
   const ficheUrl = `${R}tools/${plan}/${langue}/${slug}/`;
-  return `<a href="${ficheUrl}" class="niche-tool-card">
-  <div class="ntc-top">
-    <img src="${fav}" alt="${tool.name}" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <span class="ntc-logo-fallback" style="display:none">${tool.emoji||'🤖'}</span>
-    <span class="ntc-name">${tool.name}</span>
-    ${note ? `<span class="ntc-note">★ ${note}</span>` : ''}
-  </div>
-  <span class="ntc-cat">${categoryName(tool.category||'', langue)}</span>
-  <span class="ntc-cta">Voir la fiche →</span>
-</a>`;
+  return `<article class="niche-tool-card">
+  ${nicheLikeButtonHTML(slug, langue)}
+  <a href="${ficheUrl}" class="niche-tool-link">
+    <div class="ntc-top">
+      <img src="${fav}" alt="${tool.name}" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="ntc-logo-fallback" style="display:none">${tool.emoji||'🤖'}</span>
+      <span class="ntc-name">${tool.name}</span>
+      ${note ? `<span class="ntc-note">★ ${note}</span>` : ''}
+    </div>
+    <span class="ntc-cat">${categoryName(tool.category||'', langue)}</span>
+    <span class="ntc-cta">Voir la fiche →</span>
+  </a>
+</article>`;
 }
 
 // ── Niches multilingues (FR racine, EN/ES en sous-dossier) ───────────
@@ -2193,16 +2204,19 @@ function nicheToolCardLocalizedHTML(tool, langue, allTools) {
   const siteUrl = tool.url || loc.url || '';
   const fav = tool.favicon || '';
   const note = typeof tool.note === 'number' ? tool.note : (typeof tool.rating === 'number' ? tool.rating : null);
-  return `<a href="${ficheUrl}" class="niche-tool-card">
-  <div class="ntc-top">
-    <img src="${fav}" alt="${loc.name}" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <span class="ntc-logo-fallback" style="display:none">${tool.emoji||'🤖'}</span>
-    <span class="ntc-name">${loc.name}</span>
-    ${note ? `<span class="ntc-note">★ ${note}</span>` : ''}
-  </div>
-  <span class="ntc-cat">${categoryName(loc.category || tool.category || '', langue)}</span>
-  <span class="ntc-cta">${L.voir}</span>
-</a>`;
+  return `<article class="niche-tool-card">
+  ${nicheLikeButtonHTML(slugify(loc.name), langue)}
+  <a href="${ficheUrl}" class="niche-tool-link">
+    <div class="ntc-top">
+      <img src="${fav}" alt="${loc.name}" class="ntc-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="ntc-logo-fallback" style="display:none">${tool.emoji||'🤖'}</span>
+      <span class="ntc-name">${loc.name}</span>
+      ${note ? `<span class="ntc-note">★ ${note}</span>` : ''}
+    </div>
+    <span class="ntc-cat">${categoryName(loc.category || tool.category || '', langue)}</span>
+    <span class="ntc-cta">${L.voir}</span>
+  </a>
+</article>`;
 }
 
 // tools = outils dédupliqués par nom (voir toolsUniques) ; allTools = toutes les variantes
@@ -2369,6 +2383,7 @@ ${relatedHTML}
 
 ${footerHTML(langue)}
 ${faqHTML ? '<script>function toggleNicheFAQ(i){document.getElementById("nfaq-"+i).classList.toggle("open");}</script>' : ''}
+<script src="${R}js/tool-likes.js"></script>
 ${sharedJS()}
 </body>
 </html>`;
@@ -2927,6 +2942,7 @@ ${connexesHTML}
 
 ${footerHTML(langue)}
 ${faqHTML ? '<script>function toggleGlossaireFAQ(i){document.getElementById("gfaq-"+i).classList.toggle("open");}</script>' : ''}
+<script src="${R}js/tool-likes.js"></script>
 ${sharedJS()}
 </body>
 </html>`;

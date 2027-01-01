@@ -336,6 +336,16 @@
         </div>
 
         <form id="form-outils">
+        <!-- Badge « Featured on Albexia » : code d'intégration généré pour cet outil -->
+        <fieldset id="badge-panel" style="margin-bottom:16px;">
+          <legend>Badge backlink (à donner au créateur)</legend>
+          <p class="field-hint" style="margin-bottom:10px;">Le créateur colle ce code sur son site. Le badge est servi depuis albexia.com, et le lien pointe vers la fiche de cet outil. Il ne faut remplacer aucune partie du code.</p>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <img id="badge-preview" src="https://albexia.com/assets/badge-featured.svg" alt="Aperçu du badge" width="112" height="44" style="display:block;">
+            <span class="field-hint">Aperçu</span>
+          </div>
+          <div id="badge-codes"></div>
+        </fieldset>
           <fieldset>
             <legend>Champs communs</legend>
             <label>URL de l'outil *</label>
@@ -6507,6 +6517,44 @@ document.getElementById('hc-translate').addEventListener('click', async e => {
   if (echecs === 0) hubMsg('ok', `Traduction terminée (${succes} champ(s)). Relisez avant d'enregistrer.`);
   else hubMsg('warn', `Traduction : ${succes} réussi(s), ${echecs} échec(s). Motif : ${motif}`);
 });
+
+  // ── Badge backlink : génère le code pour FR / EN / ES à partir de la fiche ──
+  const BADGE_SRC = 'https://albexia.com/assets/badge-featured.svg';
+  const badgeSlug = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  function badgeCode(url) {
+    return `<a href="${url}" target="_blank" rel="noopener"><img src="${BADGE_SRC}" alt="Featured on Albexia" width="112" height="44"></a>`;
+  }
+  function majBadges() {
+    const plan = document.getElementById('o-plan')?.value || 'standard';
+    const dossier = plan === 'featured' ? 'featured' : plan === 'starter' ? 'starter' : 'standard';
+    const nomFr = document.getElementById('o-name-fr')?.value.trim() || '';
+    const nomEn = document.getElementById('o-name-en')?.value.trim() || nomFr;
+    const nomEs = document.getElementById('o-name-es')?.value.trim() || nomFr;
+    const zone = document.getElementById('badge-codes');
+    if (!zone) return;
+    if (!nomFr) { zone.innerHTML = '<p class="field-hint">Saisis le nom de l\'outil pour générer le code.</p>'; return; }
+    const langues = [['fr', 'Français', nomFr], ['en', 'English', nomEn], ['es', 'Español', nomEs]];
+    zone.innerHTML = langues.map(([code, label, nom]) => {
+      const url = `https://albexia.com/tools/${dossier}/${code}/${badgeSlug(nom)}/`;
+      const c = badgeCode(url);
+      return `<div style="margin-bottom:10px;">
+        <label>${label} <span class="field-hint">— ${url}</span></label>
+        <div style="display:flex;gap:8px;align-items:flex-start;">
+          <textarea readonly rows="2" style="flex:1;font-family:monospace;font-size:12px;">${c}</textarea>
+          <button type="button" class="btn-secondary" data-copy-badge="${c.replace(/"/g, '&quot;')}">Copier</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('badge-codes')?.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-copy-badge]');
+    if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copyBadge); b.textContent = 'Copié ✓'; setTimeout(() => b.textContent = 'Copier', 1500); }
+    catch { alert('Copie impossible : sélectionne le texte et copie-le à la main.'); }
+  });
+  ['o-plan', 'o-name-fr', 'o-name-en', 'o-name-es'].forEach(id => document.getElementById(id)?.addEventListener('input', majBadges));
+  document.getElementById('o-plan')?.addEventListener('change', majBadges);
+  majBadges();
 
   // ── Liste et suppression des œuvres de la galerie (y compris les anciennes) ──
   async function chargerListeGalerie() {

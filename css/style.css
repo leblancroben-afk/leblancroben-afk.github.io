@@ -5471,3 +5471,7 @@ html, body { overflow-x: clip; }
 /* Bouton « Essayer l'outil ↗ » sur les cartes (guide ou aperçu) */
 .tool-try-btn { display:inline-block; margin-top:10px; padding:6px 12px; border:1px solid rgba(255,107,157,0.45); border-radius:20px; font-size:12px; font-weight:500; color:#ff6b9d; text-decoration:none; }
 .tool-try-btn:hover { background:rgba(255,107,157,0.1); }
+
+/* Pastille « vérifié » : crochet seul, en haut à droite de chaque carte outil */
+.tool-card { position: relative; }
+.tool-check { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #22c55e; z-index: 2; }

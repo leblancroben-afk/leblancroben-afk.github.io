@@ -339,7 +339,7 @@
         <!-- Badge « Featured on Albexia » : code d'intégration généré pour cet outil -->
         <fieldset id="badge-panel" style="margin-bottom:16px;">
           <legend>Badge backlink (à donner au créateur)</legend>
-          <p id="badge-version" class="field-hint" style="margin:0 0 6px;">Version du panneau : 4</p>
+          <p id="badge-version" class="field-hint" style="margin:0 0 6px;">Version du panneau : 5</p>
           <p class="field-hint" style="margin-bottom:10px;">Le créateur colle ce code sur son site. Le badge est servi depuis albexia.com, et le lien pointe vers la fiche de cet outil. Il ne faut remplacer aucune partie du code.</p>
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
             <img id="badge-preview" src="https://albexia.com/assets/badge-featured.svg" alt="Aperçu du badge" width="112" height="44" style="display:block;">
@@ -2930,6 +2930,7 @@ Exemple complet ci-dessous. Remplace les textes par les tiens.</p>
     const el = document.getElementById(id);
     if (!el) return;
     el.value = (val === undefined || val === null) ? '' : val;
+    if (id === 'o-plan' && !el.value) el.value = 'standard'; // plan absent = standard (comme sur le site)
     // Prévient le badge backlink (et les aperçus) qu'une valeur a changé par programme
     if (id === 'o-plan' || id.startsWith('o-name-')) setTimeout(() => { if (typeof majBadges === 'function') majBadges(); }, 0);
   }
@@ -6530,8 +6531,7 @@ document.getElementById('hc-translate').addEventListener('click', async e => {
     return `<a href="${url}" target="_blank" rel="noopener"><img src="${BADGE_SRC}" alt="Featured on Albexia" width="112" height="44"></a>`;
   }
   function majBadges() {
-    const planChoisi = document.getElementById('o-plan')?.value || '';
-    const plan = planChoisi || 'standard';
+    const plan = document.getElementById('o-plan')?.value || 'standard';
     const dossier = plan === 'featured' ? 'featured' : plan === 'starter' ? 'starter' : 'standard';
     const nomFr = document.getElementById('o-name-fr')?.value.trim() || '';
     const nomEn = document.getElementById('o-name-en')?.value.trim() || nomFr;
@@ -6539,7 +6539,6 @@ document.getElementById('hc-translate').addEventListener('click', async e => {
     const zone = document.getElementById('badge-codes');
     if (!zone) return;
     if (!nomFr) { zone.innerHTML = '<p class="field-hint">Saisis le nom de l\'outil pour générer le code.</p>'; return; }
-    if (!planChoisi) { zone.innerHTML = '<p class="field-hint">Choisis l\'offre Albexia (plan) : elle définit l\'adresse de la fiche.</p>'; return; }
     const langues = [['fr', 'Français', nomFr], ['en', 'English', nomEn], ['es', 'Español', nomEs]];
     zone.innerHTML = langues.map(([code, label, nom]) => {
       const url = `https://albexia.com/tools/${dossier}/${code}/${badgeSlug(nom)}/`;

@@ -622,6 +622,9 @@ function showEmpty(containerId, msg) {
 // CARTE OUTIL — source unique de vérité
 // ═══════════════════════════════════════
 
+// Pastille « vérifié » : crochet seul, en haut à droite de la carte.
+const CHECK_HTML = '<span class="tool-check" role="img" aria-label="Vérifié" title="Vérifié"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
 function buildToolCard(t, direct = false) {
   const priceLabel = {
     free: window.t('alertes.priceFree', state.langue),
@@ -704,6 +707,7 @@ function buildToolCard(t, direct = false) {
       </div>
       ${planBadge}
       ${tryBtnHtml}
+      ${t.verifie === true ? CHECK_HTML : ''}
     </article>`;
 }
 window.buildToolCard = buildToolCard;

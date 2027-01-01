@@ -498,11 +498,11 @@ function generateFiche(tool, allTools = [], deps) {
     <div class="fo-hero-grid">
       <div class="fo-hero-left">
         <div class="fo-id">
-          ${logoBox('fo-logo', name.charAt(0).toUpperCase(), logoSources(tool.favicon, hostOf(url), 128), `${name} logo`, true)}
+          <div class="fo-logo-wrap">${logoBox('fo-logo', name.charAt(0).toUpperCase(), logoSources(tool.favicon, hostOf(url), 128), `${name} logo`, true)}${verifBadge}</div>
           <div class="fo-id-info">
             <h1 class="fo-title">${E(name)}</h1>
             <p class="fo-short">${E(description)}</p>
-            <div class="fo-rating">${ratingHTML}${verifBadge}${planBadge}</div>
+            <div class="fo-rating">${ratingHTML}${planBadge}</div>
           </div>
         </div>
         ${tags.length ? `<div class="fo-tags">${tags.map((t) => `<span class="fo-tag">${E(t)}</span>`).join('')}</div>` : ''}

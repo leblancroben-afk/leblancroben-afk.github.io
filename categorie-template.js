@@ -188,17 +188,17 @@ function libellePrixOutil(price, langue) {
 
 // ─── Pages niches issues des blocs de catégorie ───────────────────────────
 const NICHE_PAGE_TXT = {
-  fr: { outils: 'Outils IA', outilsLead: "Découvrez les outils d'intelligence artificielle associés à cette niche et explorez leurs fonctionnalités.",
+  fr: { guide: 'Guide complet', apercu: 'Aperçu rapide', outils: 'Outils IA', outilsLead: "Découvrez les outils d'intelligence artificielle associés à cette niche et explorez leurs fonctionnalités.",
         faq: 'Questions fréquentes', faqLead: 'Les réponses aux questions essentielles sur cette niche.',
         autres: 'Autres niches similaires', autresLead: "Explorez d'autres niches appartenant à la même catégorie.",
         parent: 'Catégorie parente', parentLead: 'Retrouvez toutes les niches et tous les outils associés à cette grande catégorie.',
         voir: 'Explorer la catégorie →', essayer: "Essayer l'outil ↗", decouvrir: 'Découvrir la niche →', vide: 'Aucune niche similaire disponible pour le moment.', exemples: "Exemples d'outils" },
-  en: { outils: 'AI tools', outilsLead: 'Discover the AI tools linked to this niche and explore their features.',
+  en: { guide: 'Full guide', apercu: 'Quick preview', outils: 'AI tools', outilsLead: 'Discover the AI tools linked to this niche and explore their features.',
         faq: 'Frequently asked questions', faqLead: 'Answers to the essential questions about this niche.',
         autres: 'Other similar niches', autresLead: 'Explore other niches in the same category.',
         parent: 'Parent category', parentLead: 'Find all the niches and tools linked to this main category.',
         voir: 'Explore the category →', essayer: 'Try the tool ↗', decouvrir: 'Discover the niche →', vide: 'No similar niche available for now.', exemples: 'Example tools' },
-  es: { outils: 'Herramientas de IA', outilsLead: 'Descubre las herramientas de inteligencia artificial vinculadas a este nicho y explora sus funciones.',
+  es: { guide: 'Guía completa', apercu: 'Vista rápida', outils: 'Herramientas de IA', outilsLead: 'Descubre las herramientas de inteligencia artificial vinculadas a este nicho y explora sus funciones.',
         faq: 'Preguntas frecuentes', faqLead: 'Respuestas a las preguntas esenciales sobre este nicho.',
         autres: 'Otros nichos similares', autresLead: 'Explora otros nichos de la misma categoría.',
         parent: 'Categoría principal', parentLead: 'Encuentra todos los nichos y herramientas vinculados a esta gran categoría.',
@@ -231,8 +231,10 @@ function genererPageNicheCategorie(niche, cat, langue, tousLesOutils, helpers, b
       : `<span class="niche-tool-emoji">${escHtml(t.emoji || '🔧')}</span>`;
     return `
         <article class="niche-tool-card">
+          <span class="niche-tool-like" aria-label="J'aime">♥ ${Number(t.likes || 0)}</span>
           <div class="niche-tool-logo">${logo}</div>
           <h3>${escHtml(t.name)}</h3>
+          <span class="niche-tool-tag">${fiche ? (T.guide || 'Guide complet') + ' →' : (T.apercu || 'Aperçu rapide')}</span>
           ${libellePrixOutil(t.price, langue) ? `<span class="niche-tool-price">${escHtml(libellePrixOutil(t.price, langue))}</span>` : ''}
           <p class="tool-description">${escHtml(String(t.description || '').slice(0, 220))}</p>
           <a class="tool-link" href="${escHtml(lien)}" target="_blank" rel="noopener noreferrer">${escHtml(T.essayer)}</a>

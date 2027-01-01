@@ -441,3 +441,7 @@
 
 /* Badge « vérifié » : pastille verte avec un crochet */
 .fo-check { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; background:#22c55e; vertical-align:middle; margin-left:6px; }
+
+/* Pastille « vérifié » : coin haut-droit du carré logo */
+.fo-logo-wrap { position: relative; display: inline-block; }
+.fo-logo-wrap .fo-check { position: absolute; top: -6px; right: -6px; margin: 0; width: 20px; height: 20px; border: 2px solid var(--bg, #0a0a0f); }

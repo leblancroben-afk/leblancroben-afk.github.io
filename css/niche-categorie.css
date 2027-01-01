@@ -11,7 +11,7 @@
 .niche-intro p { color:var(--text-muted); margin:0 0 15px; font-size:16px; line-height:1.85; }
 .niche-intro p:last-child { margin-bottom:0; }
 .niche-tools-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
-.niche-tool-card { display:flex; flex-direction:column; min-width:0; padding:23px; border:1px solid var(--niche-border); border-radius:8px; background:var(--surface); transition:border-color .2s,transform .2s; }
+.niche-tool-card { position:relative; display:flex; flex-direction:column; min-width:0; padding:23px; border:1px solid var(--niche-border); border-radius:8px; background:var(--surface); transition:border-color .2s,transform .2s; }
 .niche-tool-card:hover { border-color:#c7b5bd; transform:translateY(-3px); }
 .niche-tool-logo { width:66px; height:66px; display:flex; align-items:center; justify-content:center; background:var(--bg); border:1px solid var(--niche-border); border-radius:10px; margin-bottom:19px; overflow:hidden; }
 .niche-tool-logo img { width:48px; height:48px; object-fit:contain; display:block; }
@@ -52,3 +52,7 @@
 .niche-tool-card .tool-link:hover { background:#806570; }
 
 .niche-tool-price { display:inline-block; align-self:flex-start; font-size:11px; padding:3px 9px; border:1px solid var(--niche-border); border-radius:999px; color:var(--niche-muted); margin:0 0 10px; }
+
+/* Cartes outils des niches : même logique que les cartes de l'accueil */
+.niche-tool-like { position:absolute; top:10px; right:10px; font-size:12px; padding:3px 9px; border:1px solid var(--niche-border); border-radius:999px; color:var(--accent); background:var(--surface); }
+.niche-tool-tag { display:inline-block; align-self:flex-start; font-size:11px; padding:4px 10px; border-radius:999px; background:var(--bg); color:var(--text-muted); margin:0 0 10px; }

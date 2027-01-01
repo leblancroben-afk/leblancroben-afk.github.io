@@ -435,3 +435,9 @@
 .fo-like:disabled { opacity: .6; cursor: wait; }
 .fo-like.liked { color: #d6336c; border-color: #d6336c; }
 .fo-like-count { font-variant-numeric: tabular-nums; }
+
+/* Espace sponsorisé : masqué tant qu'aucun outil n'est mis en avant (seul le squelette est présent) */
+.fo-sponsor:has(> .fo-sp-skel:only-child) { display: none; }
+
+/* Badge « vérifié » : pastille verte avec un crochet */
+.fo-check { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; background:#22c55e; vertical-align:middle; margin-left:6px; }

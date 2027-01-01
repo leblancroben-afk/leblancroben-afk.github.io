@@ -2927,7 +2927,10 @@ Exemple complet ci-dessous. Remplace les textes par les tiens.</p>
   function joinLines(arr, sep) { return (arr||[]).join(sep); }
   function setVal(id, val) {
     const el = document.getElementById(id);
-    if (el) el.value = (val === undefined || val === null) ? '' : val;
+    if (!el) return;
+    el.value = (val === undefined || val === null) ? '' : val;
+    // Prévient le badge backlink (et les aperçus) qu'une valeur a changé par programme
+    if (id === 'o-plan' || id.startsWith('o-name-')) setTimeout(() => { if (typeof majBadges === 'function') majBadges(); }, 0);
   }
 
   function stripUndefined(obj) {

@@ -1699,6 +1699,10 @@
     "hash": "03bf2d7a5466f924af70d682fc155761213ca21cd19f86b0b00b63a1391ab319",
     "date": "2027-01-01"
   },
+  "tools/standard/fr/dbschema/index.html": {
+    "hash": "dcc185dc96eed6e27f1d451f0cc040e73a7ca863034ec798021db0e4ac4d624f",
+    "date": "2027-01-01"
+  },
   "tools/standard/fr/deepl-write/index.html": {
     "hash": "8930ca88a6545c09f44af1a438ce7e818767c44365100ad7aa82f7e567b37355",
     "date": "2027-01-01"
@@ -2692,27 +2696,27 @@
     "date": "2026-12-09"
   },
   "niches/agents-developpement-code/index.html": {
-    "hash": "e90a046302f8a8c9c699817673c628000061c01792254905e226c9582a002db5",
+    "hash": "fe185aecd55380de8c5cc06881b77758dc9ab8cd9e281a539d04407b331272f4",
     "date": "2027-01-01"
   },
   "niches/agents-ia-soc-automatisation/index.html": {
-    "hash": "e470d88132c1357978fcf710c83f88b85d84d33c51393ba571f3a0030b5932bd",
+    "hash": "d20aaa4c9cbc2a879a41cc0d0d76000eb444c5894095c99528b698768e95674f",
     "date": "2027-01-01"
   },
   "niches/agents-service-client/index.html": {
-    "hash": "a4cb9098b299531d06b1bf2c8a41d74a68a0813dd57f428b4e6a23b7cbe1ecb6",
+    "hash": "2af8aa3de45a60278705e6621ae391dbd9bf7595b947147105d9d86af1b33037",
     "date": "2027-01-01"
   },
   "niches/agents-vente-prospection/index.html": {
-    "hash": "cc67dfa15652e0363ae4b3f83cf278ea99aa340540386d07e624dc52f11a38b5",
+    "hash": "319f983175ada3d3102535dc90c3e5c6adfa798eca7e0520f59a524410b188a7",
     "date": "2027-01-01"
   },
   "niches/detecteurs-texte-ia/index.html": {
-    "hash": "e58884725b19b001ffd57c5cb8e36207f8c5acbe6e92de5bdbcb50387415db54",
+    "hash": "309d9981b842cc61e355b923c0a8889374b1b91a27bfa1dd296dffd48f2e71f9",
     "date": "2027-01-01"
   },
   "niches/detection-reponse-soc-xdr-ia/index.html": {
-    "hash": "fb1636e1eb2b0c7d6871efaa907b9354a13836dfdf69cb74e9a6baa66957f67d",
+    "hash": "f196c588ba1838df3aac5e3eea3b3bf7e718369351297cca0e0dcba536749867",
     "date": "2027-01-01"
   },
   "niches/en/ia-pour-les-avocats/index.html": {
@@ -2740,11 +2744,11 @@
     "date": "2027-01-01"
   },
   "niches/humanisation-avancee-variantes/index.html": {
-    "hash": "b89f68c0c19a0bc1a03d49006e419c935e4bf983873b6d1733e30339b07e015d",
+    "hash": "3ff6613d0f55306ace283dc80450facb4d953e3bbb6b3233ccf70b4fe87cd43d",
     "date": "2027-01-01"
   },
   "niches/humanisation-contenus-web/index.html": {
-    "hash": "96264fceb61d493e9449f5166c7735ab500f00629e9c508c7b0c81af82b60494",
+    "hash": "5c478e40bd25306510e55fcda02e07747a24300dfb5163be810a3b6824187d50",
     "date": "2027-01-01"
   },
   "niches/ia-pour-les-avocats/index.html": {
@@ -2760,27 +2764,27 @@
     "date": "2027-01-01"
   },
   "niches/open-source-securite-modeles-ia/index.html": {
-    "hash": "65d18249effa0081a756483476663437cbe55ca8d8a03832ffd8c043a9aeff72",
+    "hash": "d05903c8e99794698458bf65d3c2ab122b4cdf52da9f131d26b93680b7c88127",
     "date": "2027-01-01"
   },
   "niches/pentest-red-teaming-ia/index.html": {
-    "hash": "bc78b9bba54cd26c5569df374f71648c4e9122299d33a8d8dc000cd598edf45b",
+    "hash": "48d9b74b6cf9df39f5099de86975235831497e7981382fdd70fe79ab518246ba",
     "date": "2027-01-01"
   },
   "niches/plagiat-controle-academique/index.html": {
-    "hash": "9601294ebfbca50b7a526489e736d0219e2e45dce62fac41730d9d008411c5e4",
+    "hash": "2b8e504ede32d6fd7f389ba66428ffeeb6ad5496199db5f09347149f11c08afc",
     "date": "2027-01-01"
   },
   "niches/renseignement-analyse-menaces-ia/index.html": {
-    "hash": "1ad281573df29d6ccf7648659d6617b0afeb5f357d1c2f1dba50fafbcc7cf12b",
+    "hash": "bb3941540b684df7f62d1d77c42a28ef89ab5e6de3588250c871f2295c8ba722",
     "date": "2027-01-01"
   },
   "niches/rewriting-assistants-generalistes/index.html": {
-    "hash": "f7505b1a37b818de7aa8da1dd943e781966f09a1399d57639f2dd09b61d96363",
+    "hash": "23a4e40db1fc9a49c1872ef757db91726d0762903bcb4a9787deee4d0267b1cb",
     "date": "2027-01-01"
   },
   "niches/securite-code-applications-ia/index.html": {
-    "hash": "425c456890d3043bd6588c47813fd3e374b3c815fe92cd2056fa9fca109a6120",
+    "hash": "13b443a8e610cecc101a8b033354438145f78095170cc974c11fd4e32b374b4d",
     "date": "2027-01-01"
   },
   "glossaire/aeo-answer-engine-optimization/en/index.html": {
@@ -2992,7 +2996,7 @@
     "date": "2027-01-01"
   },
   "categorie/en/ai-cybersecurity/index.html": {
-    "hash": "796e7dd90b2fbfd5065fdc5f5d27626c4e5fcf30b425318c88a742cf02d7f24b",
+    "hash": "538866fae181b9edd3275d5117168c22863e4ffd0085d37f2371aec99991a9cc",
     "date": "2027-01-01"
   },
   "categorie/en/ai-humanizer/index.html": {
@@ -3000,27 +3004,27 @@
     "date": "2026-12-26"
   },
   "categorie/en/ai-image-and-video-detection/index.html": {
-    "hash": "4eb03f26a6329f84c40ae1b36b6c8798ddff25ec19f48e58aa92ea29701885a1",
+    "hash": "eecd986c9bddea49a36a1d778c3e1f783d1708cff62b2b4582fb1f77fd0d5713",
     "date": "2027-01-01"
   },
   "categorie/en/ai-text-detection-humanization/index.html": {
-    "hash": "593da84d1f2641a84ebb01193b929f86cef7de5781e1c106e4f167e2f8734ba4",
+    "hash": "bbc4a799de0ead25501a54b17c551b508d5b8421c95256a4db9359d61dbcf147",
     "date": "2027-01-01"
   },
   "categorie/en/audio-music/index.html": {
-    "hash": "90a069084377ea9ac3b9158c0c0aa30308cbcf0fe3b61a14d260155783f48b6b",
+    "hash": "79d27426793de9158597f02ed2f19d73e461a957ac4316ac2056e3486094f451",
     "date": "2027-01-01"
   },
   "categorie/en/autonomous-ai-agents/index.html": {
-    "hash": "1cc649c5a93dfc77e2a4796e91eb8f5faf5ea51ec3d784451d842c7dde3c1074",
+    "hash": "bd56a0a6662109e6f5ed84a98b89bc4a58508338b0648b2b1154a4a1bd0f6082",
     "date": "2027-01-01"
   },
   "categorie/en/content/index.html": {
-    "hash": "e111b8decaac80a51fd117c08e7bbf75246c924fe4d27ad5c969d5d3197de33e",
+    "hash": "2781d66bfc20214cf7a428c196f0e140fee807fcc703e5f26e4a7236499d299b",
     "date": "2027-01-01"
   },
   "categorie/en/data/index.html": {
-    "hash": "eb2b206812076db6243086d1c1cc2511b953664db639101a6a5805e36e090a9c",
+    "hash": "d8dccdb22308a670859795645da1a5f8e45513d567a9d1df565ddcaf517d07db",
     "date": "2027-01-01"
   },
   "categorie/en/developpement/index.html": {
@@ -3040,31 +3044,31 @@
     "date": "2026-12-23"
   },
   "categorie/en/finance-investing/index.html": {
-    "hash": "fea9761bdecddef7f698dfdcae16fbea56f6dec227732e1189cab84667951f5b",
+    "hash": "e1b9dccf5d4c04999e306b0320817a97cbd013007f8510fc50f81da41baa952e",
     "date": "2027-01-01"
   },
   "categorie/en/health/index.html": {
-    "hash": "467085df83bc8f4a5ab18130d724c27b47edc95f5cebd925b746852fdff39331",
+    "hash": "776234981a610c165c8062115999acaf8138ff06ded1cbd1f7e401acbf651acd",
     "date": "2027-01-01"
   },
   "categorie/en/ia-assistants-and-research/index.html": {
-    "hash": "3cb84a8724adab3eae61c772bfa06dac9968a137cce870adf109f065236380be",
+    "hash": "08f7b5a2a5cc0a632ff6f62b78d6cb49f3e2feb20b802f5ae03017aedb3a44fb",
     "date": "2027-01-01"
   },
   "categorie/en/images-and-design/index.html": {
-    "hash": "a8aa23bea7125a5a6724c1b34f7b575413df1760814ddff5a8cd8ce0eb36da87",
+    "hash": "ba8be8064e3ece3d25c1834ddd949fb7215058c95a08bc108f21e8adc4a6524f",
     "date": "2027-01-01"
   },
   "categorie/en/index.html": {
-    "hash": "2b69a59e23ea42395eb0e8febc120fcefd184fab8b3546e76990fd000c751afe",
+    "hash": "04e6320bdd87186c3b082e12c19bb5b85506ae06de0ad30fb1045be41b951371",
     "date": "2027-01-01"
   },
   "categorie/en/introduction/index.html": {
-    "hash": "7af27d280624ed2ca5ce81eb3db53fcc2b19406db6b46afb4db3b7f04b1384c5",
+    "hash": "3fa8cdcf143583092c7bbb212f6c031e8e1188e4d2d1f3bad912dda0ad748d27",
     "date": "2027-01-01"
   },
   "categorie/en/legal/index.html": {
-    "hash": "b2dceeb3f338ce2f15c511ac49004af577fe3cd69d5c418904f6f8498359fb78",
+    "hash": "a8ffe22ddb6b0812b07b1cbe433775b80e895d25f61eaf9481db68bf40d2c8a8",
     "date": "2027-01-01"
   },
   "categorie/en/productivite-et-travail/index.html": {
@@ -3072,59 +3076,59 @@
     "date": "2026-11-26"
   },
   "categorie/en/productivity-studies-and-translation/index.html": {
-    "hash": "46eeb06b234e6538f9b483819890eac18c3636f6c1be5c77063e1c441c515565",
+    "hash": "070a831c2ab38530bf7ee59ec534f2dda9f9f7bb89b3a2e668ec61e395443d3b",
     "date": "2027-01-01"
   },
   "categorie/en/programming-and-creating-applications/index.html": {
-    "hash": "7da94fc230e26d4bfd826115f207b05a70fbba698b21a4b086a7f5b3298b6e27",
+    "hash": "8d46f29285d51ac5318a4ddc2133d1e2e57376295a17a56206a37230c0b6771f",
     "date": "2027-01-01"
   },
   "categorie/en/seo/index.html": {
-    "hash": "e8935913447986915340aaf6898eb2f707265861609e220317b5ddad123618fe",
+    "hash": "1802a9bb7fdcf63a1bb6224450860d61f9f43ee6ff8fe93c30874cea6b60b010",
     "date": "2027-01-01"
   },
   "categorie/en/text/index.html": {
-    "hash": "b7dedc6c900e81fecc0de7804e7eeb1845af45d23ca38e5642fc2d432c2f8a60",
+    "hash": "751fdc60720da28635f59ccf0d8636b82ab33aa2c73dabb9eec4b8ddf2d308f7",
     "date": "2027-01-01"
   },
   "categorie/en/trading-crypto/index.html": {
-    "hash": "490e8969b013fa733ae38191107e8cae6353c227e3469877b00192e075f9b017",
+    "hash": "dd67698ec2750fc440a1ba257e5a5ab131ae6f925c06b2d8f6b1d04cc4a6ada1",
     "date": "2027-01-01"
   },
   "categorie/en/video-and-animation/index.html": {
-    "hash": "ae665b2932b3a85482096bd703b19298d32b494a10bb4cea1a762d072941f507",
+    "hash": "28dfccb7486a8c790da3e7bb70a9ed581e5a1e23938ec22f63d2e3fa41c7a81a",
     "date": "2027-01-01"
   },
   "categorie/en/writing-and-marketing/index.html": {
-    "hash": "a2bdd6df19e114c882b739465f5486ff93ceed208218a4798c550ec2a3418c53",
+    "hash": "7d24db2340a40521f9a418696afc7d49309068dc4a8b4302f74033e2d42d204e",
     "date": "2027-01-01"
   },
   "categorie/es/agentes-de-ia-autonomos/index.html": {
-    "hash": "a1c4fff44a7aa6029783b510c958a53d5303da4d36c7046e9aac71321ae85bef",
+    "hash": "644966467b486f860bd04d8b8f7b777635c9662fd6ecbac69551b47332d38c15",
     "date": "2027-01-01"
   },
   "categorie/es/asistentes-ia-e-investigacion/index.html": {
-    "hash": "10bedd9ae8190d0a280ed009ae0a7289528aa02f4617acbd5c98a86fc70739a8",
+    "hash": "3e202ace4c15568c575b9988e688f6c0385bdb66878895af7bc07c3755c2df25",
     "date": "2027-01-01"
   },
   "categorie/es/audio-musica/index.html": {
-    "hash": "b52da8f817184d0b95a67732684e323e825bf9129929e2b801465054305554db",
+    "hash": "8f4b8691cc1a925e913e9fcd08795bb83ade74cbfdc77762022b93899f2c1de7",
     "date": "2027-01-01"
   },
   "categorie/es/ciberseguridad-con-ia/index.html": {
-    "hash": "9f2d55b1bf0da8dcc34dc5e44f59f0649d73f364c7ca38c258d3f31b22f72b07",
+    "hash": "267fe08fcee00bb46a7c7b10b6a578990ca251e6c105f6ba8c4de27535bcff73",
     "date": "2027-01-01"
   },
   "categorie/es/datos/index.html": {
-    "hash": "65b5f8a8e0510df5080bf45940cdf68807cf3da7122b13e00750d207359310ad",
+    "hash": "7b3cecb7157cc3573bc2a3442ce4334307b044295ca38c727af8be808e9c2d07",
     "date": "2027-01-01"
   },
   "categorie/es/deteccion-de-imagenes-y-videos-ia/index.html": {
-    "hash": "87262620de8dc495ca43dab0d3a085dd905f297e20c0d798964e4e2cbd4daea0",
+    "hash": "36504ff3e3be2e9958a668683a83e5cda558d51cbc87e05da57d5e8113551ec0",
     "date": "2027-01-01"
   },
   "categorie/es/deteccion-y-humanizacion-de-textos-con-ia/index.html": {
-    "hash": "194a62a10be4d6a7cd9e8a7e88f9aa82555b5df28f6a3592c4797551c171d28c",
+    "hash": "3e256c8bbeedc2cd719df9e443a2b354c84a41a62887e7b1fe8bd8c30f59993b",
     "date": "2027-01-01"
   },
   "categorie/es/developpement/index.html": {
@@ -3144,7 +3148,7 @@
     "date": "2026-12-23"
   },
   "categorie/es/finanzas-e-inversion/index.html": {
-    "hash": "8f061b1d1c0ef46a851bb78ebac1a3e544fcd8fd04c2a5bf4a1ab920f581b43b",
+    "hash": "d94bc71798f431c3a4d5362ffa006e9485d66bfee89f32677c0209e6cc6b26fb",
     "date": "2027-01-01"
   },
   "categorie/es/humanizador-de-ia/index.html": {
@@ -3156,27 +3160,27 @@
     "date": "2026-12-10"
   },
   "categorie/es/imagenes-y-diseno/index.html": {
-    "hash": "79bcd29e2cf68eee433d816023e0eef1ca6be63fa5db45665e9e75ddd8531dd3",
+    "hash": "c6e0c2defd293722fa32edd6add5ddbd85cd70522809925e62fc155924d749cf",
     "date": "2027-01-01"
   },
   "categorie/es/index.html": {
-    "hash": "66c1db45f603c1123be64b50f501d7d5ccda8ab535e532cd1efb6fbdecbbd7df",
+    "hash": "74998726b61a3fcc64e47ac82ca39d29b1c3aca3dffe7d02e6c044efba21d840",
     "date": "2027-01-01"
   },
   "categorie/es/indice/index.html": {
-    "hash": "058b2edff0b091c5c676bb4a565184604e9663db6f04870acaa1ba6a1cd84603",
+    "hash": "bc2bd234986d8d90356fe7076febe42f43cda25230934fc47bf0d6f696659a6a",
     "date": "2027-01-01"
   },
   "categorie/es/introduccion/index.html": {
-    "hash": "88697df98b77fe97586ed4fbcc6518cda2e8d91cbae78d29bd2949fd4f2a4ade",
+    "hash": "6d463f6328bda46eb7b3d264c9c398569db6b5321c1dbf4ded96900dc0962bee",
     "date": "2027-01-01"
   },
   "categorie/es/legal/index.html": {
-    "hash": "a4b0da09062e1523c156b91bfacff2f8ac779bad0318b36c1c752aea9cb19cb7",
+    "hash": "14f63a463f38f471647e518950f296501d1b579dc71a10dd65ef3864d68fe150",
     "date": "2027-01-01"
   },
   "categorie/es/productividad-estudios-y-traduccion/index.html": {
-    "hash": "106bbe157dd16094ea18079ace0b25cf6055198660983d9ff42902310dee59ec",
+    "hash": "4895eb3fa537c2049f7e0b7ef4add36290bfa52a2bcf157b38a53061788d258d",
     "date": "2027-01-01"
   },
   "categorie/es/productivite-et-travail/index.html": {
@@ -3184,59 +3188,59 @@
     "date": "2026-11-26"
   },
   "categorie/es/programacion-y-creacion-de-aplicaciones/index.html": {
-    "hash": "d5662824275a89c62b5a96c87868eeec2dd0751c2a1c736c060cf5bda774a216",
+    "hash": "b041430167a48ce3966848a706b08f8b50101c1c676970d1fe62842c8ac73d65",
     "date": "2027-01-01"
   },
   "categorie/es/redaccion-y-marketing/index.html": {
-    "hash": "aa3da57a25e572dd4ee6d05426ca0556f751eac36c0f8c93bc04b21df868760a",
+    "hash": "3d447394e56da1e13f968ee530aaf9948964ba21a1db265d5157b2b5d10d4a2c",
     "date": "2027-01-01"
   },
   "categorie/es/salud/index.html": {
-    "hash": "59c8e45accd734c321098fc67b7af6be2f1b59b3b0be4c61b94deb0ce572c334",
+    "hash": "669b4cfac1bad153fcb34d5166b4a19e6c4c61b992fdea31a9200c1a9e23363b",
     "date": "2027-01-01"
   },
   "categorie/es/seo/index.html": {
-    "hash": "b2ac9bd6a2b72b11fd462a5184d44beeca6995d1023a7afb4bb160c4fc475fc6",
+    "hash": "0815ee5b5a8a150598a5ddee3fe4b312001a26d162b07b919f3c4301d5ce6890",
     "date": "2027-01-01"
   },
   "categorie/es/texto/index.html": {
-    "hash": "0ba66bfd85ba277bc3ccf4cbf8040b49e01fe73019a11ee1848374076c250ee7",
+    "hash": "53971d7298f8a8b55875ccb6ef6299beaff49ff8b728746389bbf051bc619423",
     "date": "2027-01-01"
   },
   "categorie/es/trading-y-cripto/index.html": {
-    "hash": "4e1d9d82b11d9126eda23d370df51358d1e86965de10f73525885a5e1e4d2d51",
+    "hash": "3cf6e316de93ae68391dc8fe0736c929dec1ad2b8dbb1ab5bd2d2d0600d1fd29",
     "date": "2027-01-01"
   },
   "categorie/es/video-y-animacion/index.html": {
-    "hash": "c53949495be1400fd1ae93c6d17f214e7ce36a4349ba715d19fe1d7d3546b229",
+    "hash": "24937c19a718e3ca5bbd71f8ac02c491cc1c3cebd7c90ca3621dcb6a104c4d9d",
     "date": "2027-01-01"
   },
   "categorie/fr/agents-ia-autonomes/index.html": {
-    "hash": "e2f35b42dcc67ff6ab8315345156f93e718a0072eb757ac0a3ef88c32bda187f",
+    "hash": "f206b7c88e5c6fdc64ce9d6ea5eec7a2b2fa8044c97e73ae25e3e4fe9ca5cd9f",
     "date": "2027-01-01"
   },
   "categorie/fr/assistants-ia-et-recherche/index.html": {
-    "hash": "66a889b85343cf98f760349138e90e56498512847d6285617e1c681f062dba87",
+    "hash": "cdaf14f8dc974253cf97b9c8d09d516e8b73a6c960bc18345e3f18618fa62c4a",
     "date": "2027-01-01"
   },
   "categorie/fr/audio-musique/index.html": {
-    "hash": "4ec00b0f84fac9eb3af761b1afa88f1015807011e4b9f86b4946f8ceb74140cc",
+    "hash": "582cf16b86cee0c008cb1f5cb4f645fe8f2a15c270f91b6496f46341d1b50078",
     "date": "2027-01-01"
   },
   "categorie/fr/contenu/index.html": {
-    "hash": "cb75838d7507c4efd49d3ae27361ea786b69b0eee84b7f4f6b65b1738f9e7e87",
+    "hash": "d7a112faca6e9266fd71b3354ffd20fe0376c6f4535e7cd9aa403b0a01860283",
     "date": "2027-01-01"
   },
   "categorie/fr/cybersecurite-ia/index.html": {
-    "hash": "7c757332dce402cd520e1f73c4b6436b4ef2c58d8b1b53df623cbb649dcd8074",
+    "hash": "a1ac753593dc163f3e01bd2e53fe0e5e00c6fc2c33b425dffb6f8931402276d1",
     "date": "2027-01-01"
   },
   "categorie/fr/detection-d-images-et-videos-ia/index.html": {
-    "hash": "071a6d3c56bacd7df60d1fd83bf6f3529123f38218a89447d093a998549a4b22",
+    "hash": "d37334b2c0717d18aa20b85f77557cfc205da22f9dbad3918f6b3a3abe9d9db8",
     "date": "2027-01-01"
   },
   "categorie/fr/detection-et-humanisation-de-texte-ia/index.html": {
-    "hash": "ba17e8c28fac99cf810f0c0efb935ff336b82d256a14aa2aa0a1421aaef49af2",
+    "hash": "a4f597c9c0765c5fac18ddec04a975c2c29497c69f955913068e7f03ad51d173",
     "date": "2027-01-01"
   },
   "categorie/fr/developpement/index.html": {
@@ -3244,7 +3248,7 @@
     "date": "2026-12-23"
   },
   "categorie/fr/donnees/index.html": {
-    "hash": "b696d49500cc92b147e8671d518431e44dcea484a7550eaa96ee8e1d9af134fd",
+    "hash": "be986469d81a9bb3f75e8a1bb94a0f270545a911c0b5dcc5bb6b2b78948e9106",
     "date": "2027-01-01"
   },
   "categorie/fr/ecriture-creative/index.html": {
@@ -3260,7 +3264,7 @@
     "date": "2026-12-23"
   },
   "categorie/fr/finance-investissement/index.html": {
-    "hash": "66cf995b15efe4005cb4498fb46e7440c15dbf247f6927b6651bf280206b90a5",
+    "hash": "6f67826a8b033459ca4e5b5a84e3d4ad4da67a4ae0ade5ca4ef7cc657bd3934c",
     "date": "2027-01-01"
   },
   "categorie/fr/humanisation-ia/index.html": {
@@ -3268,19 +3272,19 @@
     "date": "2026-12-26"
   },
   "categorie/fr/images-et-design/index.html": {
-    "hash": "f45872a829d9e7c9d555c1087a7580f18dd0b66c804f037e0bda29f533ebcba9",
+    "hash": "2e32314476ce49bc439e86f839392768d18ee0702028e43ed3f90d099d92909c",
     "date": "2027-01-01"
   },
   "categorie/fr/index.html": {
-    "hash": "8572b4169b52248d8dd0dd865c24d92d277ee6ec02a726b6a4a6a014380eeea0",
+    "hash": "ef5b461fcd845fa0863b4c156dcc81daa3dda1e95336ef2ce5ec48830799b360",
     "date": "2027-01-01"
   },
   "categorie/fr/juridique/index.html": {
-    "hash": "be69bb4c36547a8c9b544ebc0a33ebbab6d92a90cae09332de568cac0c192c39",
+    "hash": "7ab34768b8f0e9e01fb88bfb864dc2d1438b1cdc6a57f4eb29541f00a7288c2c",
     "date": "2027-01-01"
   },
   "categorie/fr/presentation/index.html": {
-    "hash": "8a81fe3024689a728a713ea207a6a34fa1642c214085806b6bc560b760c478c6",
+    "hash": "30ae7e4576a7af89e872850680fbda3f54057db8246ff36a9b3f575bbc6b2781",
     "date": "2027-01-01"
   },
   "categorie/fr/productivite-et-travail/index.html": {
@@ -3288,39 +3292,39 @@
     "date": "2026-11-25"
   },
   "categorie/fr/productivite-etudes-et-traduction/index.html": {
-    "hash": "0e0e2320daf260792c977167af069befb61dbfd6db207e052db5820cd571443b",
+    "hash": "4428091b7a5abfc547cc624ddf626fb11b98007d23eaf4da3d0ae9a6f3f4aa8f",
     "date": "2027-01-01"
   },
   "categorie/fr/programmation-et-creation-d-applications/index.html": {
-    "hash": "99adbede1fe936a0f6247678614e1e8fc64ccd4c6fbd7ffa214279694f69e629",
+    "hash": "06c0bf5deb3131c8cc9999c6dc6ef2a4f2c342c3358d32faa6a2fc91a9a86254",
     "date": "2027-01-01"
   },
   "categorie/fr/redaction-et-marketing/index.html": {
-    "hash": "957568e0cf6b7507cc79bf65ba6effaed0690eecd6c3b525ed9268884e820f82",
+    "hash": "66ac25cc20cb52f860935a3b5fb8e939e803a34dce4df0f680383c7398f68512",
     "date": "2027-01-01"
   },
   "categorie/fr/sante/index.html": {
-    "hash": "4dd5f84c3c7cd38b622012effb5bae5cc2235f9f32b2832611005dbe84bb0c6d",
+    "hash": "d7c77359d207f5a05fc734589cbd7c41a46963ce2780c1774a1ae963dec7a522",
     "date": "2027-01-01"
   },
   "categorie/fr/seo/index.html": {
-    "hash": "b5d495db700d1030878332c5b6cc9cca7badd8441b092fecaef8f0d66ee09329",
+    "hash": "d8456a19b21cd60d3dd1a7b7892a6ff513e809db207ed7558262cb10b2ea7a8c",
     "date": "2027-01-01"
   },
   "categorie/fr/texte/index.html": {
-    "hash": "4db8b75f83f4110cb40fb5b6826c764f33de22079a0f7527311de7da46b89eb9",
+    "hash": "753cd03fc5a95fc0b86663ec2f98379157b6259cc97a291a6dc9912ce4aba68c",
     "date": "2027-01-01"
   },
   "categorie/fr/trading-crypto/index.html": {
-    "hash": "5b2c50310288135ca2def338bc18a521f3a372cb6ddbbc893938bd90a4fedb11",
+    "hash": "155ff154ad1e98ac7cc465d20a91655b2a3ace17a5e6f8218c3cb214528768c6",
     "date": "2027-01-01"
   },
   "categorie/fr/video-et-animation/index.html": {
-    "hash": "7d8275a53f78a3fe8daa2980c948a7edec409ff19d0195a8952fd213ed4ece96",
+    "hash": "ddb5e5b5432ed6f647fc30bc90a328cf80bb47836d064913f034550c16a36b65",
     "date": "2027-01-01"
   },
   "tutoriels/index.html": {
-    "hash": "fa33eeed5f087f5b7a4c8d6ea3c082d75e6ab51acaff02ead84f9e451d35b4c6",
+    "hash": "0c168331df7a5f52a50146ef7b7b45b61ce96ce32ab64fdb21853c998f7041f1",
     "date": "2027-01-01"
   },
   "pages/qu-est-ce-que-l-api-openai/en/index.html": {
@@ -3336,15 +3340,15 @@
     "date": "2027-01-01"
   },
   "faq/en/index.html": {
-    "hash": "493570dab016f8ebdbeacb099d4702f5f1e8f577fad5eff867240cad515b99f2",
+    "hash": "df8b5303504722c0583cadb4dea51590265a133ce8c42a45a4f9ce7608654c4d",
     "date": "2027-01-01"
   },
   "faq/es/index.html": {
-    "hash": "7eb68386e182a2a4eaa4e975d3816984d843733c1b987179a1ecab4ad153900a",
+    "hash": "00c5c990ea0dc5e6b8d19b4dd1952755a47cebd15838b4e45ef35323217ecb19",
     "date": "2027-01-01"
   },
   "faq/index.html": {
-    "hash": "9489373fedcc924735ad528d09115cb861d8eb00f911eb6697232fb28599d39a",
+    "hash": "167b34d9760fef069764ca547a350a5ce045eccee9ea5c703cc1724646f8f5ff",
     "date": "2027-01-01"
   }
 }
